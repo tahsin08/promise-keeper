@@ -1413,6 +1413,25 @@
     .learn-sub { display: flex; gap: 6px; margin-bottom: 10px; }
     .src-links { margin: -4px 0 10px; padding-left: 18px; font-size: 0.8rem; }
     .src-links a { color: var(--gold); word-break: break-all; }
+    /* রিচুয়াল বক্স: বাইরের প্রমিস থেকে আলাদা — নেভি-নীল আভা */
+    .ritual-group {
+      background: linear-gradient(180deg, #eef3fa 0%, #e3ebf6 100%);
+      border: 1.5px solid #b9cbe2;
+      border-left: 5px solid var(--navy-2);
+      border-radius: 16px;
+      padding: 10px 10px 4px;
+      box-shadow: 0 4px 14px rgba(23, 43, 77, 0.08);
+    }
+    .ritual-group .ritual-name { color: var(--navy-2); }
+    .ritual-group .ritual-name::before { content: ''; }
+    .ritual-group .ritual-prog { color: #3b5f8f; }
+    .ritual-group .item-row { border-color: #d3deec; }
+    .ritual-group.is-done {
+      background: linear-gradient(180deg, #edf6f1 0%, #e2f1e8 100%);
+      border-color: #b5dcc6;
+      border-left-color: var(--green);
+    }
+    .ritual-group.is-done .ritual-name, .ritual-group.is-done .ritual-prog { color: var(--green); }
   </style>
 </head>
 <body>
