@@ -1239,6 +1239,76 @@
       color: var(--navy);
       white-space: nowrap;
     }
+    /* ===== প্রাণকেন্দ্র: নিজের কাছে আমার কথার দাম ===== */
+    .rep-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 18px 16px 14px;
+      margin-bottom: 14px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 92% -10%, rgba(212, 166, 72, 0.35) 0%, rgba(212, 166, 72, 0) 45%),
+        radial-gradient(circle at -10% 110%, rgba(212, 166, 72, 0.16) 0%, rgba(212, 166, 72, 0) 40%),
+        linear-gradient(155deg, #0f1d36 0%, #172b4d 70%, #1d3560 100%);
+      border: 1px solid rgba(212, 166, 72, 0.6);
+      box-shadow: 0 12px 30px rgba(15, 29, 54, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .rep-hero::after {
+      content: '';
+      position: absolute;
+      left: 16px; right: 16px; top: 0;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+    .rep-hero .rh-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .rep-hero .rh-title { font-size: 1.05rem; font-weight: 800; margin: 1px 0 12px; color: #fff; }
+    .rh-main { display: flex; align-items: center; gap: 16px; }
+    .rh-ring { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+    .rh-ring svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+    .rh-ring .rh-num {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .rh-ring .rh-num b { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; }
+    .rh-ring .rh-num span { font-size: 0.66rem; color: var(--gold-bright); font-weight: 700; margin-top: 3px; letter-spacing: 0.4px; }
+    .rh-side { flex: 1; min-width: 0; }
+    .rh-proof { font-size: 0.86rem; color: #e6ebf4; line-height: 1.5; }
+    .rh-proof strong { color: #ffe39e; }
+    .rh-trend {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .rh-trend.up { background: rgba(29, 122, 76, 0.32); color: #a9ecc8; border: 1px solid rgba(127, 211, 168, 0.45); }
+    .rh-trend.down { background: rgba(255, 255, 255, 0.08); color: #f0dfb6; border: 1px solid rgba(240, 223, 182, 0.3); }
+    .rh-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 14px 0 4px; align-items: end; height: 46px; }
+    .rh-week div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; }
+    .rh-week i { display: block; width: 100%; max-width: 22px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); min-height: 3px; }
+    .rh-week i.z { background: rgba(255, 255, 255, 0.14); }
+    .rh-week span { font-size: 0.62rem; color: #aeb9cc; }
+    .rh-week span.t { color: var(--gold-bright); font-weight: 800; }
+    .rh-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .rh-chip {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff; white-space: nowrap;
+    }
+    .rh-foot { font-size: 0.74rem; font-style: italic; color: #cfd7e6; margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(212, 166, 72, 0.35); }
+    .rh-foot b { color: var(--gold-bright); font-style: normal; }
+
     .shrink-card {
       background: var(--red-bg);
       border: 1.5px solid #f0c2c2;
@@ -2720,27 +2790,60 @@
       const live = livePromises();
       const autoN = live.filter(p => p.automatic).length;
       const consciousN = live.filter(p => !p.automatic).length;
+      const gradN = live.filter(everGraduated).length;
+      const pct = rep.total ? rep.pct : 0;
+      const R = 48, C = 2 * Math.PI * R;
+      const dash = (C * pct / 100).toFixed(1);
+
       let trendHtml = '';
       if (trend !== null) {
         trendHtml = trend >= 0
-          ? `<span class="rep-trend up">এই সপ্তাহে ↑ ${toBn(trend)}%</span>`
-          : `<span class="rep-trend down">এই সপ্তাহে ${toBn(Math.abs(trend))}% কম · কাজ ছোট করুন</span>`;
+          ? `<span class="rh-trend up">এই সপ্তাহে ↑ ${toBn(trend)}%</span>`
+          : `<span class="rh-trend down">এই সপ্তাহে ${toBn(Math.abs(trend))}% কম · কাজ ছোট করুন</span>`;
       }
+
+      // শেষ ৭ দিনের কথা রাখার হার
+      const today = getLocalTodayISO();
+      const week = [];
+      for (let off = 6; off >= 0; off--) {
+        const w = getRepWindow(off, off);
+        week.push({ iso: addDaysISO(today, -off), pct: w.pct });
+      }
+
       return `
-        <div class="rep-card">
-          <div class="kicker">🤝 নিজের কাছে আমার কথার দাম</div>
-          <div class="rep-top">
-            <div>
-              <div class="rep-pct">${rep.total ? toBn(rep.pct) + '%' : '—'}</div>
-              <div class="rep-sub">${rep.total ? `নিজের কাছে দেওয়া ${toBn(rep.total)}টা কথার ${toBn(rep.kept)}টা রেখেছি` : 'প্রথম ✓ থেকেই হিসাব শুরু হবে'}</div>
+        <div class="rep-hero">
+          <div class="rh-kicker">🤝 প্রাণকেন্দ্র</div>
+          <div class="rh-title">নিজের কাছে আমার কথার দাম</div>
+          <div class="rh-main">
+            <div class="rh-ring">
+              <svg viewBox="0 0 112 112" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rhGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f3c65f" />
+                    <stop offset="100%" stop-color="#b8892c" />
+                  </linearGradient>
+                </defs>
+                <circle cx="56" cy="56" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
+                <circle cx="56" cy="56" r="${R}" fill="none" stroke="url(#rhGold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} ${C.toFixed(1)}" />
+              </svg>
+              <div class="rh-num"><b>${rep.total ? toBn(pct) + '%' : '—'}</b><span>কথা রেখেছি</span></div>
             </div>
-            ${trendHtml}
+            <div class="rh-side">
+              <div class="rh-proof">${rep.total
+                ? `নিজের কাছে দেওয়া <strong>${toBn(rep.total)}টা</strong> কথার <strong>${toBn(rep.kept)}টা</strong> রেখেছি।`
+                : 'প্রথম ✓ থেকেই এই হিসাব শুরু হবে।'}</div>
+              ${trendHtml}
+            </div>
           </div>
-          <div class="rep-chips">
-            <span class="rep-chip">🧠 সচেতন শক্তি ${toBn(consciousN)}টায়</span>
-            <span class="rep-chip">⚙️ অটোমেটিক ${toBn(autoN)}টা</span>
-            <span class="rep-chip">🏆 টানা ২৮ পূর্ণ ${toBn(live.filter(everGraduated).length)}টা</span>
+          <div class="rh-week" aria-hidden="true">
+            ${week.map(x => `<div><i class="${x.pct === null ? 'z' : ''}" style="height:${x.pct === null ? 3 : Math.max(5, Math.round(x.pct / 100 * 32))}px"></i><span class="${x.iso === today ? 't' : ''}">${BN_DAYS[parseISO(x.iso).getDay()]}</span></div>`).join('')}
           </div>
+          <div class="rh-chips">
+            <span class="rh-chip">🧠 সচেতন শক্তি ${toBn(consciousN)}টায়</span>
+            <span class="rh-chip">⚙️ অটোমেটিক ${toBn(autoN)}টা</span>
+            <span class="rh-chip">🏆 টানা ২৮ পূর্ণ ${toBn(gradN)}টা</span>
+          </div>
+          <div class="rh-foot">আপনি যা বলেন, তা আপনি করেন। <b>প্রতিটা ✓ তার প্রমাণ।</b></div>
         </div>
       `;
     }
