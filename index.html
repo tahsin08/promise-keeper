@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Promise Keeper</title>
+  <meta name="theme-color" content="#0f1d36" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0f1d36;
@@ -1914,6 +1918,349 @@
     .solve-p { font-size: 0.84rem; font-weight: 800; color: #8a3b2f; line-height: 1.45; }
     .solve-s { font-size: 0.82rem; color: #2f3a4d; line-height: 1.55; margin-top: 3px; }
     .solve-s strong { color: var(--navy); }
+
+    /* ================= v7: খোলা লুপ · দিন বন্ধ · পরিচয় · অটল ================= */
+    body.app-active .container { padding-bottom: 96px; }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(212, 166, 72, 0.35)); }
+
+    /* ⚡ ক্যাপচার বাটন */
+    .fab {
+      position: fixed;
+      right: max(16px, calc(50% - 260px + 16px));
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      width: 56px; height: 56px;
+      border-radius: 19px;
+      border: 1px solid rgba(212, 166, 72, 0.75);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(243, 198, 95, 0.35), transparent 55%),
+        linear-gradient(155deg, #1d3560 0%, #0f1d36 100%);
+      color: #ffe39e;
+      box-shadow: 0 12px 26px rgba(15, 29, 54, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      z-index: 70;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      font-family: inherit;
+    }
+    .fab:active { transform: scale(0.93); }
+    .fab-ico { font-size: 1.45rem; line-height: 1; filter: drop-shadow(0 1px 4px rgba(243, 198, 95, 0.5)); }
+    .fab-badge {
+      position: absolute; top: -7px; right: -7px;
+      min-width: 23px; height: 23px; padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold-bright); color: var(--navy);
+      font-size: 0.74rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--bg);
+    }
+
+    /* ক্যাপচার শিট */
+    .modal-panel.sheet.capture-sheet { max-height: 82vh; }
+    .cap-input { min-height: 86px; font-size: 1rem; line-height: 1.55; }
+    .cap-hint { font-size: 0.72rem; color: var(--muted); margin: -3px 2px 14px; }
+    .cap-list-title { font-size: 0.72rem; font-weight: 800; color: var(--gold); margin: 2px 2px 7px; letter-spacing: 0.2px; }
+    .cap-item { display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; background: #fff; border: 1px solid var(--border); border-radius: 11px; margin-bottom: 6px; font-size: 0.86rem; }
+    .cap-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-bright); margin-top: 8px; flex-shrink: 0; }
+    .cap-text { flex: 1; min-width: 0; line-height: 1.5; white-space: pre-wrap; color: var(--text); }
+    .cap-time { font-size: 0.66rem; color: var(--muted); white-space: nowrap; margin-top: 3px; }
+    .cap-more { font-size: 0.74rem; color: var(--muted); text-align: center; padding: 4px; }
+    .cap-empty { font-size: 0.84rem; color: var(--muted); text-align: center; padding: 18px 10px; line-height: 1.6; }
+
+    /* হিরো: পরিচয়, গাইরোস্কোপ, চিপ */
+    .rh-idn { margin-top: 14px; display: grid; gap: 8px; }
+    .rh-idn-row {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      padding: 11px 13px 10px;
+      cursor: pointer;
+    }
+    .rh-idn-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .rh-idn-name { font-weight: 800; font-size: 0.95rem; color: #fff; line-height: 1.25; }
+    .rh-idn-name small { display: block; font-size: 0.66rem; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.3px; margin-top: 2px; }
+    .rh-idn-pct { font-weight: 800; font-size: 1.55rem; color: #ffe39e; line-height: 1; }
+    .rh-idn-bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); margin: 8px 0 6px; overflow: hidden; }
+    .rh-idn-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--gold), #f3c65f); transition: width 0.4s ease; }
+    .rh-idn-meta { font-size: 0.7rem; color: #aeb9cc; }
+    .rh-idn-meta b { color: #fff; }
+    .rh-idn-cta {
+      display: flex; gap: 11px; align-items: center;
+      width: 100%; margin-top: 14px; padding: 11px 13px;
+      border-radius: 15px; border: 1px dashed rgba(212, 166, 72, 0.6);
+      background: rgba(212, 166, 72, 0.08);
+      color: #fff; text-align: left; font-family: inherit; cursor: pointer;
+    }
+    .rh-idn-cta .ic { font-size: 1.45rem; flex-shrink: 0; }
+    .rh-idn-cta b { display: block; font-size: 0.9rem; }
+    .rh-idn-cta small { display: block; font-size: 0.72rem; color: #cfd7e6; line-height: 1.45; margin-top: 1px; }
+    .rh-idn-cta .go { margin-left: auto; color: var(--gold-bright); font-weight: 800; font-size: 1.1rem; }
+    .rh-idn-cta.light { margin-top: 0; background: var(--gold-soft); border-color: #d9c48f; color: var(--navy); }
+    .rh-idn-cta.light small { color: var(--muted); }
+    .rh-gyro {
+      display: block; width: 100%;
+      margin-top: 10px; padding: 10px 13px 11px;
+      border-radius: 15px;
+      background: rgba(212, 166, 72, 0.1);
+      border: 1px solid rgba(212, 166, 72, 0.35);
+      cursor: pointer; text-align: left; font-family: inherit;
+    }
+    .rh-gyro.empty { color: #e6ebf4; font-size: 0.8rem; line-height: 1.55; }
+    .rh-gyro.empty b { color: #ffe39e; }
+    .rg-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.7rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 5px; letter-spacing: 0.2px; }
+    .rg-week { color: #cfd7e6; font-weight: 700; }
+    .rg-line { font-size: 0.83rem; color: #e6ebf4; display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; margin-top: 4px; }
+    .rg-line i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.35); flex-shrink: 0; margin-top: 3px; font-style: normal; font-size: 0.6rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .rg-line.ok i { background: #7fd3a8; border-color: #7fd3a8; color: #0f1d36; }
+    .rg-line.ok span { color: #c9f0da; }
+    button.rh-chip { font-family: inherit; cursor: pointer; }
+    .rh-chip.warn { border-color: rgba(243, 198, 95, 0.65); color: #ffe39e; background: rgba(212, 166, 72, 0.14); }
+    .rh-chip.ok { color: #a9ecc8; border-color: rgba(127, 211, 168, 0.45); }
+
+    /* 🌙 দিন বন্ধ কার্ড */
+    .night-cta {
+      display: flex; align-items: center; gap: 13px;
+      width: 100%; margin: 8px 0 14px; padding: 15px 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 166, 72, 0.55);
+      color: #fff; text-align: left; font-family: inherit; cursor: pointer;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(212, 166, 72, 0.28), transparent 48%),
+        linear-gradient(155deg, #0f1d36 0%, #1d3560 100%);
+      box-shadow: 0 12px 26px rgba(15, 29, 54, 0.24);
+    }
+    .night-cta:active { transform: scale(0.99); }
+    .nc-moon { width: 46px; height: 46px; border-radius: 15px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .nc-main { flex: 1; min-width: 0; display: block; }
+    .nc-kicker { display: block; font-size: 0.66rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.4px; }
+    .nc-title { display: block; font-weight: 800; font-size: 1rem; line-height: 1.3; margin-top: 1px; }
+    .nc-sub { display: block; font-size: 0.76rem; color: #cfd7e6; margin-top: 3px; line-height: 1.45; }
+    .nc-bar { display: flex; gap: 4px; margin-top: 9px; }
+    .nc-bar i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
+    .nc-bar i.on { background: var(--gold-bright); }
+    .nc-arr { font-size: 1.25rem; color: var(--gold-bright); font-weight: 800; flex-shrink: 0; }
+    .night-cta.is-closed { background: linear-gradient(155deg, #12253f 0%, #0b1528 100%); border-color: rgba(127, 211, 168, 0.45); }
+    .night-cta.is-closed .nc-title { color: #c9f0da; }
+
+    /* 🌙 রাতের শিট */
+    .night-head { background: radial-gradient(circle at 92% -20%, rgba(212, 166, 72, 0.3), transparent 50%), linear-gradient(155deg, #0b1528 0%, #172b4d 100%); }
+    .night-head .sheet-steps { flex-wrap: nowrap; }
+    .night-head .sheet-step { font-size: 0.62rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dz-num.ok { background: var(--green); border-color: var(--green); color: #fff; }
+    .nt-empty { font-size: 0.82rem; color: var(--muted); padding: 4px 2px; }
+    .nt-row { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 11px; margin-bottom: 8px; }
+    .nt-row.is-kept { border-color: #b9e2cb; background: #fbfefc; }
+    .nt-row.is-broken { border-color: #ecc7c7; }
+    .nt-row-top { display: flex; align-items: center; gap: 8px; }
+    .nt-row-title { flex: 1; min-width: 0; font-weight: 800; color: var(--navy); font-size: 0.9rem; line-height: 1.35; }
+    .nt-row-title small { display: block; font-weight: 600; color: var(--muted); font-size: 0.72rem; margin-top: 1px; }
+    .nt-mark { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+    .nt-mark.k { color: var(--green); border-color: #bfe3cf; }
+    .nt-mark.b { color: var(--red); border-color: #ecc7c7; }
+    .nt-mark.k.on { background: var(--green); border-color: var(--green); color: #fff; }
+    .nt-mark.b.on { background: var(--red); border-color: var(--red); color: #fff; }
+    .nt-sub { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .nt-sub-lbl { font-size: 0.72rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .nt-sub-lbl span { font-weight: 600; color: var(--muted); }
+    .nt-miss { display: flex; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
+    .nt-miss button { font-family: inherit; font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; }
+    .nt-miss button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .nt-next { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6px; }
+    .nt-next input { margin: 0; font-size: 0.84rem; padding: 9px 10px; }
+    .nt-resist { display: block; width: 100%; margin-top: 8px; padding: 7px 10px; border-radius: 10px; border: 1px dashed #c9d8ea; background: #f7faff; color: #2c4a73; font-family: inherit; font-size: 0.76rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .nt-resist.on { border-style: solid; border-color: #3b5f8f; background: #eaf1fb; color: #1e3d6b; }
+
+    .loop-add { display: flex; gap: 6px; margin-bottom: 10px; }
+    .loop-add input { margin: 0; }
+    .loop-add .btn { width: auto; flex-shrink: 0; min-width: 46px; }
+    .loops-clear { text-align: center; padding: 11px; font-size: 0.84rem; color: var(--green); font-weight: 800; background: var(--green-bg); border-radius: 12px; margin-bottom: 8px; }
+    .loop-item { background: #fff; border: 1px solid var(--border); border-left: 3.5px solid var(--gold-bright); border-radius: 13px; padding: 10px 11px; margin-bottom: 8px; }
+    .loop-item.picking { border-color: #d9c48f; box-shadow: 0 0 0 3px rgba(212, 166, 72, 0.16); }
+    .loop-text { font-size: 0.9rem; color: var(--text); line-height: 1.5; white-space: pre-wrap; font-weight: 600; }
+    .loop-time { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .loop-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 9px; }
+    .loop-acts button { font-family: inherit; font-size: 0.95rem; padding: 6px 2px 5px; border-radius: 10px; border: 1px solid var(--border); background: #faf8f2; color: var(--navy); cursor: pointer; line-height: 1.2; display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+    .loop-acts button span { font-size: 0.66rem; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .loop-acts button.la-link { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .link-pick { margin-top: 9px; background: var(--gold-soft); border: 1px solid #e0d3b1; border-radius: 12px; padding: 9px; }
+    .lp-tip { font-size: 0.72rem; color: #6b5522; line-height: 1.45; margin: 0 2px 7px; }
+    .link-pick input { margin: 0 0 6px; padding: 9px 10px; font-size: 0.85rem; }
+    .link-list { max-height: 260px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .link-g { font-size: 0.66rem; font-weight: 800; color: var(--gold); margin: 7px 3px 4px; letter-spacing: 0.2px; }
+    .link-opt { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; font-family: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid #ece3cc; background: #fff; margin-bottom: 4px; font-size: 0.84rem; color: var(--text); cursor: pointer; }
+    .link-opt:active { background: var(--gold-soft); }
+    .link-opt .lt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .link-opt .lc { font-size: 0.68rem; color: var(--muted); white-space: nowrap; font-weight: 700; }
+    .lp-none { font-size: 0.78rem; color: var(--muted); padding: 8px 4px; line-height: 1.5; }
+    .od-row { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-left: 3.5px solid var(--red); border-radius: 13px; padding: 9px 10px; margin-bottom: 8px; }
+    .od-t { flex: 1; min-width: 0; font-weight: 700; color: var(--navy); font-size: 0.86rem; line-height: 1.35; }
+    .od-t small { display: block; color: var(--red); font-weight: 600; font-size: 0.7rem; }
+    .od-row button { font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; flex-shrink: 0; }
+    details.closed-list { margin-top: 4px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0 11px; }
+    details.closed-list summary { font-size: 0.78rem; font-weight: 800; color: var(--green); padding: 10px 0; cursor: pointer; list-style: none; }
+    details.closed-list summary::-webkit-details-marker { display: none; }
+    .closed-row { display: flex; gap: 8px; align-items: center; font-size: 0.8rem; padding: 7px 0; border-top: 1px dashed var(--border); }
+    .closed-row .ct { flex: 1; min-width: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .closed-row .cw { font-size: 0.68rem; font-weight: 800; color: var(--green); white-space: nowrap; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+    .closed-row button { font-family: inherit; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 3px 8px; cursor: pointer; color: var(--muted); }
+
+    .pg-empty { font-size: 0.82rem; color: var(--text); line-height: 1.6; background: var(--gold-soft); border: 1px solid #e3cf9e; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .pg-line { display: flex; gap: 11px; align-items: center; width: 100%; text-align: left; font-family: inherit; padding: 11px 12px; border-radius: 13px; border: 1.5px solid var(--border); background: #fff; margin-bottom: 7px; cursor: pointer; font-size: 0.88rem; color: var(--text); line-height: 1.45; }
+    .pg-line i { width: 25px; height: 25px; border-radius: 8px; border: 1.5px solid #cfc3a3; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; color: transparent; flex-shrink: 0; font-size: 0.8rem; }
+    .pg-line.on { border-color: #7fc8a1; background: var(--green-bg); }
+    .pg-line.on i { background: var(--green); border-color: var(--green); color: #fff; }
+    .pg-verdict { margin-top: 4px; padding: 11px 12px; border-radius: 13px; font-weight: 800; font-size: 0.95rem; text-align: center; }
+    .pg-verdict small { display: block; font-weight: 600; font-size: 0.74rem; opacity: 0.92; margin-top: 2px; line-height: 1.45; }
+    .pg-verdict.yes { background: linear-gradient(135deg, #1d7a4c, #2a9a63); color: #fff; box-shadow: 0 6px 16px rgba(29, 122, 76, 0.25); }
+    .pg-verdict.part { background: var(--gold-soft); color: #7a5a14; border: 1px solid #e3cf9e; }
+    .pg-verdict.no { background: #f2f6fb; color: #3b5f8f; border: 1px solid #d7e3f0; }
+
+    .ni-row { display: flex; gap: 11px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; margin-bottom: 8px; }
+    .ni-emoji { width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(155deg, var(--navy), var(--navy-2)); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+    .ni-main { flex: 1; min-width: 0; }
+    .ni-name { font-weight: 800; color: var(--navy); font-size: 0.92rem; }
+    .ni-meta { font-size: 0.72rem; color: var(--muted); }
+    .ni-ch { font-size: 0.74rem; color: var(--text); margin-top: 3px; line-height: 1.4; }
+    .ni-ch.ok { color: var(--green); font-weight: 700; }
+    .ni-votes { text-align: center; flex-shrink: 0; }
+    .ni-votes b { display: block; font-size: 1.4rem; color: var(--gold); line-height: 1; font-weight: 800; }
+    .ni-votes span { font-size: 0.62rem; color: var(--muted); font-weight: 700; }
+
+    .cond { display: flex; gap: 10px; align-items: center; padding: 9px 2px; border-bottom: 1px dashed var(--border); font-size: 0.87rem; }
+    .cond:last-of-type { border-bottom: none; }
+    .cond i { width: 25px; height: 25px; border-radius: 50%; border: 1.5px solid #cfc3a3; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 0.76rem; font-weight: 800; color: #fff; flex-shrink: 0; background: #fff; }
+    .cond.met i { background: var(--green); border-color: var(--green); }
+    .cond .ct { flex: 1; min-width: 0; color: var(--text); line-height: 1.4; }
+    .cond.met .ct { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(100, 107, 120, 0.4); }
+    .cond .ct small { display: block; font-size: 0.7rem; color: var(--gold); font-weight: 700; text-decoration: none; }
+    .cond.manual { cursor: pointer; }
+    .cond.manual:not(.met) i { border-style: dashed; border-color: var(--gold); }
+    .btn.not-ready { background: #ece6d6; color: #8a8170; box-shadow: none; }
+    .cond-edit { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .warn-tip { background: #fff7e8 !important; border-color: #ecd29a !important; }
+
+    /* 🛡 তলা ও অটল */
+    .floor-box { background: #f4f7fb; border: 1px solid #d3dfee; border-left: 3.5px solid #3b5f8f; border-radius: 11px; padding: 9px 12px; font-size: 0.86rem; color: #22324a; margin-bottom: 10px; line-height: 1.5; }
+    .floor-box b { color: #3b5f8f; margin-right: 6px; }
+    .floor-box span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+    .floor-box.empty { border-left-color: #c3cfdf; color: var(--muted); font-size: 0.78rem; background: #f8fafc; }
+    .resist-btn { display: flex; gap: 11px; align-items: center; width: 100%; text-align: left; font-family: inherit; cursor: pointer; padding: 10px 12px; border-radius: 13px; border: 1.5px dashed #c9d8ea; background: #f7faff; color: #22324a; margin: -2px 0 12px; }
+    .resist-btn .rs-ico { font-size: 1.3rem; flex-shrink: 0; }
+    .resist-btn b { display: block; font-size: 0.87rem; color: #2c4a73; }
+    .resist-btn small { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+    .resist-btn.on { border-style: solid; border-color: #3b5f8f; background: linear-gradient(135deg, #e8f0fb, #fff); }
+    .resist-btn.on b { color: #1e3d6b; }
+    .atol-chip { font-size: 0.82rem; margin-left: 2px; }
+    .id-badge { font-size: 0.86rem; margin-left: 3px; }
+    .tag-idn { background: #fff4dc; color: #7a5a14; border: 1px solid #ecd9a6; padding: 0 6px; border-radius: 6px; font-weight: 700; }
+    .floor-sec { border-color: #d3dfee !important; background: linear-gradient(180deg, #f7faff 0%, #fff 100%) !important; }
+
+    /* 🪪 পরিচয় ট্যাব */
+    .tab-divider { display: flex; align-items: center; gap: 10px; margin: 20px 2px 12px; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .tab-divider::before, .tab-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .idn-intro { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .idn-intro-p { font-size: 0.83rem; color: var(--text); line-height: 1.6; margin: 0 0 12px; }
+    .idn-intro .btn { width: auto; padding: 8px 16px; }
+    .idn-empty { padding: 14px; }
+    .idn-sugg { display: flex; gap: 11px; align-items: center; width: 100%; text-align: left; font-family: inherit; padding: 11px 12px; margin-bottom: 7px; border-radius: 13px; border: 1px solid var(--border); background: #fcfaf4; cursor: pointer; color: var(--text); }
+    .idn-sugg > span:first-child { font-size: 1.4rem; }
+    .idn-sugg b { display: block; color: var(--navy); font-size: 0.92rem; }
+    .idn-sugg small { display: block; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
+    .idn-sugg .go { margin-left: auto; color: var(--gold); font-weight: 800; }
+    .idn-card { position: relative; overflow: hidden; border-radius: 22px; padding: 18px 16px 15px; margin-bottom: 14px; background: #fff; border: 1px solid #e3cf9e; box-shadow: 0 10px 26px rgba(15, 29, 54, 0.08); }
+    .idn-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--gold), #f3c65f, var(--gold)); }
+    .idn-head { display: flex; gap: 12px; align-items: center; }
+    .idn-emoji { width: 52px; height: 52px; border-radius: 17px; background: radial-gradient(circle at 80% 10%, rgba(243, 198, 95, 0.35), transparent 55%), linear-gradient(155deg, var(--navy), var(--navy-2)); display: flex; align-items: center; justify-content: center; font-size: 1.65rem; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(212, 166, 72, 0.55); }
+    .idn-hmain { flex: 1; min-width: 0; }
+    .idn-name { font-size: 1.2rem; font-weight: 800; color: var(--navy); line-height: 1.25; }
+    .idn-meaning { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+    .idn-edit { width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; font-size: 0.95rem; flex-shrink: 0; font-family: inherit; }
+    .idn-power { display: flex; align-items: flex-end; gap: 12px; margin: 16px 0 8px; }
+    .idn-pct { font-size: 2.5rem; font-weight: 800; color: var(--navy); line-height: 0.95; letter-spacing: -0.5px; }
+    .idn-pct small { font-size: 1.1rem; margin-left: 1px; }
+    .idn-lvl { font-size: 0.86rem; font-weight: 800; color: var(--gold); padding-bottom: 2px; flex: 1; }
+    .idn-lvl span { display: block; color: var(--muted); font-weight: 600; font-size: 0.72rem; }
+    .idn-today { text-align: center; background: var(--gold-soft); border: 1px solid #e3cf9e; border-radius: 12px; padding: 6px 10px; }
+    .idn-today b { display: block; font-size: 1.2rem; color: var(--gold); line-height: 1; }
+    .idn-today span { font-size: 0.62rem; color: #7a5a14; font-weight: 700; }
+    .idn-bar { height: 8px; border-radius: 8px; background: #f1ead8; overflow: hidden; }
+    .idn-bar i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--gold), #f3c65f); }
+    .idn-dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin: 14px 0 5px; }
+    .idn-dots i { aspect-ratio: 1; border-radius: 4px; background: #f1ead8; }
+    .idn-dots i.v1 { background: #ecd29a; }
+    .idn-dots i.v2 { background: #d4a648; }
+    .idn-dots i.v3 { background: #a77a22; }
+    .idn-dots i.na { background: transparent; border: 1px dashed #e6ddc7; }
+    .idn-dots i.t { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
+    .idn-legend { font-size: 0.68rem; color: var(--muted); }
+    .idn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 13px 0; }
+    .idn-stat { background: #faf8f2; border: 1px solid var(--border); border-radius: 12px; padding: 9px 4px; text-align: center; }
+    .idn-stat b { display: block; font-size: 1.15rem; color: var(--navy); line-height: 1.2; }
+    .idn-stat span { font-size: 0.64rem; color: var(--muted); font-weight: 700; }
+    .idn-q { background: radial-gradient(circle at 100% 0%, rgba(212, 166, 72, 0.22), transparent 50%), linear-gradient(155deg, var(--navy), var(--navy-2)); color: #fff; border-radius: 15px; padding: 13px 14px; }
+    .idn-q .ql { font-size: 0.68rem; color: var(--gold-bright); font-weight: 800; margin-bottom: 3px; letter-spacing: 0.3px; }
+    .idn-q .q { font-size: 0.93rem; font-weight: 700; line-height: 1.5; }
+    .idn-q .ans { margin-top: 9px; font-size: 0.84rem; background: rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
+    .idn-q .ans.ok { background: rgba(127, 211, 168, 0.18); color: #c9f0da; }
+    .idn-q-go { display: block; width: 100%; margin-top: 10px; padding: 10px; border-radius: 11px; border: none; background: linear-gradient(135deg, #d4a648, #b8892c); color: #fff; font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .idn-q-hint { font-size: 0.72rem; color: #cfd7e6; margin-top: 8px; line-height: 1.5; }
+    .idn-links { font-size: 0.74rem; color: var(--muted); margin-top: 11px; line-height: 1.55; }
+    .emoji-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+    .emoji-row button { width: 42px; height: 42px; border-radius: 13px; border: 1.5px solid var(--border); background: #fff; font-size: 1.25rem; cursor: pointer; }
+    .emoji-row button.on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 3px rgba(212, 166, 72, 0.18); }
+    .atol-card { border-top: 4px solid #3b5f8f; }
+    .atol-p { font-size: 0.82rem; color: var(--text); line-height: 1.6; margin: 0; }
+    .atol-note { font-size: 0.78rem; color: #2c4a73; background: #f4f7fb; border: 1px solid #d3dfee; border-radius: 12px; padding: 9px 11px; line-height: 1.55; }
+    .atol-missing { margin-top: 10px; }
+    .am-lbl { font-size: 0.72rem; font-weight: 800; color: var(--muted); margin: 0 2px 6px; }
+    .am-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; width: 100%; text-align: left; font-family: inherit; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border); background: #fff; margin-bottom: 5px; cursor: pointer; font-size: 0.84rem; color: var(--navy); font-weight: 700; }
+    .am-row .go { font-size: 0.72rem; color: #3b5f8f; white-space: nowrap; }
+    .atol-ok { margin-top: 10px; font-size: 0.8rem; color: var(--green); font-weight: 800; }
+    .thread-card { border-top: 4px solid var(--gold-bright); }
+    .thread-row { display: flex; justify-content: space-between; gap: 8px; font-size: 0.84rem; padding: 7px 2px; border-bottom: 1px dashed var(--border); color: var(--navy); }
+    .thread-row:last-child { border-bottom: none; }
+    .thread-row b { color: var(--gold); white-space: nowrap; }
+
+    .close-sum { background: var(--gold-soft); border: 1px solid #e3cf9e; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .cs-lbl { font-size: 0.72rem; font-weight: 800; color: var(--gold); }
+    .cs-line { font-size: 0.84rem; color: var(--text); line-height: 1.5; }
+    .cs-line.muted { color: var(--muted); }
+
+    /* 🏹 ধনুক ছাড়া */
+    .shutdown-screen {
+      position: fixed; inset: 0; z-index: 400;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px; color: #fff; text-align: center; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(212, 166, 72, 0.2), transparent 50%),
+        linear-gradient(180deg, #070f1f 0%, #0f1d36 55%, #142c50 100%);
+    }
+    .shutdown-screen.show { display: flex; animation: sdIn 0.6s ease both; }
+    @keyframes sdIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sdUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes sdTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+    .sd-stars { position: absolute; inset: 0; pointer-events: none; }
+    .sd-stars::before, .sd-stars::after {
+      content: ''; position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff;
+      top: 9%; left: 14%;
+      box-shadow: 70px 30px #fff, 230px 12px #fff, 300px 80px #fff, 140px 110px #fff, 40px 190px #fff, 320px 220px #fff, 260px 300px #fff, 20px 380px #fff, 180px 420px #fff, 330px 470px #fff, 90px 560px #fff, 250px 600px #fff;
+      animation: sdTwinkle 3.2s ease-in-out infinite;
+    }
+    .sd-stars::after { top: 16%; left: 6%; transform: scale(0.8); animation-delay: 1.4s; }
+    .sd-inner { position: relative; max-width: 360px; width: 100%; }
+    .sd-bow { width: 92px; height: 154px; margin: 0 auto 8px; display: block; overflow: visible; }
+    .sd-arc { fill: none; stroke: url(#sdGold); stroke-width: 5.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(243, 198, 95, 0.45)); }
+    .sd-string { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.6; stroke-linejoin: round; }
+    .sd-glow { fill: #ffe39e; opacity: 0; animation: sdIn 0.8s ease 1.2s both; filter: drop-shadow(0 0 8px #f3c65f); }
+    .sd-kicker { font-size: 0.74rem; letter-spacing: 1.6px; color: var(--gold-bright); font-weight: 800; animation: sdUp 0.6s ease 0.9s both; }
+    .sd-title { font-size: 1.85rem; font-weight: 800; margin: 6px 0 4px; animation: sdUp 0.6s ease 1.05s both; }
+    .sd-sub { font-size: 0.9rem; color: #cfd7e6; line-height: 1.6; animation: sdUp 0.6s ease 1.2s both; }
+    .sd-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0 12px; animation: sdUp 0.6s ease 1.4s both; }
+    .sd-stat { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 15px; padding: 11px 4px; }
+    .sd-stat b { display: block; font-size: 1.3rem; color: #ffe39e; line-height: 1.2; }
+    .sd-stat span { font-size: 0.68rem; color: #aeb9cc; font-weight: 700; }
+    .sd-streak { font-size: 0.82rem; color: #cfd7e6; margin-bottom: 20px; animation: sdUp 0.6s ease 1.55s both; }
+    .sd-btn { font-family: inherit; font-size: 1rem; font-weight: 800; padding: 13px 34px; border-radius: 999px; border: 1px solid var(--gold-bright); background: rgba(212, 166, 72, 0.14); color: #ffe39e; cursor: pointer; animation: sdUp 0.6s ease 1.7s both; }
   </style>
 </head>
 <body>
@@ -1956,9 +2303,17 @@
   <div id="mainAppScreen" class="hidden">
     <header class="hero-header">
       <div class="hero-top">
-        <div>
-          <h1 class="hero-brand-main">PROMISE KEEPER</h1>
-          <div class="hero-brand-sub">SELF-TRUST BUILD</div>
+        <div class="brand-lockup">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <defs><linearGradient id="bmGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3c65f" /><stop offset="100%" stop-color="#b8892c" /></linearGradient></defs>
+            <path d="M24.5 6.2 A14 14 0 1 1 13 7.2" fill="none" stroke="url(#bmGold)" stroke-width="4" stroke-linecap="round" />
+            <path d="M22 4 L29 2.5 L24 13 Z" fill="url(#bmGold)" />
+            <circle cx="20" cy="21" r="4" fill="url(#bmGold)" />
+          </svg>
+          <div>
+            <h1 class="hero-brand-main">PROMISE KEEPER</h1>
+            <div class="hero-brand-sub">SELF-TRUST BUILD</div>
+          </div>
         </div>
         <div class="hero-badges">
           <div class="streak-pill" id="headerStreak">🗓 চেক-ইন ০ দিন</div>
@@ -2042,6 +2397,8 @@
 
       <!-- TAB 4: শক্তি -->
       <section id="tab-strength" class="hidden">
+        <div id="identityBox"></div>
+        <div class="tab-divider"><span>⚙️ প্রমিসের শক্তি</span></div>
         <div class="card" id="autoCardBox"></div>
         <div class="card" id="rankingBox"></div>
         <div class="card" id="ritualBox"></div>
@@ -2095,18 +2452,24 @@
         </details>
 
         <details class="settings-collapse">
+          <summary>🌙 দিন বন্ধের নকশা ও অগ্রগতির সংজ্ঞা</summary>
+          <div class="collapse-body" id="closeSettingsBox"></div>
+        </details>
+
+        <details class="settings-collapse">
           <summary>🧩 প্রমিস কিপার কী সমাধান করে</summary>
           <div class="collapse-body" id="solveBox"></div>
         </details>
 
         <details class="settings-collapse">
-          <summary>📖 পাঁচটা নিয়ম</summary>
+          <summary>📖 ছয়টা নিয়ম</summary>
           <div class="collapse-body" style="font-size:0.83rem;">
             <p style="margin-top:0;"><strong>১. প্রতিদিন সব প্রমিসে দাগ।</strong> ✓ হোক বা ✗, প্রতিদিন। প্রথম কথাটা এটাই: ১ মিনিট খুলে দাগ দেওয়া। হেডারের “চেক-ইন” এটাই গোনে।</p>
             <p><strong>২. টানা দুই ✗ মানে ছোট করার সময়।</strong> মানুষ ব্যর্থ নয়, কাজটা বড়।</p>
             <p><strong>৩. এমন ছোট, যেন ৪০ দিন টিক দেওয়া যায়।</strong> ✗ পড়া কথা ফেলে দেওয়া হয় না, আরও ছোট করা হয়।</p>
             <p><strong>৪. টানা ২৮ ✓ মানে প্রমিস পূর্ণ।</strong> তখন কাজটা একটু কঠিন করুন, অটোমেটিক তাকে তুলুন, বা একই ধরনেরগুলো রিচুয়ালে বাঁধুন।</p>
             <p><strong>৫. যা না ভেবেই হওয়া দরকার, তা 🎯 প্রমিস। যা রোজ ভেবে ঠিক করতে হয়, তা 🧭 সিদ্ধান্ত।</strong> প্রমিস মানে অটোমেটিক বানানো, তাই ওখানে ভাবনার জায়গা নেই। সিদ্ধান্তে থাকে ঠিক প্রশ্ন আর মেন্টাল মডেল, যেন ভুল প্রশ্নের সঠিক উত্তর না নিই। সিদ্ধান্ত থেকে আজ যা করব, সেটা যায় 📌 টাস্কে।</p>
+            <p><strong>৬. তলার নিচে কখনো না।</strong> ১০০% কমিটমেন্ট ৯৮%-এর চেয়ে সহজ, কারণ ২% ছাড় মানে রোজ সকালে খোলা প্রশ্ন: “আজ কি সেই দিন?” প্রতিটা প্রমিসের একটা 🛡 তলা থাকে, তার ওপরে যত খুশি। মন ছাড় চাইলে আর আপনি না দিলে, সেটাই সবচেয়ে বড় অগ্রগতি।</p>
             <div class="quote-bar" style="margin-bottom:0;">স্থির প্রশ্ন একটাই: <strong>নিজের কাছে দেওয়া কথা কি রেখেছি?</strong></div>
           </div>
         </details>
@@ -2132,6 +2495,12 @@
       </section>
     </main>
 
+    <!-- ⚡ মাথার ভেতর: যেকোনো সময় এক ট্যাপে ক্যাপচার -->
+    <button type="button" class="fab" id="captureFab" onclick="openCapture()" aria-label="মাথা থেকে নামান">
+      <span class="fab-ico">⚡</span>
+      <span class="fab-badge hidden" id="fabBadge">০</span>
+    </button>
+
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" data-tab="today" onclick="switchTab('today', this)">
@@ -2147,14 +2516,19 @@
         <span>শব্দের পাতা</span>
       </button>
       <button type="button" class="nav-btn" data-tab="strength" onclick="switchTab('strength', this)">
-        <span class="nav-icon">⚙️</span>
-        <span>শক্তি</span>
+        <span class="nav-icon">🪪</span>
+        <span>পরিচয়</span>
       </button>
       <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
         <span class="nav-icon">☰</span>
         <span>সেটিংস</span>
       </button>
     </nav>
+  </div>
+
+  <!-- 🌙 দিন বন্ধের রুটিন (বটম শিট) — অন্য সব শিটের নিচে থাকে, যেন এখান থেকে খোলা শিট উপরে আসে -->
+  <div class="modal-bg sheet-bg" id="nightModal">
+    <div class="modal-panel sheet night-sheet" id="nightPanel"></div>
   </div>
 
   <!-- Report Card Modal -->
@@ -2316,6 +2690,11 @@
       <label class="field-label">নোট / কখন “সম্পন্ন” ধরবেন <span class="field-sub">(ঐচ্ছিক)</span></label>
       <textarea id="tmNotes" placeholder="যেমন: অ্যাপে পেমেন্ট কনফার্ম হলে তবেই সম্পন্ন।"></textarea>
 
+      <div id="tmIdentityWrap">
+        <label class="field-label">🪪 কোন পরিচয়ের পক্ষে ভোট? <span class="field-sub">(ঐচ্ছিক)</span></label>
+        <select id="tmIdentity"></select>
+      </div>
+
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('taskModal')">বাতিল</button>
         <button type="button" class="btn btn-gold" onclick="saveTaskModal()">সংরক্ষণ</button>
@@ -2428,6 +2807,24 @@
       </div>
     </div>
   </div>
+
+  <!-- 🪪 পরিচয় (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="identityModal">
+    <div class="modal-panel sheet" id="identityPanel"></div>
+  </div>
+
+  <!-- 🌙 দিন বন্ধের নকশা: শর্ত আর অগ্রগতির সংজ্ঞা (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="closeSetupModal">
+    <div class="modal-panel sheet" id="closeSetupPanel"></div>
+  </div>
+
+  <!-- ⚡ মাথার ভেতর (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="captureModal">
+    <div class="modal-panel sheet capture-sheet" id="capturePanel"></div>
+  </div>
+
+  <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
+  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true"></div>
 
   <script>
     // STORAGE_KEY একই রাখা হয়েছে — পুরনো সব ডেটা অক্ষত থাকবে
@@ -2593,7 +2990,11 @@
           p.nights[i] = n;
         }
         p.nights.length = NIGHTS;
+        p.nights.forEach(n => { n.resisted = !!n.resisted && n.status === 'kept'; });
         if (!Array.isArray(p.celebratedMilestones)) p.celebratedMilestones = [];
+        // 🪪 পরিচয় আর 🛡 তলা (নতুন ঘর, পুরনো ডেটায় খালি)
+        if (typeof p.identityId !== 'string') p.identityId = '';
+        if (typeof p.floor !== 'string') p.floor = '';
       });
 
       s.tasks = s.tasks.filter(t => t && typeof t === 'object');
@@ -2607,6 +3008,7 @@
         if (!t.doneLog || typeof t.doneLog !== 'object') t.doneLog = {};
         t.archived = !!t.archived;
         if (typeof t.decId !== 'string') t.decId = '';
+        if (typeof t.identityId !== 'string') t.identityId = '';
         t.srcTopics = Array.isArray(t.srcTopics) ? t.srcTopics.filter(x => typeof x === 'string' && x) : [];
         // 🧭 রোজকার সিদ্ধান্ত (পুরনো রিকারিং টাস্ক এখানেই থাকে, নতুন ঘর যোগ হয়)
         if (t.kind === 'recurring') {
@@ -2685,6 +3087,7 @@
         if (typeof x.note !== 'string') x.note = '';
       });
 
+      migrateLoopState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -2719,6 +3122,7 @@
     let shrinkCtx = null;
     let pendingIdeaId = null;
     let pendingTopicLink = null;
+    let pendingInboxId = null;
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -3348,10 +3752,6 @@
     function renderRepCard() {
       const rep = getReputation();
       const trend = getRepTrend();
-      const live = livePromises();
-      const autoN = live.filter(p => p.automatic).length;
-      const consciousN = live.filter(p => !p.automatic).length;
-      const gradN = live.filter(everGraduated).length;
       const pct = rep.total ? rep.pct : 0;
       const R = 48, C = 2 * Math.PI * R;
       const dash = (C * pct / 100).toFixed(1);
@@ -3399,11 +3799,9 @@
           <div class="rh-week" aria-hidden="true">
             ${week.map(x => `<div><i class="${x.pct === null ? 'z' : ''}" style="height:${x.pct === null ? 3 : Math.max(5, Math.round(x.pct / 100 * 32))}px"></i><span class="${x.iso === today ? 't' : ''}">${BN_DAYS[parseISO(x.iso).getDay()]}</span></div>`).join('')}
           </div>
-          <div class="rh-chips">
-            <span class="rh-chip">🧠 সচেতন শক্তি ${toBn(consciousN)}টায়</span>
-            <span class="rh-chip">⚙️ অটোমেটিক ${toBn(autoN)}টা</span>
-            <span class="rh-chip">🏆 টানা ২৮ পূর্ণ ${toBn(gradN)}টা</span>
-          </div>
+          ${renderHeroIdentity()}
+          ${renderHeroGyro()}
+          ${renderHeroChips()}
           <div class="rh-foot">আপনি যা বলেন, তা আপনি করেন। <b>প্রতিটা ✓ তার প্রমাণ।</b></div>
         </div>
       `;
@@ -3531,15 +3929,8 @@
       }
       cardEl.innerHTML = html;
 
-      // রাতের প্রশ্ন
-      nightEl.innerHTML = sortMode ? '' : `
-        <div class="card" style="padding:13px 15px; margin-top:6px;">
-          <div class="kicker">🌙 রাতের প্রশ্ন</div>
-          <label class="field-label" style="font-size:0.84rem;">আজ কোন চাওয়াগুলোকে সবচেয়ে বেশি শক্তিশালী করলাম?</label>
-          <textarea id="nightReflect" style="min-height:56px;" placeholder="এক লাইনই যথেষ্ট" oninput="saveNightReflect(this.value)">${esc(state.journal[getLocalTodayISO()] || '')}</textarea>
-          <div class="filter-line" style="margin:0;">কালকের কথা ঠিক করুন প্রতিটা প্রমিস খুলে: একটা · স্পষ্ট · নিয়ন্ত্রণে · ছোট · ✓ দেওয়া যায়।</div>
-        </div>
-      `;
+      // 🌙 দিন বন্ধ: রাতের প্রশ্ন এখন দিন বন্ধের রুটিনের ভেতরে
+      nightEl.innerHTML = sortMode ? '' : renderNightCta();
 
       const p = getActivePromise();
       remEl.innerHTML = (!sortMode && p && !p.reminderDismissedFromHome && p.reminderEnabled !== false) ? `
@@ -3632,7 +4023,7 @@
         <div class="item-row ${st === 'done' ? 'is-done' : ''} ${st === 'upcoming' || st === 'review' ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${p.id}">
           <div class="item-head" onclick="${headClick}">
             <div class="item-left">
-              <div class="item-title">${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">লেভেল ${toBn(p.level)}</span>` : ''}</div>
+              <div class="item-title">${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">লেভেল ${toBn(p.level)}</span>` : ''}${identityBadge(p.identityId)}${n0Resisted(p) ? ' <span class="atol-chip" title="মন ছাড় চেয়েছিল, দিইনি">🛡</span>' : ''}</div>
               <div class="item-meta">${meta}</div>
               ${sub ? `<div class="item-sub">${sub}</div>` : ''}
             </div>
@@ -3734,6 +4125,7 @@
       const n = p.nights[d];
       n.status = status;
       if (status !== 'broken') { n.missing = ''; n.blocker = ''; }
+      if (status !== 'kept') n.resisted = false;
       const carried = autoCarryNext(p, d);
       saveState();
 
@@ -3742,7 +4134,7 @@
         renderAll();
         launchConfetti();
         const rep = getReputation();
-        showToast(`“আজ আমি কথা রেখেছি।” আরেকটা প্রমাণ জমা · কথার দাম ${toBn(rep.pct)}%${carried ? ' · কালকের কথা আগের মতোই' : ''}`);
+        showToast(`“আজ আমি কথা রেখেছি।” আরেকটা প্রমাণ জমা · কথার দাম ${toBn(rep.pct)}%${voteNote(p.identityId)}${carried && !p.identityId ? ' · কালকের কথা আগের মতোই' : ''}`);
         afterKept(p);
       } else {
         expandedKey = 'p:' + id;
@@ -3813,11 +4205,13 @@
 
         ${incomingHtml}
         ${renderRulesBox(p)}
+        ${renderFloorBox(p)}
 
         <div class="mark-grid">
           <button type="button" id="todayKeptBtn" class="mark-btn ${nightObj.status === 'kept' ? 'kept-on' : ''}" onclick="setTodayStatus('kept')">✓ রেখেছি</button>
           <button type="button" id="todayBrokenBtn" class="mark-btn ${nightObj.status === 'broken' ? 'broken-on' : ''}" onclick="setTodayStatus('broken')">✗ রাখতে পারিনি</button>
         </div>
+        <div id="todayResistBox">${renderResistToggle(p, activeIdx)}</div>
 
         <div id="todayStatusFeedback">${getStatusFeedbackHtml(nightObj.status)}</div>
 
@@ -3874,6 +4268,9 @@
       const p = getActivePromise();
       const idx = currentIdxOfActive();
       p.nights[idx].status = p.nights[idx].status === status ? '' : status;
+      if (p.nights[idx].status !== 'kept') p.nights[idx].resisted = false;
+      const resBox = document.getElementById('todayResistBox');
+      if (resBox) resBox.innerHTML = renderResistToggle(p, idx);
       if (p.nights[idx].status !== 'broken') {
         p.nights[idx].blocker = '';
         p.nights[idx].missing = '';
@@ -4188,6 +4585,8 @@
           const nm = topicNames(t.srcTopics);
           if (nm.length) parts.push(`<span class="tag-src">📚 ${esc(nm[0])}</span>`);
         }
+        const tIdn = findIdentity(taskIdentityId(t));
+        if (tIdn) parts.push(`<span class="tag-idn">${tIdn.emoji} ${esc(tIdn.name)}</span>`);
         if (t.doneOn) parts.push('সম্পন্ন: ' + formatDateBn(t.doneOn));
         else if (!t.date) parts.push('যেকোনো দিন');
         else if (t.date < today) parts.push(`<span class="tag-overdue">মেয়াদ পেরিয়েছে · ${formatDateBn(t.date)}</span>`);
@@ -4243,7 +4642,7 @@
       }
       saveState();
       renderAll();
-      if (nowDone) showToast('সম্পন্ন ✓');
+      if (nowDone) showToast('সম্পন্ন ✓' + voteNote(t.kind === 'recurring' ? t.identityId : taskIdentityId(t)));
     }
 
     function moveTask(id, dir) {
@@ -4290,6 +4689,8 @@
       document.getElementById('tmDate').value = t ? (t.date || '') : getLocalTodayISO();
       document.getElementById('tmTime').value = t ? (t.time || '') : '';
       document.getElementById('tmNotes').value = t ? (t.notes || '') : '';
+      document.getElementById('tmIdentity').innerHTML = identityOptions(t ? t.identityId : '');
+      document.getElementById('tmIdentityWrap').classList.toggle('hidden', !liveIdentities().length);
       document.getElementById('taskModalKicker').textContent = t ? 'এডিট' : 'নতুন কাজ';
       document.getElementById('taskModalTitle').textContent = t ? 'কাজটি এডিট করুন' : 'নতুন কাজ যোগ করুন';
       setTaskModalKind(taskModalKind);
@@ -4326,7 +4727,8 @@
         notes: document.getElementById('tmNotes').value.trim(),
         time: document.getElementById('tmTime').value || '',
         date: taskModalKind === 'task' ? (document.getElementById('tmDate').value || '') : '',
-        days: taskModalKind === 'recurring' ? [...taskModalDays].sort() : [0, 1, 2, 3, 4, 5, 6]
+        days: taskModalKind === 'recurring' ? [...taskModalDays].sort() : [0, 1, 2, 3, 4, 5, 6],
+        identityId: findIdentity(document.getElementById('tmIdentity').value) ? document.getElementById('tmIdentity').value : ''
       };
       const wasEditing = !!editingTaskId;
       if (editingTaskId) {
@@ -4609,7 +5011,7 @@
           <div class="dec-top">
             <div class="dec-icon">${icon}</div>
             <div class="dec-main">
-              <div class="dec-title">${esc(t.title)}</div>
+              <div class="dec-title">${esc(t.title)}${identityBadge(t.identityId)}</div>
               <div class="dec-meta">${meta.join(' · ') || 'রোজকার সিদ্ধান্ত'}</div>
             </div>
             <button type="button" class="dec-more" onclick="toggleExpand('t', '${t.id}')" aria-label="আরও">${open ? '▴' : '⋯'}</button>
@@ -4672,7 +5074,7 @@
       if (nowDone && outs.length > 1 && outs.every(x => x.done)) {
         showToast(`🎉 “${t.title}”-এর সব কাজ শেষ!`);
         launchConfetti();
-      } else if (nowDone) showToast('সম্পন্ন ✓');
+      } else if (nowDone) showToast('সম্পন্ন ✓' + voteNote(t.identityId));
     }
 
     /* ---------- সকালের সেশন: প্রশ্ন → মডেল → সিদ্ধান্ত ---------- */
@@ -4963,7 +5365,7 @@
           tk.archived = false;
           if (!tk.doneOn && (tk.date || '') < today) tk.date = today; // আগের দিনের বাকি কাজ আজকে এলো
         } else {
-          tk = { id: newId('t_'), kind: 'task', title: o.text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: t.id };
+          tk = { id: newId('t_'), kind: 'task', title: o.text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: t.id, identityId: t.identityId || '', srcTopics: [] };
           fresh.push(tk);
         }
         o.taskId = tk.id;
@@ -5005,11 +5407,15 @@
         ? { id: t.id, tpl: '', title: t.title, why: t.why, days: [...t.days], time: t.time, questions: [...t.questions], models: t.models.filter(mmGet), outCount: t.outCount, autoTask: t.autoTask, srcTopics: [...t.srcTopics] }
         : { id: null, tpl: '', title: '', why: '', days: [...ALL_DAYS], time: '', questions: [], models: [], outCount: 1, autoTask: true, srcTopics: [] };
       de.ideaId = '';
+      de.inboxId = '';
+      de.identityId = t ? (t.identityId || '') : '';
       if (!t && prefill) {
         if (prefill.title) de.title = prefill.title;
         if (prefill.srcTopic) de.srcTopics = [prefill.srcTopic];
         if (Array.isArray(prefill.models)) de.models = prefill.models.filter(mmGet);
         de.ideaId = prefill.ideaId || '';
+        de.inboxId = prefill.inboxId || '';
+        if (prefill.identityId) de.identityId = prefill.identityId;
       }
       de.newQ = '';
       de.mmForm = false;
@@ -5064,7 +5470,9 @@
             ${WEEK_ORDER.map(d => `<button type="button" class="day-chip ${de.days.includes(d) ? 'on' : ''}" onclick="deDay(${d})">${BN_DAYS[d]}</button>`).join('')}
           </div>
           <label class="field-label">কখন সিদ্ধান্ত নেবেন? <span class="field-sub">(ঐচ্ছিক)</span></label>
-          <input type="time" value="${esc(de.time)}" onchange="de.time=this.value" style="margin-bottom:0;" />
+          <input type="time" value="${esc(de.time)}" onchange="de.time=this.value" />
+          <label class="field-label">🪪 কোন পরিচয়ের পক্ষে? <span class="field-sub">(ঐচ্ছিক · এখান থেকে আসা কাজ ✓ হলে ভোট)</span></label>
+          <select onchange="de.identityId=this.value" style="margin-bottom:0;">${identityOptions(de.identityId)}</select>
         </div>
 
         <div class="ed-sec">
@@ -5197,7 +5605,8 @@
         models: de.models.filter(mmGet),
         outCount: de.outCount,
         autoTask: de.autoTask,
-        srcTopics: [...de.srcTopics]
+        srcTopics: [...de.srcTopics],
+        identityId: de.identityId && findIdentity(de.identityId) ? de.identityId : ''
       };
       const wasEdit = !!de.id;
       if (!wasEdit) data.srcAt = Object.fromEntries(de.srcTopics.map(x => [x, getLocalTodayISO()]));
@@ -5205,6 +5614,7 @@
         const x = state.ideas.find(i => i.id === de.ideaId);
         if (x) x.status = 'converted';
       }
+      if (!wasEdit && de.inboxId) closeInboxItem(de.inboxId, 'routed', { dest: 'decision' });
       if (wasEdit) {
         const t = findTask(de.id);
         if (t) Object.assign(t, data);
@@ -5241,7 +5651,8 @@
         title: p.title || '', rules: p.rules || '', ifThen: p.ifThen || '',
         when: p.setup.firstWhen || '', where: p.setup.firstWhere || '', what: p.setup.firstWhat || '',
         startDate: p.startDate || getLocalTodayISO(), ritualId: p.ritualId || '',
-        problem: p.problem || '', solution: p.solution || ''
+        problem: p.problem || '', solution: p.solution || '',
+        floor: p.floor || '', identityId: p.identityId || ''
       };
       pe = { id, v, orig: JSON.stringify(v), armed: false };
       document.getElementById('promiseEditModal').classList.add('open');
@@ -5267,6 +5678,14 @@
           ${ta('rules', 'যেমন: ফোন অন্য ঘরে থাকলে ✓। বিছানায় নিয়ে গেলে ✗।')}
           <label class="field-label">যখন ___, তখন ___ <span class="field-sub">(ঐচ্ছিক)</span></label>
           ${inp('ifThen', 'যেমন: যখন টান আসবে, তখন ফোকাস মোড অন করব')}
+        </div>
+        <div class="ed-sec floor-sec">
+          <div class="ed-sec-title">🛡 তলা: এর নিচে কখনো না</div>
+          <div class="ed-sec-sub">সবচেয়ে খারাপ দিনের সর্বনিম্ন রূপ। তলার ওপরে যত খুশি, নিচে কখনো না। ১০০% সহজ, ৯৮% রোজ দরকষাকষি।</div>
+          ${inp('floor', 'যেমন: ক্লান্ত দিনেও অন্তত ১ পাতা')}
+          <label class="field-label">🪪 কোন পরিচয়ের পক্ষে ভোট?</label>
+          <select id="pe-identityId" onchange="peSet('identityId', this.value)" style="margin-bottom:0;">${identityOptions(v.identityId)}</select>
+          ${liveIdentities().length ? '' : `<div class="hint-line" style="margin:6px 0 0;">এখনো কোনো পরিচয় নেই। <button type="button" class="mini-link" onclick="openIdentity()">🪪 পরিচয় ঠিক করুন →</button></div>`}
         </div>
         <div class="ed-sec">
           <div class="ed-sec-title">✏️ ছক</div>
@@ -5365,6 +5784,8 @@
       p.ritualId = v.ritualId;
       p.problem = v.problem.trim();
       p.solution = v.solution.trim();
+      p.floor = (v.floor || '').trim();
+      p.identityId = v.identityId && findIdentity(v.identityId) ? v.identityId : '';
       if (ritualChanged) normalizeOrderOf(state);
       saveState();
       closeModal('promiseEditModal');
@@ -5705,6 +6126,7 @@
         topic: o.topic || (idea && idea.topic) || '',
         text: o.text || (idea ? idea.text : ''),
         ideaId: idea ? idea.id : '',
+        inboxId: o.inboxId || '',
         dest: '', date: getLocalTodayISO(),
         decMode: 'new', decId: '',
         mmMode: 'new', mmQ: '', mmPractice: true, mmLink: ''
@@ -5776,7 +6198,9 @@
         model: br.mmMode === 'link' ? 'যুক্ত করুন ✓' : 'মডেল যোগ করুন ✓',
         later: 'খাতায় রাখুন ✓'
       }[br.dest] || 'আগে ঘর বাছুন';
-      panel.innerHTML = sheetHead('🌉 জ্ঞান থেকে জীবনে', tp ? esc(tp.name) : 'শেখা থেকে জীবনে', 'যা শিখলেন, সেটা কোন ঘরে গেলে জীবনে নামবে?', "closeModal('bridgeModal')") + `
+      panel.innerHTML = (br.inboxId
+        ? sheetHead('⚡ মাথা থেকে ঠিক ঘরে', 'লুপটা কোথায় বন্ধ হবে?', 'ঠিক ঘর আর একটা সময় পেলে মাথা এটা ছেড়ে দিতে পারে।', "closeModal('bridgeModal')")
+        : sheetHead('🌉 জ্ঞান থেকে জীবনে', tp ? esc(tp.name) : 'শেখা থেকে জীবনে', 'যা শিখলেন, সেটা কোন ঘরে গেলে জীবনে নামবে?', "closeModal('bridgeModal')")) + `
         <div class="sheet-body">${body}</div>
         <div class="sheet-foot">
           <button type="button" class="btn btn-outline" onclick="closeModal('bridgeModal')">পরে</button>
@@ -5795,7 +6219,12 @@
       const today = getLocalTodayISO();
       if (!(br.dest === 'model' && br.mmMode === 'link') && !text) { showToast('কী নামাবেন, এক লাইনে লিখুন।'); return; }
       const ideaId = br.ideaId;
-      const markIdea = () => { if (ideaId) { const x = state.ideas.find(i => i.id === ideaId); if (x) x.status = 'converted'; } };
+      const inboxId = br.inboxId;
+      const dest = br.dest;
+      const markIdea = () => {
+        if (ideaId) { const x = state.ideas.find(i => i.id === ideaId); if (x) x.status = 'converted'; }
+        if (inboxId) closeInboxItem(inboxId, 'routed', { dest });
+      };
       const done = msg => { saveState(); closeModal('bridgeModal'); br = null; renderAll(); showToast(msg); };
 
       if (br.dest === 'promise') {
@@ -5804,6 +6233,7 @@
         openAddPromiseModal({ Problem: tp ? (tp.goal || '') : '', Solution: text });
         pendingIdeaId = ideaId || null;
         pendingTopicLink = tid || null;
+        pendingInboxId = inboxId || null;
         return;
       }
       if (br.dest === 'decision') {
@@ -5822,7 +6252,7 @@
         const models = tid ? mmAll().filter(m => mmMetaOf(m.id).topic === tid).map(m => m.id) : [];
         closeModal('bridgeModal');
         br = null;
-        openDecModal(null, null, { title: text, srcTopic: tid, models, ideaId });
+        openDecModal(null, null, { title: text, srcTopic: tid, models, ideaId, inboxId });
         return;
       }
       if (br.dest === 'task') {
@@ -5850,6 +6280,7 @@
       }
       if (br.dest === 'later') {
         state.ideas.push({ id: newId('i_'), text, topic: tid, createdAt: today, status: 'open' });
+        markIdea();
         done('💡 খাতায় রাখা হলো। পরে ঠিক ঘরে পাঠাবেন।');
       }
     }
@@ -5863,7 +6294,11 @@
       ['কোনটা আগে করব, বুঝি না।', '🧭 রোজকার সিদ্ধান্তে নিজের প্রশ্ন আর মেন্টাল মডেল দিয়ে দিনের সবচেয়ে জরুরি কাজগুলো ঠিক করে, সোজা টাস্কে পাঠায়।'],
       ['সিদ্ধান্তে দেরি, আবার বড় সিদ্ধান্তে তাড়াহুড়ো।', '<strong>সিদ্ধান্ত নেওয়ার দক্ষতা বাড়ায়।</strong> একটা প্রশ্ন: ফেরানো যায় কি? ফেরানো গেলে দ্রুত (↩), না গেলে থেমে, প্রশ্ন আর মডেল দিয়ে (🚪)। রোজ গোনা হয়, তাই অনুশীলনে দক্ষতা বাড়ে। মডেলগুলো আসে নিজের শেখা থেকে।'],
       ['পড়ি অনেক, জীবনে বদল কম।', '📚 শেখা থেকে প্রতিটা উপলব্ধি নামে প্রমিসে, সিদ্ধান্তে, কাজে বা মডেলে। জীবনে প্রয়োগের প্রমাণ এলে তবেই ধাপ ৪।'],
-      ['উৎসাহের আইডিয়া হারিয়ে যায়, বা বড় হয়ে ঘাড়ে চাপে।', '💡 খাতায় ধরে রাখে। শান্ত মাথায় ছোট করে ঠিক ঘরে পাঠায়।']
+      ['উৎসাহের আইডিয়া হারিয়ে যায়, বা বড় হয়ে ঘাড়ে চাপে।', '💡 খাতায় ধরে রাখে। শান্ত মাথায় ছোট করে ঠিক ঘরে পাঠায়।'],
+      ['মাথায় হাজারটা ট্যাব খোলা, কখনো শাটডাউন হয় না।', '<strong>খোলা লুপ বন্ধ করে, ওয়ার্কিং মেমোরি খালি করে।</strong> যা মাথায় ঘোরে, ⚡ এক ট্যাপে নামিয়ে রাখা যায়। রাতে প্রতিটা লুপ পায় একটা জায়গা আর একটা সময়। নিজের ঠিক করা শর্ত পূরণ হলে 🌙 দিন বন্ধ: মাথা ছুটি পায়, আর বিশ্রামে থাকা ব্রেনই সবচেয়ে বুদ্ধিমান।'],
+      ['অনেক কাজ করি, কিন্তু এগোচ্ছি কি না বুঝি না।', 'অগ্রগতির <strong>নিজের সংজ্ঞা</strong> লেখায়, রাতে সেটার সাথে মিলিয়ে স্পষ্ট রায় দেয়। আর প্রতিটা রাখা কথাকে নিজের 🪪 পরিচয়ের পক্ষে একটা ভোট হিসেবে গোনে, তাই অগ্রগতি চোখে দেখা যায়।'],
+      ['ভাবনা আসে, আলাদা আলাদা পড়ে থাকে, লুপ বাড়তেই থাকে।', 'নতুন ভাবনাকে আগে পুরনো কিছুর সাথে 🔗 জোড়া লাগাতে বলে। জোড়া লাগলে নতুন লুপ খোলে না, আর জিনিসগুলোর মধ্যে সংযোগ দেখার চোখ তৈরি হয়।'],
+      ['“আজ একদিন ছাড় দিলে কী হয়?”', '৯৮% মানে রোজ দরকষাকষি, ১০০% মানে প্রশ্নটাই বন্ধ। প্রতিটা প্রমিসের একটা 🛡 তলা থাকে, যার নিচে কখনো না। মন ছাড় চাইলে আর আপনি না দিলে, সেই অদৃশ্য জয়টা দ্বিগুণ ভোট হয়ে জমা হয়।']
     ];
     function renderSolveBox() {
       return `
@@ -6545,6 +6980,7 @@
       const p = getActivePromise();
       const prevStatus = p.nights[idx].status;
       p.nights[idx].status = document.getElementById('mStatusVal').value;
+      if (p.nights[idx].status !== 'kept') p.nights[idx].resisted = false;
       const isBroken = p.nights[idx].status === 'broken';
       const mBlocker = document.getElementById('mBlocker');
       p.nights[idx].blocker = (isBroken && mBlocker) ? mBlocker.value.trim() : '';
@@ -6752,6 +7188,7 @@
 
     /* ================= TAB 4: শক্তি (অটোমেটিসিটি, র‍্যাঙ্কিং, রিচুয়াল) ================= */
     function renderStrengthTab() {
+      document.getElementById('identityBox').innerHTML = renderIdentityTab();
       const live = livePromises();
       const rep = getReputation();
       const stageCounts = STAGES.map(st => live.filter(p => getStage(p) === st).length);
@@ -6982,7 +7419,7 @@
         bestStreak: getBestStreak(p),
         missing: getMissingCounts(p),
         rules: p.rules,
-        nights: p.nights.map(n => ({ s: n.status, m: n.missing, b: n.blocker, w: n.nextWhat }))
+        nights: p.nights.map(n => ({ s: n.status, m: n.missing, b: n.blocker, w: n.nextWhat, r: !!n.resisted }))
       });
       if (mode === 'up') p.level += 1;
       if (mode === 'auto') p.automatic = true;
@@ -7031,6 +7468,7 @@
           </div>`;
       }).join('');
       document.getElementById('solveBox').innerHTML = renderSolveBox();
+      document.getElementById('closeSettingsBox').innerHTML = renderCloseSettings();
 
       const slots = getSlotInfo();
       document.getElementById('settingsAddBtnBox').innerHTML = slots.canAdd
@@ -7155,7 +7593,7 @@
 
     function openAddPromiseModal(prefill) {
       if (!getSlotInfo().canAdd) { explainLock(); return; }
-      if (!prefill || typeof prefill !== 'object') { prefill = null; pendingIdeaId = null; pendingTopicLink = null; }
+      if (!prefill || typeof prefill !== 'object') { prefill = null; pendingIdeaId = null; pendingTopicLink = null; pendingInboxId = null; }
       document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP');
       resetPromiseForm('newP', prefill);
       document.getElementById('newPDate').value = getLocalTodayISO();
@@ -7183,6 +7621,10 @@
         const t = findLearnTopic(pendingTopicLink);
         if (t && !t.promiseIds.includes(np.id)) t.promiseIds.push(np.id);
         pendingTopicLink = null;
+      }
+      if (pendingInboxId) {
+        closeInboxItem(pendingInboxId, 'routed', { dest: 'promise' });
+        pendingInboxId = null;
       }
       state.activePromiseId = np.id;
       expandedKey = null;
@@ -7274,6 +7716,1282 @@
       if (currentTab === 'words') renderWordsTab();
       if (currentTab === 'strength') renderStrengthTab();
       if (currentTab === 'settings') renderSettingsTab();
+      updateFab();
+      if (isOpen('nightModal')) renderNight();
+    }
+
+    /* =====================================================================
+       🌙 খোলা লুপ বন্ধ · 🪪 পরিচয় · 🛡 অটল
+       মূল কথা:
+       • অগ্রগতির সংজ্ঞা না থাকলে দিন শেষে “এগিয়েছি” বোধ আসে না → শাটডাউন হয় না → লুপ জমে।
+       • লুপ বন্ধ মানে কাজ শেষ নয়: একটা জায়গা আর একটা সময় পাওয়া। আলাদা না রেখে জোড়া লাগালে নতুন লুপ খোলে না।
+       • প্রতিটা রাখা কথা একটা পরিচয়ের পক্ষে ভোট। ভোট গোনা গেলে অগ্রগতি চোখে দেখা যায়।
+       • ৯৮% মানে রোজ দরকষাকষি (খোলা লুপ), ১০০% মানে প্রশ্নটাই বন্ধ। তাই প্রতিটা প্রমিসের একটা 🛡 তলা।
+       ডেটা (সব নতুন ঘর, পুরনো ডেটায় খালি থাকে):
+         inbox[] {id, text, at, iso, status:'open'|'linked'|'routed'|'external'|'released', link{t,id,title}, dest, closedISO}
+         identities[] {id, name, emoji, meaning, question, decId, archived, created}
+         progressDef {lines[{id,text,archived}], log{iso:{done[], total, at}}}
+         shutdown {conds[{id, auto, text, on, archived}], checks{iso:{condId:true}}, log{iso:{at, closed, progress, votes}}, external}
+         promise.identityId, promise.floor, night.resisted · task.identityId
+       ===================================================================== */
+    const IDN_EMOJI = ['🔥', '🦅', '⚡', '🧠', '🏔️', '🌊', '🛡️', '📖', '🎯', '🌱', '🗝️', '🎨'];
+    const CLOSE_AUTO = {
+      marks: { s: 'দাগ', t: 'সব প্রমিসে আজকের দাগ' },
+      next: { s: 'পরের সময়', t: 'প্রতিটা ✗ আর পেছানো কাজের পরের সময় ঠিক' },
+      inbox: { s: 'মাথা খালি', t: 'মাথার ভেতর খালি' },
+      progress: { s: 'অগ্রগতি', t: 'অগ্রগতি মিলিয়ে দেখেছি' }
+    };
+    const PROGRESS_SUGG = [
+      'আজকের ৩ মুভসের অন্তত ১টা করেছি',
+      'সব প্রমিসের তলা ছুঁয়েছি',
+      'পরিচয়ের চ্যালেঞ্জটা নিয়েছি',
+      'নতুন ভাবনাগুলো জায়গামতো পাঠিয়েছি'
+    ];
+    const IDN_SUGG = [
+      { name: 'লিমিটলেস', emoji: '🔥', meaning: 'প্রতিদিন নিজের সীমা এক ধাপ ছাড়িয়ে যাই।', question: 'আজ কোন চ্যালেঞ্জ নিচ্ছি, যেটা আমার লিমিট ভাঙতে সাহায্য করবে?' },
+      { name: 'সমস্যা-সমাধানকারী', emoji: '🎨', meaning: 'সমস্যা আমার শত্রু নয়, আমার ক্যানভাস।', question: 'আজ কোন সমস্যাটাকে ক্যানভাস হিসেবে নেব?' },
+      { name: 'যে কথা রাখে', emoji: '🛡️', meaning: 'আমি যা বলি, তা করি।', question: 'আজ কোন কথাটা রাখা সবচেয়ে জরুরি?' }
+    ];
+    const LIMIT_Q2 = 'এটা কি গতকালের চেয়ে মাত্র এক ধাপ বেশি, যেন ক্লান্ত দিনেও রাখতে পারি?';
+    const ROUTE_NAME = { promise: '🎯 প্রমিসে', decision: '🧭 সিদ্ধান্তে', task: '📌 টাস্কে', model: '🧠 মডেলে', later: '💡 খাতায়' };
+
+    function migrateLoopState(s) {
+      const today = getLocalTodayISO();
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+
+      if (!Array.isArray(s.inbox)) s.inbox = [];
+      s.inbox = s.inbox.filter(x => isObj(x) && typeof x.text === 'string');
+      s.inbox.forEach(x => {
+        if (!x.id) x.id = newId('ib_');
+        if (!['open', 'linked', 'routed', 'external', 'released'].includes(x.status)) x.status = 'open';
+        if (typeof x.iso !== 'string' || !x.iso) x.iso = today;
+        if (!x.at) x.at = Date.now();
+        if (typeof x.closedISO !== 'string') x.closedISO = '';
+        if (typeof x.dest !== 'string') x.dest = '';
+        if (!isObj(x.link) || !x.link.t) x.link = null;
+      });
+
+      if (!Array.isArray(s.identities)) s.identities = [];
+      s.identities = s.identities.filter(x => isObj(x) && typeof x.name === 'string' && x.name.trim());
+      s.identities.forEach(x => {
+        if (!x.id) x.id = newId('id_');
+        if (typeof x.emoji !== 'string' || !x.emoji) x.emoji = '🔥';
+        ['meaning', 'question', 'decId'].forEach(k => { if (typeof x[k] !== 'string') x[k] = ''; });
+        x.archived = !!x.archived;
+        if (typeof x.created !== 'string' || !x.created) x.created = today;
+      });
+
+      if (!isObj(s.progressDef)) s.progressDef = {};
+      const pd = s.progressDef;
+      if (!Array.isArray(pd.lines)) pd.lines = [];
+      pd.lines = pd.lines.filter(l => isObj(l) && typeof l.text === 'string' && l.text.trim());
+      pd.lines.forEach(l => { if (!l.id) l.id = newId('pl_'); l.archived = !!l.archived; });
+      if (!isObj(pd.log)) pd.log = {};
+      Object.keys(pd.log).forEach(iso => {
+        const L = pd.log[iso];
+        if (!isObj(L)) { delete pd.log[iso]; return; }
+        if (!Array.isArray(L.done)) L.done = [];
+        L.total = parseInt(L.total, 10) || 0;
+      });
+
+      if (!isObj(s.shutdown)) s.shutdown = {};
+      const sd = s.shutdown;
+      if (!Array.isArray(sd.conds)) sd.conds = [];
+      sd.conds = sd.conds.filter(c => isObj(c) && (CLOSE_AUTO[c.auto] || (typeof c.text === 'string' && c.text.trim())));
+      sd.conds.forEach(c => {
+        if (!c.id) c.id = newId('c_');
+        if (!CLOSE_AUTO[c.auto]) c.auto = '';
+        if (typeof c.text !== 'string') c.text = '';
+        c.on = c.on !== false;
+        c.archived = !!c.archived;
+      });
+      Object.keys(CLOSE_AUTO).forEach((k, i) => {
+        if (!sd.conds.some(c => c.auto === k)) sd.conds.splice(Math.min(i, sd.conds.length), 0, { id: 'c_' + k, auto: k, text: '', on: true, archived: false });
+      });
+      if (!isObj(sd.checks)) sd.checks = {};
+      if (!isObj(sd.log)) sd.log = {};
+      if (typeof sd.external !== 'string' || !sd.external.trim()) sd.external = 'Notion';
+    }
+
+    /* ---------- ছোট সহায়ক ---------- */
+    function buzz(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+    function isOpen(id) { const el = document.getElementById(id); return !!el && el.classList.contains('open'); }
+    function keepScroll(panel, fn, reset) {
+      const old = panel.querySelector('.sheet-body');
+      const top = old && !reset ? old.scrollTop : 0;
+      fn();
+      const nb = panel.querySelector('.sheet-body');
+      if (nb) {
+        nb.scrollTop = top;
+        nb.querySelectorAll('textarea.dz-ans, textarea.grow').forEach(autoGrow);
+      }
+    }
+
+    /* ---------- 🪪 পরিচয়: খোঁজা ও ভোট ---------- */
+    function liveIdentities() { return state.identities.filter(x => !x.archived); }
+    function findIdentity(id) { return id ? state.identities.find(x => x.id === id) || null : null; }
+    function identityOptions(sel) {
+      const list = state.identities.filter(x => !x.archived || x.id === sel);
+      return `<option value="">— কোনো পরিচয় নয় —</option>` +
+        list.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${x.emoji} ${esc(x.name)}</option>`).join('');
+    }
+    function identityBadge(id) {
+      const x = findIdentity(id);
+      return x && !x.archived ? ` <span class="id-badge" title="${esc(x.name)}">${x.emoji}</span>` : '';
+    }
+    function taskIdentityId(t) {
+      if (!t) return '';
+      if (t.identityId) return t.identityId;
+      if (t.decId) { const d = findTask(t.decId); return d ? (d.identityId || '') : ''; }
+      return '';
+    }
+    function voteNote(idnId) {
+      const x = findIdentity(idnId);
+      return x && !x.archived ? ` · ${x.emoji} ${x.name}: +১ ভোট` : '';
+    }
+
+    // এক দিনে একটা পরিচয়ের ভোট: রাখা কথা (মন ছাড় চাওয়ার পরেও রাখলে দ্বিগুণ), নেওয়া সিদ্ধান্ত, শেষ করা কাজ
+    function identityVotesOn(idn, iso) {
+      let v = 0;
+      state.promises.forEach(p => {
+        if (p.identityId !== idn.id) return;
+        if (statusOnDate(p, iso) === 'kept') v += resistedOnDate(p, iso) ? 2 : 1;
+      });
+      state.tasks.forEach(t => {
+        if (t.kind === 'recurring') { if (t.identityId === idn.id && t.doneLog[iso]) v++; }
+        else if (t.doneOn === iso && taskIdentityId(t) === idn.id) v++;
+      });
+      return v;
+    }
+
+    const IDN_LEVELS = [[90, 'এটাই আমি'], [75, 'শক্ত হচ্ছে'], [50, 'স্থির হচ্ছে'], [25, 'জেগে উঠছে'], [0, 'ভিত গড়ছে']];
+    // পরিচয়ের শক্তি = গত ২৮ দিনের কয় দিন সেই মানুষটার মতো অন্তত একবার কাজ করেছি
+    function identityStats(idn) {
+      const today = getLocalTodayISO();
+      const span = Math.max(1, Math.min(28, daysBetween(idn.created, today) + 1));
+      const days = [];
+      for (let off = 27; off >= 0; off--) {
+        const iso = addDaysISO(today, -off);
+        days.push({ iso, v: off < span ? identityVotesOn(idn, iso) : null });
+      }
+      const todayV = days[27].v || 0;
+      const counted = days.filter(d => d.v !== null);
+      const stood = counted.filter(d => d.v > 0).length;
+      const votes = counted.reduce((a, d) => a + d.v, 0);
+      const den = todayV > 0 ? span : span - 1; // আজ এখনো ভোট না পড়লে আজকে গুনে শাস্তি নয়
+      const pct = den > 0 ? Math.round(stood / den * 100) : (todayV > 0 ? 100 : null);
+      // প্রথম সপ্তাহে শতাংশ ছোট নমুনার, তাই তকমা দেওয়া হয় না
+      const lvl = pct === null ? 'শুরু' : span < 7 ? 'প্রথম সপ্তাহ' : IDN_LEVELS.find(([min]) => pct >= min)[1];
+      return { days, todayV, stood, votes, den: Math.max(den, todayV > 0 ? 1 : 0), pct, lvl };
+    }
+
+    /* ---------- 🛡 অটল: তলা আর “মন ছাড় চেয়েছিল, দিইনি” ---------- */
+    function resistedOnDate(p, iso) {
+      const idx = daysBetween(p.startDate, iso);
+      if (idx >= 0 && idx < p.nights.length) return p.nights[idx].status === 'kept' && !!p.nights[idx].resisted;
+      for (let i = p.history.length - 1; i >= 0; i--) {
+        const h = p.history[i];
+        if (!Array.isArray(h.nights) || !h.startDate) continue;
+        const j = daysBetween(h.startDate, iso);
+        if (j >= 0 && j < h.nights.length && (!h.endedOn || iso <= h.endedOn)) return h.nights[j].s === 'kept' && !!h.nights[j].r;
+      }
+      return false;
+    }
+    function n0Resisted(p) {
+      const d = getDiffDays(p.startDate);
+      return d >= 0 && d < NIGHTS && p.nights[d].status === 'kept' && !!p.nights[d].resisted;
+    }
+    function getResistCount(fromIso) {
+      let n = 0;
+      state.promises.forEach(p => {
+        p.nights.forEach((x, i) => { if (x.status === 'kept' && x.resisted && (!fromIso || addDaysISO(p.startDate, i) >= fromIso)) n++; });
+        p.history.forEach(h => (h.nights || []).forEach((x, i) => {
+          if (x.s === 'kept' && x.r && h.startDate && (!fromIso || addDaysISO(h.startDate, i) >= fromIso)) n++;
+        }));
+      });
+      return n;
+    }
+    // সেদিনের সব সক্রিয় প্রমিসে ✓ ছিল কি না (null = কোনো প্রমিস সক্রিয় ছিল না)
+    function dayAllKept(iso) {
+      let active = 0, kept = 0, broken = 0;
+      livePromises().forEach(p => {
+        const s = statusOnDate(p, iso);
+        if (s === null) return;
+        active++;
+        if (s === 'kept') kept++;
+        if (s === 'broken') broken++;
+      });
+      if (!active) return null;
+      return { all: kept === active, broken: broken > 0 };
+    }
+    function getAtolStreak() {
+      const today = getLocalTodayISO();
+      let c = 0;
+      for (let off = 0; off < 1000; off++) {
+        const r = dayAllKept(addDaysISO(today, -off));
+        if (off === 0) {
+          if (r && r.broken) return 0;
+          if (!r || !r.all) continue; // আজকের দাগ এখনো বাকি
+        }
+        if (r && r.all) c++;
+        else break;
+      }
+      return c;
+    }
+    function getAtolBest() {
+      const today = getLocalTodayISO();
+      let best = 0, cur = 0;
+      for (let off = 400; off >= 0; off--) {
+        const r = dayAllKept(addDaysISO(today, -off));
+        if (r && r.all) { cur++; if (cur > best) best = cur; }
+        else if (r || off > 0) cur = 0;
+      }
+      return best;
+    }
+    function renderFloorBox(p) {
+      if (!(p.floor || '').trim()) {
+        return `<div class="floor-box empty">🛡 তলা লেখা নেই: সবচেয়ে খারাপ দিনেও যার নিচে নামবেন না। <button type="button" class="mini-link" onclick="openPromiseEdit('${p.id}', 'floor')">লিখুন →</button></div>`;
+      }
+      return `<div class="floor-box"><b>🛡 তলা</b>${esc(p.floor.trim())}<span>এর নিচে কখনো না, ওপরে যত খুশি।</span></div>`;
+    }
+    function renderResistToggle(p, idx) {
+      const n = p.nights[idx];
+      if (!n || n.status !== 'kept') return '';
+      return `
+        <button type="button" class="resist-btn ${n.resisted ? 'on' : ''}" onclick="toggleResist('${p.id}', ${idx})">
+          <span class="rs-ico">🛡</span>
+          <span><b>${n.resisted ? 'মন ছাড় চেয়েছিল, দিইনি ✓' : 'মন ছাড় চেয়েছিল, দিইনি?'}</b>
+          <small>${n.resisted ? 'অদৃশ্য জয়টা দাগ পেল। পরিচয়ে দ্বিগুণ ভোট।' : 'এমন হলে চাপুন। এই জয়টা সাধারণত কোথাও দাগ পায় না।'}</small></span>
+        </button>`;
+    }
+    function toggleResist(pid, idx) {
+      const p = findPromise(pid);
+      if (!p || !p.nights[idx] || p.nights[idx].status !== 'kept') return;
+      const n = p.nights[idx];
+      n.resisted = !n.resisted;
+      saveState();
+      renderAll();
+      if (n.resisted) {
+        buzz([16, 50, 16]);
+        const x = findIdentity(p.identityId);
+        showToast(`🛡 অটল। ছাড় চাওয়া মনকে না বলাটাই সবচেয়ে বড় অগ্রগতি${x && !x.archived ? ` · ${x.emoji} দ্বিগুণ ভোট` : ''}`);
+      }
+    }
+
+    /* ---------- ⚡ খোলা লুপ ---------- */
+    function openInbox() { return state.inbox.filter(x => x.status === 'open'); }
+    function overdueTasks() {
+      const today = getLocalTodayISO();
+      return state.tasks.filter(t => t.kind === 'task' && !t.archived && !t.doneOn && t.date && t.date < today);
+    }
+    function brokenWithoutNext() {
+      return livePromises().filter(p => {
+        const d = getDiffDays(p.startDate);
+        if (d < 0 || d > NIGHTS - 1) return false;
+        const n = p.nights[d];
+        return n.status === 'broken' && !(n.nextWhen || '').trim();
+      });
+    }
+    function openLoopCounts() {
+      const inbox = openInbox().length, broken = brokenWithoutNext().length, overdue = overdueTasks().length;
+      return { inbox, broken, overdue, total: inbox + broken + overdue };
+    }
+    function closeInboxItem(id, status, extra) {
+      const x = state.inbox.find(i => i.id === id);
+      if (!x) return;
+      x.status = status;
+      x.closedISO = getLocalTodayISO();
+      Object.assign(x, extra || {});
+      saveState();
+    }
+    function updateFab() {
+      const b = document.getElementById('fabBadge');
+      if (!b) return;
+      const n = openInbox().length;
+      b.textContent = toBn(n);
+      b.classList.toggle('hidden', !n);
+    }
+
+    /* ---------- ⚡ মাথার ভেতর: ক্যাপচার ---------- */
+    let capDraft = '';
+    function openCapture() {
+      capDraft = '';
+      document.getElementById('captureModal').classList.add('open');
+      renderCapture();
+      setTimeout(() => { const el = document.getElementById('capInput'); if (el) el.focus(); }, 220);
+    }
+    function renderCapture() {
+      const today = getLocalTodayISO();
+      const list = openInbox().slice().reverse();
+      document.getElementById('capturePanel').innerHTML =
+        sheetHead('⚡ মাথার ভেতর', 'যা ঘুরছে, নামিয়ে রাখুন', 'এখন ভাগ করতে হবে না, ভাবতেও হবে না। রাতে প্রতিটা একটা জায়গা পাবে।', "closeModal('captureModal')") + `
+        <div class="sheet-body">
+          <textarea id="capInput" class="cap-input grow" placeholder="একটা কাজ, দুশ্চিন্তা, ইনসাইট, কাউকে কিছু বলার কথা…" oninput="capDraft=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); saveCapture();}">${esc(capDraft)}</textarea>
+          <div class="cap-hint">একটায় একটা জিনিস। “নামিয়ে রাখি” চাপলেই জমা, তারপর পরেরটা।</div>
+          ${list.length ? `
+            <div class="cap-list-title">নামানো আছে · রাতে জায়গা পাবে · ${toBn(list.length)}</div>
+            ${list.slice(0, 12).map(x => `
+              <div class="cap-item"><span class="cap-dot"></span><span class="cap-text">${esc(x.text)}</span><span class="cap-time">${x.iso === today ? repTime(x.at) : formatDateBn(x.iso)}</span></div>`).join('')}
+            ${list.length > 12 ? `<div class="cap-more">আরও ${toBn(list.length - 12)}টা…</div>` : ''}`
+          : `<div class="cap-empty">মাথা এখন খালি। কিছু ঘুরতে শুরু করলে এখানে নামিয়ে দিন।</div>`}
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('captureModal')">শেষ</button>
+          <button type="button" class="btn btn-gold" onclick="saveCapture()">নামিয়ে রাখি ✓</button>
+        </div>`;
+      const ta = document.getElementById('capInput');
+      if (ta) autoGrow(ta);
+    }
+    function saveCapture() {
+      const el = document.getElementById('capInput');
+      const text = ((el && el.value) || capDraft || '').trim();
+      if (!text) { showToast('কী ঘুরছে, এক লাইনে লিখুন।'); return; }
+      state.inbox.push({ id: newId('ib_'), text, at: Date.now(), iso: getLocalTodayISO(), status: 'open', link: null, dest: '', closedISO: '' });
+      saveState();
+      capDraft = '';
+      buzz([12]);
+      renderCapture();
+      updateFab();
+      const ta = document.getElementById('capInput');
+      if (ta) ta.focus();
+      showToast('মাথা থেকে নামল ✓ রাতে জায়গা পাবে।');
+      if (currentTab === 'today' && currentSector === 'habit') renderTodayTab();
+    }
+
+    /* ---------- 🧭 অগ্রগতির সংজ্ঞা ---------- */
+    function progressLines() { return state.progressDef.lines.filter(l => !l.archived); }
+    function progressOn(iso) {
+      const lines = progressLines();
+      const L = state.progressDef.log[iso];
+      if (!lines.length) return { state: 'nodef', done: 0, total: 0, ids: [] };
+      if (!L) return { state: 'pending', done: 0, total: lines.length, ids: [] };
+      const done = lines.filter(l => L.done.includes(l.id)).length;
+      return { state: done === lines.length ? 'yes' : done ? 'part' : 'no', done, total: lines.length, ids: L.done };
+    }
+    function progressWeekYes() {
+      const today = getLocalTodayISO();
+      let yes = 0;
+      for (let off = 0; off < 7; off++) {
+        const L = state.progressDef.log[addDaysISO(today, -off)];
+        if (L && L.total > 0 && L.done.length >= L.total) yes++;
+      }
+      return yes;
+    }
+    function ensureProgressLog(iso) {
+      if (!state.progressDef.log[iso]) state.progressDef.log[iso] = { done: [], total: progressLines().length, at: Date.now() };
+      const L = state.progressDef.log[iso];
+      L.total = progressLines().length;
+      L.at = Date.now();
+      return L;
+    }
+    function toggleProgressLine(lid) {
+      const iso = getLocalTodayISO();
+      const L = ensureProgressLog(iso);
+      const had = L.done.includes(lid);
+      L.done = had ? L.done.filter(x => x !== lid) : [...L.done, lid];
+      saveState();
+      renderAll();
+      const pr = progressOn(iso);
+      if (!had && pr.state === 'yes') { buzz([20, 60, 20]); showToast('🧭 আজ এগিয়েছি ✓ নিজের সংজ্ঞায়, নিজের হাতে।'); }
+    }
+    function markProgressReviewed() {
+      ensureProgressLog(getLocalTodayISO());
+      saveState();
+      renderAll();
+    }
+    function addProgressLine(text) {
+      const t = String(text || '').trim();
+      if (!t) { showToast('এক লাইনে লিখুন: আজ এগোনো মানে কী?'); return; }
+      if (progressLines().length >= 3) { showToast('৩টা লাইনই যথেষ্ট। বেশি হলে গাইরোস্কোপ নিজেই ভার হয়ে যায়।'); return; }
+      state.progressDef.lines.push({ id: newId('pl_'), text: t, archived: false });
+      const L = state.progressDef.log[getLocalTodayISO()];
+      if (L) L.total = progressLines().length;
+      saveState();
+      cs.newLine = '';
+      nt.newLine = '';
+      renderAll();
+      if (isOpen('closeSetupModal')) renderCloseSetup();
+    }
+    function archiveProgressLine(lid) {
+      const l = state.progressDef.lines.find(x => x.id === lid);
+      if (!l) return;
+      l.archived = true; // মোছা নয়, আর্কাইভ
+      const L = state.progressDef.log[getLocalTodayISO()];
+      if (L) L.total = progressLines().length;
+      saveState();
+      renderAll();
+      if (isOpen('closeSetupModal')) renderCloseSetup();
+    }
+    function editProgressLine(lid, val) {
+      const l = state.progressDef.lines.find(x => x.id === lid);
+      if (l && val.trim()) { l.text = val.trim(); saveState(); }
+    }
+
+    /* ---------- 🌙 দিন বন্ধের শর্ত ---------- */
+    function activeConds() { return state.shutdown.conds.filter(c => c.on && !c.archived); }
+    function condLabel(c) {
+      if (c.auto === 'progress' && !progressLines().length) return 'অগ্রগতির সংজ্ঞা লিখে মিলিয়ে দেখেছি';
+      return c.auto ? CLOSE_AUTO[c.auto].t : c.text;
+    }
+    function condShort(c) { return c.auto ? CLOSE_AUTO[c.auto].s : 'নিজের শর্ত'; }
+    function condMet(c, iso) {
+      if (c.auto === 'marks') return checkinState(iso) !== 'partial';
+      if (c.auto === 'next') { const l = openLoopCounts(); return !l.broken && !l.overdue; }
+      if (c.auto === 'inbox') return !openInbox().length;
+      if (c.auto === 'progress') { const s = progressOn(iso).state; return s !== 'pending' && s !== 'nodef'; }
+      return !!(state.shutdown.checks[iso] || {})[c.id];
+    }
+    function toggleCondCheck(cid) {
+      const iso = getLocalTodayISO();
+      const ch = state.shutdown.checks[iso] = state.shutdown.checks[iso] || {};
+      if (ch[cid]) delete ch[cid]; else ch[cid] = true;
+      saveState();
+      renderAll();
+    }
+    function getShutdownStreak() {
+      const today = getLocalTodayISO();
+      let c = 0;
+      for (let off = 0; off < 1000; off++) {
+        if (state.shutdown.log[addDaysISO(today, -off)]) c++;
+        else if (off === 0) continue;
+        else break;
+      }
+      return c;
+    }
+
+    /* ---------- হিরো কার্ড: পরিচয়, গাইরোস্কোপ, চিপ ---------- */
+    function renderHeroIdentity() {
+      const ids = liveIdentities();
+      if (!ids.length) return `
+        <button type="button" class="rh-idn-cta" onclick="openIdentity()">
+          <span class="ic">🪪</span>
+          <span><b>আপনি কোন মানুষ হয়ে উঠছেন?</b><small>একটা পরিচয় ঠিক করুন। প্রতিটা ✓ তার পক্ষে ভোট হবে, অগ্রগতি চোখে দেখা যাবে।</small></span>
+          <span class="go">→</span>
+        </button>`;
+      return `<div class="rh-idn">${ids.slice(0, 3).map(x => {
+        const s = identityStats(x);
+        return `
+          <div class="rh-idn-row" onclick="goTab('strength')">
+            <div class="rh-idn-top">
+              <span class="rh-idn-name">${x.emoji} ${esc(x.name)}<small>পরিচয়ের শক্তি · ${s.lvl}</small></span>
+              <span class="rh-idn-pct">${s.pct === null ? '—' : toBn(s.pct) + '%'}</span>
+            </div>
+            <div class="rh-idn-bar"><i style="width:${s.pct || 0}%"></i></div>
+            <div class="rh-idn-meta">${s.pct === null ? 'আজ থেকে ভোট গোনা শুরু' : `${toBn(s.den)} দিনের ${toBn(s.stood)} দিন এই মানুষটার মতো কাজ`} · আজ <b>${toBn(s.todayV)}</b> ভোট</div>
+          </div>`;
+      }).join('')}</div>`;
+    }
+    function renderHeroGyro() {
+      const lines = progressLines();
+      if (!lines.length) return `
+        <button type="button" class="rh-gyro empty" onclick="openCloseSetup('progress')">
+          🧭 <b>আপনার কাছে “এগোনো” মানে কী, এখনো লেখা নেই।</b> সংজ্ঞা ছাড়া যত কাজ, তত এলোমেলো। লিখুন →
+        </button>`;
+      const pr = progressOn(getLocalTodayISO());
+      const wk = progressWeekYes();
+      return `
+        <div class="rh-gyro" onclick="openNight()">
+          <div class="rg-head"><span>🧭 আজ এগোনো মানে</span><span class="rg-week">এই সপ্তাহে এগিয়েছি ${toBn(wk)} দিন</span></div>
+          ${lines.map(l => `<div class="rg-line ${pr.ids.includes(l.id) ? 'ok' : ''}"><i>${pr.ids.includes(l.id) ? '✓' : ''}</i><span>${esc(l.text)}</span></div>`).join('')}
+        </div>`;
+    }
+    function renderHeroChips() {
+      const l = openLoopCounts();
+      return `
+        <div class="rh-chips">
+          <span class="rh-chip">🛡 অটল ${toBn(getAtolStreak())} দিন</span>
+          <span class="rh-chip">🌙 দিন বন্ধ টানা ${toBn(getShutdownStreak())}</span>
+          <button type="button" class="rh-chip ${l.total ? 'warn' : 'ok'}" onclick="openNight()">⚡ খোলা লুপ ${toBn(l.total)}</button>
+        </div>`;
+    }
+
+    /* ---------- আজকের রাত ট্যাবে “দিন বন্ধ” কার্ড ---------- */
+    function renderNightCta() {
+      const iso = getLocalTodayISO();
+      const done = state.shutdown.log[iso];
+      if (done) return `
+        <button type="button" class="night-cta is-closed" onclick="openNight()">
+          <span class="nc-moon">🌙</span>
+          <span class="nc-main">
+            <span class="nc-title">আজকের দিন বন্ধ · ${repTime(done.at)}</span>
+            <span class="nc-sub">মাথা ছুটিতে। নতুন কিছু এলে ⚡ দিয়ে নামিয়ে রাখুন, কাল জায়গা পাবে।</span>
+          </span>
+          <span class="nc-arr">↺</span>
+        </button>`;
+      const conds = activeConds();
+      const met = conds.map(c => condMet(c, iso));
+      const metN = met.filter(Boolean).length;
+      const l = openLoopCounts();
+      const hc = getHabitTodayCounts();
+      const parts = [];
+      if (hc.pending) parts.push(`${toBn(hc.pending)}টা প্রমিসে দাগ বাকি`);
+      if (l.total) parts.push(`${toBn(l.total)}টা খোলা লুপ`);
+      if (!parts.length && metN < conds.length) parts.push(`${toBn(conds.length - metN)}টা শর্ত বাকি`);
+      return `
+        <button type="button" class="night-cta" onclick="openNight()">
+          <span class="nc-moon">🌙</span>
+          <span class="nc-main">
+            <span class="nc-kicker">দিন বন্ধের রুটিন · ২ মিনিট</span>
+            <span class="nc-title">${metN === conds.length ? 'সব প্রস্তুত। দিনটা বন্ধ করুন' : 'লুপগুলো বন্ধ করে দিন শেষ করুন'}</span>
+            <span class="nc-sub">${parts.join(' · ') || 'দাগ, মাথা খালি, অগ্রগতি, তারপর ছুটি'}</span>
+            <span class="nc-bar">${met.map(m => `<i class="${m ? 'on' : ''}"></i>`).join('')}</span>
+          </span>
+          <span class="nc-arr">→</span>
+        </button>`;
+    }
+
+    /* ---------- 🌙 দিন বন্ধের রুটিন (এক শিটে) ---------- */
+    let nt = { linkFor: '', linkQ: '', add: '', newLine: '' };
+    function openNight() {
+      nt = { linkFor: '', linkQ: '', add: '', newLine: '' };
+      ['captureModal', 'identityModal', 'closeSetupModal'].forEach(closeModal);
+      document.getElementById('nightModal').classList.add('open');
+      renderNight(true);
+    }
+    function nightStep(num, title, sub, inner, opts) {
+      opts = opts || {};
+      return `
+        <div class="dz-step ${opts.cls || ''}" id="${opts.id || ''}">
+          <div class="dz-step-head">
+            <div class="dz-num ${opts.ok ? 'ok' : ''}">${opts.ok ? '✓' : toBn(num)}</div>
+            <div style="flex:1; min-width:0;"><div class="dz-step-title">${title}</div>${sub ? `<div class="dz-step-sub">${sub}</div>` : ''}</div>
+            ${opts.right || ''}
+          </div>
+          ${inner}
+        </div>`;
+    }
+    function renderNight(reset) {
+      const panel = document.getElementById('nightPanel');
+      if (!panel) return;
+      keepScroll(panel, () => { panel.innerHTML = buildNight(); }, reset);
+    }
+    function buildNight() {
+      const iso = getLocalTodayISO();
+      const conds = activeConds();
+      const met = conds.map(c => condMet(c, iso));
+      const metN = met.filter(Boolean).length;
+      const ready = metN === conds.length;
+      const closedLog = state.shutdown.log[iso];
+
+      /* ১ · দাগ */
+      const act = livePromises().filter(p => { const st = getHabitTodayState(p); return st === 'pending' || st === 'done'; });
+      const marksOk = checkinState(iso) !== 'partial';
+      const marksHtml = act.length ? act.map(p => {
+        const d = getDiffDays(p.startDate);
+        const n = p.nights[d];
+        let sub = '';
+        if (n.status === 'kept') {
+          sub = `<button type="button" class="nt-resist ${n.resisted ? 'on' : ''}" onclick="toggleResist('${p.id}', ${d})">🛡 ${n.resisted ? 'মন ছাড় চেয়েছিল, দিইনি ✓ দ্বিগুণ ভোট' : 'মন ছাড় চেয়েছিল, দিইনি?'}</button>`;
+        } else if (n.status === 'broken') {
+          sub = `
+            <div class="nt-sub">
+              <div class="nt-sub-lbl">কী মিসিং ছিল?</div>
+              <div class="nt-miss">${MISSING_KEYS.map(k => `<button type="button" class="${n.missing === k ? 'on' : ''}" onclick="nightMissing('${p.id}', '${k}')">${MISSING_TYPES[k].letter} · ${MISSING_TYPES[k].short}</button>`).join('')}</div>
+              <div class="nt-sub-lbl">কালকের কথা <span>লুপ বন্ধ হয় সময় পেলে</span></div>
+              <div class="nt-next">
+                <input type="text" value="${esc(n.nextWhen)}" placeholder="কখন?" oninput="nightNext('${p.id}', 'nextWhen', this.value)" onchange="renderAll()" />
+                <input type="text" value="${esc(n.nextWhat)}" placeholder="কী, আরও ছোট করে" oninput="nightNext('${p.id}', 'nextWhat', this.value)" />
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="nt-row ${n.status ? 'is-' + n.status : ''}">
+            <div class="nt-row-top">
+              <div class="nt-row-title">${getStage(p).icon} ${esc(p.title)}${identityBadge(p.identityId)}<small>${(p.floor || '').trim() ? '🛡 তলা: ' + esc(p.floor.trim()) : `রাত ${toBn(d + 1)}/৪০ · টানা ${toBn(getStreak(p))}`}</small></div>
+              <button type="button" class="nt-mark k ${n.status === 'kept' ? 'on' : ''}" onclick="nightMark('${p.id}', 'kept')" aria-label="রেখেছি">✓</button>
+              <button type="button" class="nt-mark b ${n.status === 'broken' ? 'on' : ''}" onclick="nightMark('${p.id}', 'broken')" aria-label="রাখতে পারিনি">✗</button>
+            </div>
+            ${sub}
+          </div>`;
+      }).join('') : `<div class="nt-empty">আজ কোনো প্রমিস সক্রিয় নয়।</div>`;
+
+      /* ২ · মাথা খালি */
+      const ext = state.shutdown.external;
+      const inbox = openInbox();
+      const od = overdueTasks();
+      const closedToday = state.inbox.filter(x => x.status !== 'open' && x.closedISO === iso);
+      const linkedToday = closedToday.filter(x => x.status === 'linked').length;
+      let loopsHtml = `
+        <div class="loop-add">
+          <input type="text" id="ntAdd" value="${esc(nt.add)}" placeholder="এখনো মাথায় কী ঘুরছে?" oninput="nt.add=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); nightAddLoop();}" />
+          <button type="button" class="btn btn-navy btn-sm" onclick="nightAddLoop()">+</button>
+        </div>`;
+      if (!inbox.length && !od.length) loopsHtml += `<div class="loops-clear">✓ মাথার ভেতর খালি। কোনো লুপ খোলা নেই।</div>`;
+      loopsHtml += inbox.map(x => `
+        <div class="loop-item ${nt.linkFor === x.id ? 'picking' : ''}">
+          <div class="loop-text">${esc(x.text)}</div>
+          <div class="loop-time">${x.iso === iso ? 'আজ ' + repTime(x.at) : formatDateBn(x.iso) + ' থেকে খোলা'}</div>
+          <div class="loop-acts">
+            <button type="button" class="la-link" onclick="nightPickLink('${x.id}')">🔗<span>জোড়া</span></button>
+            <button type="button" onclick="nightRoute('${x.id}')">🌉<span>ঘরে</span></button>
+            <button type="button" onclick="nightExternal('${x.id}')">📤<span>${esc(ext)}</span></button>
+            <button type="button" onclick="nightRelease('${x.id}')">✓<span>ছেড়ে দিই</span></button>
+          </div>
+          ${nt.linkFor === x.id ? `
+            <div class="link-pick">
+              <div class="lp-tip">আগে খুঁজুন: এটা কি পুরনো কোনো কিছুরই অংশ? জোড়া লাগলে নতুন লুপ খোলে না।</div>
+              <input type="text" id="ntLinkQ" value="${esc(nt.linkQ)}" placeholder="খুঁজুন: প্রমিস, সিদ্ধান্ত, শেখা, পরিচয়…" oninput="nt.linkQ=this.value; document.getElementById('ntLinkList').innerHTML=renderLinkList('${x.id}')" />
+              <div class="link-list" id="ntLinkList">${renderLinkList(x.id)}</div>
+            </div>` : ''}
+        </div>`).join('');
+      loopsHtml += od.map(t => `
+        <div class="od-row">
+          <div class="od-t">📌 ${esc(t.title)}<small>${formatDateBn(t.date)}-এ করার কথা ছিল</small></div>
+          <button type="button" onclick="nightTaskDate('${t.id}', 1)">কাল</button>
+          <button type="button" onclick="nightTaskDate('${t.id}', 0)">আজ</button>
+          <button type="button" onclick="archiveTask('${t.id}')" aria-label="আর্কাইভ">🗄</button>
+        </div>`).join('');
+      if (closedToday.length) {
+        loopsHtml += `
+          <details class="closed-list">
+            <summary>আজ বন্ধ হলো ${toBn(closedToday.length)}টা লুপ${linkedToday ? ` · 🧵 ${toBn(linkedToday)}টা জোড়া লাগল` : ''}</summary>
+            ${closedToday.slice().reverse().map(x => `
+              <div class="closed-row">
+                <span class="ct">${esc(x.text)}</span>
+                <span class="cw">${inboxCloseLabel(x)}</span>
+                <button type="button" onclick="reopenInboxItem('${x.id}')" aria-label="আবার খুলুন">↺</button>
+              </div>`).join('')}
+          </details>`;
+      }
+      const loopsOk = !inbox.length && !od.length && !brokenWithoutNext().length;
+
+      /* ৩ · অগ্রগতি */
+      const lines = progressLines();
+      const pr = progressOn(iso);
+      let progHtml;
+      if (!lines.length) {
+        progHtml = `
+          <div class="pg-empty">গাইরোস্কোপ ছাড়া প্লেন: যত কাজ, তত এলোমেলো। <b>আপনার কাছে একটা দিন “এগোনো” মানে কী?</b> প্রক্রিয়া নিয়ে লিখুন, ফল নিয়ে নয়। ১ থেকে ৩ লাইন।</div>
+          <div class="loop-add">
+            <input type="text" id="ntLine" value="${esc(nt.newLine)}" placeholder="আজ এগোনো মানে…" oninput="nt.newLine=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); addProgressLine(this.value);}" />
+            <button type="button" class="btn btn-navy btn-sm" onclick="addProgressLine(document.getElementById('ntLine').value)">যোগ</button>
+          </div>
+          <div class="sugg-row">${progressSuggestions().map(q => `<button type="button" class="sugg-chip" onclick="addProgressLine(${JSON.stringify(q).replace(/"/g, '&quot;')})">+ ${esc(q)}</button>`).join('')}</div>`;
+      } else {
+        progHtml = lines.map(l => `
+          <button type="button" class="pg-line ${pr.ids.includes(l.id) ? 'on' : ''}" onclick="toggleProgressLine('${l.id}')"><i>✓</i><span>${esc(l.text)}</span></button>`).join('');
+        if (pr.state === 'pending') progHtml += `<button type="button" class="mini-link" style="margin:2px 2px 0;" onclick="markProgressReviewed()">কোনোটাই হয়নি, মিলিয়ে দেখেছি →</button>`;
+        else progHtml += `<div class="pg-verdict ${pr.state}">${pr.state === 'yes' ? '🧭 আজ এগিয়েছি ✓' : pr.state === 'part' ? `আংশিক · ${toBn(pr.done)}/${toBn(pr.total)}` : 'আজ এগোয়নি'}<small>${pr.state === 'yes' ? 'নিজের সংজ্ঞায় মিলেছে। এই বোধটুকুই মাথাকে ছুটি দেয়।' : pr.state === 'part' ? 'যা হয়েছে, সেটাও গোনা হলো। কাল বাকিটার একটা ছোট ধাপ।' : 'ঘটনা, রায় নয়। কাল একটা ছোট ধাপ, ব্যস।'}</small></div>`;
+      }
+
+      /* ৪ · পরিচয় */
+      const ids = liveIdentities();
+      const idnHtml = ids.length ? ids.map(x => {
+        const s = identityStats(x);
+        const d = x.decId ? findTask(x.decId) : null;
+        const ch = d && !d.archived && d.log[iso] ? decOuts(d, iso)[0] : null;
+        return `
+          <div class="ni-row">
+            <div class="ni-emoji">${x.emoji}</div>
+            <div class="ni-main">
+              <div class="ni-name">${esc(x.name)}</div>
+              <div class="ni-meta">শক্তি ${s.pct === null ? '—' : toBn(s.pct) + '%'} · ${s.lvl}</div>
+              ${ch ? `<div class="ni-ch ${ch.done ? 'ok' : ''}">${ch.done ? '✓' : '○'} আজকের চ্যালেঞ্জ: ${esc(ch.text)}</div>` : ''}
+            </div>
+            <div class="ni-votes"><b>${toBn(s.todayV)}</b><span>আজ ভোট</span></div>
+          </div>`;
+      }).join('') : `<button type="button" class="rh-idn-cta light" onclick="openIdentity()"><span class="ic">🪪</span><span><b>একটা পরিচয় ঠিক করুন</b><small>প্রতিটা ✓ তার পক্ষে ভোট হবে, অগ্রগতি চোখে দেখা যাবে।</small></span><span class="go">→</span></button>`;
+
+      /* ৫ · রাতের প্রশ্ন */
+      const journalHtml = `
+        <textarea id="nightReflect" class="grow" style="min-height:52px; margin-bottom:0;" placeholder="এক লাইনই যথেষ্ট (ঐচ্ছিক)" oninput="saveNightReflect(this.value); autoGrow(this)">${esc(state.journal[iso] || '')}</textarea>`;
+
+      /* ৬ · শর্ত */
+      const condHtml = conds.map((c, i) => {
+        const manual = !c.auto;
+        return `
+          <div class="cond ${met[i] ? 'met' : ''} ${manual ? 'manual' : ''}" ${manual ? `onclick="toggleCondCheck('${c.id}')"` : ''}>
+            <i>${met[i] ? '✓' : ''}</i>
+            <span class="ct">${esc(condLabel(c))}${manual && !met[i] ? '<small>হয়ে গেলে চাপুন</small>' : ''}</span>
+          </div>`;
+      }).join('') + `<button type="button" class="mini-link" style="margin-top:8px;" onclick="openCloseSetup('conds')">শর্ত আর সংজ্ঞা বদলান →</button>`;
+
+      const head = `
+        <div class="sheet-head night-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="closeModal('nightModal')" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">🌙 দিন বন্ধের রুটিন</div>
+          <div class="sheet-title">${closedLog ? 'দিন বন্ধ হয়েছিল · ' + repTime(closedLog.at) : 'লুপগুলো বন্ধ করি, তারপর ছুটি'}</div>
+          <div class="sheet-why">অগ্রগতি না মিললে মাথা শাটডাউন হয় না। নিজের ঠিক করা শর্তগুলো পূরণ হলেই দিন বন্ধ।</div>
+          <div class="sheet-steps">${conds.map((c, i) => `<div class="sheet-step ${met[i] ? 'full' : ''}">${condShort(c)}<i><s style="width:${met[i] ? 100 : 0}%"></s></i></div>`).join('')}</div>
+        </div>`;
+
+      const body = `
+        <div class="sheet-body">
+          ${nightStep(1, 'আজকের দাগ', 'প্রতিটায় ✓ বা ✗। ✗ মানে ঘটনা, রায় নয়।', marksHtml, { ok: marksOk && act.length })}
+          ${nightStep(2, 'মাথা খালি করা', 'প্রতিটা লুপ একটা জায়গা পেলেই বন্ধ। আগে দেখুন, পুরনো কিছুর সাথে জোড়া লাগে কি না।', loopsHtml, { ok: loopsOk })}
+          ${nightStep(3, 'অগ্রগতি মিলিয়ে দেখা', lines.length ? 'নিজের সংজ্ঞার সাথে মেলান। যা হয়েছে, চাপুন।' : '', progHtml, { ok: pr.state === 'yes' })}
+          ${nightStep(4, 'পরিচয়ের ভোট', 'আজকের কাজগুলো কোন মানুষটার পক্ষে ভোট দিল।', idnHtml, {})}
+          ${nightStep(5, 'রাতের প্রশ্ন', 'আজ কোন চাওয়াগুলোকে সবচেয়ে বেশি শক্তিশালী করলাম?', journalHtml, {})}
+          ${nightStep(6, 'দিন বন্ধের শর্ত', ready ? 'সব শর্ত পূরণ। এবার ছুটি।' : `${toBn(conds.length - metN)}টা বাকি`, condHtml, { ok: ready, id: 'ntConds', cls: 'final' })}
+        </div>`;
+
+      const foot = `
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('nightModal')">পরে</button>
+          <button type="button" class="btn ${ready ? 'btn-gold' : 'not-ready'}" onclick="doShutdown()">${ready ? (closedLog ? '🏹 আবার দিন বন্ধ করি' : '🏹 দিন বন্ধ করি') : `🏹 আরও ${toBn(conds.length - metN)}টা শর্ত বাকি`}</button>
+        </div>`;
+      return head + body + foot;
+    }
+
+    function progressSuggestions() {
+      const extra = liveIdentities().map(x => `${x.emoji} ${x.name}-এর চ্যালেঞ্জটা নিয়েছি`);
+      return [...PROGRESS_SUGG.filter(q => !(q === 'পরিচয়ের চ্যালেঞ্জটা নিয়েছি' && extra.length)), ...extra]
+        .filter(q => !progressLines().some(l => l.text === q));
+    }
+    function inboxCloseLabel(x) {
+      if (x.status === 'linked') return `🔗 ${esc((x.link && x.link.title) || 'জোড়া')}`;
+      if (x.status === 'routed') return ROUTE_NAME[x.dest] || '🌉 ঘরে';
+      if (x.status === 'external') return `📤 ${esc(state.shutdown.external)}`;
+      return '✓ ছেড়ে দেওয়া';
+    }
+    function nightMark(pid, status) {
+      const p = findPromise(pid);
+      if (!p) return;
+      const d = getDiffDays(p.startDate);
+      if (d < 0 || d > NIGHTS - 1) return;
+      const n = p.nights[d];
+      const was = n.status;
+      n.status = was === status ? '' : status;
+      if (n.status !== 'broken') { n.missing = ''; n.blocker = ''; }
+      if (n.status !== 'kept') n.resisted = false;
+      if (n.status) autoCarryNext(p, d);
+      saveState();
+      renderAll();
+      if (n.status === 'kept' && was !== 'kept') {
+        buzz([14]);
+        launchConfetti();
+        afterKept(p);
+      }
+    }
+    function nightMissing(pid, k) {
+      const p = findPromise(pid);
+      const d = p ? getDiffDays(p.startDate) : -1;
+      if (!p || d < 0 || d > NIGHTS - 1) return;
+      const n = p.nights[d];
+      n.missing = n.missing === k ? '' : k;
+      saveState();
+      renderNight();
+    }
+    function nightNext(pid, field, val) {
+      const p = findPromise(pid);
+      const d = p ? getDiffDays(p.startDate) : -1;
+      if (!p || d < 0 || d > NIGHTS - 1) return;
+      p.nights[d][field] = val;
+      saveState();
+    }
+    function nightAddLoop() {
+      const el = document.getElementById('ntAdd');
+      const text = ((el && el.value) || nt.add || '').trim();
+      if (!text) { showToast('কী ঘুরছে, এক লাইনে লিখুন।'); return; }
+      state.inbox.push({ id: newId('ib_'), text, at: Date.now(), iso: getLocalTodayISO(), status: 'open', link: null, dest: '', closedISO: '' });
+      nt.add = '';
+      saveState();
+      buzz([10]);
+      renderAll();
+      setTimeout(() => { const a = document.getElementById('ntAdd'); if (a) a.focus(); }, 60);
+    }
+    function nightPickLink(id) {
+      nt.linkFor = nt.linkFor === id ? '' : id;
+      nt.linkQ = '';
+      renderNight();
+    }
+    function linkCandidates() {
+      const out = [];
+      liveIdentities().forEach(x => out.push({ t: 'identity', id: x.id, e: x.emoji, title: x.name, g: '🪪 পরিচয়' }));
+      livePromises().forEach(p => out.push({ t: 'promise', id: p.id, e: getStage(p).icon, title: p.title, g: '🎯 প্রমিস' }));
+      state.tasks.filter(t => t.kind === 'recurring' && !t.archived).forEach(t => out.push({ t: 'decision', id: t.id, e: '🧭', title: t.title, g: '🧭 সিদ্ধান্ত' }));
+      state.learn.topics.filter(t => t.status !== 'archived').forEach(t => out.push({ t: 'topic', id: t.id, e: '📚', title: t.name, g: '📚 শেখা (নোটে যোগ হবে)' }));
+      state.ideas.filter(x => x.status === 'open').forEach(x => out.push({ t: 'idea', id: x.id, e: '💡', title: x.text.split('\n')[0].slice(0, 80), g: '💡 আইডিয়া (সাথে যোগ হবে)' }));
+      state.tasks.filter(t => t.kind === 'task' && !t.archived && !t.doneOn).forEach(t => out.push({ t: 'task', id: t.id, e: '📌', title: t.title, g: '📌 খোলা টাস্ক' }));
+      return out;
+    }
+    function linkCountOf(t, id) { return state.inbox.filter(x => x.link && x.link.t === t && x.link.id === id).length; }
+    function renderLinkList(itemId) {
+      const q = (nt.linkQ || '').trim().toLowerCase();
+      const all = linkCandidates().filter(c => !q || c.title.toLowerCase().includes(q));
+      if (!all.length) return `<div class="lp-none">${q ? 'মিলল না। তাহলে হয়তো এটা নতুন কিছু: 🌉 ঘরে পাঠান।' : 'জোড়া লাগানোর মতো কিছু এখনো নেই।'}</div>`;
+      let g = '', html = '';
+      all.slice(0, 40).forEach(c => {
+        if (c.g !== g) { g = c.g; html += `<div class="link-g">${g}</div>`; }
+        const n = linkCountOf(c.t, c.id);
+        html += `<button type="button" class="link-opt" onclick="linkInbox('${itemId}', '${c.t}', '${c.id}')"><span>${c.e}</span><span class="lt">${esc(c.title)}</span>${n ? `<span class="lc">🧵 ${toBn(n)}</span>` : ''}</button>`;
+      });
+      return html;
+    }
+    function linkInbox(itemId, t, tid) {
+      const x = state.inbox.find(i => i.id === itemId);
+      const c = linkCandidates().find(k => k.t === t && k.id === tid);
+      if (!x || !c) return;
+      const stamp = formatDateBn(getLocalTodayISO());
+      // শেখা আর আইডিয়ায় ভাবনাটা যোগ হয় (কিছু মোছে না)
+      if (t === 'topic') {
+        const tp = findLearnTopic(tid);
+        if (tp) tp.notes = (tp.notes ? tp.notes.replace(/\s+$/, '') + '\n' : '') + `🔗 ${x.text} (${stamp})`;
+      }
+      if (t === 'idea') {
+        const ide = state.ideas.find(i => i.id === tid);
+        if (ide) ide.text = ide.text.replace(/\s+$/, '') + `\n🔗 ${x.text}`;
+      }
+      closeInboxItem(itemId, 'linked', { link: { t, id: tid, title: c.title } });
+      nt.linkFor = '';
+      nt.linkQ = '';
+      buzz([10, 40, 10]);
+      renderAll();
+      showToast(`🔗 জোড়া লাগল: “${c.title}”। নতুন লুপ খুলল না।`);
+    }
+    function nightRoute(id) {
+      const x = state.inbox.find(i => i.id === id);
+      if (!x) return;
+      openBridge({ text: x.text, inboxId: id });
+    }
+    function nightExternal(id) {
+      closeInboxItem(id, 'external');
+      buzz([10]);
+      renderAll();
+      showToast(`📤 ${state.shutdown.external}-এ গেল। লুপ বন্ধ।`);
+    }
+    function nightRelease(id) {
+      closeInboxItem(id, 'released');
+      buzz([10]);
+      renderAll();
+      showToast('✓ ছেড়ে দিলাম। এটা আর মাথায় রাখার দরকার নেই।');
+    }
+    function reopenInboxItem(id) {
+      const x = state.inbox.find(i => i.id === id);
+      if (!x) return;
+      Object.assign(x, { status: 'open', closedISO: '', link: null, dest: '' });
+      saveState();
+      renderAll();
+      showToast('আবার খোলা হলো।');
+    }
+    function nightTaskDate(id, plus) {
+      const t = findTask(id);
+      if (!t) return;
+      t.date = addDaysISO(getLocalTodayISO(), plus);
+      saveState();
+      renderAll();
+      showToast(plus ? `📌 কাল ${formatDateBn(t.date)}-এ। লুপ বন্ধ।` : '📌 আজকের তালিকায় এলো।');
+    }
+
+    /* ---------- 🏹 দিন বন্ধ ---------- */
+    function doShutdown() {
+      const iso = getLocalTodayISO();
+      const left = activeConds().filter(c => !condMet(c, iso));
+      if (left.length) {
+        showToast(`আগে: ${condLabel(left[0])}`);
+        const el = document.getElementById('ntConds');
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const closed = state.inbox.filter(x => x.status !== 'open' && x.closedISO === iso).length;
+      const pr = progressOn(iso);
+      const votes = liveIdentities().reduce((a, x) => a + identityVotesOn(x, iso), 0);
+      state.shutdown.log[iso] = { at: Date.now(), closed, progress: pr.state, votes };
+      saveState();
+      closeModal('nightModal');
+      renderAll();
+      showShutdownScreen({ closed, pr, votes });
+    }
+    function showShutdownScreen(info) {
+      const el = document.getElementById('shutdownScreen');
+      const streak = getShutdownStreak();
+      const prTxt = info.pr.state === 'yes' ? '✓' : info.pr.state === 'part' ? `${toBn(info.pr.done)}/${toBn(info.pr.total)}` : '—';
+      el.innerHTML = `
+        <div class="sd-stars"></div>
+        <div class="sd-inner">
+          <svg class="sd-bow" viewBox="0 0 120 200" aria-hidden="true">
+            <defs><linearGradient id="sdGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3c65f" /><stop offset="100%" stop-color="#b8892c" /></linearGradient></defs>
+            <path class="sd-arc" d="M80 12 Q6 100 80 188" />
+            <path class="sd-string" d="M80 12 L114 100 L80 188">
+              <animate attributeName="d" dur="1s" begin="0.45s" fill="freeze" calcMode="spline" keyTimes="0;0.55;1"
+                keySplines="0.2 0.9 0.3 1; 0.4 0 0.4 1"
+                values="M80 12 L114 100 L80 188; M80 12 L74 100 L80 188; M80 12 L80 100 L80 188" />
+            </path>
+            <circle class="sd-glow" cx="80" cy="100" r="3" />
+          </svg>
+          <div class="sd-kicker">🏹 ধনুক ছাড়া</div>
+          <div class="sd-title">আজকের দিন বন্ধ।</div>
+          <div class="sd-sub">মাথা এখন ছুটিতে। নির্দেশ না পেলেই ব্রেন সবচেয়ে বুদ্ধিমান।</div>
+          <div class="sd-stats">
+            <div class="sd-stat"><b>${toBn(info.closed)}</b><span>লুপ বন্ধ</span></div>
+            <div class="sd-stat"><b>${prTxt}</b><span>এগিয়েছি</span></div>
+            <div class="sd-stat"><b>${toBn(info.votes)}</b><span>পরিচয়ের ভোট</span></div>
+          </div>
+          <div class="sd-streak">🌙 টানা ${toBn(streak)} দিন দিন বন্ধ করেছেন</div>
+          <button type="button" class="sd-btn" onclick="hideShutdown()">শুভ রাত্রি</button>
+        </div>`;
+      el.classList.add('show');
+      el.setAttribute('aria-hidden', 'false');
+      buzz([30, 80, 30, 80, 70]);
+    }
+    function hideShutdown() {
+      const el = document.getElementById('shutdownScreen');
+      el.classList.remove('show');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    /* ---------- 🌙 দিন বন্ধের নকশা: সংজ্ঞা আর শর্ত সাজানো ---------- */
+    let cs = { newLine: '', newCond: '' };
+    function openCloseSetup(focus) {
+      cs = { newLine: '', newCond: '', focus: focus || '' };
+      document.getElementById('closeSetupModal').classList.add('open');
+      renderCloseSetup(true);
+      if (focus) setTimeout(() => {
+        const el = document.getElementById(focus === 'progress' ? 'csLine' : 'csSecConds');
+        if (el) { if (el.scrollIntoView) el.scrollIntoView({ block: 'center' }); if (el.focus) el.focus(); }
+      }, 200);
+    }
+    function renderCloseSetup(reset) {
+      const panel = document.getElementById('closeSetupPanel');
+      const lines = progressLines();
+      const sd = state.shutdown;
+      const autos = sd.conds.filter(c => c.auto);
+      const customs = sd.conds.filter(c => !c.auto && !c.archived);
+      const sugg = progressSuggestions();
+      const extSugg = `সব ইনসাইট ${sd.external}-এ পাঠানো`;
+      const body = `
+        <div class="ed-sec">
+          <div class="ed-sec-title">🧭 অগ্রগতির সংজ্ঞা · আমার গাইরোস্কোপ</div>
+          <div class="ed-sec-sub">আমার কাছে একটা দিন “এগোনো” মানে… প্রক্রিয়া নিয়ে লিখুন, ফল নিয়ে নয়। ১ থেকে ৩টা লাইন। সবগুলো ✓ হলে “আজ এগিয়েছি”।</div>
+          ${lines.map((l, i) => `
+            <div class="q-item">
+              <div class="qn">${toBn(i + 1)}</div>
+              <textarea class="dz-ans" onchange="editProgressLine('${l.id}', this.value)" oninput="autoGrow(this)">${esc(l.text)}</textarea>
+              <div class="q-tools"><button type="button" class="q-tool x" onclick="archiveProgressLine('${l.id}')" aria-label="সরান">✕</button></div>
+            </div>`).join('')}
+          ${lines.length < 3 ? `
+            <div class="q-add">
+              <input type="text" id="csLine" value="${esc(cs.newLine)}" oninput="cs.newLine=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); addProgressLine(this.value);}" placeholder="আজ এগোনো মানে…" />
+              <button type="button" class="btn btn-navy btn-sm" onclick="addProgressLine(document.getElementById('csLine').value)">যোগ</button>
+            </div>
+            ${sugg.length ? `<div class="sugg-lbl">ট্যাপ করে যোগ করুন</div><div class="sugg-row">${sugg.map(q => `<button type="button" class="sugg-chip" onclick="addProgressLine(${JSON.stringify(q).replace(/"/g, '&quot;')})">+ ${esc(q)}</button>`).join('')}</div>` : ''}` : `<div class="hint-line" style="margin:4px 0 0;">৩টা লাইন হয়েছে। বেশি হলে গাইরোস্কোপ নিজেই ভার হয়ে যায়।</div>`}
+        </div>
+
+        <div class="ed-sec" id="csSecConds">
+          <div class="ed-sec-title">🌙 দিন বন্ধের শর্ত</div>
+          <div class="ed-sec-sub">কখন বলবেন “আজকের দিন বন্ধ”? সব শর্ত পূরণ হলেই 🏹 বাটন জ্বলবে।</div>
+          ${autos.map(c => `
+            <label class="check-row">
+              <input type="checkbox" ${c.on ? 'checked' : ''} onchange="setCondOn('${c.id}', this.checked)" />
+              <span><strong>${esc(CLOSE_AUTO[c.auto].t)}</strong><br/><span style="color:var(--muted); font-size:0.74rem;">অ্যাপ নিজেই মিলিয়ে নেয়</span></span>
+            </label>`).join('')}
+          ${customs.map(c => `
+            <div class="cond-edit">
+              <label class="check-row" style="margin:0; flex:1;">
+                <input type="checkbox" ${c.on ? 'checked' : ''} onchange="setCondOn('${c.id}', this.checked)" />
+                <span><strong>${esc(c.text)}</strong><br/><span style="color:var(--muted); font-size:0.74rem;">রাতে নিজে ✓ দেবেন</span></span>
+              </label>
+              <button type="button" class="q-tool x" onclick="archiveCond('${c.id}')" aria-label="সরান">✕</button>
+            </div>`).join('')}
+          <div class="q-add">
+            <input type="text" id="csCond" value="${esc(cs.newCond)}" oninput="cs.newCond=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); addCond(this.value);}" placeholder="নিজের শর্ত, যেমন: কালকের ৩ মুভস লেখা" />
+            <button type="button" class="btn btn-navy btn-sm" onclick="addCond(document.getElementById('csCond').value)">যোগ</button>
+          </div>
+          ${customs.some(c => c.text === extSugg) ? '' : `<div class="sugg-row"><button type="button" class="sugg-chip" onclick="addCond(${JSON.stringify(extSugg).replace(/"/g, '&quot;')})">+ ${esc(extSugg)}</button></div>`}
+          <label class="field-label" style="margin-top:12px;">📤 ইনসাইট বাইরে যেখানে রাখেন <span class="field-sub">(রাতে “📤” বাটনে এই নাম)</span></label>
+          <input type="text" value="${esc(sd.external)}" onchange="setExternal(this.value)" placeholder="Notion" style="margin-bottom:0;" />
+        </div>
+        <div class="quote-bar" style="margin-bottom:12px;">মাথাটা ৩০ বছর ধরে হাজার ট্যাব খোলা কম্পিউটার। আগে ঠিক করুন, কীভাবে শাটডাউন হবে।</div>`;
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead('🌙 দিন বন্ধের নকশা', 'কখন বলব “আজ এগিয়েছি”, কখন “দিন বন্ধ”', 'সংজ্ঞা আর শর্ত একবার ঠিক করুন। প্রতি রাতে শুধু মিলিয়ে দেখা।', "closeModal('closeSetupModal')") + `
+          <div class="sheet-body">${body}</div>
+          <div class="sheet-foot" style="grid-template-columns:1fr;">
+            <button type="button" class="btn btn-gold" onclick="closeModal('closeSetupModal'); renderAll();">ঠিক আছে ✓</button>
+          </div>`;
+      }, reset);
+    }
+    function setCondOn(cid, on) {
+      const c = state.shutdown.conds.find(x => x.id === cid);
+      if (!c) return;
+      if (!on && activeConds().length <= 1 && c.on) { showToast('অন্তত একটা শর্ত থাকুক।'); renderCloseSetup(); return; }
+      c.on = !!on;
+      saveState();
+      renderAll();
+      renderCloseSetup();
+    }
+    function addCond(text) {
+      const t = String(text || '').trim();
+      if (!t) { showToast('শর্তটা লিখুন।'); return; }
+      state.shutdown.conds.push({ id: newId('c_'), auto: '', text: t, on: true, archived: false });
+      cs.newCond = '';
+      saveState();
+      renderAll();
+      renderCloseSetup();
+      showToast('শর্ত যোগ হলো। রাতে ✓ দিলেই পূরণ।');
+    }
+    function archiveCond(cid) {
+      const c = state.shutdown.conds.find(x => x.id === cid);
+      if (!c) return;
+      c.archived = true; // মোছা নয়
+      saveState();
+      renderAll();
+      renderCloseSetup();
+    }
+    function setExternal(v) {
+      state.shutdown.external = (v || '').trim() || 'Notion';
+      saveState();
+      renderCloseSetup();
+    }
+    function renderCloseSettings() {
+      const lines = progressLines();
+      const conds = activeConds();
+      return `
+        <div class="close-sum">
+          <div class="cs-lbl">🧭 আজ এগোনো মানে</div>
+          ${lines.length ? lines.map(l => `<div class="cs-line">• ${esc(l.text)}</div>`).join('') : `<div class="cs-line muted">এখনো লেখা নেই</div>`}
+          <div class="cs-lbl" style="margin-top:8px;">🌙 দিন বন্ধের শর্ত</div>
+          ${conds.map(c => `<div class="cs-line">• ${esc(condLabel(c))}</div>`).join('')}
+        </div>
+        <button type="button" class="btn btn-navy btn-sm" onclick="openCloseSetup()">সাজান →</button>`;
+    }
+
+    /* ---------- 🪪 পরিচয় ট্যাব ---------- */
+    function renderIdentityTab() {
+      const ids = liveIdentities();
+      let h = `
+        <div class="idn-intro">
+          <div class="kicker">🪪 আমি কে হয়ে উঠছি</div>
+          <h2 class="card-title" style="margin-bottom:4px;">প্রতিটা কাজ একটা ভোট</h2>
+          <p class="idn-intro-p">রাখা কথা, নেওয়া সিদ্ধান্ত আর শেষ করা কাজ একটা পরিচয়ের পক্ষে ভোট দেয়। <b>পরিচয়ের শক্তি</b> মানে গত ২৮ দিনের কয় দিন সেই মানুষটার মতো কাজ করেছেন। ফলটা দেখা যায়, তাই অগ্রগতিও।</p>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openIdentity()">+ নতুন পরিচয়</button>
+        </div>`;
+      if (!ids.length) {
+        h += `
+          <div class="card idn-empty">
+            <div style="font-weight:800; color:var(--navy); margin-bottom:6px;">একটা দিয়ে শুরু করুন</div>
+            ${IDN_SUGG.map((x, i) => `<button type="button" class="idn-sugg" onclick="openIdentity(null, IDN_SUGG[${i}])"><span>${x.emoji}</span><span><b>${esc(x.name)}</b><small>${esc(x.meaning)}</small></span><span class="go">→</span></button>`).join('')}
+          </div>`;
+      }
+      ids.forEach(x => { h += renderIdentityCard(x); });
+      h += renderAtolCard();
+      h += renderThreadCard();
+      const arch = state.identities.filter(x => x.archived);
+      if (arch.length) h += `
+        <details class="settings-collapse">
+          <summary>🗄 আর্কাইভ করা পরিচয় (${toBn(arch.length)})</summary>
+          <div class="collapse-body">${arch.map(x => `
+            <div class="promise-list-item">
+              <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--navy);">${x.emoji} ${esc(x.name)}</div><div style="font-size:0.74rem; color:var(--muted);">ভোটের ইতিহাস রাখা আছে</div></div>
+              <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="restoreIdentity('${x.id}')">ফেরত আনুন</button>
+            </div>`).join('')}</div>
+        </details>`;
+      return h;
+    }
+    function renderIdentityCard(x) {
+      const s = identityStats(x);
+      const today = getLocalTodayISO();
+      const proms = livePromises().filter(p => p.identityId === x.id);
+      const d = x.decId ? findTask(x.decId) : null;
+      const decLive = d && !d.archived;
+      const decs = state.tasks.filter(t => t.kind === 'recurring' && !t.archived && t.identityId === x.id);
+      const res28 = state.promises.filter(p => p.identityId === x.id).reduce((a, p) => {
+        let n = 0;
+        for (let off = 0; off < 28; off++) if (resistedOnDate(p, addDaysISO(today, -off))) n++;
+        return a + n;
+      }, 0);
+      let qBox = '';
+      if (x.question) {
+        const out = decLive && d.log[today] ? decOuts(d, today)[0] : null;
+        qBox = `
+          <div class="idn-q">
+            <div class="ql">❓ রোজকার প্রশ্ন</div>
+            <div class="q">${esc(x.question)}</div>
+            ${out ? `<div class="ans ${out.done ? 'ok' : ''}">${out.done ? '✓' : '○'} আজকের চ্যালেঞ্জ: <b>${esc(out.text)}</b></div>` : ''}
+            ${decLive && isRecurringDueToday(d) && !d.doneLog[today] ? `<button type="button" class="idn-q-go" onclick="openDecSession('${d.id}')">আজকের চ্যালেঞ্জ ঠিক করুন →</button>` : ''}
+            ${!decLive ? `<div class="idn-q-hint">প্রশ্নটা 🧭 সিদ্ধান্তে রাখলে সকালে উত্তর দেবেন, চ্যালেঞ্জটা 📌 টাস্ক হবে, শেষ করলে ভোট।</div>` : ''}
+            <div class="idn-q-hint">⚖️ লিমিট ভাঙা মানে রোজ বিশাল কিছু নয়। গতকালের চেয়ে এক ধাপ। ভাঙলে ভরসা কমে।</div>
+          </div>`;
+      }
+      return `
+        <div class="idn-card">
+          <div class="idn-head">
+            <div class="idn-emoji">${x.emoji}</div>
+            <div class="idn-hmain"><div class="idn-name">${esc(x.name)}</div>${x.meaning ? `<div class="idn-meaning">${esc(x.meaning)}</div>` : ''}</div>
+            <button type="button" class="idn-edit" onclick="openIdentity('${x.id}')">✎</button>
+          </div>
+          <div class="idn-power">
+            <div class="idn-pct">${s.pct === null ? '—' : toBn(s.pct)}<small>${s.pct === null ? '' : '%'}</small></div>
+            <div class="idn-lvl">${s.lvl}<span>পরিচয়ের শক্তি</span></div>
+            <div class="idn-today"><b>${toBn(s.todayV)}</b><span>আজ ভোট</span></div>
+          </div>
+          <div class="idn-bar"><i style="width:${s.pct || 0}%"></i></div>
+          <div class="idn-dots">${s.days.map((dd, i) => `<i class="${dd.v === null ? 'na' : dd.v >= 3 ? 'v3' : dd.v === 2 ? 'v2' : dd.v === 1 ? 'v1' : ''} ${i === 27 ? 't' : ''}" title="${formatDateBn(dd.iso)}"></i>`).join('')}</div>
+          <div class="idn-legend">গত ২৮ দিন · প্রতিটা ঘর একটা দিন · যত গাঢ়, তত বেশি ভোট</div>
+          <div class="idn-stats">
+            <div class="idn-stat"><b>${toBn(s.stood)}</b><span>দিন পক্ষে</span></div>
+            <div class="idn-stat"><b>${toBn(s.votes)}</b><span>২৮ দিনে ভোট</span></div>
+            <div class="idn-stat"><b>${toBn(res28)}</b><span>🛡 ছাড় দিইনি</span></div>
+          </div>
+          ${qBox}
+          <div class="idn-links">ভোট দেয়: ${proms.length ? proms.map(p => `${getStage(p).icon} ${esc(p.title)}`).join(', ') : 'কোনো প্রমিস নয়'}${decs.length ? ` · ${decs.map(t => '🧭 ' + esc(t.title)).join(', ')}` : ''}${proms.length ? '' : ` · <button type="button" class="mini-link" onclick="openIdentity('${x.id}')">প্রমিস যুক্ত করুন →</button>`}</div>
+        </div>`;
+    }
+    function renderAtolCard() {
+      const live = livePromises();
+      const noFloor = live.filter(p => !p.automatic && !(p.floor || '').trim());
+      const today = getLocalTodayISO();
+      return `
+        <div class="card atol-card">
+          <div class="kicker">🛡 অটল · ১০০% বনাম ৯৮%</div>
+          <h2 class="card-title" style="margin-bottom:4px;">২% ছাড় মানে রোজ একটা খোলা লুপ</h2>
+          <p class="atol-p">৯৮% মানে প্রতিদিন সকালে প্রশ্ন খোলা: “আজ কি সেই ২%-এর দিন?” ১০০% মানে সিদ্ধান্তটা একবারেই বন্ধ। তাই ১০০% সহজ। প্রতিটা প্রমিসের একটা <b>তলা</b> থাকে: তার নিচে কখনো না, ওপরে যত খুশি।</p>
+          <div class="idn-stats" style="margin:10px 0;">
+            <div class="idn-stat"><b>${toBn(getAtolStreak())}</b><span>অটল টানা দিন</span></div>
+            <div class="idn-stat"><b>${toBn(getAtolBest())}</b><span>সর্বোচ্চ</span></div>
+            <div class="idn-stat"><b>${toBn(getResistCount(addDaysISO(today, -27)))}</b><span>২৮ দিনে ছাড় দিইনি</span></div>
+          </div>
+          <div class="atol-note">🛡 <b>মন ছাড় চেয়েছিল, দিইনি</b>: ✓ দেওয়ার পর প্রমিস খুলে বা দিন বন্ধের রুটিনে চাপুন। এই অদৃশ্য জয়টাই সবচেয়ে বড় অগ্রগতি, তাই পরিচয়ে দ্বিগুণ ভোট।</div>
+          ${noFloor.length ? `
+            <div class="atol-missing">
+              <div class="am-lbl">তলা লেখা নেই · ${toBn(noFloor.length)}টা প্রমিস</div>
+              ${noFloor.map(p => `<button type="button" class="am-row" onclick="openPromiseEdit('${p.id}', 'floor')"><span>${getStage(p).icon} ${esc(p.title)}</span><span class="go">তলা লিখুন →</span></button>`).join('')}
+            </div>` : `<div class="atol-ok">✓ সব প্রমিসের তলা লেখা আছে।</div>`}
+        </div>`;
+    }
+    function renderThreadCard() {
+      const today = getLocalTodayISO();
+      const linked = state.inbox.filter(x => x.status === 'linked' && x.link);
+      const closedAll = state.inbox.filter(x => x.status !== 'open');
+      const week = closedAll.filter(x => x.closedISO >= addDaysISO(today, -6));
+      const tally = {};
+      linked.forEach(x => { const k = x.link.t + ':' + x.link.id; tally[k] = tally[k] || { title: x.link.title, t: x.link.t, n: 0 }; tally[k].n++; });
+      const top = Object.values(tally).sort((a, b) => b.n - a.n).slice(0, 4);
+      const ico = { identity: '🪪', promise: '🎯', decision: '🧭', topic: '📚', idea: '💡', task: '📌' };
+      return `
+        <div class="card thread-card">
+          <div class="kicker">🧵 এক সুতোয় গাঁথা</div>
+          <h2 class="card-title" style="margin-bottom:4px;">আলাদা নয়, জোড়া লাগানো</h2>
+          <p class="atol-p">নতুন ভাবনা পুরনো কিছুর সাথে জোড়া লাগলে নতুন লুপ খোলে না। যত জোড়া, তত সংযোগ দেখার চোখ।</p>
+          <div class="idn-stats" style="margin:10px 0 ${top.length ? '10px' : '0'};">
+            <div class="idn-stat"><b>${toBn(linked.length)}</b><span>জোড়া লাগানো</span></div>
+            <div class="idn-stat"><b>${toBn(week.length)}</b><span>৭ দিনে লুপ বন্ধ</span></div>
+            <div class="idn-stat"><b>${toBn(openInbox().length)}</b><span>এখন খোলা</span></div>
+          </div>
+          ${top.length ? `<div class="am-lbl">সবচেয়ে বেশি ভাবনা জমেছে যেখানে</div>${top.map(x => `<div class="thread-row"><span>${ico[x.t] || '🔗'} ${esc(x.title)}</span><b>🧵 ${toBn(x.n)}</b></div>`).join('')}` : ''}
+        </div>`;
+    }
+
+    /* ---------- 🪪 পরিচয় বানানো / এডিট ---------- */
+    let ie = null;
+    function openIdentity(id, prefill) {
+      const x = findIdentity(id);
+      const d = x && x.decId ? findTask(x.decId) : null;
+      ie = x
+        ? { id: x.id, name: x.name, emoji: x.emoji, meaning: x.meaning, question: x.question, makeDec: !!(d && !d.archived), promises: livePromises().filter(p => p.identityId === x.id).map(p => p.id) }
+        : { id: null, name: (prefill && prefill.name) || '', emoji: (prefill && prefill.emoji) || '🔥', meaning: (prefill && prefill.meaning) || '', question: (prefill && prefill.question) || '', makeDec: true, promises: [] };
+      document.getElementById('identityModal').classList.add('open');
+      renderIdentityEditor(true);
+    }
+    function renderIdentityEditor(reset) {
+      const panel = document.getElementById('identityPanel');
+      const isNew = !ie.id;
+      const live = livePromises();
+      const body = `
+        <div class="ed-sec">
+          <label class="field-label">পরিচয়ের নাম</label>
+          <input type="text" value="${esc(ie.name)}" oninput="ie.name=this.value" placeholder="যেমন: লিমিটলেস" />
+          <div class="emoji-row">${IDN_EMOJI.map(e => `<button type="button" class="${ie.emoji === e ? 'on' : ''}" onclick="ie.emoji='${e}'; renderIdentityEditor();">${e}</button>`).join('')}</div>
+          <label class="field-label">এর মানে কী? <span class="field-sub">(এক লাইনে)</span></label>
+          <input type="text" value="${esc(ie.meaning)}" oninput="ie.meaning=this.value" placeholder="যেমন: প্রতিদিন নিজের সীমা এক ধাপ ছাড়িয়ে যাই" style="margin-bottom:0;" />
+        </div>
+        <div class="ed-sec">
+          <div class="ed-sec-title">❓ রোজকার প্রশ্ন</div>
+          <div class="ed-sec-sub">এই মানুষটা রোজ নিজেকে কোন প্রশ্নটা করে?</div>
+          <textarea class="dz-ans" oninput="ie.question=this.value; autoGrow(this)" placeholder="যেমন: আজ কোন চ্যালেঞ্জ নিচ্ছি, যেটা আমার লিমিট ভাঙতে সাহায্য করবে?">${esc(ie.question)}</textarea>
+          <label class="check-row" style="margin:4px 0 0;">
+            <input type="checkbox" ${ie.makeDec ? 'checked' : ''} onchange="ie.makeDec=this.checked" />
+            <span><strong>প্রশ্নটা 🧭 রোজকার সিদ্ধান্তে রাখুন</strong><br/><span style="color:var(--muted); font-size:0.76rem;">নিয়ম ৫: রোজ ভেবে ঠিক করতে হয় বলে এটা সিদ্ধান্ত। সকালে উত্তর দিলে আজকের চ্যালেঞ্জ 📌 টাস্ক হবে, শেষ করলে ভোট।</span></span>
+          </label>
+          <div class="ed-tip warn-tip">⚖️ লিমিট ভাঙা মানে রোজ বিশাল কিছু নয়। <b>গতকালের চেয়ে এক ধাপ, এর বেশি না।</b> বড় চ্যালেঞ্জ ভাঙলে নিজের ওপর ভরসা কমে। সিদ্ধান্তে এই প্রশ্নটাও থাকবে: “${esc(LIMIT_Q2)}”</div>
+        </div>
+        <div class="ed-sec">
+          <div class="ed-sec-title">🎯 কোন প্রমিসগুলো এই পরিচয়ের পক্ষে ভোট দেয়?</div>
+          <div class="ed-sec-sub">প্রতিটা ✓ একটা ভোট। “মন ছাড় চেয়েছিল, দিইনি” হলে দুটো।</div>
+          ${live.length ? live.map(p => {
+            const other = p.identityId && p.identityId !== ie.id ? findIdentity(p.identityId) : null;
+            return `
+              <label class="check-row" style="margin-bottom:6px;">
+                <input type="checkbox" ${ie.promises.includes(p.id) ? 'checked' : ''} onchange="iePickPromise('${p.id}', this.checked)" />
+                <span>${getStage(p).icon} ${esc(p.title)}${other && !other.archived ? ` <span style="color:var(--muted); font-size:0.74rem;">(এখন ${other.emoji} ${esc(other.name)}-এ)</span>` : ''}</span>
+              </label>`;
+          }).join('') : '<div class="hint-line">এখনো কোনো প্রমিস নেই।</div>'}
+        </div>
+        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archiveIdentity()">🗄 এই পরিচয় আর্কাইভে রাখুন (ইতিহাস মুছবে না)</button>` : ''}`;
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead('🪪 পরিচয়', isNew ? 'আমি কোন মানুষ হয়ে উঠছি?' : 'পরিচয় এডিট', 'ফল দেখা যায় পরিচয়ে। প্রতিটা ✓ সেই মানুষটার পক্ষে একটা ভোট।', "closeModal('identityModal')") + `
+          <div class="sheet-body">${body}</div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="closeModal('identityModal')">বাতিল</button>
+            <button type="button" class="btn btn-gold" onclick="saveIdentity()">সংরক্ষণ ✓</button>
+          </div>`;
+      }, reset);
+    }
+    function iePickPromise(pid, on) {
+      ie.promises = on ? [...new Set([...ie.promises, pid])] : ie.promises.filter(x => x !== pid);
+    }
+    function saveIdentity() {
+      if (!ie) return;
+      const name = ie.name.trim();
+      if (!name) { showToast('পরিচয়ের একটা নাম দিন।'); return; }
+      const today = getLocalTodayISO();
+      let x = findIdentity(ie.id);
+      const isNew = !x;
+      if (!x) { x = { id: newId('id_'), created: today, archived: false, decId: '' }; state.identities.push(x); }
+      const oldQ = x.question || '';
+      Object.assign(x, { name, emoji: ie.emoji, meaning: ie.meaning.trim(), question: ie.question.trim() });
+      livePromises().forEach(p => {
+        if (ie.promises.includes(p.id)) p.identityId = x.id;
+        else if (p.identityId === x.id) p.identityId = '';
+      });
+      let d = x.decId ? findTask(x.decId) : null;
+      let decMsg = '';
+      if (ie.makeDec && x.question) {
+        if (!d) {
+          d = {
+            id: newId('t_'), kind: 'recurring', title: `${x.emoji} ${name}: আজকের চ্যালেঞ্জ`,
+            why: x.meaning || 'রোজ এক ধাপ নিজের সীমা ছাড়িয়ে যাই।', days: [...ALL_DAYS], time: '',
+            questions: [x.question, LIMIT_Q2], models: ['tiny'], outCount: 1, autoTask: true,
+            srcTopics: [], identityId: x.id, startDate: today, doneLog: {}, log: {},
+            doneOn: '', date: '', notes: '', archived: false, decId: ''
+          };
+          state.tasks.push(d);
+          x.decId = d.id;
+          decMsg = ' 🧭 সিদ্ধান্তে রোজকার প্রশ্নটা যোগ হলো।';
+        } else {
+          d.archived = false;
+          d.identityId = x.id;
+          const i = oldQ ? d.questions.indexOf(oldQ) : -1;
+          if (i >= 0) d.questions[i] = x.question;
+          else if (!d.questions.includes(x.question)) d.questions.unshift(x.question);
+        }
+      } else if (!ie.makeDec && d && !d.archived) {
+        d.archived = true; // মোছা নয়
+        decMsg = ' সিদ্ধান্তটা আর্কাইভে গেল।';
+      }
+      saveState();
+      closeModal('identityModal');
+      ie = null;
+      renderAll();
+      showToast((isNew ? `🪪 “${name}” পরিচয় তৈরি হলো। প্রতিটা ✓ এখন একটা ভোট।` : '🪪 পরিচয় আপডেট হলো।') + decMsg);
+    }
+    function archiveIdentity() {
+      const x = ie && findIdentity(ie.id);
+      if (!x) return;
+      x.archived = true;
+      saveState();
+      closeModal('identityModal');
+      ie = null;
+      renderAll();
+      showToast('আর্কাইভে রাখা হলো। ভোটের ইতিহাস মোছেনি।');
+    }
+    function restoreIdentity(id) {
+      const x = findIdentity(id);
+      if (!x) return;
+      x.archived = false;
+      saveState();
+      renderAll();
+      showToast('পরিচয় ফেরত আনা হলো।');
     }
 
     state = loadState();
