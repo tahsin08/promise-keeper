@@ -1432,6 +1432,395 @@
       border-left-color: var(--green);
     }
     .ritual-group.is-done .ritual-name, .ritual-group.is-done .ritual-prog { color: var(--green); }
+
+    /* ================= 🧭 রোজকার সিদ্ধান্ত ================= */
+    .trio {
+      display: grid;
+      grid-template-columns: 1fr 10px 1fr 14px 1fr;
+      align-items: stretch;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .trio-cell { text-align: center; padding: 7px 3px; border-radius: 11px; }
+    .trio-cell.hl { background: linear-gradient(180deg, #eef3fa 0%, #e3ebf6 100%); box-shadow: inset 0 0 0 1px #c9d8ea; }
+    .trio-ico { font-size: 1.2rem; line-height: 1.25; }
+    .trio-name { font-size: 0.8rem; font-weight: 800; color: var(--navy); margin-top: 1px; }
+    .trio-sub { font-size: 0.67rem; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+    .trio-sep { align-self: center; justify-self: center; width: 1px; height: 60%; background: var(--border); }
+    .trio-arrow { align-self: center; justify-self: center; color: var(--gold); font-weight: 800; font-size: 0.85rem; }
+    .why-collapse { margin-top: 12px; }
+
+    .dec-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 13px 13px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .dec-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    }
+    .dec-card.is-done::before { background: linear-gradient(180deg, #34a56f, var(--green)); }
+    .dec-card.is-muted { opacity: 0.72; box-shadow: none; }
+    .dec-card.is-muted::before { background: #d8cfba; }
+    .dec-card.is-open { border-color: var(--gold); box-shadow: 0 6px 18px rgba(184, 137, 44, 0.16); }
+    .dec-top { display: flex; gap: 11px; align-items: center; }
+    .dec-icon {
+      width: 42px; height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--gold-bright);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .dec-card.is-done .dec-icon { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1.5px #a8dec1; }
+    .dec-card.is-muted .dec-icon { background: #efe8d6; color: #8a8068; }
+    .dec-main { flex: 1; min-width: 0; }
+    .dec-title { font-size: 1rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .dec-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .dec-meta b { color: var(--green); }
+    .dec-more {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 800; font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dec-why { font-size: 0.8rem; color: #4f4837; margin-top: 10px; padding: 8px 10px; background: #fcfaf3; border-radius: 10px; line-height: 1.45; }
+    .dec-go {
+      margin-top: 12px;
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.93rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 29, 54, 0.2);
+      text-align: left;
+    }
+    .dec-go:active { transform: scale(0.985); }
+    .dec-go .go-sub { display: block; font-size: 0.7rem; font-weight: 700; color: #b9c6dc; margin-top: 1px; }
+    .dec-go .go-arr {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .dec-prog { height: 6px; background: #eee6d2; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .dec-prog > span { display: block; height: 100%; background: linear-gradient(90deg, #34a56f, var(--green)); border-radius: 999px; transition: width 0.35s ease; }
+    .dec-outs { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .dec-out {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 7px 7px 10px;
+      background: #fbfaf6;
+      border: 1px solid #eee6d2;
+      border-radius: 12px;
+    }
+    .dec-out.done { background: var(--green-bg); border-color: #c4e6d3; }
+    .do-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-bright);
+      font-size: 0.74rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .dec-out.done .do-num { background: var(--green); color: #fff; }
+    .do-text { flex: 1; min-width: 0; font-size: 0.87rem; font-weight: 700; color: var(--navy); line-height: 1.35; word-break: break-word; }
+    .dec-out.done .do-text { text-decoration: line-through; color: #5c7d6a; }
+    .do-tick {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid #a8dec1;
+      background: #fff;
+      color: var(--green);
+      font-weight: 800; font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .do-tick:active { transform: scale(0.94); }
+    .dec-out.done .do-tick { background: var(--green); color: #fff; border-color: var(--green); }
+    .dec-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .dec-link { background: none; border: none; color: var(--gold); font-weight: 800; font-family: inherit; font-size: 0.8rem; cursor: pointer; padding: 4px 0; }
+    .dec-detail { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .dec-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .dec-stat { background: #fcfaf4; border: 1px solid var(--border); border-radius: 12px; padding: 8px 4px; text-align: center; }
+    .dec-stat b { display: block; font-size: 1.05rem; color: var(--navy); line-height: 1.25; }
+    .dec-stat span { font-size: 0.66rem; color: var(--muted); font-weight: 700; }
+    .dec-lens-mini { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .dec-lens-mini span { font-size: 0.72rem; font-weight: 700; background: var(--gold-soft); color: #6b5418; border-radius: 999px; padding: 3px 9px; }
+    .dh-title { font-size: 0.78rem; font-weight: 800; color: var(--navy); margin: 4px 0 6px; }
+    .dh-row { padding: 8px 0; border-top: 1px solid #f0e9d8; font-size: 0.8rem; }
+    .dh-date { font-weight: 800; color: var(--gold); font-size: 0.74rem; margin-bottom: 2px; }
+    .dh-out { color: #3c3629; line-height: 1.5; }
+    .dh-out.ok { color: var(--green); }
+    .dh-note { font-size: 0.76rem; color: var(--muted); font-style: italic; margin-top: 2px; }
+    .dh-qa { margin-top: 4px; }
+    .dh-qa summary { font-size: 0.74rem; font-weight: 800; color: #3b5f8f; cursor: pointer; list-style: none; }
+    .dh-qa summary::-webkit-details-marker { display: none; }
+    .dh-qa .qa { margin-top: 5px; font-size: 0.76rem; }
+    .dh-qa .qa b { display: block; color: var(--navy); }
+
+    /* বটম শিট */
+    .modal-bg.sheet-bg { align-items: flex-end; padding: 0; }
+    .modal-panel.sheet {
+      max-width: 520px;
+      max-height: 94vh;
+      padding: 0;
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetUp 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(48px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+    .sheet-head {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 10px 18px 16px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .sheet-grip { width: 42px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); margin: 0 auto 12px; }
+    .sheet-close {
+      position: absolute; top: 12px; right: 12px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sheet-kicker { font-size: 0.72rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.3px; padding-right: 36px; }
+    .sheet-title { font-size: 1.24rem; font-weight: 800; margin: 2px 0 0; line-height: 1.25; padding-right: 36px; }
+    .sheet-why { font-size: 0.8rem; color: #cfd7e6; margin-top: 5px; line-height: 1.45; }
+    .sheet-steps { display: flex; gap: 8px; margin-top: 14px; }
+    .sheet-step { flex: 1; font-size: 0.68rem; font-weight: 800; color: #9fb0cc; }
+    .sheet-step i { display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); margin-top: 5px; overflow: hidden; }
+    .sheet-step i > s { display: block; height: 100%; width: 0; background: var(--gold-bright); border-radius: 4px; transition: width 0.3s ease; text-decoration: none; }
+    .sheet-step.full { color: var(--gold-bright); }
+    .sheet-body { padding: 14px 14px 8px; overflow-y: auto; flex: 1; background: var(--bg); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .sheet-foot {
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+
+    .dz-step { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .dz-step.final { border: 1.5px solid #e3cf9e; background: linear-gradient(180deg, #fffdf7 0%, #fff 100%); }
+    .dz-step-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .dz-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1.5px solid #e3cf9e;
+      font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .dz-step-title { font-size: 0.98rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .dz-step-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
+    .dz-q { padding: 10px 0 2px; border-top: 1px solid #f1ead9; }
+    .dz-q:first-of-type { border-top: none; padding-top: 0; }
+    .dz-q-text { font-size: 0.9rem; font-weight: 700; color: #26324a; line-height: 1.5; margin-bottom: 7px; display: flex; gap: 7px; }
+    .dz-q-text .qn { color: var(--gold); font-weight: 800; flex-shrink: 0; }
+    textarea.dz-ans {
+      min-height: 42px;
+      height: 42px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      background: #fcfaf5;
+      resize: none;
+      overflow: hidden;
+    }
+    textarea.dz-ans:focus { background: #fff; }
+
+    .lens {
+      border: 1px solid #e9e1cc;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff 0%, #fdfbf5 100%);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .lens.open { border-color: #d9c38f; }
+    .lens-head { display: flex; gap: 10px; padding: 10px; cursor: pointer; align-items: flex-start; }
+    .lens-ico { width: 36px; height: 36px; border-radius: 11px; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
+    .lens-name { font-size: 0.85rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .lens-en { font-size: 0.64rem; color: #9a917c; font-weight: 700; letter-spacing: 0.3px; margin-left: 4px; }
+    .lens-q { font-size: 0.82rem; color: #3c3629; line-height: 1.5; margin-top: 2px; }
+    .lens-pen { font-size: 0.72rem; color: var(--gold); font-weight: 800; flex-shrink: 0; padding-top: 2px; }
+    .lens-body { padding: 0 10px 2px 56px; }
+    .lens-x { background: none; border: none; color: #b3a98f; font-size: 0.72rem; font-family: inherit; cursor: pointer; padding: 0 0 8px; }
+
+    .mm-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mm-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #3c3629;
+      cursor: pointer;
+    }
+    .mm-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .mm-chip.add { border-style: dashed; color: var(--gold); border-color: #d9c38f; background: #fffcf4; font-weight: 800; }
+
+    .slot { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .slot-num {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, var(--navy), var(--navy-2));
+      color: var(--gold-bright);
+      font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .slot input { margin-bottom: 0; font-weight: 700; padding: 11px 12px; }
+    .slot.carried input { border-color: #e3cf9e; background: #fffaf0; }
+    .slot-x { width: 28px; height: 30px; border: none; background: none; color: #c2b89e; font-size: 0.95rem; cursor: pointer; flex-shrink: 0; font-family: inherit; padding: 0; }
+    .carry-box { background: #fffaf0; border: 1px dashed #dfcb98; border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; }
+    .carry-lbl { font-size: 0.72rem; font-weight: 800; color: #8a6b22; margin-bottom: 6px; }
+    .carry-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .carry-chip {
+      border: 1px solid #dfcb98;
+      background: #fff;
+      color: #5c4714;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dz-hint { font-size: 0.74rem; color: var(--muted); margin: 2px 0 0; line-height: 1.45; }
+    .dz-note-label { font-size: 0.78rem; font-weight: 800; color: var(--navy); margin: 12px 0 5px; display: block; }
+
+    /* সিদ্ধান্ত এডিটর */
+    .tpl-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -14px 12px; padding: 2px 14px 6px; scrollbar-width: none; }
+    .tpl-row::-webkit-scrollbar { display: none; }
+    .tpl-card {
+      flex: 0 0 132px;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tpl-card.on { border-color: var(--gold); background: #fffaf0; box-shadow: 0 0 0 3px rgba(184, 137, 44, 0.14); }
+    .tpl-ico { font-size: 1.25rem; line-height: 1.2; }
+    .tpl-name { font-size: 0.84rem; font-weight: 800; color: var(--navy); margin-top: 3px; }
+    .tpl-sub { font-size: 0.68rem; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+    .ed-sec { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .ed-sec-title { font-size: 0.93rem; font-weight: 800; color: var(--navy); }
+    .ed-sec-sub { font-size: 0.74rem; color: var(--muted); margin: 2px 0 10px; line-height: 1.45; }
+    .ed-tip {
+      font-size: 0.76rem;
+      color: #2f3d50;
+      background: #f2f6fb;
+      border: 1px solid #c9d8ea;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+    .q-item { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; }
+    .q-item .qn { width: 18px; flex-shrink: 0; color: var(--gold); font-weight: 800; font-size: 0.85rem; padding-top: 11px; text-align: center; }
+    .q-item textarea { min-height: 42px; height: 42px; margin-bottom: 0; font-size: 0.86rem; resize: none; overflow: hidden; padding: 10px 11px; line-height: 1.45; }
+    .q-tools { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; padding-top: 1px; }
+    .q-tool {
+      width: 30px; height: 19px;
+      border-radius: 6px;
+      border: 1px solid #e6dcc4;
+      background: #fcfaf4;
+      font-size: 0.6rem;
+      color: var(--navy);
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+      line-height: 1;
+    }
+    .q-tool:disabled { opacity: 0.3; }
+    .q-tool.x { color: var(--red); }
+    .q-add { display: flex; gap: 6px; margin-top: 6px; }
+    .q-add input { margin-bottom: 0; }
+    .q-add .btn { width: auto; flex-shrink: 0; }
+    .sugg-lbl { font-size: 0.72rem; font-weight: 800; color: var(--muted); margin: 12px 0 6px; }
+    .sugg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sugg-chip {
+      border: 1px dashed #cdbf9d;
+      background: #fcfaf4;
+      color: #5a5140;
+      border-radius: 12px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+    }
+    .sel-lens { margin-top: 10px; }
+    .sel-lens-row { display: flex; gap: 8px; padding: 7px 0; border-top: 1px solid #f1ead9; font-size: 0.78rem; color: #3c3629; line-height: 1.45; }
+    .sel-lens-row b { color: var(--navy); }
+    .mm-form { margin-top: 10px; padding: 10px; background: #fcfaf4; border: 1px solid var(--border); border-radius: 12px; }
+    .out-pick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .out-chip {
+      min-width: 44px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .out-chip.on { background: var(--navy); border-color: var(--navy); color: var(--gold-bright); }
+    .tag-dec { color: #3b5f8f; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -1623,12 +2012,13 @@
         </details>
 
         <details class="settings-collapse">
-          <summary>📖 চারটা নিয়ম</summary>
+          <summary>📖 পাঁচটা নিয়ম</summary>
           <div class="collapse-body" style="font-size:0.83rem;">
             <p style="margin-top:0;"><strong>১. প্রতিদিন সব প্রমিসে দাগ।</strong> ✓ হোক বা ✗, প্রতিদিন। প্রথম কথাটা এটাই: ১ মিনিট খুলে দাগ দেওয়া। হেডারের “চেক-ইন” এটাই গোনে।</p>
             <p><strong>২. টানা দুই ✗ মানে ছোট করার সময়।</strong> মানুষ ব্যর্থ নয়, কাজটা বড়।</p>
             <p><strong>৩. এমন ছোট, যেন ৪০ দিন টিক দেওয়া যায়।</strong> ✗ পড়া কথা ফেলে দেওয়া হয় না, আরও ছোট করা হয়।</p>
             <p><strong>৪. টানা ২৮ ✓ মানে প্রমিস পূর্ণ।</strong> তখন কাজটা একটু কঠিন করুন, অটোমেটিক তাকে তুলুন, বা একই ধরনেরগুলো রিচুয়ালে বাঁধুন।</p>
+            <p><strong>৫. যা না ভেবেই হওয়া দরকার, তা 🎯 প্রমিস। যা রোজ ভেবে ঠিক করতে হয়, তা 🧭 সিদ্ধান্ত।</strong> প্রমিস মানে অটোমেটিক বানানো, তাই ওখানে ভাবনার জায়গা নেই। সিদ্ধান্তে থাকে ঠিক প্রশ্ন আর মেন্টাল মডেল, যেন ভুল প্রশ্নের সঠিক উত্তর না নিই। সিদ্ধান্ত থেকে আজ যা করব, সেটা যায় 📌 টাস্কে।</p>
             <div class="quote-bar" style="margin-bottom:0;">স্থির প্রশ্ন একটাই: <strong>নিজের কাছে দেওয়া কথা কি রেখেছি?</strong></div>
           </div>
         </details>
@@ -1823,16 +2213,12 @@
     </div>
   </div>
 
-  <!-- Add / Edit Task Modal (রিকারিং ও একবারের টাস্ক) -->
+  <!-- Add / Edit Task Modal (একবারের টাস্ক; রোজ ফেরা জিনিস এখন 🧭 সিদ্ধান্তে) -->
   <div class="modal-bg" id="taskModal">
     <div class="modal-panel">
       <div class="kicker" id="taskModalKicker">নতুন কাজ</div>
       <h3 style="margin:0 0 10px; color:var(--navy);" id="taskModalTitle">টাস্ক যোগ করুন</h3>
-      <div class="seg" style="grid-template-columns:1fr 1fr;">
-        <button type="button" class="seg-btn" id="tmKindRecurring" onclick="setTaskModalKind('recurring')">🔁 রিকারিং টাস্ক</button>
-        <button type="button" class="seg-btn" id="tmKindTask" onclick="setTaskModalKind('task')">📌 একবারের টাস্ক</button>
-      </div>
-      <p style="font-size:0.76rem; color:var(--muted); margin:-4px 0 10px;" id="tmKindHint"></p>
+      <div class="ed-tip" id="tmKindHint">📌 টাস্ক = আজ বা নির্দিষ্ট দিনে একবার করার কাজ। রোজ ফিরে আসে? না ভেবেই হওয়া উচিত হলে <strong>🎯 প্রমিস</strong>, রোজ ভেবে ঠিক করতে হলে <strong>🧭 সিদ্ধান্ত</strong>।</div>
 
       <label class="field-label">কাজের নাম</label>
       <input type="text" id="tmTitle" placeholder="যেমন: বিল দেওয়া / সাপ্তাহিক রিভিউ" />
@@ -1858,6 +2244,16 @@
         <button type="button" class="btn btn-gold" onclick="saveTaskModal()">সংরক্ষণ</button>
       </div>
     </div>
+  </div>
+
+  <!-- 🧭 সিদ্ধান্ত বানানো / এডিট (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="decModal">
+    <div class="modal-panel sheet" id="decModalPanel"></div>
+  </div>
+
+  <!-- 🧭 আজকের সিদ্ধান্ত নেওয়ার সেশন (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="decSessionModal">
+    <div class="modal-panel sheet" id="decSessionPanel"></div>
   </div>
 
   <!-- Review / New Journey Modal -->
@@ -2113,6 +2509,34 @@
         if (!Array.isArray(t.days) || !t.days.length) t.days = [0, 1, 2, 3, 4, 5, 6];
         if (!t.doneLog || typeof t.doneLog !== 'object') t.doneLog = {};
         t.archived = !!t.archived;
+        if (typeof t.decId !== 'string') t.decId = '';
+        // 🧭 রোজকার সিদ্ধান্ত (পুরনো রিকারিং টাস্ক এখানেই থাকে, নতুন ঘর যোগ হয়)
+        if (t.kind === 'recurring') {
+          t.questions = Array.isArray(t.questions) ? t.questions.filter(q => typeof q === 'string' && q.trim()) : [];
+          t.models = Array.isArray(t.models) ? t.models.filter(m => typeof m === 'string' && m) : [];
+          t.outCount = Math.max(0, Math.min(5, parseInt(t.outCount, 10) || 0));
+          if (typeof t.why !== 'string') t.why = '';
+          if (typeof t.autoTask !== 'boolean') t.autoTask = true;
+          if (!t.log || typeof t.log !== 'object' || Array.isArray(t.log)) t.log = {};
+          Object.keys(t.log).forEach(iso => {
+            const L = t.log[iso];
+            if (!L || typeof L !== 'object') { delete t.log[iso]; return; }
+            if (!Array.isArray(L.outputs)) L.outputs = [];
+            L.outputs = L.outputs.filter(o => o && typeof o === 'object' && typeof o.text === 'string');
+            L.outputs.forEach(o => { if (typeof o.taskId !== 'string') o.taskId = ''; o.done = !!o.done; });
+            if (!Array.isArray(L.qa)) L.qa = [];
+            if (!Array.isArray(L.lens)) L.lens = [];
+            if (typeof L.note !== 'string') L.note = '';
+          });
+          if (t.draft && (typeof t.draft !== 'object' || typeof t.draft.iso !== 'string')) delete t.draft;
+        }
+      });
+
+      if (!Array.isArray(s.mmCustom)) s.mmCustom = [];
+      s.mmCustom = s.mmCustom.filter(m => m && typeof m === 'object' && typeof m.name === 'string' && m.name.trim());
+      s.mmCustom.forEach(m => {
+        if (!m.id) m.id = newId('mm_');
+        if (typeof m.q !== 'string') m.q = '';
       });
 
       s.ideas = s.ideas.filter(x => x && typeof x === 'object' && typeof x.text === 'string');
@@ -2773,6 +3197,7 @@
       renderSectorSwitch();
       if (currentSector === 'habit') renderHabitSector();
       else if (currentSector === 'learn') renderLearnSector();
+      else if (currentSector === 'recurring') renderDecisionSector();
       else renderTaskSector(currentSector);
     }
 
@@ -2796,7 +3221,7 @@
       document.getElementById('sectorSwitchContainer').innerHTML = `
         <div class="seg seg4">
           ${btn('habit', '🎯 প্রমিস', hc.pending)}
-          ${btn('recurring', '🔁 রিকারিং', recPending)}
+          ${btn('recurring', '🧭 সিদ্ধান্ত', recPending)}
           ${btn('task', '📌 টাস্ক', taskPending)}
           ${btn('learn', '📚 শেখা', learnActive)}
         </div>
@@ -3647,6 +4072,10 @@
         if (t.time) parts.push('⏰ ' + toBn(t.time));
         parts.push('🔥 ' + toBn(getRecurringStreak(t)));
       } else {
+        if (t.decId) {
+          const d = findTask(t.decId);
+          if (d) parts.push(`<span class="tag-dec">🧭 ${esc(d.title)}</span>`);
+        }
         if (t.doneOn) parts.push('সম্পন্ন: ' + formatDateBn(t.doneOn));
         else if (!t.date) parts.push('যেকোনো দিন');
         else if (t.date < today) parts.push(`<span class="tag-overdue">মেয়াদ পেরিয়েছে · ${formatDateBn(t.date)}</span>`);
@@ -3738,9 +4167,12 @@
     }
 
     function openTaskModal(kind, editId) {
+      // রোজ ফিরে আসা জিনিস এখন 🧭 সিদ্ধান্ত (নিয়ম ৫)
+      const ex = editId ? findTask(editId) : null;
+      if ((ex && ex.kind === 'recurring') || (!ex && kind === 'recurring')) { openDecModal(editId || null); return; }
       editingTaskId = editId || null;
-      const t = editId ? findTask(editId) : null;
-      taskModalKind = t ? t.kind : (kind === 'recurring' ? 'recurring' : 'task');
+      const t = ex;
+      taskModalKind = 'task';
       taskModalDays = t ? [...t.days] : [0, 1, 2, 3, 4, 5, 6];
       document.getElementById('tmTitle').value = t ? t.title : '';
       document.getElementById('tmDate').value = t ? (t.date || '') : getLocalTodayISO();
@@ -3753,15 +4185,9 @@
     }
 
     function setTaskModalKind(k) {
-      taskModalKind = k;
-      document.getElementById('tmKindRecurring').classList.toggle('active', k === 'recurring');
-      document.getElementById('tmKindTask').classList.toggle('active', k === 'task');
-      document.getElementById('tmDateWrap').classList.toggle('hidden', k === 'recurring');
-      document.getElementById('tmDaysWrap').classList.toggle('hidden', k === 'task');
-      document.getElementById('tmKindHint').textContent = k === 'recurring'
-        ? 'নির্দিষ্ট দিনগুলোতে নিজে থেকে ফিরে আসবে। (নিজের কাছে কথা দেওয়ার অভ্যাস হলে “প্রমিস” হিসেবে যোগ করুন।)'
-        : 'একবার করলেই শেষ। তারিখ পেরিয়ে গেলে লাল হয়ে উপরে থাকবে।';
-      renderTaskDays();
+      taskModalKind = 'task';
+      document.getElementById('tmDateWrap').classList.remove('hidden');
+      document.getElementById('tmDaysWrap').classList.add('hidden');
     }
 
     function renderTaskDays() {
@@ -3805,6 +4231,846 @@
       editingTaskId = null;
       renderAll();
       showToast(wasEditing ? 'কাজটি আপডেট হয়েছে।' : 'নতুন কাজ যোগ হয়েছে!');
+    }
+
+    /* ================= 🧭 রোজকার সিদ্ধান্ত =================
+       নিয়ম ৫: যা অটোমেটিক বানাতে চাই → 🎯 প্রমিস। যা রোজ সচেতনভাবে ঠিক করতে হয় → 🧭 সিদ্ধান্ত।
+       সিদ্ধান্ত = ঠিক প্রশ্ন + মেন্টাল মডেল → আজকের সিদ্ধান্ত → 📌 টাস্ক।
+       ডেটা: kind 'recurring' টাস্কেই থাকে (পুরনো ডেটা অক্ষত)। নতুন ঘর: questions, models, outCount, why, autoTask, log{iso}, draft */
+    const MM_LIB = [
+      { id: 'fp', e: '🧱', n: 'প্রথম নীতি', en: 'First Principles', q: 'ধার করা ধারণা বাদ দিলে মূল সত্যটা কী? সেখান থেকে নতুন করে ভাবলে কী দাঁড়ায়?' },
+      { id: 'occam', e: '🪒', n: 'ওকামের ক্ষুর', en: "Occam's Razor", q: 'সবচেয়ে সরল পথ কোনটা? কোন জটিলতা আসলে দরকারই নেই?' },
+      { id: 'pareto', e: '⚖️', n: '৮০/২০', en: 'Pareto', q: 'কোন অল্প কয়েকটা কাজ বেশিরভাগ ফল আনবে?' },
+      { id: 'frog', e: '🐸', n: 'ইট দ্যাট ফ্রগ', en: 'Eat That Frog', q: 'সবচেয়ে কঠিন আর সবচেয়ে জরুরি কাজটা কোনটা? সেটা দিনের শুরুতেই।' },
+      { id: 'onething', e: '🎯', n: 'একটাই কাজ', en: 'The ONE Thing', q: 'কোন একটা কাজ করলে বাকিগুলো সহজ বা অদরকারি হয়ে যায়?' },
+      { id: 'inversion', e: '🔄', n: 'উল্টো করে ভাবা', en: 'Inversion', q: 'কী করলে আজকের দিনটা নিশ্চিত নষ্ট হবে? সেটা এড়াব কীভাবে?' },
+      { id: 'eisen', e: '🗂️', n: 'জরুরি বনাম গুরুত্বপূর্ণ', en: 'Eisenhower', q: 'কোনটা গুরুত্বপূর্ণ, কিন্তু জরুরি দেখাচ্ছে না বলে পিছিয়ে যাচ্ছে?' },
+      { id: 'second', e: '🔭', n: 'পরের ধাপের ফল', en: 'Second-order', q: 'এটা করলে তারপর কী হবে? তারও পরে কী?' },
+      { id: 'vianeg', e: '✂️', n: 'বাদ দিয়ে ভালো', en: 'Via Negativa', q: 'নতুন কিছু যোগ না করে, কী বাদ দিলে ভালো হয়?' },
+      { id: 'premortem', e: '🩺', n: 'আগাম ময়নাতদন্ত', en: 'Pre-mortem', q: 'ধরুন রাতে দেখলেন কাজটা হয়নি। সবচেয়ে সম্ভাব্য কারণ কী? এখনই সেটা ঠেকান।' },
+      { id: 'tiny', e: '🌱', n: 'ছোট প্রথম ধাপ', en: 'Tiny Step', q: '২ মিনিটে শুরু করা যায়, এমন প্রথম ধাপটা কী?' },
+      { id: 'control', e: '⭕', n: 'নিয়ন্ত্রণের বৃত্ত', en: 'Circle of Control', q: 'এর কোন অংশটা পুরোপুরি আমার হাতে? শক্তি শুধু ওখানেই দিই।' },
+      { id: 'regret', e: '🕰️', n: 'আফসোস কমানো', en: 'Regret Minimization', q: 'অনেক বছর পরে কোনটা না করার জন্য আফসোস হবে?' },
+      { id: 'oppcost', e: '💸', n: 'বিকল্পের দাম', en: 'Opportunity Cost', q: 'এটা করতে গিয়ে কী ছাড়তে হচ্ছে? সেই দাম কি ঠিক আছে?' }
+    ];
+    const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+    const DEC_TPL = [
+      { k: 'moves', e: '🚀', n: '৩ মুভস', sub: 'যে ৩টা কাজ আজ সত্যিকারের অগ্রগতি আনবে',
+        title: 'আজকের ৩ মুভস', why: 'দিনের যে ৩টা কাজ সত্যিকারের অগ্রগতি আনবে, সেগুলো সকালেই ঠিক করি।', days: ALL_DAYS,
+        qs: ['এই মুহূর্তে আমার সবচেয়ে বড় লক্ষ্য কী?', 'কোন ৩টা কাজ হলে আজকের দিনটা সফল বলব, বাকি সব না হলেও?', 'এর মধ্যে কোনটা আমি এড়িয়ে যেতে চাইছি? সেটাই কি সবচেয়ে জরুরি?', 'প্রতিটা কাজের প্রথম ছোট ধাপটা কী?'],
+        mm: ['pareto', 'onething', 'frog'], out: 3, auto: true },
+      { k: 'frog', e: '🐸', n: 'দিনের ফ্রগ', sub: 'সবচেয়ে কঠিন কাজটা, সবার আগে',
+        title: 'আজকের ফ্রগ', why: 'সবচেয়ে কঠিন আর জরুরি কাজটা মন তাজা থাকতেই সেরে ফেলি।', days: ALL_DAYS,
+        qs: ['আজকের সবচেয়ে কঠিন, কিন্তু সবচেয়ে জরুরি কাজ কোনটা?', 'কখন আর কোথায় শুরু করব?', 'কোন জিনিসটা আমাকে আটকাতে পারে? আগে থেকে সরিয়ে রাখি কীভাবে?'],
+        mm: ['frog', 'tiny', 'premortem'], out: 1, auto: true },
+      { k: 'notdo', e: '✂️', n: 'না-বলার তালিকা', sub: 'মনোযোগ বাঁচাতে আজ কী করব না',
+        title: 'আজ কী করব না', why: 'মনোযোগ বাঁচাতে আজ কী বাদ দেব, সেটা আগেই ঠিক করি।', days: ALL_DAYS,
+        qs: ['আজ কোন টান বা কাজ আমার মনোযোগ চুরি করতে পারে?', 'কোনটা বাদ দিলে বাকিগুলো সহজ হয়ে যায়?'],
+        mm: ['vianeg', 'inversion'], out: 0, auto: false },
+      { k: 'weekly', e: '🗓️', n: 'সাপ্তাহিক রিভিউ', sub: 'সপ্তাহ শেষে থেমে দেখা, পরের সপ্তাহ ঠিক করা',
+        title: 'সাপ্তাহিক রিভিউ', why: 'সপ্তাহ শেষে থেমে দেখি, তারপর আগামী সপ্তাহের বড় চালগুলো ঠিক করি।', days: [5],
+        qs: ['এই সপ্তাহে কোন কাজটা সবচেয়ে বেশি এগিয়েছে?', 'কোথায় সময় বা মনোযোগ গেছে, যেটা দরকার ছিল না?', 'আগামী সপ্তাহের ৩টা বড় চাল কী?'],
+        mm: ['pareto', 'second', 'vianeg'], out: 3, auto: true },
+      { k: 'blank', e: '✏️', n: 'খালি থেকে', sub: 'নিজের প্রশ্ন, নিজের মতো' }
+    ];
+    const DEC_Q_SUGG = [
+      'আমি কি ঠিক প্রশ্নটা করছি?',
+      'এর পেছনে আসল উদ্দেশ্যটা কী?',
+      'কোনটা না করলেও চলবে?',
+      'কোনটা আমি এড়িয়ে যাচ্ছি?',
+      'সবচেয়ে ছোট প্রথম ধাপ কী?',
+      'এক বছর পরে এটা কতটা জরুরি মনে হবে?'
+    ];
+
+    function mmAll() {
+      return MM_LIB.concat(state.mmCustom.map(m => ({ id: m.id, e: '🧩', n: m.name, en: 'নিজের', q: m.q })));
+    }
+    function mmGet(id) { return mmAll().find(m => m.id === id) || null; }
+
+    // একটা দিনের সিদ্ধান্তের ফল: টাস্কের সাথে যুক্ত হলে টাস্কের অবস্থাই আসল
+    function decOuts(t, iso) {
+      const L = t.log && t.log[iso];
+      if (!L || !Array.isArray(L.outputs)) return [];
+      return L.outputs.map((o, i) => {
+        const tk = o.taskId ? findTask(o.taskId) : null;
+        return { i, text: tk ? tk.title : o.text, done: tk ? !!tk.doneOn : !!o.done, taskId: tk ? tk.id : '' };
+      });
+    }
+
+    function decStats(t) {
+      const today = getLocalTodayISO();
+      const from = addDaysISO(today, -13);
+      let tot = 0, dn = 0;
+      Object.keys(t.log).filter(iso => iso >= from && iso <= today).forEach(iso => {
+        decOuts(t, iso).forEach(o => { tot++; if (o.done) dn++; });
+      });
+      const decided = Object.keys(t.doneLog).filter(iso => t.doneLog[iso] && iso >= from && iso <= today).length;
+      return { streak: getRecurringStreak(t), follow: tot ? Math.round(dn * 100 / tot) : null, decided };
+    }
+
+    function renderTrio() {
+      return `
+        <div class="trio">
+          <div class="trio-cell"><div class="trio-ico">🎯</div><div class="trio-name">প্রমিস</div><div class="trio-sub">না ভেবেই হবে<br/>(অটোমেটিক)</div></div>
+          <div class="trio-sep"></div>
+          <div class="trio-cell hl"><div class="trio-ico">🧭</div><div class="trio-name">সিদ্ধান্ত</div><div class="trio-sub">রোজ ভেবে<br/>ঠিক করি</div></div>
+          <div class="trio-arrow">→</div>
+          <div class="trio-cell"><div class="trio-ico">📌</div><div class="trio-name">টাস্ক</div><div class="trio-sub">আজ যা<br/>করব</div></div>
+        </div>`;
+    }
+
+    function renderDecisionSector() {
+      ['repCardContainer', 'yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => {
+        document.getElementById(id).innerHTML = '';
+      });
+      const cardEl = document.getElementById('todayCardContainer');
+      const today = getLocalTodayISO();
+      const list = state.tasks.filter(t => t.kind === 'recurring' && !t.archived);
+      const archived = state.tasks.filter(t => t.kind === 'recurring' && t.archived);
+
+      let html = `
+        <div class="list-toolbar">
+          <div class="toolbar-title">🧭 রোজকার সিদ্ধান্ত<div class="field-sub" style="font-size:0.72rem;">যা রোজ ভেবে ঠিক করতে হয় · ঠিক প্রশ্ন → সিদ্ধান্ত → টাস্ক</div></div>
+          <div class="toolbar-btns">
+            ${list.length > 1 ? `<button type="button" class="tool-btn ${sortMode ? 'on' : ''}" onclick="toggleSortMode()">${sortMode ? '✓ শেষ' : '↕ ক্রম'}</button>` : ''}
+            ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openDecModal()">+ নতুন</button>`}
+          </div>
+        </div>
+      `;
+
+      if (!list.length) {
+        html += renderTrio() + `
+          <div class="card" style="text-align:center;">
+            <div style="font-size:1.6rem;">🧭</div>
+            <div style="font-weight:800; color:var(--navy); margin-top:4px;">রোজ কোন সিদ্ধান্তটা নিতে হয়?</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin:4px 0 14px; line-height:1.5;">যেমন: আজকের সবচেয়ে জরুরি ৩টা কাজ কী। প্রতিটা সিদ্ধান্তের সাথে নিজের প্রশ্ন আর মেন্টাল মডেল রাখুন, সকালে শুধু উত্তর দিন।</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openDecModal(null, 'blank')">✏️ খালি থেকে</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="openDecModal(null, 'moves')">🚀 ৩ মুভস দিয়ে শুরু</button>
+            </div>
+          </div>`;
+      } else if (sortMode) {
+        html += `<div class="sort-hint">📐 যে সিদ্ধান্ত সকালে আগে নেবেন, সেটা উপরে রাখুন।</div>`;
+        html += list.map((t, i) => `
+          <div class="item-row">
+            <div class="item-head" style="cursor:default;">
+              <div class="order-num">${toBn(i + 1)}</div>
+              <div class="item-left">
+                <div class="item-title">${esc(t.title)}</div>
+                <div class="item-meta">${daysLabel(t.days)}</div>
+              </div>
+              <div class="order-btns">
+                <button type="button" class="ord-btn" ${i > 0 ? '' : 'disabled'} onclick="moveTask('${t.id}', -1)">▲</button>
+                <button type="button" class="ord-btn" ${i < list.length - 1 ? '' : 'disabled'} onclick="moveTask('${t.id}', 1)">▼</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        const due = list.filter(isRecurringDueToday);
+        const pending = due.filter(t => !t.doneLog[today]);
+        const done = due.filter(t => t.doneLog[today]);
+        const other = list.filter(t => !isRecurringDueToday(t));
+        if (pending.length) {
+          html += `<div class="section-label">এখন ঠিক করার · ${toBn(pending.length)}</div>`;
+          html += pending.map(t => renderDecCard(t, 'pending')).join('');
+        } else if (done.length) {
+          html += `<div class="all-done-banner">আজকের সব সিদ্ধান্ত নেওয়া শেষ ✓ এখন শুধু কাজ।</div>`;
+        } else {
+          html += `<div class="empty-state">আজ কোনো সিদ্ধান্ত নির্ধারিত নেই।</div>`;
+        }
+        if (done.length) {
+          html += `<div class="section-label done-label">আজ ঠিক হয়েছে · ${toBn(done.length)}</div>`;
+          html += done.map(t => renderDecCard(t, 'done')).join('');
+        }
+        if (other.length) {
+          html += `<div class="section-label">আজ নির্ধারিত নয় · ${toBn(other.length)}</div>`;
+          html += other.map(t => renderDecCard(t, 'other')).join('');
+        }
+        html += `
+          <details class="settings-collapse why-collapse">
+            <summary>💡 এই ঘর কীসের জন্য?</summary>
+            <div class="collapse-body" style="font-size:0.83rem;">
+              ${renderTrio()}
+              <p style="margin:0 0 8px;">যা অটোমেটিক বানাতে চান, তা প্রমিস। সেখানে ভাবনার জায়গা নেই, শুধু করা।</p>
+              <p style="margin:0 0 8px;">কিছু জিনিস রোজ নতুন করে ভাবতেই হয়, যেমন আজকের সবচেয়ে জরুরি কাজ কোনগুলো। সেগুলো এখানে। প্রতিটার সাথে থাকে আপনার নিজের প্রশ্ন আর মেন্টাল মডেল।</p>
+              <div class="quote-bar" style="margin-bottom:0;">কাজের বড় অংশই ঠিক প্রশ্ন করা। ভুল প্রশ্নের সঠিক উত্তর সবচেয়ে বড় অপচয়।</div>
+            </div>
+          </details>`;
+      }
+
+      if (archived.length && !sortMode) {
+        html += `
+          <details class="settings-collapse" style="margin-top:10px;">
+            <summary>🗄 আর্কাইভ (${toBn(archived.length)})</summary>
+            <div class="collapse-body">
+              ${archived.map(t => `
+                <div class="promise-list-item">
+                  <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--navy);">${esc(t.title)}</div><div style="font-size:0.74rem; color:var(--muted);">${daysLabel(t.days)}</div></div>
+                  <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="restoreTask('${t.id}')">ফেরত আনুন</button>
+                </div>`).join('')}
+            </div>
+          </details>`;
+      }
+      cardEl.innerHTML = html;
+    }
+
+    function renderDecCard(t, mode) {
+      const today = getLocalTodayISO();
+      const open = expandedKey === 't:' + t.id;
+      const qn = t.questions.length;
+      const mn = t.models.filter(mmGet).length;
+      const meta = [];
+      if (mode === 'other' || t.days.length !== 7) meta.push(daysLabel(t.days));
+      if (t.time) meta.push('⏰ ' + toBn(t.time));
+      if (mode !== 'done') {
+        if (qn) meta.push(`${toBn(qn)}টা প্রশ্ন`);
+        if (mn) meta.push(`${toBn(mn)}টা মডেল`);
+      }
+      const st = getRecurringStreak(t);
+      if (st > 1) meta.push('🔥 ' + toBn(st));
+
+      let icon = '🧭', body = '';
+      if (mode === 'pending') {
+        const draft = t.draft && t.draft.iso === today;
+        const need = t.outCount ? `${toBn(t.outCount)}টা সিদ্ধান্ত` : 'আজকের সিদ্ধান্ত';
+        body = `
+          ${t.why ? `<div class="dec-why">${esc(t.why)}</div>` : ''}
+          <button type="button" class="dec-go" onclick="openDecSession('${t.id}')">
+            <span>${draft ? 'যেখানে থেমেছিলেন, সেখান থেকে' : 'সিদ্ধান্ত নিন'}<span class="go-sub">${qn ? `${toBn(qn)}টা প্রশ্ন` : 'প্রশ্ন নেই'}${mn ? ` · ${toBn(mn)}টা মডেল` : ''} → ${need}</span></span>
+            <span class="go-arr">→</span>
+          </button>`;
+      } else if (mode === 'done') {
+        icon = '✓';
+        const outs = decOuts(t, today);
+        if (outs.length) {
+          const dn = outs.filter(o => o.done).length;
+          meta.unshift(dn === outs.length ? `<b>সব কাজ শেষ ✓</b>` : `<b>${toBn(dn)}/${toBn(outs.length)}</b> হয়েছে`);
+          body = `
+            <div class="dec-prog"><span style="width:${Math.round(dn * 100 / outs.length)}%"></span></div>
+            <div class="dec-outs">
+              ${outs.map((o, k) => `
+                <div class="dec-out ${o.done ? 'done' : ''}">
+                  <div class="do-num">${toBn(k + 1)}</div>
+                  <div class="do-text">${esc(o.text)}</div>
+                  <button type="button" class="do-tick" onclick="toggleDecOut('${t.id}', ${o.i})" aria-label="সম্পন্ন">✓</button>
+                </div>`).join('')}
+            </div>`;
+        } else {
+          meta.unshift('<b>আজ ঠিক করেছেন</b>');
+        }
+        body += `
+          <div class="dec-foot">
+            <span style="font-size:0.72rem; color:var(--muted);">${t.autoTask && outs.length ? '📌 টাস্কেও আছে' : ''}</span>
+            <button type="button" class="dec-link" onclick="openDecSession('${t.id}')">✎ ভাবনা দেখুন / বদলান</button>
+          </div>`;
+      }
+
+      return `
+        <div class="dec-card ${mode === 'done' ? 'is-done' : ''} ${mode === 'other' ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
+          <div class="dec-top">
+            <div class="dec-icon">${icon}</div>
+            <div class="dec-main">
+              <div class="dec-title">${esc(t.title)}</div>
+              <div class="dec-meta">${meta.join(' · ') || 'রোজকার সিদ্ধান্ত'}</div>
+            </div>
+            <button type="button" class="dec-more" onclick="toggleExpand('t', '${t.id}')" aria-label="আরও">${open ? '▴' : '⋯'}</button>
+          </div>
+          ${body}
+          ${open ? renderDecDetail(t) : ''}
+        </div>`;
+    }
+
+    function renderDecDetail(t) {
+      const s = decStats(t);
+      const models = t.models.map(mmGet).filter(Boolean);
+      const isos = Object.keys(t.log).sort().reverse().slice(0, 7);
+      const hist = isos.map(iso => {
+        const L = t.log[iso];
+        const outs = decOuts(t, iso);
+        return `
+          <div class="dh-row">
+            <div class="dh-date">${formatDateBn(iso)}</div>
+            ${outs.map((o, k) => `<div class="dh-out ${o.done ? 'ok' : ''}">${o.done ? '✓' : '○'} ${esc(o.text)}</div>`).join('') || '<div class="dh-out">—</div>'}
+            ${L.note ? `<div class="dh-note">“${esc(L.note)}”</div>` : ''}
+            ${(L.qa.length || L.lens.some(x => x.a)) ? `
+              <details class="dh-qa"><summary>✍️ সেদিনের ভাবনা</summary>
+                ${L.qa.map(x => `<div class="qa"><b>${esc(x.q)}</b>${esc(x.a)}</div>`).join('')}
+                ${L.lens.filter(x => x.a).map(x => { const m = mmGet(x.id); return `<div class="qa"><b>${m ? m.e + ' ' + esc(m.n) : 'মডেল'}</b>${esc(x.a)}</div>`; }).join('')}
+              </details>` : ''}
+          </div>`;
+      }).join('');
+      return `
+        <div class="dec-detail">
+          <div class="dec-stats">
+            <div class="dec-stat"><b>🔥 ${toBn(s.streak)}</b><span>টানা দিন</span></div>
+            <div class="dec-stat"><b>${toBn(s.decided)}</b><span>১৪ দিনে সিদ্ধান্ত</span></div>
+            <div class="dec-stat"><b>${s.follow === null ? '—' : toBn(s.follow) + '%'}</b><span>সিদ্ধান্ত থেকে কাজে</span></div>
+          </div>
+          ${models.length ? `<div class="dec-lens-mini">${models.map(m => `<span>${m.e} ${esc(m.n)}</span>`).join('')}</div>` : ''}
+          ${t.notes ? `<div class="notes-box">${esc(t.notes)}</div>` : ''}
+          ${hist ? `<div class="dh-title">সাম্প্রতিক সিদ্ধান্ত</div>${hist}` : `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">এখনো কোনো সিদ্ধান্তের ইতিহাস নেই।</div>`}
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDecModal('${t.id}')">✎ প্রশ্ন ও মডেল এডিট</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="archiveTask('${t.id}')">🗄 আর্কাইভ</button>
+          </div>
+        </div>`;
+    }
+
+    function toggleDecOut(id, i) {
+      const t = findTask(id);
+      const today = getLocalTodayISO();
+      const L = t && t.log[today];
+      if (!L || !L.outputs[i]) return;
+      const o = L.outputs[i];
+      const tk = o.taskId ? findTask(o.taskId) : null;
+      let nowDone;
+      if (tk) { tk.doneOn = tk.doneOn ? '' : today; nowDone = !!tk.doneOn; }
+      else { o.done = !o.done; nowDone = o.done; }
+      saveState();
+      renderAll();
+      const outs = decOuts(t, today);
+      if (nowDone && outs.length > 1 && outs.every(x => x.done)) {
+        showToast(`🎉 “${t.title}”-এর সব কাজ শেষ!`);
+        launchConfetti();
+      } else if (nowDone) showToast('সম্পন্ন ✓');
+    }
+
+    /* ---------- সকালের সেশন: প্রশ্ন → মডেল → সিদ্ধান্ত ---------- */
+    let dz = null;
+    let dzDraftTimer = null;
+
+    function openDecSession(id) {
+      const t = findTask(id);
+      if (!t) return;
+      const today = getLocalTodayISO();
+      const L = t.log[today] || null;
+      const D = t.draft && t.draft.iso === today ? t.draft : null;
+      const minSlots = t.outCount || 1;
+      if (D) {
+        dz = {
+          id, answers: t.questions.map(q => (D.qa && D.qa[q]) || ''),
+          lens: Object.assign({}, D.lens || {}), extra: (D.extra || []).filter(mmGet),
+          outputs: (D.outputs || []).map(o => ({ text: o.text || '', taskId: o.taskId || '', done: !!o.done })),
+          note: D.note || ''
+        };
+      } else {
+        const qa = {};
+        if (L) L.qa.forEach(x => { qa[x.q] = x.a; });
+        const lens = {};
+        if (L) L.lens.forEach(x => { lens[x.id] = x.a || ''; });
+        dz = {
+          id, answers: t.questions.map(q => qa[q] || ''),
+          lens, extra: L ? L.lens.map(x => x.id).filter(m => !t.models.includes(m) && mmGet(m)) : [],
+          outputs: L ? L.outputs.map(o => { const tk = o.taskId ? findTask(o.taskId) : null; return { text: tk ? tk.title : o.text, taskId: tk ? tk.id : '', done: !!o.done }; }) : [],
+          note: L ? L.note : ''
+        };
+      }
+      while (dz.outputs.length < minSlots) dz.outputs.push({ text: '', taskId: '', done: false });
+      dz.openLens = new Set(Object.keys(dz.lens).filter(k => dz.lens[k]));
+      dz.pickOpen = false;
+      dz.edited = !!L;
+      document.getElementById('decSessionModal').classList.add('open');
+      renderDecSession(true);
+    }
+
+    function dzLensIds(t) { return [...t.models, ...dz.extra].filter((m, i, a) => mmGet(m) && a.indexOf(m) === i); }
+
+    function decCarryList(t) {
+      const today = getLocalTodayISO();
+      const usedIds = new Set(dz.outputs.map(o => o.taskId).filter(Boolean));
+      const usedTxt = new Set(dz.outputs.map(o => o.text.trim()).filter(Boolean));
+      if (t.autoTask) {
+        return state.tasks
+          .filter(k => k.kind === 'task' && k.decId === t.id && !k.archived && !k.doneOn && k.date && k.date < today && !usedIds.has(k.id))
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 6)
+          .map(k => ({ text: k.title, taskId: k.id }));
+      }
+      const prev = Object.keys(t.log).filter(iso => iso < today).sort().pop();
+      if (!prev) return [];
+      return decOuts(t, prev).filter(o => !o.done && o.text && !usedTxt.has(o.text.trim())).map(o => ({ text: o.text, taskId: '' }));
+    }
+
+    function renderDecSession(resetScroll) {
+      const t = findTask(dz.id);
+      const panel = document.getElementById('decSessionPanel');
+      const oldBody = panel.querySelector('.sheet-body');
+      const keep = oldBody && !resetScroll ? oldBody.scrollTop : 0;
+      const today = getLocalTodayISO();
+      const lensIds = dzLensIds(t);
+      const n = t.outCount;
+      let step = 0;
+      const steps = [];
+      let body = '';
+
+      if (t.questions.length) {
+        step++;
+        steps.push({ k: 'q', label: 'প্রশ্ন' });
+        body += `
+          <div class="dz-step">
+            <div class="dz-step-head"><div class="dz-num">${toBn(step)}</div><div><div class="dz-step-title">ঠিক প্রশ্নগুলো</div><div class="dz-step-sub">উত্তর লেখা ঐচ্ছিক। থেমে ভাবাটাই আসল কাজ।</div></div></div>
+            ${t.questions.map((q, i) => `
+              <div class="dz-q">
+                <div class="dz-q-text"><span class="qn">${toBn(i + 1)}.</span><span>${esc(q)}</span></div>
+                <textarea class="dz-ans" data-k="a:${i}" oninput="dzInput(this)" placeholder="এক লাইনে লিখে ভাবুন (ঐচ্ছিক)">${esc(dz.answers[i])}</textarea>
+              </div>`).join('')}
+          </div>`;
+      }
+
+      step++;
+      steps.push({ k: 'm', label: 'মডেল' });
+      const others = mmAll().filter(m => !lensIds.includes(m.id));
+      body += `
+        <div class="dz-step">
+          <div class="dz-step-head"><div class="dz-num">${toBn(step)}</div><div><div class="dz-step-title">মেন্টাল মডেল দিয়ে দেখা</div><div class="dz-step-sub">${lensIds.length ? 'একেকটা মডেল একেকটা লেন্স। ট্যাপ করলে লেখার জায়গা খুলবে।' : 'এই সিদ্ধান্তে কোনো মডেল রাখা নেই। চাইলে আজ একটা দিয়ে দেখুন।'}</div></div></div>
+          ${lensIds.map(mid => {
+            const m = mmGet(mid);
+            const isOpen = dz.openLens.has(mid);
+            const extra = !t.models.includes(mid);
+            return `
+              <div class="lens ${isOpen ? 'open' : ''}">
+                <div class="lens-head" onclick="dzToggleLens('${mid}')">
+                  <div class="lens-ico">${m.e}</div>
+                  <div style="flex:1; min-width:0;">
+                    <div class="lens-name">${esc(m.n)}<span class="lens-en">${esc(m.en)}</span></div>
+                    <div class="lens-q">${esc(m.q)}</div>
+                  </div>
+                  <div class="lens-pen">${dz.lens[mid] ? '✓' : (isOpen ? '▴' : '✍️')}</div>
+                </div>
+                ${isOpen ? `
+                  <div class="lens-body">
+                    <textarea class="dz-ans" data-k="l:${mid}" oninput="dzInput(this)" placeholder="এই লেন্সে কী দেখলেন? (ঐচ্ছিক)">${esc(dz.lens[mid] || '')}</textarea>
+                    ${extra ? `<button type="button" class="lens-x" onclick="dzRemoveExtra('${mid}')">✕ আজকের জন্য সরান</button>` : ''}
+                  </div>` : ''}
+              </div>`;
+          }).join('')}
+          ${others.length ? `
+            <div class="mm-row" style="margin-top:${lensIds.length ? '4px' : '0'};">
+              <button type="button" class="mm-chip add" onclick="dzTogglePick()">${dz.pickOpen ? '▴ বন্ধ' : '+ আজ অন্য মডেল'}</button>
+              ${dz.pickOpen ? others.map(m => `<button type="button" class="mm-chip" onclick="dzAddExtra('${m.id}')">${m.e} ${esc(m.n)}</button>`).join('') : ''}
+            </div>` : ''}
+        </div>`;
+
+      step++;
+      steps.push({ k: 'd', label: 'সিদ্ধান্ত' });
+      dz.carry = decCarryList(t);
+      body += `
+        <div class="dz-step final">
+          <div class="dz-step-head"><div class="dz-num">${toBn(step)}</div><div>
+            <div class="dz-step-title">${n ? `আজকের ${toBn(n)}টা সিদ্ধান্ত` : 'আজকের সিদ্ধান্ত'}</div>
+            <div class="dz-step-sub">${t.autoTask ? 'সংরক্ষণ করলে এগুলো আজকের 📌 টাস্কে চলে যাবে।' : 'এগুলো কার্ডেই থাকবে, দিনের শেষে টিক দিতে পারবেন।'}</div>
+          </div></div>
+          ${dz.carry.length ? `
+            <div class="carry-box">
+              <div class="carry-lbl">↩ আগের দিন থেকে বাকি · ট্যাপ করলে আজকে আসবে</div>
+              <div class="carry-row">${dz.carry.map((c, i) => `<button type="button" class="carry-chip" onclick="dzCarry(${i})">↩ ${esc(c.text)}</button>`).join('')}</div>
+            </div>` : ''}
+          ${dz.outputs.map((o, i) => `
+            <div class="slot ${o.taskId ? 'carried' : ''}">
+              <div class="slot-num">${toBn(i + 1)}</div>
+              <input type="text" data-k="o:${i}" oninput="dzInput(this)" value="${esc(o.text)}" placeholder="${i === 0 ? 'এক লাইনে, কাজের ভাষায়' : (toBn(i + 1) + ' নম্বর')}" />
+              <button type="button" class="slot-x" onclick="dzClearSlot(${i})" aria-label="মুছুন">✕</button>
+            </div>`).join('')}
+          ${!n ? `<button type="button" class="mm-chip add" onclick="dzAddSlot()">+ আরও একটা</button>` : ''}
+          <label class="dz-note-label">নোট <span class="field-sub">(ঐচ্ছিক)</span></label>
+          <textarea class="dz-ans" data-k="note" oninput="dzInput(this)" placeholder="কেন এই সিদ্ধান্ত? এক লাইনই যথেষ্ট">${esc(dz.note)}</textarea>
+        </div>`;
+
+      dz.steps = steps;
+      panel.innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="dzClose()" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">🧭 ${dz.edited ? 'আজকের সিদ্ধান্ত বদলাচ্ছেন' : 'আজকের সিদ্ধান্ত'} · ${formatDateBn(today)}</div>
+          <div class="sheet-title">${esc(t.title)}</div>
+          ${t.why ? `<div class="sheet-why">${esc(t.why)}</div>` : ''}
+          <div class="sheet-steps">${steps.map(s => `<div class="sheet-step" id="dzStep-${s.k}">${s.label}<i><s></s></i></div>`).join('')}</div>
+        </div>
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="dzClose()">পরে</button>
+          <button type="button" class="btn btn-gold" onclick="saveDecSession()">${dz.edited ? 'আপডেট করুন ✓' : 'সিদ্ধান্ত নিলাম ✓'}</button>
+        </div>`;
+      const nb = panel.querySelector('.sheet-body');
+      nb.scrollTop = keep;
+      nb.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
+      updateDzProgress();
+    }
+
+    function autoGrow(el) {
+      if (!el.value) { el.style.height = ''; return; }
+      el.style.height = 'auto';
+      el.style.height = Math.max(42, el.scrollHeight + 2) + 'px';
+    }
+
+    function dzInput(el) {
+      const k = el.dataset.k || '';
+      const v = el.value;
+      if (k.startsWith('a:')) dz.answers[+k.slice(2)] = v;
+      else if (k.startsWith('l:')) dz.lens[k.slice(2)] = v;
+      else if (k.startsWith('o:')) dz.outputs[+k.slice(2)].text = v;
+      else if (k === 'note') dz.note = v;
+      if (el.tagName === 'TEXTAREA') autoGrow(el);
+      updateDzProgress();
+      clearTimeout(dzDraftTimer);
+      dzDraftTimer = setTimeout(saveDzDraft, 500);
+    }
+
+    // অর্ধেক ভাবনা হারাবে না: অ্যাপ বন্ধ হলেও আজকের খসড়া থেকে যায়
+    function saveDzDraft() {
+      if (!dz) return;
+      const t = findTask(dz.id);
+      if (!t) return;
+      const qa = {};
+      t.questions.forEach((q, i) => { if ((dz.answers[i] || '').trim()) qa[q] = dz.answers[i]; });
+      t.draft = {
+        iso: getLocalTodayISO(), qa, lens: Object.assign({}, dz.lens), extra: [...dz.extra],
+        outputs: dz.outputs.map(o => ({ text: o.text, taskId: o.taskId, done: !!o.done })), note: dz.note
+      };
+      saveState();
+    }
+
+    function updateDzProgress() {
+      if (!dz || !dz.steps) return;
+      const t = findTask(dz.id);
+      const set = (k, f) => {
+        const el = document.getElementById('dzStep-' + k);
+        if (!el) return;
+        el.querySelector('s').style.width = Math.round(Math.min(1, f) * 100) + '%';
+        el.classList.toggle('full', f >= 1);
+      };
+      if (t.questions.length) set('q', dz.answers.filter(a => (a || '').trim()).length / t.questions.length);
+      const lensIds = dzLensIds(t);
+      set('m', lensIds.length ? lensIds.filter(m => (dz.lens[m] || '').trim() || dz.openLens.has(m)).length / lensIds.length : 0);
+      const need = t.outCount || 1;
+      set('d', dz.outputs.filter(o => o.text.trim()).length / need);
+    }
+
+    function dzToggleLens(mid) {
+      if (dz.openLens.has(mid)) dz.openLens.delete(mid); else dz.openLens.add(mid);
+      renderDecSession();
+      if (dz.openLens.has(mid)) {
+        const el = document.querySelector(`#decSessionPanel textarea[data-k="l:${mid}"]`);
+        if (el) el.focus({ preventScroll: true });
+      }
+    }
+    function dzTogglePick() { dz.pickOpen = !dz.pickOpen; renderDecSession(); }
+    function dzAddExtra(mid) {
+      if (!dz.extra.includes(mid)) dz.extra.push(mid);
+      dz.openLens.add(mid);
+      dz.pickOpen = false;
+      renderDecSession();
+      saveDzDraft();
+    }
+    function dzRemoveExtra(mid) {
+      dz.extra = dz.extra.filter(x => x !== mid);
+      dz.openLens.delete(mid);
+      renderDecSession();
+      saveDzDraft();
+    }
+    function dzAddSlot() {
+      dz.outputs.push({ text: '', taskId: '', done: false });
+      renderDecSession();
+      const ins = document.querySelectorAll('#decSessionPanel .slot input');
+      if (ins.length) ins[ins.length - 1].focus();
+    }
+    function dzClearSlot(i) {
+      const t = findTask(dz.id);
+      if (!t.outCount && dz.outputs.length > 1) dz.outputs.splice(i, 1);
+      else dz.outputs[i] = { text: '', taskId: '', done: false };
+      renderDecSession();
+      saveDzDraft();
+    }
+    function dzCarry(ci) {
+      const c = dz.carry && dz.carry[ci];
+      if (!c) return;
+      const t = findTask(dz.id);
+      let slot = dz.outputs.findIndex(o => !o.text.trim() && !o.taskId);
+      if (slot < 0) {
+        if (t.outCount) { showToast('খালি ঘর নেই। একটা ✕ দিয়ে খালি করে নিন।'); return; }
+        dz.outputs.push({ text: '', taskId: '', done: false });
+        slot = dz.outputs.length - 1;
+      }
+      dz.outputs[slot] = { text: c.text, taskId: c.taskId, done: false };
+      renderDecSession();
+      saveDzDraft();
+    }
+    function dzClose() {
+      clearTimeout(dzDraftTimer);
+      saveDzDraft();
+      closeModal('decSessionModal');
+      dz = null;
+      renderAll();
+    }
+
+    function saveDecSession() {
+      const t = findTask(dz.id);
+      if (!t) return;
+      const today = getLocalTodayISO();
+      const filled = dz.outputs.map(o => ({ text: o.text.trim(), taskId: o.taskId, done: !!o.done })).filter(o => o.text);
+      if (!filled.length) { showToast('অন্তত একটা সিদ্ধান্ত লিখুন। এক লাইনই যথেষ্ট।'); return; }
+      clearTimeout(dzDraftTimer);
+
+      const prev = t.log[today];
+      const prevIds = new Set(prev ? prev.outputs.map(o => o.taskId).filter(Boolean) : []);
+      const keep = new Set();
+      const fresh = [];
+      filled.forEach(o => {
+        if (!t.autoTask) { o.taskId = ''; return; }
+        let tk = o.taskId ? findTask(o.taskId) : null;
+        if (tk) {
+          tk.title = o.text;
+          tk.archived = false;
+          if (!tk.doneOn && (tk.date || '') < today) tk.date = today; // আগের দিনের বাকি কাজ আজকে এলো
+        } else {
+          tk = { id: newId('t_'), kind: 'task', title: o.text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: t.id };
+          fresh.push(tk);
+        }
+        o.taskId = tk.id;
+        keep.add(tk.id);
+      });
+      // আজকের তালিকা থেকে সরানো কাজ মোছা হয় না, আর্কাইভে যায়
+      prevIds.forEach(id => {
+        if (keep.has(id)) return;
+        const tk = findTask(id);
+        if (tk && !tk.doneOn) tk.archived = true;
+      });
+      if (fresh.length) state.tasks.unshift(...fresh);
+
+      t.log[today] = {
+        qa: t.questions.map((q, i) => ({ q, a: (dz.answers[i] || '').trim() })).filter(x => x.a),
+        lens: dzLensIds(t).map(id => ({ id, a: (dz.lens[id] || '').trim() })),
+        outputs: filled.map(o => ({ text: o.text, taskId: o.taskId, done: o.done })),
+        note: dz.note.trim(),
+        at: Date.now()
+      };
+      t.doneLog[today] = true;
+      delete t.draft;
+      saveState();
+      closeModal('decSessionModal');
+      const wasEdit = dz.edited;
+      dz = null;
+      expandedKey = null;
+      renderAll();
+      if (wasEdit) showToast('সিদ্ধান্ত আপডেট হলো ✓');
+      else showToast(t.autoTask && fresh.length ? `সিদ্ধান্ত হলো ✓ ${toBn(fresh.length)}টা কাজ 📌 টাস্কে গেল` : 'সিদ্ধান্ত হলো ✓');
+    }
+
+    /* ---------- সিদ্ধান্ত বানানো / এডিট ---------- */
+    let de = null;
+
+    function openDecModal(editId, tplKey) {
+      const t = editId ? findTask(editId) : null;
+      de = t
+        ? { id: t.id, tpl: '', title: t.title, why: t.why, days: [...t.days], time: t.time, questions: [...t.questions], models: t.models.filter(mmGet), outCount: t.outCount, autoTask: t.autoTask }
+        : { id: null, tpl: '', title: '', why: '', days: [...ALL_DAYS], time: '', questions: [], models: [], outCount: 1, autoTask: true };
+      de.newQ = '';
+      de.mmForm = false;
+      de.mmName = '';
+      de.mmQ = '';
+      if (!t && tplKey) applyDecTpl(tplKey, true);
+      document.getElementById('decModal').classList.add('open');
+      renderDecEditor(true);
+    }
+
+    function applyDecTpl(k, silent) {
+      const x = DEC_TPL.find(z => z.k === k);
+      if (!x) return;
+      de.tpl = k;
+      if (k === 'blank') Object.assign(de, { title: '', why: '', days: [...ALL_DAYS], questions: [], models: [], outCount: 1, autoTask: true });
+      else Object.assign(de, { title: x.title, why: x.why, days: [...x.days], questions: [...x.qs], models: [...x.mm], outCount: x.out, autoTask: x.auto });
+      if (!silent) renderDecEditor();
+    }
+
+    function renderDecEditor(resetScroll) {
+      const panel = document.getElementById('decModalPanel');
+      const oldBody = panel.querySelector('.sheet-body');
+      const keep = oldBody && !resetScroll ? oldBody.scrollTop : 0;
+      const isNew = !de.id;
+      const all = mmAll();
+      const sel = de.models.map(mmGet).filter(Boolean);
+      const sugg = DEC_Q_SUGG.filter(q => !de.questions.includes(q));
+      const allDays = de.days.length === 7;
+
+      const body = `
+        ${isNew ? `
+          <div class="ed-sec-title" style="margin:2px 2px 8px;">একটা ছক থেকে শুরু করুন <span class="field-sub">(পরে সব বদলানো যাবে)</span></div>
+          <div class="tpl-row">
+            ${DEC_TPL.map(x => `
+              <button type="button" class="tpl-card ${de.tpl === x.k ? 'on' : ''}" onclick="applyDecTpl('${x.k}')">
+                <div class="tpl-ico">${x.e}</div><div class="tpl-name">${x.n}</div><div class="tpl-sub">${x.sub}</div>
+              </button>`).join('')}
+          </div>` : ''}
+
+        <div class="ed-sec">
+          <label class="field-label">রোজ কোন সিদ্ধান্তটা নিতে হয়?</label>
+          <input type="text" value="${esc(de.title)}" oninput="de.title=this.value" placeholder="যেমন: আজকের ৩ মুভস" />
+          <div class="ed-tip" style="margin-top:-2px;">🔎 নিয়ম ৫: এটা কি রোজ ভেবে ঠিক করতে হয়? নাকি না ভেবেই হওয়া উচিত? দ্বিতীয়টা হলে এটা 🎯 প্রমিস হবে, সিদ্ধান্ত নয়।</div>
+          <label class="field-label">কেন জরুরি? <span class="field-sub">(ঐচ্ছিক · সেশনের মাথায় দেখাবে)</span></label>
+          <input type="text" value="${esc(de.why)}" oninput="de.why=this.value" placeholder="যেমন: যে কাজগুলো সত্যিকারের অগ্রগতি আনবে" />
+          <label class="field-label">কোন কোন দিন?</label>
+          <div class="day-chips">
+            <button type="button" class="day-chip ${allDays ? 'on' : ''}" onclick="deDay('all')">প্রতিদিন</button>
+            ${WEEK_ORDER.map(d => `<button type="button" class="day-chip ${de.days.includes(d) ? 'on' : ''}" onclick="deDay(${d})">${BN_DAYS[d]}</button>`).join('')}
+          </div>
+          <label class="field-label">কখন সিদ্ধান্ত নেবেন? <span class="field-sub">(ঐচ্ছিক)</span></label>
+          <input type="time" value="${esc(de.time)}" onchange="de.time=this.value" style="margin-bottom:0;" />
+        </div>
+
+        <div class="ed-sec">
+          <div class="ed-sec-title">❓ গাইডিং প্রশ্ন</div>
+          <div class="ed-sec-sub">সকালে এই প্রশ্নগুলো একে একে সামনে আসবে।</div>
+          <div class="quote-bar" style="margin-top:0;">কাজের বড় অংশই ঠিক প্রশ্ন করা। ভুল প্রশ্নের সঠিক উত্তর যেন না নিই।</div>
+          ${de.questions.map((q, i) => `
+            <div class="q-item">
+              <div class="qn">${toBn(i + 1)}</div>
+              <textarea class="dz-ans" oninput="de.questions[${i}]=this.value; autoGrow(this)">${esc(q)}</textarea>
+              <div class="q-tools">
+                <button type="button" class="q-tool" ${i > 0 ? '' : 'disabled'} onclick="deMoveQ(${i}, -1)">▲</button>
+                <button type="button" class="q-tool" ${i < de.questions.length - 1 ? '' : 'disabled'} onclick="deMoveQ(${i}, 1)">▼</button>
+                <button type="button" class="q-tool x" onclick="deDelQ(${i})">✕</button>
+              </div>
+            </div>`).join('')}
+          ${de.questions.length ? '' : `<div class="dz-hint" style="margin-bottom:8px;">এখনো কোনো প্রশ্ন নেই। নিচে লিখুন, বা একটা ট্যাপ করে নিন।</div>`}
+          <div class="q-add">
+            <input type="text" id="deNewQ" value="${esc(de.newQ)}" oninput="de.newQ=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();deAddQ();}" placeholder="নতুন প্রশ্ন লিখুন" />
+            <button type="button" class="btn btn-navy btn-sm" onclick="deAddQ()">যোগ</button>
+          </div>
+          ${sugg.length ? `
+            <div class="sugg-lbl">ট্যাপ করে যোগ করুন</div>
+            <div class="sugg-row">${sugg.map(q => `<button type="button" class="sugg-chip" onclick="deAddQ(${JSON.stringify(q).replace(/"/g, '&quot;')})">+ ${esc(q)}</button>`).join('')}</div>` : ''}
+        </div>
+
+        <div class="ed-sec">
+          <div class="ed-sec-title">🧠 মেন্টাল মডেল</div>
+          <div class="ed-sec-sub">কোন লেন্স দিয়ে ভেবে সিদ্ধান্ত নেবেন? ২-৩টাই যথেষ্ট।</div>
+          <div class="mm-row">
+            ${all.map(m => `<button type="button" class="mm-chip ${de.models.includes(m.id) ? 'on' : ''}" onclick="deToggleMM('${m.id}')">${m.e} ${esc(m.n)}</button>`).join('')}
+            <button type="button" class="mm-chip add" onclick="de.mmForm=!de.mmForm; renderDecEditor();">${de.mmForm ? '▴ বন্ধ' : '+ নিজের মডেল'}</button>
+          </div>
+          ${de.mmForm ? `
+            <div class="mm-form">
+              <label class="field-label">মডেলের নাম</label>
+              <input type="text" value="${esc(de.mmName)}" oninput="de.mmName=this.value" placeholder="যেমন: তাদাররুজ (ধাপে ধাপে)" />
+              <label class="field-label">এই মডেল কোন প্রশ্ন করে?</label>
+              <input type="text" value="${esc(de.mmQ)}" oninput="de.mmQ=this.value" placeholder="যেমন: এর সবচেয়ে ছোট পরের ধাপ কী?" />
+              <button type="button" class="btn btn-navy btn-sm" onclick="deAddCustomMM()">মডেল যোগ করুন</button>
+            </div>` : ''}
+          ${sel.length ? `
+            <div class="sel-lens">
+              ${sel.map(m => `<div class="sel-lens-row"><span>${m.e}</span><div><b>${esc(m.n)}</b> · ${esc(m.q)}</div></div>`).join('')}
+            </div>` : ''}
+        </div>
+
+        <div class="ed-sec">
+          <div class="ed-sec-title">🎯 ফলাফল</div>
+          <div class="ed-sec-sub">এই সিদ্ধান্ত থেকে রোজ কয়টা কাজ বের হবে? ৩ মুভস হলে ৩। ঠিক না থাকলে “খোলা”।</div>
+          <div class="out-pick">
+            ${[0, 1, 2, 3, 4, 5].map(v => `<button type="button" class="out-chip ${de.outCount === v ? 'on' : ''}" onclick="de.outCount=${v}; renderDecEditor();">${v ? toBn(v) : 'খোলা'}</button>`).join('')}
+          </div>
+          <label class="check-row" style="margin:10px 0 0;">
+            <input type="checkbox" ${de.autoTask ? 'checked' : ''} onchange="de.autoTask=this.checked" />
+            <span><strong>সিদ্ধান্তগুলো আজকের 📌 টাস্ক হয়ে যাবে</strong><br/><span style="color:var(--muted); font-size:0.76rem;">বন্ধ রাখলে সিদ্ধান্ত শুধু এখানেই থাকবে (যেমন: আজ কী করব না)।</span></span>
+          </label>
+        </div>
+
+        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archiveDecFromEditor()">🗄 এই সিদ্ধান্তটা আর্কাইভে রাখুন</button>` : ''}
+      `;
+
+      panel.innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="closeModal('decModal')" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">🧭 রোজকার সিদ্ধান্ত</div>
+          <div class="sheet-title">${isNew ? 'নতুন সিদ্ধান্ত যোগ করুন' : 'সিদ্ধান্ত এডিট'}</div>
+          <div class="sheet-why">ঠিক প্রশ্ন + মেন্টাল মডেল → সকালে দ্রুত, পরিষ্কার সিদ্ধান্ত।</div>
+        </div>
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('decModal')">বাতিল</button>
+          <button type="button" class="btn btn-gold" onclick="saveDecEditor()">সংরক্ষণ</button>
+        </div>`;
+      const nb = panel.querySelector('.sheet-body');
+      nb.scrollTop = keep;
+      nb.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
+    }
+
+    function deDay(d) {
+      if (d === 'all') de.days = de.days.length === 7 ? [] : [...ALL_DAYS];
+      else if (de.days.includes(d)) de.days = de.days.filter(x => x !== d);
+      else de.days.push(d);
+      renderDecEditor();
+    }
+    function deAddQ(text) {
+      const q = String(typeof text === 'string' ? text : de.newQ).trim();
+      if (!q) { showToast('প্রশ্নটা লিখুন।'); return; }
+      de.questions.push(q);
+      if (typeof text !== 'string') de.newQ = '';
+      renderDecEditor();
+      if (typeof text !== 'string') { const el = document.getElementById('deNewQ'); if (el) el.focus(); }
+    }
+    function deMoveQ(i, dir) {
+      const j = i + dir;
+      if (j < 0 || j >= de.questions.length) return;
+      [de.questions[i], de.questions[j]] = [de.questions[j], de.questions[i]];
+      renderDecEditor();
+    }
+    function deDelQ(i) { de.questions.splice(i, 1); renderDecEditor(); }
+    function deToggleMM(id) {
+      de.models = de.models.includes(id) ? de.models.filter(x => x !== id) : [...de.models, id];
+      renderDecEditor();
+    }
+    function deAddCustomMM() {
+      const name = de.mmName.trim();
+      if (!name) { showToast('মডেলের একটা নাম দিন।'); return; }
+      const m = { id: newId('mm_'), name, q: de.mmQ.trim() };
+      state.mmCustom.push(m);
+      saveState();
+      de.models.push(m.id);
+      de.mmForm = false; de.mmName = ''; de.mmQ = '';
+      renderDecEditor();
+      showToast('নতুন মডেল লাইব্রেরিতে যোগ হলো।');
+    }
+
+    function saveDecEditor() {
+      const title = de.title.trim();
+      if (!title) { showToast('সিদ্ধান্তের একটা নাম দিন।'); return; }
+      if (!de.days.length) { showToast('অন্তত একটা দিন বেছে নিন।'); return; }
+      if (de.newQ.trim()) de.questions.push(de.newQ.trim());
+      const data = {
+        kind: 'recurring',
+        title,
+        why: de.why.trim(),
+        days: [...de.days].sort(),
+        time: de.time || '',
+        questions: de.questions.map(q => q.trim()).filter(Boolean),
+        models: de.models.filter(mmGet),
+        outCount: de.outCount,
+        autoTask: de.autoTask
+      };
+      const wasEdit = !!de.id;
+      if (wasEdit) {
+        const t = findTask(de.id);
+        if (t) Object.assign(t, data);
+      } else {
+        state.tasks.push(Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '' }, data));
+      }
+      saveState();
+      closeModal('decModal');
+      currentSector = 'recurring';
+      sortMode = false;
+      expandedKey = null;
+      de = null;
+      renderAll();
+      showToast(wasEdit ? 'সিদ্ধান্ত আপডেট হয়েছে।' : 'নতুন সিদ্ধান্ত যোগ হলো! সকালে “সিদ্ধান্ত নিন” চাপুন।');
+    }
+
+    function archiveDecFromEditor() {
+      const id = de && de.id;
+      closeModal('decModal');
+      de = null;
+      if (id) archiveTask(id);
     }
 
     /* ================= 📚 শেখা (লার্নিং ট্র্যাকার) ================= */
