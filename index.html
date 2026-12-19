@@ -1821,6 +1821,99 @@
     }
     .out-chip.on { background: var(--navy); border-color: var(--navy); color: var(--gold-bright); }
     .tag-dec { color: #3b5f8f; font-weight: 800; }
+    .tag-src { color: #7a5a14; font-weight: 800; }
+
+    /* ✎ প্রমিস এডিট: পরিষ্কার সংরক্ষণ */
+    .pl-main { min-width: 0; flex: 1; cursor: pointer; }
+    .pl-title { font-weight: 800; font-size: 0.88rem; color: var(--navy); }
+    .pl-meta { font-size: 0.74rem; color: var(--muted); margin-top: 1px; }
+    .pl-active { display: inline-block; font-size: 0.7rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
+    .pl-switch { background: none; border: none; padding: 0; margin-top: 4px; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #3b5f8f; cursor: pointer; }
+    .pl-edit { flex-shrink: 0; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 10px; padding: 8px 11px; font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+    .promise-list-item.just-saved { border-color: var(--green); background: var(--green-bg); animation: savedPulse 0.6s ease; }
+    .promise-list-item.just-saved .pl-edit { border-color: var(--green); color: var(--green); }
+    @keyframes savedPulse { 0% { transform: scale(0.98); } 60% { transform: scale(1.01); } 100% { transform: none; } }
+    .saved-tag { font-size: 0.7rem; font-weight: 800; color: var(--green); margin-left: 6px; opacity: 0; transition: opacity 0.25s; }
+    .saved-tag.show { opacity: 1; }
+    .pe-status { font-size: 0.76rem; font-weight: 800; padding: 8px 16px; background: #fff; border-top: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+    .pe-status.dirty { color: #9a6b0c; background: #fff8e6; }
+    .pe-status.clean { color: var(--green); }
+    .btn.armed { background: var(--red); color: #fff; border-color: var(--red); }
+    .hint-line { font-size: 0.76rem; color: var(--muted); margin: -2px 0 10px; line-height: 1.45; }
+
+    /* 🧠 সিদ্ধান্তের অনুশীলন */
+    .prac-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .prac-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .prac-kicker { font-size: 0.8rem; font-weight: 800; color: var(--navy); }
+    .prac-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+    .prac-lib { flex-shrink: 0; background: none; border: none; color: var(--gold); font-family: inherit; font-weight: 800; font-size: 0.78rem; cursor: pointer; padding: 2px 0; }
+    .door-box { border-radius: 14px; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 12px; }
+    .door-title { font-size: 0.92rem; font-weight: 800; }
+    .door-rule { font-size: 0.72rem; color: #b9c6dc; margin-top: 1px; }
+    .door-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .door-btn { display: flex; align-items: center; gap: 9px; text-align: left; border-radius: 12px; padding: 10px; font-family: inherit; cursor: pointer; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff; }
+    .door-btn:active { transform: scale(0.97); }
+    .door-btn .db-n { font-size: 1.45rem; font-weight: 800; line-height: 1; min-width: 26px; text-align: center; }
+    .door-btn .db-l { font-size: 0.76rem; font-weight: 800; line-height: 1.3; }
+    .door-btn .db-l small { font-size: 0.66rem; font-weight: 700; color: #b9c6dc; }
+    .door-btn.rev .db-n { color: var(--gold-bright); }
+    .door-btn.irr .db-n { color: #9fc3f0; }
+    .door-week.week-bars { height: 46px; margin: 10px 0 2px; gap: 5px; }
+    .door-week.week-bars i { background: var(--gold-bright); }
+    .door-week.week-bars i.z { background: rgba(255,255,255,0.15); }
+    .door-week.week-bars div { color: #9fb0cc; }
+    .door-week.week-bars span.t { color: var(--gold-bright); font-weight: 800; }
+    .door-foot { font-size: 0.72rem; color: #cfd7e6; margin-top: 4px; }
+    .prac-row { display: flex; align-items: center; gap: 10px; padding: 10px 0 0; margin-top: 10px; border-top: 1px solid #f1ead9; }
+    .prac-row .pr-main { flex: 1; min-width: 0; }
+    .prac-row .pr-name { font-size: 0.84rem; font-weight: 800; color: var(--navy); }
+    .prac-row .pr-q { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+    .prac-row .pr-n { font-size: 1.1rem; font-weight: 800; color: var(--navy); min-width: 22px; text-align: center; }
+    .pr-plus { flex-shrink: 0; border: 1.5px solid var(--gold); background: var(--gold-soft); color: #6b5418; border-radius: 10px; padding: 7px 10px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .rep-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .rep-kind button { border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: 10px 8px; font-family: inherit; font-weight: 800; font-size: 0.82rem; color: var(--navy); cursor: pointer; }
+    .rep-kind button.on { background: var(--navy); border-color: var(--navy); color: var(--gold-bright); }
+    .rep-row { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #f1ead9; font-size: 0.82rem; }
+    .rep-row .rr-k { flex-shrink: 0; width: 22px; text-align: center; }
+    .rep-row .rr-t { flex: 1; min-width: 0; color: #3c3629; }
+    .rep-row .rr-time { font-size: 0.7rem; color: var(--muted); flex-shrink: 0; }
+    .rep-row .rr-x { background: none; border: none; color: #c2b89e; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+
+    /* 🧠 মডেল লাইব্রেরি */
+    .lib-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; overflow: hidden; }
+    .lib-card.pinned { border-color: #d9c38f; }
+    .lib-top { display: flex; gap: 10px; padding: 11px; cursor: pointer; }
+    .lib-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .lib-meta span { font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #f4efe2; color: #6a604b; }
+    .lib-meta span.src { background: #eef3fa; color: #3b5f8f; }
+    .lib-meta span.prac { background: var(--gold-soft); color: #6b5418; }
+    .lib-origin { font-size: 0.72rem; color: #5a5140; margin-top: 5px; line-height: 1.45; font-style: italic; }
+    .lib-body { padding: 0 11px 11px 57px; }
+
+    /* 🌉 জ্ঞান থেকে জীবনে */
+    .dest-grid { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .dest-card { display: flex; align-items: center; gap: 11px; text-align: left; width: 100%; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; font-family: inherit; cursor: pointer; }
+    .dest-card.on { border-color: var(--gold); background: #fffaf0; box-shadow: 0 0 0 3px rgba(184,137,44,0.13); }
+    .dest-ico { font-size: 1.3rem; width: 30px; text-align: center; flex-shrink: 0; }
+    .dest-card b { display: block; font-size: 0.9rem; color: var(--navy); }
+    .dest-card small { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+    .dest-card .dest-dot { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; }
+    .dest-card.on .dest-dot { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 45%, #fff 50%); }
+    .seg-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .seg-mini button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .seg-mini button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .bridge-row { font-size: 0.82rem; padding: 6px 0; border-top: 1px solid #efe7d3; line-height: 1.45; }
+    .bridge-row:first-of-type { border-top: none; }
+    .bridge-row small { color: var(--muted); }
+    .proof-line { font-size: 0.78rem; font-weight: 800; color: var(--green); background: var(--green-bg); border-radius: 10px; padding: 7px 10px; margin: 8px 0 4px; }
+
+    /* 🧩 কী সমাধান করে */
+    .solve-lead { font-size: 0.86rem; font-weight: 700; color: var(--navy); line-height: 1.55; margin: 0 0 12px; padding: 10px 12px; background: var(--gold-soft); border-radius: 12px; }
+    .solve-item { padding: 10px 0; border-top: 1px solid #f1ead9; }
+    .solve-item:first-of-type { border-top: none; }
+    .solve-p { font-size: 0.84rem; font-weight: 800; color: #8a3b2f; line-height: 1.45; }
+    .solve-s { font-size: 0.82rem; color: #2f3a4d; line-height: 1.55; margin-top: 3px; }
+    .solve-s strong { color: var(--navy); }
   </style>
 </head>
 <body>
@@ -1990,25 +2083,20 @@
         <details class="settings-collapse" open>
           <summary>🎯 আমার প্রমিসসমূহ ও পরিবর্তন</summary>
           <div class="collapse-body">
+            <p class="hint-line">কোনো প্রমিস বদলাতে <strong>✎ এডিট</strong> চাপুন। বদলানো শেষে নিচের <strong>সংরক্ষণ</strong> চাপলেই সেভ হবে, না চাপলে কিছুই বদলাবে না।</p>
             <div id="settingsPromisesList"></div>
             <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “আজকের রাত” ট্যাবে <strong>↕ ক্রম সাজান</strong> চাপুন।</p>
             <div id="settingsAddBtnBox"></div>
 
-            <label class="field-label">আপনার নাম</label>
+            <label class="field-label">আপনার নাম <span class="saved-tag" id="nameSavedTag">✓ সংরক্ষিত</span></label>
             <input type="text" id="settingsUserName" oninput="updateGlobalUserName(this.value)" placeholder="আপনার নাম" />
-            <label class="field-label">সক্রিয় প্রমিসের নাম</label>
-            <input type="text" id="settingsPromiseTitle" oninput="updatePromiseMeta('title', this.value)" />
-            <label class="field-label">প্রথম রাত (শুরুর তারিখ)</label>
-            <input type="date" id="settingsPromiseStart" onchange="updatePromiseMeta('startDate', this.value)" />
-            <label class="field-label">✓ দেওয়ার নিয়ম</label>
-            <textarea id="settingsPromiseRules" oninput="updatePromiseMeta('rules', this.value)" placeholder="যেমন: অন্তত ১ পৃষ্ঠা পড়লে তবেই ✓।"></textarea>
-            <label class="field-label">যখন ___, তখন ___ <span class="field-sub">(ঐচ্ছিক)</span></label>
-            <input type="text" id="settingsPromiseIfThen" oninput="updatePromiseMeta('ifThen', this.value)" placeholder="যেমন: যখন টান আসবে, তখন ফোকাস মোড অন করব" />
-            <label class="field-label">রিচুয়াল</label>
-            <select id="settingsPromiseRitual" onchange="setPromiseRitual(this.value)"></select>
-            <button type="button" class="btn btn-sm btn-outline" onclick="archiveCurrentPromise()">🗄 সক্রিয় প্রমিসটি আর্কাইভে রাখুন</button>
             <div id="settingsArchivedBox"></div>
           </div>
+        </details>
+
+        <details class="settings-collapse">
+          <summary>🧩 প্রমিস কিপার কী সমাধান করে</summary>
+          <div class="collapse-body" id="solveBox"></div>
         </details>
 
         <details class="settings-collapse">
@@ -2028,18 +2116,6 @@
           <div class="collapse-body" style="font-size:0.83rem;">
             <p style="margin-top:0;">প্রতিটা ✓ = ১০০ পয়েন্ট। পয়েন্ট কখনো কমে না, ৪০ রাতে সর্বোচ্চ ৪০০০।</p>
             <p><strong>কথার দাম</strong> হলো নিজের কাছে দেওয়া সব কথার কতগুলো রেখেছেন, জীবনভরের হিসাবে। আপনার সাথে আপনার রেপুটেশন। ✗ পড়লে অল্প কমে, কাজটা ছোট করলে আবার বাড়ে।</p>
-          </div>
-        </details>
-
-        <details class="settings-collapse">
-          <summary>✏️ প্রথম রাতের ছক</summary>
-          <div class="collapse-body">
-            <label class="field-label">কখন?</label>
-            <input type="text" id="settingsFirstWhen" oninput="updateSetupField('firstWhen', this.value)" />
-            <label class="field-label">কোথায়?</label>
-            <input type="text" id="settingsFirstWhere" oninput="updateSetupField('firstWhere', this.value)" />
-            <label class="field-label">কী আর কতটা?</label>
-            <input type="text" id="settingsFirstWhat" oninput="updateSetupField('firstWhat', this.value)" style="margin-bottom:0;" />
           </div>
         </details>
 
@@ -2116,9 +2192,9 @@
   <!-- Decision Journal Modal (সিদ্ধান্তের খাতা) -->
   <div class="modal-bg" id="ideasModal">
     <div class="modal-panel">
-      <div class="kicker">💡 সিদ্ধান্তের খাতা</div>
-      <h3 style="margin:0 0 6px; color:var(--navy);">মোটিভেটেড মুহূর্তের সিদ্ধান্ত</h3>
-      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">উৎসাহের সময় বা বই-কোর্স থেকে যা মনে আসে, এখানে ধরে রাখুন। এগুলো সরাসরি প্রমিস হয় না। শান্ত মাথায় ছোট করে তবেই প্রমিস বানান। সকালের মানুষটার ঘাড়ে বড় কথা চাপবে না।</p>
+      <div class="kicker">💡 আইডিয়ার খাতা</div>
+      <h3 style="margin:0 0 6px; color:var(--navy);">উৎসাহের মুহূর্তের আইডিয়া</h3>
+      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">উৎসাহের সময় বা বই-কোর্স থেকে যা মনে আসে, এখানে ধরে রাখুন। শান্ত মাথায় ছোট করে <strong>🌉 ঠিক ঘরে পাঠান</strong>: প্রমিস, সিদ্ধান্ত, কাজ বা মেন্টাল মডেল। সকালের মানুষটার ঘাড়ে বড় কথা চাপবে না।</p>
       <textarea id="ideaInput" placeholder="যেমন: প্রতিদিন সকালে কুরআন নিয়ে বসব / বইয়ের এই অধ্যায় থেকে একটা কাজ…"></textarea>
       <button type="button" class="btn btn-navy btn-sm" style="margin-bottom:12px;" onclick="saveIdea()">খাতায় রাখুন</button>
       <div id="ideasList"></div>
@@ -2203,8 +2279,9 @@
       <textarea id="lsNote" placeholder="যেটা মাথায় ঢুকল, যে প্রশ্ন এল, কোথায় আটকালাম"></textarea>
       <label class="field-label">এই সেশনের পর ধাপ</label>
       <select id="lsLevel"></select>
-      <label class="field-label">এখান থেকে কোনো কাজের সিদ্ধান্ত এলো? <span class="field-sub">(ঐচ্ছিক · সিদ্ধান্তের খাতায় যাবে)</span></label>
-      <textarea id="lsAction" style="min-height:56px;" placeholder="যেমন: প্রতিদিন রাতে ২ মিনিট নিজের ভাষায় লিখব"></textarea>
+      <label class="field-label">🌉 এখান থেকে জীবনে কী নামবে? <span class="field-sub">(ঐচ্ছিক)</span></label>
+      <textarea id="lsAction" style="min-height:56px;" placeholder="একটা কাজ, সিদ্ধান্ত বা ভাবার নতুন উপায়। যেমন: ফেরানো যায় এমন সিদ্ধান্ত দ্রুত নেব"></textarea>
+      <p class="hint-line" style="margin-top:-4px;">সংরক্ষণের পর জিজ্ঞেস করবে কোন ঘরে যাবে: 🎯 প্রমিস, 🧭 সিদ্ধান্ত, 📌 কাজ, 🧠 মডেল, নাকি 💡 পরে।</p>
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('learnSessionModal')">বাতিল</button>
         <button type="button" class="btn btn-gold" onclick="saveLearnSession()">সংরক্ষণ</button>
@@ -2254,6 +2331,26 @@
   <!-- 🧭 আজকের সিদ্ধান্ত নেওয়ার সেশন (বটম শিট) -->
   <div class="modal-bg sheet-bg" id="decSessionModal">
     <div class="modal-panel sheet" id="decSessionPanel"></div>
+  </div>
+
+  <!-- ✎ প্রমিস এডিট (বটম শিট, স্পষ্ট সংরক্ষণ) -->
+  <div class="modal-bg sheet-bg" id="promiseEditModal">
+    <div class="modal-panel sheet" id="promiseEditPanel"></div>
+  </div>
+
+  <!-- 🌉 জ্ঞান থেকে জীবনে (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="bridgeModal">
+    <div class="modal-panel sheet" id="bridgePanel"></div>
+  </div>
+
+  <!-- 🧠 মডেলের অনুশীলন (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="repModal">
+    <div class="modal-panel sheet" id="repPanel"></div>
+  </div>
+
+  <!-- 🧠 মেন্টাল মডেল লাইব্রেরি (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="mmLibModal">
+    <div class="modal-panel sheet" id="mmLibPanel"></div>
   </div>
 
   <!-- Review / New Journey Modal -->
@@ -2392,7 +2489,7 @@
       [1, 'নাম শুনেছি', 'মোটামুটি জানি বিষয়টা কী নিয়ে'],
       [2, 'বুঝি', 'পড়লে বা শুনলে ধরতে পারি'],
       [3, 'নিজের ভাষায় বলতে পারি', 'নোট ছাড়া ব্যাখ্যা করতে পারি'],
-      [4, 'জীবনে প্রয়োগ করেছি', 'একটা ছোট প্রমিসে নামিয়ে রেখেছি'],
+      [4, 'জীবনে প্রয়োগ করেছি', 'প্রমিস, সিদ্ধান্ত, কাজ বা মডেলে নামিয়েছি'],
       [5, 'শেখাতে পারি', 'অন্যকে শেখাতে আর কঠিন প্রশ্নের উত্তর দিতে পারি']
     ];
     const LSTATUS = { active: 'শিখছি', queued: 'শিখতে চাই', paused: 'থামানো', mastered: 'আয়ত্ত', archived: 'আর্কাইভ' };
@@ -2510,6 +2607,7 @@
         if (!t.doneLog || typeof t.doneLog !== 'object') t.doneLog = {};
         t.archived = !!t.archived;
         if (typeof t.decId !== 'string') t.decId = '';
+        t.srcTopics = Array.isArray(t.srcTopics) ? t.srcTopics.filter(x => typeof x === 'string' && x) : [];
         // 🧭 রোজকার সিদ্ধান্ত (পুরনো রিকারিং টাস্ক এখানেই থাকে, নতুন ঘর যোগ হয়)
         if (t.kind === 'recurring') {
           t.questions = Array.isArray(t.questions) ? t.questions.filter(q => typeof q === 'string' && q.trim()) : [];
@@ -2537,6 +2635,24 @@
       s.mmCustom.forEach(m => {
         if (!m.id) m.id = newId('mm_');
         if (typeof m.q !== 'string') m.q = '';
+        m.archived = !!m.archived;
+      });
+      // 🧠 মডেলের তথ্য: কোন শেখা থেকে এলো, রোজ অনুশীলনে আছে কি না। প্রথমবার “ফেরানো যায় কি?” অনুশীলনে থাকে
+      if (!s.mmMeta || typeof s.mmMeta !== 'object' || Array.isArray(s.mmMeta)) s.mmMeta = { door: { practice: true, topic: '' } };
+      Object.keys(s.mmMeta).forEach(k => {
+        const v = s.mmMeta[k];
+        if (!v || typeof v !== 'object') { delete s.mmMeta[k]; return; }
+        v.practice = !!v.practice;
+        if (typeof v.topic !== 'string') v.topic = '';
+      });
+      // 🧠 অনুশীলনের হিসাব (মোছা হয় না, শুধু আর্কাইভ)
+      if (!Array.isArray(s.reps)) s.reps = [];
+      s.reps = s.reps.filter(r => r && typeof r === 'object' && typeof r.m === 'string' && typeof r.d === 'string');
+      s.reps.forEach(r => {
+        if (!r.id) r.id = newId('r_');
+        if (!['rev', 'irr', ''].includes(r.k)) r.k = '';
+        if (typeof r.note !== 'string') r.note = '';
+        r.archived = !!r.archived;
       });
 
       s.ideas = s.ideas.filter(x => x && typeof x === 'object' && typeof x.text === 'string');
@@ -2544,6 +2660,7 @@
         if (!x.id) x.id = newId('i_');
         if (!['open', 'converted', 'archived'].includes(x.status)) x.status = 'open';
         if (!x.createdAt) x.createdAt = getLocalTodayISO();
+        if (typeof x.topic !== 'string') x.topic = '';
       });
 
       if (!s.learn || typeof s.learn !== 'object') s.learn = {};
@@ -3660,16 +3777,7 @@
       return html;
     }
 
-    function openRulesEditor(pid) {
-      state.activePromiseId = pid;
-      expandedKey = null;
-      saveState();
-      goTab('settings');
-      setTimeout(() => {
-        const el = document.getElementById('settingsPromiseRules');
-        if (el) { if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); }
-      }, 150);
-    }
+    function openRulesEditor(pid) { openPromiseEdit(pid, 'rules'); }
 
     // কালকের কথা লেখার সময় প্রমাণ (সন্দেহের মুহূর্তে)
     function renderNextEvidence(p, idx, nextWhat) {
@@ -3901,10 +4009,10 @@
       if (!open.length) { box.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">খাতা এখন খালি।</div>`; return; }
       box.innerHTML = open.slice().reverse().map(x => `
         <div class="idea-row">
-          <div class="idea-date">${formatDateBn(x.createdAt)}</div>
+          <div class="idea-date">${formatDateBn(x.createdAt)}${x.topic && findLearnTopic(x.topic) ? ' · 📚 ' + esc(findLearnTopic(x.topic).name) : ''}</div>
           <div style="white-space:pre-wrap;">${esc(x.text)}</div>
           <div class="idea-actions">
-            <button type="button" class="mini-link" onclick="ideaToPromise('${x.id}')">✂️ ছোট করে প্রমিস বানাই</button>
+            <button type="button" class="mini-link" onclick="openBridge({ ideaId: '${x.id}' })">🌉 ঠিক ঘরে পাঠাই</button>
             <button type="button" class="mini-link" style="color:var(--muted);" onclick="archiveIdea('${x.id}')">🗄 আর্কাইভ</button>
           </div>
         </div>
@@ -4076,6 +4184,10 @@
           const d = findTask(t.decId);
           if (d) parts.push(`<span class="tag-dec">🧭 ${esc(d.title)}</span>`);
         }
+        if (t.srcTopics && t.srcTopics.length) {
+          const nm = topicNames(t.srcTopics);
+          if (nm.length) parts.push(`<span class="tag-src">📚 ${esc(nm[0])}</span>`);
+        }
         if (t.doneOn) parts.push('সম্পন্ন: ' + formatDateBn(t.doneOn));
         else if (!t.date) parts.push('যেকোনো দিন');
         else if (t.date < today) parts.push(`<span class="tag-overdue">মেয়াদ পেরিয়েছে · ${formatDateBn(t.date)}</span>`);
@@ -4238,6 +4350,8 @@
        সিদ্ধান্ত = ঠিক প্রশ্ন + মেন্টাল মডেল → আজকের সিদ্ধান্ত → 📌 টাস্ক।
        ডেটা: kind 'recurring' টাস্কেই থাকে (পুরনো ডেটা অক্ষত)। নতুন ঘর: questions, models, outCount, why, autoTask, log{iso}, draft */
     const MM_LIB = [
+      { id: 'door', e: '🚪', n: 'ফেরানো যায় কি?', en: 'Reversible?', q: 'এই সিদ্ধান্ত পরে ফেরানো যায়? ফেরানো গেলে দ্রুত নিন, ভুল হলে শুধরে নেবেন। ফেরানো না গেলে থামুন, ধীরে ভাবুন।',
+        src: 'জেফ বেজোসের “একমুখী আর দুইমুখী দরজা”। গতি আর সতর্কতা দুটোই ঠিক, শুধু ঠিক সিদ্ধান্তে।' },
       { id: 'fp', e: '🧱', n: 'প্রথম নীতি', en: 'First Principles', q: 'ধার করা ধারণা বাদ দিলে মূল সত্যটা কী? সেখান থেকে নতুন করে ভাবলে কী দাঁড়ায়?' },
       { id: 'occam', e: '🪒', n: 'ওকামের ক্ষুর', en: "Occam's Razor", q: 'সবচেয়ে সরল পথ কোনটা? কোন জটিলতা আসলে দরকারই নেই?' },
       { id: 'pareto', e: '⚖️', n: '৮০/২০', en: 'Pareto', q: 'কোন অল্প কয়েকটা কাজ বেশিরভাগ ফল আনবে?' },
@@ -4282,10 +4396,31 @@
       'এক বছর পরে এটা কতটা জরুরি মনে হবে?'
     ];
 
-    function mmAll() {
-      return MM_LIB.concat(state.mmCustom.map(m => ({ id: m.id, e: '🧩', n: m.name, en: 'নিজের', q: m.q })));
+    function mmAll(withArchived) {
+      return MM_LIB.concat(state.mmCustom.filter(m => withArchived || !m.archived)
+        .map(m => ({ id: m.id, e: '🧩', n: m.name, en: 'নিজের', q: m.q, own: true, archived: !!m.archived })));
     }
-    function mmGet(id) { return mmAll().find(m => m.id === id) || null; }
+    function mmGet(id) { return mmAll(true).find(m => m.id === id) || null; }
+    function mmMetaOf(id) { return state.mmMeta[id] || { practice: false, topic: '' }; }
+    function mmMetaEdit(id) {
+      if (!state.mmMeta[id]) state.mmMeta[id] = { practice: false, topic: '' };
+      return state.mmMeta[id];
+    }
+    // একটা মডেল কতবার খাটানো হলো: অনুশীলনের +১, আর সকালের সেশনে লেন্সে লেখা উত্তর
+    function mmUses(id, fromIso) {
+      let n = state.reps.filter(r => !r.archived && r.m === id && (!fromIso || r.d >= fromIso)).length;
+      state.tasks.forEach(t => {
+        if (t.kind !== 'recurring') return;
+        Object.keys(t.log || {}).forEach(iso => {
+          if (fromIso && iso < fromIso) return;
+          (t.log[iso].lens || []).forEach(x => { if (x.id === id && (x.a || '').trim()) n++; });
+        });
+      });
+      return n;
+    }
+    function topicNames(ids) {
+      return (ids || []).map(findLearnTopic).filter(Boolean).map(t => t.name);
+    }
 
     // একটা দিনের সিদ্ধান্তের ফল: টাস্কের সাথে যুক্ত হলে টাস্কের অবস্থাই আসল
     function decOuts(t, iso) {
@@ -4333,10 +4468,12 @@
           <div class="toolbar-title">🧭 রোজকার সিদ্ধান্ত<div class="field-sub" style="font-size:0.72rem;">যা রোজ ভেবে ঠিক করতে হয় · ঠিক প্রশ্ন → সিদ্ধান্ত → টাস্ক</div></div>
           <div class="toolbar-btns">
             ${list.length > 1 ? `<button type="button" class="tool-btn ${sortMode ? 'on' : ''}" onclick="toggleSortMode()">${sortMode ? '✓ শেষ' : '↕ ক্রম'}</button>` : ''}
+            ${sortMode ? '' : `<button type="button" class="tool-btn" onclick="openMMLibrary()" aria-label="মডেল লাইব্রেরি">🧠</button>`}
             ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openDecModal()">+ নতুন</button>`}
           </div>
         </div>
       `;
+      if (!sortMode) html += renderPracticeCard();
 
       if (!list.length) {
         html += renderTrio() + `
@@ -4394,6 +4531,7 @@
               ${renderTrio()}
               <p style="margin:0 0 8px;">যা অটোমেটিক বানাতে চান, তা প্রমিস। সেখানে ভাবনার জায়গা নেই, শুধু করা।</p>
               <p style="margin:0 0 8px;">কিছু জিনিস রোজ নতুন করে ভাবতেই হয়, যেমন আজকের সবচেয়ে জরুরি কাজ কোনগুলো। সেগুলো এখানে। প্রতিটার সাথে থাকে আপনার নিজের প্রশ্ন আর মেন্টাল মডেল।</p>
+              <p style="margin:0 0 8px;">দিনের বাকি সিদ্ধান্তে একটা প্রশ্নই যথেষ্ট: <strong>ফেরানো যায় কি?</strong> ফেরানো গেলে দ্রুত নিন (↩), না গেলে থামুন (🚪)। উপরের অনুশীলনে রোজ গুনলে সিদ্ধান্ত নেওয়ার দক্ষতা বাড়ে, আর মাথায় খোলা সিদ্ধান্ত কম জমে।</p>
               <div class="quote-bar" style="margin-bottom:0;">কাজের বড় অংশই ঠিক প্রশ্ন করা। ভুল প্রশ্নের সঠিক উত্তর সবচেয়ে বড় অপচয়।</div>
             </div>
           </details>`;
@@ -4508,6 +4646,7 @@
             <div class="dec-stat"><b>${s.follow === null ? '—' : toBn(s.follow) + '%'}</b><span>সিদ্ধান্ত থেকে কাজে</span></div>
           </div>
           ${models.length ? `<div class="dec-lens-mini">${models.map(m => `<span>${m.e} ${esc(m.n)}</span>`).join('')}</div>` : ''}
+          ${t.srcTopics.length ? `<div style="font-size:0.76rem; color:#7a5a14; font-weight:800; margin-bottom:10px;">📚 শেখা থেকে: ${topicNames(t.srcTopics).map(esc).join(', ')}</div>` : ''}
           ${t.notes ? `<div class="notes-box">${esc(t.notes)}</div>` : ''}
           ${hist ? `<div class="dh-title">সাম্প্রতিক সিদ্ধান্ত</div>${hist}` : `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">এখনো কোনো সিদ্ধান্তের ইতিহাস নেই।</div>`}
           <div class="btn-row" style="margin-top:10px;">
@@ -4860,11 +4999,18 @@
     /* ---------- সিদ্ধান্ত বানানো / এডিট ---------- */
     let de = null;
 
-    function openDecModal(editId, tplKey) {
+    function openDecModal(editId, tplKey, prefill) {
       const t = editId ? findTask(editId) : null;
       de = t
-        ? { id: t.id, tpl: '', title: t.title, why: t.why, days: [...t.days], time: t.time, questions: [...t.questions], models: t.models.filter(mmGet), outCount: t.outCount, autoTask: t.autoTask }
-        : { id: null, tpl: '', title: '', why: '', days: [...ALL_DAYS], time: '', questions: [], models: [], outCount: 1, autoTask: true };
+        ? { id: t.id, tpl: '', title: t.title, why: t.why, days: [...t.days], time: t.time, questions: [...t.questions], models: t.models.filter(mmGet), outCount: t.outCount, autoTask: t.autoTask, srcTopics: [...t.srcTopics] }
+        : { id: null, tpl: '', title: '', why: '', days: [...ALL_DAYS], time: '', questions: [], models: [], outCount: 1, autoTask: true, srcTopics: [] };
+      de.ideaId = '';
+      if (!t && prefill) {
+        if (prefill.title) de.title = prefill.title;
+        if (prefill.srcTopic) de.srcTopics = [prefill.srcTopic];
+        if (Array.isArray(prefill.models)) de.models = prefill.models.filter(mmGet);
+        de.ideaId = prefill.ideaId || '';
+      }
       de.newQ = '';
       de.mmForm = false;
       de.mmName = '';
@@ -4878,8 +5024,10 @@
       const x = DEC_TPL.find(z => z.k === k);
       if (!x) return;
       de.tpl = k;
+      const keepTitle = de.srcTopics.length && de.title ? de.title : null;
       if (k === 'blank') Object.assign(de, { title: '', why: '', days: [...ALL_DAYS], questions: [], models: [], outCount: 1, autoTask: true });
       else Object.assign(de, { title: x.title, why: x.why, days: [...x.days], questions: [...x.qs], models: [...x.mm], outCount: x.out, autoTask: x.auto });
+      if (keepTitle && k === 'blank') de.title = keepTitle;
       if (!silent) renderDecEditor();
     }
 
@@ -4894,6 +5042,7 @@
       const allDays = de.days.length === 7;
 
       const body = `
+        ${de.srcTopics.length ? `<div class="ed-tip">📚 এই সিদ্ধান্ত এসেছে শেখা থেকে: <strong>${topicNames(de.srcTopics).map(esc).join(', ')}</strong></div>` : ''}
         ${isNew ? `
           <div class="ed-sec-title" style="margin:2px 2px 8px;">একটা ছক থেকে শুরু করুন <span class="field-sub">(পরে সব বদলানো যাবে)</span></div>
           <div class="tpl-row">
@@ -5047,9 +5196,15 @@
         questions: de.questions.map(q => q.trim()).filter(Boolean),
         models: de.models.filter(mmGet),
         outCount: de.outCount,
-        autoTask: de.autoTask
+        autoTask: de.autoTask,
+        srcTopics: [...de.srcTopics]
       };
       const wasEdit = !!de.id;
+      if (!wasEdit) data.srcAt = Object.fromEntries(de.srcTopics.map(x => [x, getLocalTodayISO()]));
+      if (!wasEdit && de.ideaId) {
+        const x = state.ideas.find(i => i.id === de.ideaId);
+        if (x) x.status = 'converted';
+      }
       if (wasEdit) {
         const t = findTask(de.id);
         if (t) Object.assign(t, data);
@@ -5071,6 +5226,649 @@
       closeModal('decModal');
       de = null;
       if (id) archiveTask(id);
+    }
+
+
+    /* ================= ✎ প্রমিস এডিট: বদলান, তারপর স্পষ্ট “সংরক্ষণ” ================= */
+    let pe = null;
+    let plFlashId = null;
+    let plFlashTimer = null;
+
+    function openPromiseEdit(id, focus) {
+      const p = findPromise(id);
+      if (!p) return;
+      const v = {
+        title: p.title || '', rules: p.rules || '', ifThen: p.ifThen || '',
+        when: p.setup.firstWhen || '', where: p.setup.firstWhere || '', what: p.setup.firstWhat || '',
+        startDate: p.startDate || getLocalTodayISO(), ritualId: p.ritualId || '',
+        problem: p.problem || '', solution: p.solution || ''
+      };
+      pe = { id, v, orig: JSON.stringify(v), armed: false };
+      document.getElementById('promiseEditModal').classList.add('open');
+      renderPromiseEdit();
+      if (focus) setTimeout(() => {
+        const el = document.getElementById('pe-' + focus);
+        if (el) { if (el.scrollIntoView) el.scrollIntoView({ block: 'center' }); el.focus(); }
+      }, 160);
+    }
+
+    function peDirty() { return !!pe && JSON.stringify(pe.v) !== pe.orig; }
+
+    function renderPromiseEdit() {
+      const p = findPromise(pe.id);
+      const v = pe.v;
+      const inp = (k, ph) => `<input type="text" id="pe-${k}" value="${esc(v[k])}" oninput="peSet('${k}', this.value)" placeholder="${ph}" />`;
+      const ta = (k, ph) => `<textarea id="pe-${k}" class="dz-ans" oninput="peSet('${k}', this.value); autoGrow(this)" placeholder="${ph}">${esc(v[k])}</textarea>`;
+      const body = `
+        <div class="ed-sec">
+          <label class="field-label">কথার ছোট নাম</label>
+          ${inp('title', 'যেমন: ফোন দূরে')}
+          <label class="field-label">✓ দেওয়ার নিয়ম</label>
+          ${ta('rules', 'যেমন: ফোন অন্য ঘরে থাকলে ✓। বিছানায় নিয়ে গেলে ✗।')}
+          <label class="field-label">যখন ___, তখন ___ <span class="field-sub">(ঐচ্ছিক)</span></label>
+          ${inp('ifThen', 'যেমন: যখন টান আসবে, তখন ফোকাস মোড অন করব')}
+        </div>
+        <div class="ed-sec">
+          <div class="ed-sec-title">✏️ ছক</div>
+          <div class="ed-sec-sub">কখন, কোথায়, কী আর কতটা।</div>
+          <label class="field-label">কখন?</label>
+          ${inp('when', 'যেমন: রাত ১১টায়')}
+          <label class="field-label">কোথায়?</label>
+          ${inp('where', 'যেমন: শোবার ঘরের বাইরে')}
+          <label class="field-label">কী আর কতটা?</label>
+          ${inp('what', 'যেমন: ফোন চার্জে দিয়ে অন্য ঘরে রাখব')}
+        </div>
+        <div class="ed-sec">
+          <label class="field-label">প্রথম রাত (শুরুর তারিখ)</label>
+          <input type="date" id="pe-startDate" value="${esc(v.startDate)}" onchange="peSet('startDate', this.value)" />
+          <div class="hint-line">তারিখ বদলালে ৪০ রাতের হিসাব নতুন তারিখ থেকে গোনা হবে।</div>
+          <label class="field-label">রিচুয়াল</label>
+          <select id="pe-ritualId" onchange="peSet('ritualId', this.value)" style="margin-bottom:0;">
+            <option value="">— কোনো রিচুয়ালে নেই —</option>
+            ${state.rituals.map(r => `<option value="${r.id}" ${v.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('')}
+          </select>
+        </div>
+        <details class="settings-collapse" style="margin-bottom:12px;">
+          <summary>🧩 শুরুর সমস্যা আর সমাধান</summary>
+          <div class="collapse-body">
+            <label class="field-label">সমস্যাটা কী ছিল?</label>
+            ${inp('problem', 'যেমন: রাতে ফোনে সময় চলে যায়')}
+            <label class="field-label">সম্ভাব্য সমাধান</label>
+            ${inp('solution', 'যেমন: ঘুমের আগে ফোন দূরে রাখা')}
+          </div>
+        </details>
+        ${livePromises().length > 1 && !p.archived ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archivePromiseFromEdit()">🗄 এই প্রমিস আর্কাইভে রাখুন (ইতিহাস মুছবে না)</button>` : ''}
+      `;
+      document.getElementById('promiseEditPanel').innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="peCancel()" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">✎ প্রমিস এডিট</div>
+          <div class="sheet-title">${esc(p.title)}</div>
+          <div class="sheet-why">বদলানো শেষে নিচের “সংরক্ষণ” চাপলেই সেভ হবে।</div>
+        </div>
+        <div class="sheet-body">${body}</div>
+        <div class="pe-status" id="peStatus"></div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" id="peCancelBtn" onclick="peCancel()">বাতিল</button>
+          <button type="button" class="btn btn-gold" onclick="savePromiseEdit()">সংরক্ষণ ✓</button>
+        </div>`;
+      document.querySelectorAll('#promiseEditPanel textarea.dz-ans').forEach(autoGrow);
+      updatePeStatus();
+    }
+
+    function peSet(k, val) {
+      if (!pe) return;
+      pe.v[k] = val;
+      pe.armed = false;
+      updatePeStatus();
+    }
+
+    function updatePeStatus() {
+      const el = document.getElementById('peStatus');
+      const btn = document.getElementById('peCancelBtn');
+      if (!el || !pe) return;
+      const d = peDirty();
+      el.className = 'pe-status ' + (d ? 'dirty' : 'clean');
+      el.textContent = pe.armed
+        ? '⚠️ পরিবর্তনগুলো বাদ যাবে। বাদ দিতে আবার চাপুন, রাখতে “সংরক্ষণ”।'
+        : d ? '● পরিবর্তন এখনো সংরক্ষণ হয়নি' : '✓ কিছু বদলানো হয়নি';
+      if (btn) {
+        btn.textContent = pe.armed ? 'বাদ দিন' : 'বাতিল';
+        btn.classList.toggle('armed', pe.armed);
+      }
+    }
+
+    function peCancel() {
+      if (!pe) { closeModal('promiseEditModal'); return; }
+      if (peDirty() && !pe.armed) { pe.armed = true; updatePeStatus(); return; }
+      closeModal('promiseEditModal');
+      pe = null;
+    }
+
+    function savePromiseEdit() {
+      if (!pe) return;
+      const p = findPromise(pe.id);
+      if (!p) return;
+      if (!peDirty()) { closeModal('promiseEditModal'); pe = null; showToast('কিছু বদলানো হয়নি।'); return; }
+      const v = pe.v;
+      const title = v.title.trim();
+      if (!title) { showToast('প্রমিসের একটা নাম দিন।'); const el = document.getElementById('pe-title'); if (el) el.focus(); return; }
+      const ritualChanged = (p.ritualId || '') !== v.ritualId;
+      p.title = title;
+      p.rules = v.rules;
+      p.ifThen = v.ifThen.trim();
+      p.setup.firstWhen = v.when.trim();
+      p.setup.firstWhere = v.where.trim();
+      p.setup.firstWhat = v.what.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v.startDate)) p.startDate = v.startDate;
+      p.ritualId = v.ritualId;
+      p.problem = v.problem.trim();
+      p.solution = v.solution.trim();
+      if (ritualChanged) normalizeOrderOf(state);
+      saveState();
+      closeModal('promiseEditModal');
+      pe = null;
+      plFlashId = p.id;
+      renderAll();
+      showToast(`✓ সংরক্ষিত: “${p.title}”`);
+      clearTimeout(plFlashTimer);
+      plFlashTimer = setTimeout(() => { plFlashId = null; if (currentTab === 'settings') renderSettingsTab(); }, 2600);
+    }
+
+    function archivePromiseFromEdit() {
+      const id = pe && pe.id;
+      if (!id) return;
+      if (livePromises().length <= 1) { showToast('কমপক্ষে ১টি সক্রিয় প্রমিস থাকতে হবে।'); return; }
+      const p = findPromise(id);
+      p.archived = true;
+      p.ritualId = '';
+      if (state.activePromiseId === id) state.activePromiseId = livePromises()[0].id;
+      expandedKey = null;
+      normalizeOrderOf(state);
+      saveState();
+      closeModal('promiseEditModal');
+      pe = null;
+      renderAll();
+      showToast('আর্কাইভে রাখা হলো, ইতিহাস মোছেনি।');
+    }
+
+    /* ================= 🧠 সিদ্ধান্তের অনুশীলন =================
+       শেখা থেকে মডেল → মডেল রোজ খাটানো (+১) → সিদ্ধান্ত নেওয়ার দক্ষতা।
+       “ফেরানো যায় কি?”: ফেরানো গেলে দ্রুত (↩), না গেলে থেমে (🚪)। খোলা সিদ্ধান্ত কমে, মাথা হালকা হয়। */
+    function repsOf(mid, iso) { return state.reps.filter(r => !r.archived && r.m === mid && (!iso || r.d === iso)); }
+
+    function renderPracticeCard() {
+      const today = getLocalTodayISO();
+      const pinned = mmAll().filter(m => mmMetaOf(m.id).practice);
+      const ideas = state.ideas.filter(x => x.status === 'open').length;
+      if (!pinned.length && !ideas) return '';
+      let h = `
+        <div class="prac-card">
+          <div class="prac-head">
+            <div><div class="prac-kicker">🧠 সিদ্ধান্তের অনুশীলন · আজ</div><div class="prac-sub">মডেল জানলেই হয় না, রোজ খাটালে দক্ষতা বাড়ে।</div></div>
+            <button type="button" class="prac-lib" onclick="openMMLibrary()">লাইব্রেরি →</button>
+          </div>`;
+      if (pinned.some(m => m.id === 'door')) {
+        const tr = repsOf('door', today);
+        const rev = tr.filter(r => r.k === 'rev').length;
+        const irr = tr.filter(r => r.k === 'irr').length;
+        const days = [];
+        for (let i = 6; i >= 0; i--) days.push(addDaysISO(today, -i));
+        const revs = days.map(d => repsOf('door', d).filter(r => r.k === 'rev').length);
+        const irr7 = days.reduce((a, d) => a + repsOf('door', d).filter(r => r.k === 'irr').length, 0);
+        const mx = Math.max(3, ...revs);
+        let streak = 0;
+        { let d = today; if (!repsOf('door', d).length) d = addDaysISO(d, -1); while (repsOf('door', d).length) { streak++; d = addDaysISO(d, -1); } }
+        h += `
+          <div class="door-box">
+            <div class="door-title">🚪 ফেরানো যায় কি?</div>
+            <div class="door-rule">ফেরানো গেলে দ্রুত নিন · ফেরানো না গেলে থামুন, ধীরে ভাবুন</div>
+            <div class="door-btns">
+              <button type="button" class="door-btn rev" onclick="openRep('door', 'rev')"><span class="db-n">${toBn(rev)}</span><span class="db-l">↩ ফেরানো যায়<br/><small>দ্রুত নিলাম +১</small></span></button>
+              <button type="button" class="door-btn irr" onclick="openRep('door', 'irr')"><span class="db-n">${toBn(irr)}</span><span class="db-l">🚪 ফেরানো যায় না<br/><small>থেমে ভাবলাম +১</small></span></button>
+            </div>
+            <div class="week-bars door-week">${days.map((d, i) => `<div><i class="${revs[i] ? '' : 'z'}" style="height:${revs[i] ? Math.max(6, revs[i] / mx * 26) : 3}px"></i><span class="${d === today ? 't' : ''}">${BN_DAYS[parseISO(d).getDay()]}</span></div>`).join('')}</div>
+            <div class="door-foot">শেষ ৭ দিনে ↩ ${toBn(revs.reduce((a, b) => a + b, 0))}টা দ্রুত · 🚪 ${toBn(irr7)}টা থেমে${streak > 1 ? ` · 🔥 টানা ${toBn(streak)} দিন` : ''}</div>
+          </div>`;
+      }
+      pinned.filter(m => m.id !== 'door').forEach(m => {
+        h += `
+          <div class="prac-row">
+            <span style="font-size:1.15rem;">${m.e}</span>
+            <div class="pr-main"><div class="pr-name">${esc(m.n)}</div><div class="pr-q">${esc(m.q)}</div></div>
+            <div class="pr-n">${toBn(repsOf(m.id, today).length)}</div>
+            <button type="button" class="pr-plus" onclick="openRep('${m.id}', '')">+১</button>
+          </div>`;
+      });
+      if (ideas) h += `
+          <div class="prac-row" style="cursor:pointer;" onclick="openIdeasModal()">
+            <span style="font-size:1.15rem;">💡</span>
+            <div class="pr-main"><div class="pr-name">খাতায় ${toBn(ideas)}টা আইডিয়া অপেক্ষায়</div><div class="pr-q">শান্ত মাথায় ঠিক ঘরে পাঠান</div></div>
+            <span class="prac-lib">খুলুন →</span>
+          </div>`;
+      return h + `</div>`;
+    }
+
+    function sheetHead(kicker, title, why, closeFn) {
+      return `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="${closeFn}" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">${kicker}</div>
+          <div class="sheet-title">${title}</div>
+          ${why ? `<div class="sheet-why">${why}</div>` : ''}
+        </div>`;
+    }
+
+    let rp = null;
+    function openRep(mid, kind) {
+      if (!mmGet(mid)) return;
+      rp = { m: mid, k: mid === 'door' ? (kind || 'rev') : '', note: '' };
+      document.getElementById('repModal').classList.add('open');
+      renderRep();
+      setTimeout(() => { const el = document.getElementById('repNote'); if (el) el.focus(); }, 220);
+    }
+    function repTime(at) {
+      const d = new Date(at || Date.now());
+      return toBn(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'));
+    }
+    function renderRep() {
+      const m = mmGet(rp.m);
+      const today = getLocalTodayISO();
+      const isDoor = rp.m === 'door';
+      const list = repsOf(rp.m, today).slice().reverse();
+      const title = isDoor ? (rp.k === 'rev' ? '↩ ফেরানো যায়, তাই দ্রুত নিলাম' : '🚪 ফেরানো যায় না, তাই থেমে ভাবলাম') : `${m.e} ${esc(m.n)} খাটালাম`;
+      const hint = isDoor
+        ? (rp.k === 'rev'
+          ? 'ফেরানো যায় এমন সিদ্ধান্তে দেরিটাই খরচ। দ্রুত নিন, ভুল হলে শুধরে নিন। প্রতিটা +১ মানে মাথা থেকে একটা খোলা সিদ্ধান্ত বন্ধ।'
+          : 'ফেরানো যায় না এমন সিদ্ধান্তে তাড়াহুড়ো নয়। প্রশ্ন আর মডেল দিয়ে ভাবুন, দরকার হলে এক রাত সময় নিন। এখানে থামাটাই দক্ষতা।')
+        : `❓ ${esc(m.q || 'এই মডেলটা কোন সিদ্ধান্তে খাটালেন?')}`;
+      const ph = isDoor ? (rp.k === 'rev' ? 'যেমন: কোন ভেন্ডর নেব, ঠিক করলাম' : 'যেমন: অফারটা নেব কি না, এক রাত ভাবব') : 'কোন সিদ্ধান্তে খাটালেন?';
+      const body = `
+        ${isDoor ? `<div class="rep-kind"><button type="button" class="${rp.k === 'rev' ? 'on' : ''}" onclick="rpKind('rev')">↩ ফেরানো যায়</button><button type="button" class="${rp.k === 'irr' ? 'on' : ''}" onclick="rpKind('irr')">🚪 ফেরানো যায় না</button></div>` : ''}
+        <div class="ed-tip">${hint}</div>
+        <div class="ed-sec">
+          <label class="field-label">কী সিদ্ধান্ত? <span class="field-sub">(ঐচ্ছিক, এক লাইন)</span></label>
+          <input type="text" id="repNote" value="${esc(rp.note)}" oninput="rp.note=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();saveRep();}" placeholder="${ph}" style="margin-bottom:0;" />
+        </div>
+        ${list.length ? `
+          <div class="ed-sec">
+            <div class="ed-sec-title">আজ এখন পর্যন্ত · ${toBn(list.length)}</div>
+            ${list.map(r => `<div class="rep-row"><span class="rr-k">${r.k === 'rev' ? '↩' : r.k === 'irr' ? '🚪' : m.e}</span><span class="rr-t">${r.note ? esc(r.note) : '<span style="color:var(--muted);">—</span>'}</span><span class="rr-time">${repTime(r.at)}</span><button type="button" class="rr-x" onclick="archiveRep('${r.id}')" aria-label="বাদ দিন">✕</button></div>`).join('')}
+          </div>` : ''}`;
+      document.getElementById('repPanel').innerHTML = sheetHead('🧠 সিদ্ধান্তের অনুশীলন', title, isDoor ? 'জেফ বেজোসের “একমুখী আর দুইমুখী দরজা”' : '', "closeModal('repModal')") + `
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('repModal')">বন্ধ</button>
+          <button type="button" class="btn btn-gold" onclick="saveRep()">+১ রাখুন ✓</button>
+        </div>`;
+    }
+    function rpKind(k) { rp.k = k; renderRep(); }
+    function saveRep() {
+      if (!rp) return;
+      const today = getLocalTodayISO();
+      state.reps.push({ id: newId('r_'), m: rp.m, k: rp.k, d: today, at: Date.now(), note: (rp.note || '').trim(), archived: false });
+      saveState();
+      const n = repsOf(rp.m, today).filter(r => r.k === rp.k).length;
+      const msg = rp.k === 'rev' ? `↩ +১ · আজ ${toBn(n)}টা দ্রুত সিদ্ধান্ত` : rp.k === 'irr' ? `🚪 +১ · আজ ${toBn(n)}টা থেমে ভাবা সিদ্ধান্ত` : `+১ · আজ ${toBn(n)} বার খাটালেন`;
+      closeModal('repModal');
+      rp = null;
+      renderAll();
+      showToast(msg);
+    }
+    function archiveRep(id) {
+      const r = state.reps.find(x => x.id === id);
+      if (!r) return;
+      r.archived = true;
+      saveState();
+      if (rp) renderRep();
+      renderAll();
+    }
+
+    /* ================= 🧠 মেন্টাল মডেল লাইব্রেরি ================= */
+    let ml = null;
+    function openMMLibrary() {
+      ml = { open: null, ed: null, form: false, f: { name: '', q: '', topic: '', practice: true } };
+      document.getElementById('mmLibModal').classList.add('open');
+      renderMMLib(true);
+    }
+    function topicOptions(sel) {
+      const ts = state.learn.topics.filter(t => t.status !== 'archived' || t.id === sel);
+      return `<option value="">— কোনো শেখার সাথে যুক্ত নয় —</option>` +
+        ts.map(t => `<option value="${t.id}" ${t.id === sel ? 'selected' : ''}>📚 ${esc(t.name)}</option>`).join('');
+    }
+    function renderMMLib(resetScroll) {
+      const panel = document.getElementById('mmLibPanel');
+      const oldBody = panel.querySelector('.sheet-body');
+      const keep = oldBody && !resetScroll ? oldBody.scrollTop : 0;
+      const order = m => (mmMetaOf(m.id).practice ? 0 : m.own ? 1 : 2);
+      const list = mmAll().map((m, i) => [m, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map(x => x[0]);
+      const archived = state.mmCustom.filter(m => m.archived);
+      const card = m => {
+        const meta = mmMetaOf(m.id);
+        const tp = meta.topic ? findLearnTopic(meta.topic) : null;
+        const open = ml.open === m.id;
+        return `
+          <div class="lib-card ${meta.practice ? 'pinned' : ''}">
+            <div class="lib-top" onclick="mlToggle('${m.id}')">
+              <div class="lens-ico">${m.e}</div>
+              <div style="flex:1; min-width:0;">
+                <div class="lens-name">${esc(m.n)}<span class="lens-en">${esc(m.en)}</span></div>
+                <div class="lens-q">${esc(m.q || '—')}</div>
+                ${m.src ? `<div class="lib-origin">${esc(m.src)}</div>` : ''}
+                <div class="lib-meta">
+                  ${meta.practice ? '<span class="prac">✓ রোজ অনুশীলনে</span>' : ''}
+                  ${tp ? `<span class="src">📚 ${esc(tp.name)}</span>` : ''}
+                  <span>খাটানো ${toBn(mmUses(m.id))} বার</span>
+                </div>
+              </div>
+              <div class="lens-pen">${open ? '▴' : '✎'}</div>
+            </div>
+            ${open ? `
+              <div class="lib-body">
+                ${m.own ? `
+                  <label class="field-label">নাম</label>
+                  <input type="text" value="${esc(ml.ed.name)}" oninput="ml.ed.name=this.value" />
+                  <label class="field-label">এই মডেল কোন প্রশ্ন করে?</label>
+                  <textarea class="dz-ans" oninput="ml.ed.q=this.value; autoGrow(this)">${esc(ml.ed.q)}</textarea>` : ''}
+                <label class="field-label">কোন শেখা থেকে এলো?</label>
+                <select onchange="ml.ed.topic=this.value">${topicOptions(ml.ed.topic)}</select>
+                <label class="check-row" style="margin:0 0 10px;"><input type="checkbox" ${ml.ed.practice ? 'checked' : ''} onchange="ml.ed.practice=this.checked" /><span><strong>রোজ অনুশীলনে রাখুন</strong><br/><span style="color:var(--muted); font-size:0.76rem;">🧭 সিদ্ধান্ত ট্যাবে +১ দিয়ে রোজ গুনবেন</span></span></label>
+                <div class="btn-row">
+                  ${m.own ? `<button type="button" class="btn btn-outline btn-sm" onclick="mlArchive('${m.id}')">🗄 আর্কাইভ</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="mlToggle('${m.id}')">বন্ধ</button>`}
+                  <button type="button" class="btn btn-gold btn-sm" onclick="mlSave('${m.id}')">সংরক্ষণ ✓</button>
+                </div>
+              </div>` : ''}
+          </div>`;
+      };
+      const body = `
+        <div class="ed-tip">শেখা থেকে মডেল, মডেল থেকে সিদ্ধান্ত। যেটা রোজ খাটাতে চান, সেটা “রোজ অনুশীলনে” রাখুন, 🧭 সিদ্ধান্ত ট্যাবে গোনা হবে। ট্যাপ করলে বদলাতে পারবেন।</div>
+        ${ml.form ? `
+          <div class="ed-sec">
+            <div class="ed-sec-title">+ নিজের মডেল</div>
+            <label class="field-label">মডেলের নাম</label>
+            <input type="text" id="mlNewName" value="${esc(ml.f.name)}" oninput="ml.f.name=this.value" placeholder="যেমন: গতি বনাম ধীরতা" />
+            <label class="field-label">এই মডেল কোন প্রশ্ন করে?</label>
+            <input type="text" value="${esc(ml.f.q)}" oninput="ml.f.q=this.value" placeholder="যেমন: এটা কি এখনই ঠিক করা যায়?" />
+            <label class="field-label">কোন শেখা থেকে এলো? <span class="field-sub">(ঐচ্ছিক)</span></label>
+            <select onchange="ml.f.topic=this.value">${topicOptions(ml.f.topic)}</select>
+            <label class="check-row" style="margin:0 0 10px;"><input type="checkbox" ${ml.f.practice ? 'checked' : ''} onchange="ml.f.practice=this.checked" /><span><strong>রোজ অনুশীলনে রাখুন</strong></span></label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ml.form=false; renderMMLib();">বাতিল</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="mlAddNew()">যোগ করুন ✓</button>
+            </div>
+          </div>` : `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="mlOpenForm()">+ নিজের মডেল যোগ করুন</button>`}
+        ${list.map(card).join('')}
+        ${archived.length ? `
+          <details class="settings-collapse" style="margin-top:6px;">
+            <summary>🗄 আর্কাইভ (${toBn(archived.length)})</summary>
+            <div class="collapse-body">${archived.map(m => `
+              <div class="promise-list-item">
+                <div style="min-width:0;"><div class="pl-title">🧩 ${esc(m.name)}</div><div class="pl-meta">${esc(m.q || '')}</div></div>
+                <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="mlRestore('${m.id}')">ফেরত আনুন</button>
+              </div>`).join('')}</div>
+          </details>` : ''}`;
+      panel.innerHTML = sheetHead('🧠 মেন্টাল মডেল লাইব্রেরি', 'ভাবার লেন্সগুলো', 'কোনটা কোন শেখা থেকে এলো, কতবার খাটালেন, সব এক জায়গায়।', "closeModal('mmLibModal')") + `
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot" style="grid-template-columns:1fr;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('mmLibModal')">বন্ধ</button>
+        </div>`;
+      const nb = panel.querySelector('.sheet-body');
+      nb.scrollTop = keep;
+      nb.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
+    }
+    function mlOpenForm() {
+      ml.form = true;
+      renderMMLib();
+      setTimeout(() => { const e = document.getElementById('mlNewName'); if (e) e.focus(); }, 60);
+    }
+    function mlToggle(id) {
+      if (ml.open === id) { ml.open = null; ml.ed = null; }
+      else {
+        const m = mmGet(id);
+        const meta = mmMetaOf(id);
+        ml.open = id;
+        ml.ed = { name: m.n, q: m.q || '', topic: meta.topic || '', practice: !!meta.practice };
+      }
+      renderMMLib();
+    }
+    function mlSave(id) {
+      const m = mmGet(id);
+      if (!m || !ml.ed) return;
+      if (m.own) {
+        const c = state.mmCustom.find(x => x.id === id);
+        const name = ml.ed.name.trim();
+        if (!name) { showToast('মডেলের একটা নাম দিন।'); return; }
+        c.name = name;
+        c.q = ml.ed.q.trim();
+      }
+      const meta = mmMetaEdit(id);
+      if (meta.topic !== ml.ed.topic) meta.at = getLocalTodayISO();
+      meta.topic = ml.ed.topic;
+      meta.practice = ml.ed.practice;
+      saveState();
+      ml.open = null;
+      ml.ed = null;
+      renderMMLib();
+      renderAll();
+      showToast('✓ সংরক্ষিত');
+    }
+    function mlArchive(id) {
+      const c = state.mmCustom.find(x => x.id === id);
+      if (!c) return;
+      c.archived = true;
+      mmMetaEdit(id).practice = false;
+      saveState();
+      ml.open = null;
+      renderMMLib();
+      renderAll();
+      showToast('আর্কাইভে রাখা হলো, মোছেনি।');
+    }
+    function mlRestore(id) {
+      const c = state.mmCustom.find(x => x.id === id);
+      if (!c) return;
+      c.archived = false;
+      saveState();
+      renderMMLib();
+      renderAll();
+      showToast('ফেরত আনা হলো।');
+    }
+    function mlAddNew() {
+      const name = ml.f.name.trim();
+      if (!name) { showToast('মডেলের একটা নাম দিন।'); return; }
+      const m = { id: newId('mm_'), name, q: ml.f.q.trim(), archived: false };
+      state.mmCustom.push(m);
+      Object.assign(mmMetaEdit(m.id), { topic: ml.f.topic || '', practice: !!ml.f.practice, at: getLocalTodayISO() });
+      saveState();
+      ml.form = false;
+      ml.f = { name: '', q: '', topic: '', practice: true };
+      renderMMLib();
+      renderAll();
+      showToast(m.id && mmMetaOf(m.id).practice ? 'মডেল যোগ হলো, রোজ অনুশীলনে আছে।' : 'মডেল লাইব্রেরিতে যোগ হলো।');
+    }
+
+    /* ================= 🌉 জ্ঞান থেকে জীবনে: এক জায়গা থেকে ঠিক ঘরে =================
+       নিয়ম ৫ মেনে: না ভেবেই হবে → 🎯 · রোজ ভেবে ঠিক করব → 🧭 · একবার → 📌 · ভাবার উপায় → 🧠 · এখনো জানি না → 💡 */
+    let br = null;
+    const BR_DEST = [
+      { k: 'promise', e: '🎯', n: 'প্রমিস', s: 'রোজ না ভেবেই করব, অটোমেটিক বানাব' },
+      { k: 'decision', e: '🧭', n: 'রোজকার সিদ্ধান্ত', s: 'রোজ ভেবে ঠিক করতে হবে। নতুন সিদ্ধান্ত, বা আগেরটায় নতুন প্রশ্ন' },
+      { k: 'task', e: '📌', n: 'একবারের কাজ', s: 'একবার করলেই শেষ' },
+      { k: 'model', e: '🧠', n: 'মেন্টাল মডেল', s: 'কাজ নয়, ভাবার নতুন উপায়। সিদ্ধান্তে লেন্স হবে, রোজ অনুশীলন করা যাবে' },
+      { k: 'later', e: '💡', n: 'পরে ঠিক করব', s: 'খাতায় থাকুক, শান্ত মাথায় ভাগ করব' }
+    ];
+    function openBridge(o) {
+      o = o || {};
+      const idea = o.ideaId ? state.ideas.find(x => x.id === o.ideaId) : null;
+      br = {
+        topic: o.topic || (idea && idea.topic) || '',
+        text: o.text || (idea ? idea.text : ''),
+        ideaId: idea ? idea.id : '',
+        dest: '', date: getLocalTodayISO(),
+        decMode: 'new', decId: '',
+        mmMode: 'new', mmQ: '', mmPractice: true, mmLink: ''
+      };
+      ['learnTopicModal', 'ideasModal'].forEach(closeModal);
+      document.getElementById('bridgeModal').classList.add('open');
+      renderBridge(true);
+    }
+    function brDest(k) { br.dest = k; renderBridge(); }
+    function brSet(k, v) { br[k] = v; renderBridge(); }
+    function renderBridge(resetScroll) {
+      const panel = document.getElementById('bridgePanel');
+      const oldBody = panel.querySelector('.sheet-body');
+      const keep = oldBody && !resetScroll ? oldBody.scrollTop : 0;
+      const tp = br.topic ? findLearnTopic(br.topic) : null;
+      const decs = state.tasks.filter(t => t.kind === 'recurring' && !t.archived);
+      const dests = BR_DEST.filter(d => !(d.k === 'later' && br.ideaId));
+      let extra = '';
+      if (br.dest === 'promise') extra = `<div class="ed-tip">পরের ধাপে প্রমিসের ছক খুলবে। এমন ছোট করুন, যেন ক্লান্ত দিনেও পারেন।</div>`;
+      if (br.dest === 'task') extra = `<div class="ed-sec"><label class="field-label">কবে করবেন?</label><input type="date" value="${esc(br.date)}" onchange="br.date=this.value" style="margin-bottom:0;" /></div>`;
+      if (br.dest === 'decision') extra = `
+        <div class="ed-sec">
+          <div class="seg-mini">
+            <button type="button" class="${br.decMode === 'new' ? 'on' : ''}" onclick="brSet('decMode', 'new')">নতুন সিদ্ধান্ত</button>
+            <button type="button" class="${br.decMode === 'add' ? 'on' : ''}" ${decs.length ? '' : 'disabled'} onclick="brSet('decMode', 'add')">আগেরটায় প্রশ্ন হিসেবে</button>
+          </div>
+          ${br.decMode === 'add' ? `
+            <label class="field-label">কোন সিদ্ধান্তে?</label>
+            <select onchange="br.decId=this.value" style="margin-bottom:6px;"><option value="">— বেছে নিন —</option>${decs.map(d => `<option value="${d.id}" ${br.decId === d.id ? 'selected' : ''}>🧭 ${esc(d.title)}</option>`).join('')}</select>
+            <div class="hint-line" style="margin:0;">লেখাটা ওই সিদ্ধান্তের গাইডিং প্রশ্ন হয়ে যাবে। প্রশ্নের মতো করে লিখুন।</div>`
+          : `<div class="hint-line" style="margin:0;">পরের ধাপে সিদ্ধান্তের ছক খুলবে: প্রশ্ন, মডেল আর রোজ কয়টা কাজ বের হবে।</div>`}
+        </div>`;
+      if (br.dest === 'model') extra = `
+        <div class="ed-sec">
+          <div class="seg-mini">
+            <button type="button" class="${br.mmMode === 'new' ? 'on' : ''}" onclick="brSet('mmMode', 'new')">নতুন মডেল</button>
+            <button type="button" class="${br.mmMode === 'link' ? 'on' : ''}" onclick="brSet('mmMode', 'link')">আগের মডেলে যুক্ত</button>
+          </div>
+          ${br.mmMode === 'new' ? `
+            <label class="field-label">এই মডেল কোন প্রশ্ন করে?</label>
+            <input type="text" value="${esc(br.mmQ)}" oninput="br.mmQ=this.value" placeholder="যেমন: এই সিদ্ধান্ত কি পরে ফেরানো যায়?" />
+            <label class="check-row" style="margin:0;"><input type="checkbox" ${br.mmPractice ? 'checked' : ''} onchange="br.mmPractice=this.checked" /><span><strong>রোজ অনুশীলনে রাখুন</strong><br/><span style="color:var(--muted); font-size:0.76rem;">🧭 সিদ্ধান্ত ট্যাবে +১ দিয়ে গুনবেন কতবার খাটালেন</span></span></label>`
+          : `
+            <label class="field-label">কোন মডেল?</label>
+            <select onchange="br.mmLink=this.value" style="margin-bottom:6px;"><option value="">— বেছে নিন —</option>${mmAll().map(m => `<option value="${m.id}" ${br.mmLink === m.id ? 'selected' : ''}>${m.e} ${esc(m.n)}</option>`).join('')}</select>
+            <div class="hint-line" style="margin:0;">লাইব্রেরিতে মডেলটার পাশে লেখা থাকবে কোন শেখা থেকে এলো।</div>`}
+        </div>`;
+      if (br.dest === 'later') extra = `<div class="ed-tip">💡 আইডিয়ার খাতায় থাকবে। 🎯 প্রমিস বা 🧭 সিদ্ধান্ত ট্যাব থেকে পরে ঠিক ঘরে পাঠাবেন।</div>`;
+      const textLabel = br.dest === 'model' && br.mmMode === 'new' ? 'মডেলের নাম' : br.dest === 'decision' && br.decMode === 'add' ? 'নতুন প্রশ্ন' : 'কী নামাবেন জীবনে?';
+      const body = `
+        <div class="ed-sec">
+          ${br.dest === 'model' && br.mmMode === 'link' ? '' : `
+          <label class="field-label">${textLabel}</label>
+          <textarea class="dz-ans" oninput="br.text=this.value; autoGrow(this)" placeholder="যেমন: ফেরানো যায় এমন সিদ্ধান্ত দ্রুত নেব">${esc(br.text)}</textarea>`}
+          <label class="field-label">কোন শেখা থেকে?</label>
+          <select onchange="br.topic=this.value" style="margin-bottom:0;">${topicOptions(br.topic)}</select>
+        </div>
+        <div class="ed-sec-title" style="margin:2px 2px 6px;">কোন ঘরে যাবে?</div>
+        <div class="ed-tip">রোজের জিনিস? না ভেবেই হওয়া দরকার হলে 🎯, ভেবে ঠিক করতে হলে 🧭। একবার করলেই হলে 📌। কাজ নয়, ভাবার নতুন উপায় হলে 🧠।</div>
+        <div class="dest-grid">${dests.map(d => `
+          <button type="button" class="dest-card ${br.dest === d.k ? 'on' : ''}" onclick="brDest('${d.k}')">
+            <span class="dest-ico">${d.e}</span><span><b>${d.n}</b><small>${d.s}</small></span><span class="dest-dot"></span>
+          </button>`).join('')}</div>
+        ${extra}`;
+      const go = {
+        promise: 'প্রমিসের ছক খুলুন →',
+        decision: br.decMode === 'add' ? 'প্রশ্ন যোগ করুন ✓' : 'সিদ্ধান্তের ছক খুলুন →',
+        task: 'টাস্কে যোগ করুন ✓',
+        model: br.mmMode === 'link' ? 'যুক্ত করুন ✓' : 'মডেল যোগ করুন ✓',
+        later: 'খাতায় রাখুন ✓'
+      }[br.dest] || 'আগে ঘর বাছুন';
+      panel.innerHTML = sheetHead('🌉 জ্ঞান থেকে জীবনে', tp ? esc(tp.name) : 'শেখা থেকে জীবনে', 'যা শিখলেন, সেটা কোন ঘরে গেলে জীবনে নামবে?', "closeModal('bridgeModal')") + `
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('bridgeModal')">পরে</button>
+          <button type="button" class="btn btn-gold" ${br.dest ? '' : 'style="opacity:0.55;"'} onclick="sendBridge()">${go}</button>
+        </div>`;
+      const nb = panel.querySelector('.sheet-body');
+      nb.scrollTop = keep;
+      nb.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
+    }
+    function sendBridge() {
+      if (!br) return;
+      if (!br.dest) { showToast('কোন ঘরে যাবে, আগে বেছে নিন।'); return; }
+      const text = (br.text || '').trim();
+      const tid = br.topic && findLearnTopic(br.topic) ? br.topic : '';
+      const tp = tid ? findLearnTopic(tid) : null;
+      const today = getLocalTodayISO();
+      if (!(br.dest === 'model' && br.mmMode === 'link') && !text) { showToast('কী নামাবেন, এক লাইনে লিখুন।'); return; }
+      const ideaId = br.ideaId;
+      const markIdea = () => { if (ideaId) { const x = state.ideas.find(i => i.id === ideaId); if (x) x.status = 'converted'; } };
+      const done = msg => { saveState(); closeModal('bridgeModal'); br = null; renderAll(); showToast(msg); };
+
+      if (br.dest === 'promise') {
+        closeModal('bridgeModal');
+        br = null;
+        openAddPromiseModal({ Problem: tp ? (tp.goal || '') : '', Solution: text });
+        pendingIdeaId = ideaId || null;
+        pendingTopicLink = tid || null;
+        return;
+      }
+      if (br.dest === 'decision') {
+        if (br.decMode === 'add') {
+          const d = findTask(br.decId);
+          if (!d) { showToast('কোন সিদ্ধান্তে যাবে, বেছে নিন।'); return; }
+          if (!d.questions.includes(text)) d.questions.push(text);
+          if (tid && !d.srcTopics.includes(tid)) {
+            d.srcTopics.push(tid);
+            d.srcAt = Object.assign({}, d.srcAt || {}, { [tid]: today });
+          }
+          markIdea();
+          done(`🧭 “${d.title}”-এ নতুন প্রশ্ন যোগ হলো। পরের সেশনে সামনে আসবে।`);
+          return;
+        }
+        const models = tid ? mmAll().filter(m => mmMetaOf(m.id).topic === tid).map(m => m.id) : [];
+        closeModal('bridgeModal');
+        br = null;
+        openDecModal(null, null, { title: text, srcTopic: tid, models, ideaId });
+        return;
+      }
+      if (br.dest === 'task') {
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(br.date) ? br.date : today;
+        state.tasks.unshift({ id: newId('t_'), kind: 'task', title: text, notes: '', time: '', date, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', srcTopics: tid ? [tid] : [] });
+        markIdea();
+        done(`📌 টাস্কে যোগ হলো · ${formatDateBn(date)}`);
+        return;
+      }
+      if (br.dest === 'model') {
+        if (br.mmMode === 'link') {
+          const m = mmGet(br.mmLink);
+          if (!m) { showToast('কোন মডেল, বেছে নিন।'); return; }
+          if (tid) Object.assign(mmMetaEdit(m.id), { topic: tid, at: today });
+          markIdea();
+          done(`🧠 “${m.n}” এখন ${tp ? `“${tp.name}”` : 'এই শেখা'} থেকে আসা মডেল।`);
+          return;
+        }
+        const m = { id: newId('mm_'), name: text, q: (br.mmQ || '').trim(), archived: false };
+        state.mmCustom.push(m);
+        Object.assign(mmMetaEdit(m.id), { topic: tid, practice: !!br.mmPractice, at: today });
+        markIdea();
+        done(br.mmPractice ? '🧠 মডেল যোগ হলো, রোজ অনুশীলনে আছে। 🧭 সিদ্ধান্ত ট্যাবে গুনবেন।' : '🧠 মডেল লাইব্রেরিতে যোগ হলো। সিদ্ধান্তে লেন্স হিসেবে বাছতে পারবেন।');
+        return;
+      }
+      if (br.dest === 'later') {
+        state.ideas.push({ id: newId('i_'), text, topic: tid, createdAt: today, status: 'open' });
+        done('💡 খাতায় রাখা হলো। পরে ঠিক ঘরে পাঠাবেন।');
+      }
+    }
+
+    /* ================= 🧩 প্রমিস কিপার কী সমাধান করে ================= */
+    const SOLVE = [
+      ['উৎসাহে নেওয়া কথা পরের দিন টেকে না।', 'কথা দেয় একজন, রাখে আরেকজন। উৎসাহের মুহূর্তের সিদ্ধান্তকে ছোট করে এমন সিস্টেমে বসায়, যেটা মোটিভেশন ছাড়াই চলে।'],
+      ['নিজের কথায় ভরসা নেই। “পারব তো?”', 'রোজ ✓ বা ✗ দিয়ে <strong>কথার দাম</strong> মাপে আর বাড়ায়: নিজের কাছে আপনার রেপুটেশন। ভরসা ফেরে প্রমাণ দিয়ে, উপদেশ দিয়ে নয়।'],
+      ['ভাঙলে নিজেকে দোষ, তারপর ছেড়ে দেওয়া।', '✗ মানে রায় নয়, একটা ঘটনা। কী মিসিং ছিল দেখে কাজটা ছোট করে। ফেলে দেয় না।'],
+      ['রোজ একই সিদ্ধান্ত নতুন করে নিতে হয়, মন ক্লান্ত।', 'চেষ্টা হলো খোলা সিদ্ধান্তের দাম। যা আগে ঠিক করা যায়, প্রমিসে বন্ধ করে ধীরে ধীরে অটোমেটিক বানায়। মাথা হালকা হয়, হৃদয় মুক্ত থাকে।'],
+      ['কোনটা আগে করব, বুঝি না।', '🧭 রোজকার সিদ্ধান্তে নিজের প্রশ্ন আর মেন্টাল মডেল দিয়ে দিনের সবচেয়ে জরুরি কাজগুলো ঠিক করে, সোজা টাস্কে পাঠায়।'],
+      ['সিদ্ধান্তে দেরি, আবার বড় সিদ্ধান্তে তাড়াহুড়ো।', '<strong>সিদ্ধান্ত নেওয়ার দক্ষতা বাড়ায়।</strong> একটা প্রশ্ন: ফেরানো যায় কি? ফেরানো গেলে দ্রুত (↩), না গেলে থেমে, প্রশ্ন আর মডেল দিয়ে (🚪)। রোজ গোনা হয়, তাই অনুশীলনে দক্ষতা বাড়ে। মডেলগুলো আসে নিজের শেখা থেকে।'],
+      ['পড়ি অনেক, জীবনে বদল কম।', '📚 শেখা থেকে প্রতিটা উপলব্ধি নামে প্রমিসে, সিদ্ধান্তে, কাজে বা মডেলে। জীবনে প্রয়োগের প্রমাণ এলে তবেই ধাপ ৪।'],
+      ['উৎসাহের আইডিয়া হারিয়ে যায়, বা বড় হয়ে ঘাড়ে চাপে।', '💡 খাতায় ধরে রাখে। শান্ত মাথায় ছোট করে ঠিক ঘরে পাঠায়।']
+    ];
+    function renderSolveBox() {
+      return `
+        <p class="solve-lead">লক্ষ্য বেশি কাজ করানো নয়। মাথা থেকে খোলা সিদ্ধান্তের বোঝা নামানো, যেন হৃদয় মুক্ত থাকে আর নিজের ওপর ভরসা ফেরে।</p>
+        ${SOLVE.map(([pb, sl]) => `<div class="solve-item"><div class="solve-p">${pb}</div><div class="solve-s">${sl}</div></div>`).join('')}`;
     }
 
     /* ================= 📚 শেখা (লার্নিং ট্র্যাকার) ================= */
@@ -5108,7 +5906,40 @@
 
     // প্রয়োগের প্রমাণ: যুক্ত প্রমিসগুলোর অবস্থা
     function topicPromises(t) { return t.promiseIds.map(findPromise).filter(Boolean); }
-    function topicApplyProven(t) { return topicPromises(t).some(everGraduated); }
+    // 🌉 একটা শেখা থেকে জীবনে যা যা নেমেছে
+    function topicLinks(t) {
+      return {
+        promises: topicPromises(t),
+        decisions: state.tasks.filter(x => x.kind === 'recurring' && (x.srcTopics || []).includes(t.id)),
+        tasks: state.tasks.filter(x => x.kind === 'task' && (x.srcTopics || []).includes(t.id)),
+        models: mmAll(true).filter(m => mmMetaOf(m.id).topic === t.id),
+        ideas: state.ideas.filter(x => x.status === 'open' && x.topic === t.id)
+      };
+    }
+    function topicLiveCount(t) {
+      const L = topicLinks(t);
+      return L.promises.filter(p => !p.archived).length + L.decisions.filter(d => !d.archived).length
+        + L.tasks.filter(k => !k.archived).length + L.models.filter(m => !m.archived).length;
+    }
+    // ধাপ ৪-এর প্রমাণ: প্রমিসে টানা ২৮ ✓, বা সিদ্ধান্ত ৭ দিন, বা মডেল ৭ বার খাটানো, বা কাজটা করা (যুক্ত হওয়ার পর থেকে গোনা)
+    function topicApplyProof(t) {
+      const L = topicLinks(t);
+      const p = L.promises.find(everGraduated);
+      if (p) return `“${p.title}” প্রমিসে টানা ২৮ ✓`;
+      for (const d of L.decisions) {
+        const from = (d.srcAt || {})[t.id] || '';
+        const n = Object.keys(d.doneLog).filter(k => d.doneLog[k] && k >= from).length;
+        if (n >= 7) return `“${d.title}” সিদ্ধান্ত ${toBn(n)} দিন নেওয়া হয়েছে`;
+      }
+      for (const m of L.models) {
+        const n = mmUses(m.id, mmMetaOf(m.id).at || '');
+        if (n >= 7) return `“${m.n}” মডেল ${toBn(n)} বার খাটানো হয়েছে`;
+      }
+      const k = L.tasks.find(x => x.doneOn);
+      if (k) return `“${k.title}” কাজটা করা হয়েছে`;
+      return '';
+    }
+    function topicApplyProven(t) { return !!topicApplyProof(t); }
 
     function renderLearnSector() {
       ['repCardContainer', 'yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => {
@@ -5117,7 +5948,7 @@
       const subBtn = (k, label) => `<button type="button" class="sw-chip ${learnView === k ? 'on' : ''}" onclick="setLearnView('${k}')">${label}</button>`;
       let html = `
         <div class="list-toolbar">
-          <div class="toolbar-title">📚 শেখা<div class="field-sub" style="font-size:0.72rem;">জ্ঞান থেকে জীবনে: শেখা থেকে একটা ছোট কাজ প্রমিসে নামান</div></div>
+          <div class="toolbar-title">📚 শেখা<div class="field-sub" style="font-size:0.72rem;">জ্ঞান থেকে জীবনে: শেখা থেকে প্রমিস, সিদ্ধান্ত, কাজ বা মডেল</div></div>
           <div class="toolbar-btns">
             <button type="button" class="tool-btn" onclick="openLearnSession()">✍️ সেশন</button>
             <button type="button" class="tool-btn gold" onclick="openLearnTopic()">+ বিষয়</button>
@@ -5138,7 +5969,7 @@
       return `
         <div class="card">
           <h2 class="card-title">এখন কী শিখছেন?</h2>
-          <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">যে বই, কোর্স বা আইডিয়া নিয়ে পড়ছেন, সেটা যোগ করুন। পাঁচ ধাপে দেখবেন কতটা গভীরে গেছেন। চতুর্থ ধাপ আসে তখনই, যখন সেখান থেকে একটা ছোট কাজ আপনার প্রমিসে নামে।</p>
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">যে বই, কোর্স বা আইডিয়া নিয়ে পড়ছেন, সেটা যোগ করুন। পাঁচ ধাপে দেখবেন কতটা গভীরে গেছেন। চতুর্থ ধাপ আসে তখনই, যখন সেখান থেকে কিছু জীবনে নামে: প্রমিস, সিদ্ধান্ত, কাজ বা ভাবার নতুন মডেল।</p>
           <button type="button" class="btn btn-gold" onclick="openLearnTopic()">+ প্রথম বিষয় যোগ করুন</button>
         </div>
         <div class="card">
@@ -5169,23 +6000,29 @@
         </div>
       `;
 
-      // জ্ঞান থেকে জীবনে: ধাপ ৩+ কিন্তু এখনো প্রমিসে নামেনি, বা প্রয়োগ প্রমাণিত কিন্তু ধাপ ৪-এ ওঠেনি
-      const toApply = T.filter(t => t.status !== 'mastered' && t.level >= 3 && t.level < 4 && !topicPromises(t).some(p => !p.archived));
+      // জ্ঞান থেকে জীবনে: ধাপ ৩+ কিন্তু এখনো কিছুই জীবনে নামেনি, বা প্রয়োগ প্রমাণিত কিন্তু ধাপ ৪-এ ওঠেনি
+      const toApply = T.filter(t => t.status !== 'mastered' && t.level >= 3 && t.level < 4 && !topicLiveCount(t));
       const proven = T.filter(t => t.level < 4 && topicApplyProven(t));
-      if (toApply.length || proven.length) {
+      const waitingIdeas = state.ideas.filter(x => x.status === 'open').length;
+      if (toApply.length || proven.length || waitingIdeas) {
         h += `
           <div class="card" style="border-color:var(--gold);">
             <div class="kicker">🌉 জ্ঞান থেকে জীবনে</div>
             ${proven.map(t => `
               <div class="grad-strip" style="margin-bottom:8px;">
-                <span>🏆 <strong>${esc(t.name)}</strong>: প্রমিসে টানা ২৮ ✓। প্রয়োগ প্রমাণিত।</span>
+                <span>🏆 <strong>${esc(t.name)}</strong>: ${esc(topicApplyProof(t))}। প্রয়োগ প্রমাণিত।</span>
                 <button type="button" class="yesterday-btn" onclick="raiseTopicLevel('${t.id}', 4)">ধাপ ৪ ✓</button>
               </div>`).join('')}
             ${toApply.map(t => `
               <div class="yesterday-strip" style="margin-bottom:8px;">
-                <span><strong>${esc(t.name)}</strong>: বুঝেছেন, বলতেও পারেন। এবার একটা ছোট কাজে নামান।</span>
-                <button type="button" class="yesterday-btn" onclick="topicToPromise('${t.id}')">✂️ কাজ বানাই</button>
+                <span><strong>${esc(t.name)}</strong>: বুঝেছেন, বলতেও পারেন। এবার জীবনে নামান।</span>
+                <button type="button" class="yesterday-btn" onclick="openBridge({ topic: '${t.id}' })">🌉 নামাই</button>
               </div>`).join('')}
+            ${waitingIdeas ? `
+              <div class="yesterday-strip" style="margin-bottom:0; background:#fcfaf4;">
+                <span>💡 খাতায় <strong>${toBn(waitingIdeas)}টা</strong> আইডিয়া ঠিক ঘরের অপেক্ষায়।</span>
+                <button type="button" class="yesterday-btn" onclick="openIdeasModal()">খুলুন</button>
+              </div>` : ''}
           </div>
         `;
       }
@@ -5258,9 +6095,15 @@
     function learnTopicRow(t, l) {
       l = l === undefined ? learnLastOf(t.id) : l;
       const ps = topicPromises(t).filter(p => !p.archived);
+      const lk = topicLinks(t);
+      const liveParts = [];
+      if (ps.length) liveParts.push(`🎯 টানা ${toBn(Math.max(...ps.map(getStreak)))}/২৮`);
+      if (lk.decisions.some(d => !d.archived)) liveParts.push('🧭 ' + toBn(lk.decisions.filter(d => !d.archived).length));
+      if (lk.tasks.some(k => !k.archived)) liveParts.push('📌 ' + toBn(lk.tasks.filter(k => !k.archived).length));
+      if (lk.models.some(m => !m.archived)) liveParts.push('🧠 ' + toBn(lk.models.filter(m => !m.archived).length));
       let applyTag = '';
       if (topicApplyProven(t)) applyTag = `<span class="ltag green">প্রয়োগ প্রমাণিত</span>`;
-      else if (ps.length) applyTag = `<span class="ltag gold">প্রমিসে: টানা ${toBn(Math.max(...ps.map(getStreak)))}/২৮</span>`;
+      else if (liveParts.length) applyTag = `<span class="ltag gold">🌉 ${liveParts.join(' · ')}</span>`;
       return `
         <div class="item-row ${t.status === 'archived' || t.status === 'paused' ? 'is-muted' : ''}">
           <div class="item-head" onclick="openLearnTopic('${t.id}')">
@@ -5378,8 +6221,8 @@
 
     function pickTopicLevel(l) {
       const t = editingTopicId ? findLearnTopic(editingTopicId) : null;
-      if (l === 4 && !(t && topicPromises(t).length)) {
-        showToast('ধাপ ৪ মানে জীবনে প্রয়োগ। আগে নিচের “✂️ ছোট কাজ বানাই” দিয়ে একটা প্রমিসে নামান।');
+      if (l === 4 && !(t && topicLiveCount(t))) {
+        showToast('ধাপ ৪ মানে জীবনে প্রয়োগ। আগে নিচের “🌉 জীবনে নামান” দিয়ে প্রমিস, সিদ্ধান্ত, কাজ বা মডেলে নামান।');
       }
       topicLevelSel = l;
       renderTopicLevels();
@@ -5388,15 +6231,23 @@
     function renderTopicApplyBox(t) {
       const box = document.getElementById('ltApplyBox');
       if (!t) {
-        box.innerHTML = `<div class="evidence-box">🌉 সংরক্ষণের পর এখান থেকে একটা ছোট কাজ প্রমিসে নামাতে পারবেন। তখনই বিষয়টা জীবনে ঢোকে।</div>`;
+        box.innerHTML = `<div class="evidence-box">🌉 সংরক্ষণের পর এখান থেকে জীবনে নামাতে পারবেন: প্রমিস, রোজকার সিদ্ধান্ত, একবারের কাজ বা মেন্টাল মডেল। তখনই বিষয়টা জীবনে ঢোকে।</div>`;
         return;
       }
-      const ps = topicPromises(t);
+      const L = topicLinks(t);
+      const rows = [];
+      L.promises.forEach(p => rows.push(`<div class="bridge-row">🎯 <strong>${esc(p.title)}</strong> <small>${p.archived ? '(আর্কাইভ)' : `· টানা ${toBn(getStreak(p))}/২৮`}${everGraduated(p) ? ' · ✓ প্রমাণিত' : ''}</small></div>`));
+      L.decisions.forEach(d => rows.push(`<div class="bridge-row">🧭 <strong>${esc(d.title)}</strong> <small>· ${toBn(Object.keys(d.doneLog).filter(k => d.doneLog[k]).length)} দিন সিদ্ধান্ত${d.archived ? ' (আর্কাইভ)' : ''}</small></div>`));
+      L.tasks.forEach(k => rows.push(`<div class="bridge-row">📌 <strong>${esc(k.title)}</strong> <small>· ${k.doneOn ? '✓ হয়েছে' : (k.archived ? 'আর্কাইভ' : 'বাকি')}</small></div>`));
+      L.models.forEach(m => rows.push(`<div class="bridge-row">${m.e} <strong>${esc(m.n)}</strong> <small>· মডেল · ${toBn(mmUses(m.id))} বার খাটানো${m.archived ? ' (আর্কাইভ)' : ''}</small></div>`));
+      L.ideas.forEach(x => rows.push(`<div class="bridge-row">💡 ${esc(x.text)} <small>· খাতায় অপেক্ষায়</small></div>`));
+      const proof = topicApplyProof(t);
       box.innerHTML = `
         <div class="card-soft">
           <div class="kicker">🌉 জ্ঞান থেকে জীবনে</div>
-          ${ps.length ? ps.map(p => `<div style="font-size:0.82rem; margin-bottom:4px;">${getStage(p).icon} <strong>${esc(p.title)}</strong>${p.archived ? ' (আর্কাইভ)' : ` · টানা ${toBn(getStreak(p))}/২৮`}${everGraduated(p) ? ' · ✓ প্রমাণিত' : ''}</div>`).join('') : `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">এখনো কোনো প্রমিসে নামেনি।</div>`}
-          <button type="button" class="btn btn-sm btn-navy" style="margin-top:4px;" onclick="topicToPromise('${t.id}')">✂️ এখান থেকে ছোট কাজ বানাই</button>
+          ${rows.length ? rows.join('') : `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">এখনো জীবনে নামেনি।</div>`}
+          ${proof ? `<div class="proof-line">🏆 প্রমাণ: ${esc(proof)}</div>` : ''}
+          <button type="button" class="btn btn-sm btn-navy" style="margin-top:6px;" onclick="topicBridgeFromModal('${t.id}')">🌉 এখান থেকে জীবনে নামান</button>
         </div>
       `;
     }
@@ -5452,21 +6303,12 @@
       showToast(`“${t.name}” এখন ধাপ ${toBn(l)}: ${lvName(l)}।`);
     }
 
-    // জ্ঞান থেকে জীবনে: বিষয় থেকে ছোট কাজ → প্রমিস (জায়গা না থাকলে সিদ্ধান্তের খাতায়)
-    function topicToPromise(id) {
-      const t = findLearnTopic(id);
-      if (!t) return;
-      closeModal('learnTopicModal');
-      if (!getSlotInfo().canAdd) {
-        state.ideas.push({ id: newId('i_'), text: `📚 ${t.name} থেকে প্রয়োগ: `, createdAt: getLocalTodayISO(), status: 'open' });
-        saveState();
-        renderAll();
-        showToast('নতুন প্রমিসের জায়গা এখনো খোলেনি। কাজটা “💡 সিদ্ধান্তের খাতা”-য় রাখা হলো।');
-        return;
-      }
-      openAddPromiseModal({ Problem: t.goal || '', Solution: `${t.name} থেকে প্রয়োগ` });
-      pendingIdeaId = null;
-      pendingTopicLink = id;
+    // জ্ঞান থেকে জীবনে: পুরনো বোতামগুলো এখন 🌉 সেতুতে যায়
+    function topicToPromise(id) { openBridge({ topic: id }); }
+    // বিষয়ের ফর্মে না-সেভ করা লেখা হারাবে না: আগে সংরক্ষণ, তারপর সেতু
+    function topicBridgeFromModal(id) {
+      if (document.getElementById('ltName').value.trim()) saveLearnTopic();
+      openBridge({ topic: id });
     }
 
     /* সেশন লেখা / এডিট */
@@ -5521,19 +6363,18 @@
         t.level = lv;
         t.history.push({ d: s.date, l: lv });
         msg = `লেখা হলো। “${t.name}” এখন ধাপ ${toBn(lv)}।`;
-        if (lv === 4 && !topicPromises(t).length) msg += ' একটা ছোট কাজ প্রমিসে নামাতে ভুলবেন না।';
+        if (lv === 4 && !topicLiveCount(t)) msg += ' কিছু একটা জীবনে নামাতে ভুলবেন না।';
       }
       const action = document.getElementById('lsAction').value.trim();
-      if (action) {
-        state.ideas.push({ id: newId('i_'), text: `📚 ${t.name}: ${action}`, createdAt: getLocalTodayISO(), status: 'open' });
-        msg += ' সিদ্ধান্তটা খাতায় রাখা হলো।';
-      }
       saveState();
       closeModal('learnSessionModal');
       editingSessionId = null;
       currentSector = 'learn';
       renderAll();
-      showToast(msg);
+      if (action) {
+        openBridge({ topic: t.id, text: action });
+        showToast('সেশন লেখা হলো। এবার ঠিক করুন এটা কোন ঘরে যাবে।');
+      } else showToast(msg);
     }
 
     function deleteLearnSession() {
@@ -6176,34 +7017,28 @@
 
       document.getElementById('settingsPromisesList').innerHTML = livePromises().map((item, idx) => {
         const active = item.id === p.id;
+        const saved = plFlashId === item.id;
         return `
-          <div class="promise-list-item ${active ? 'is-active' : ''}">
-            <div style="min-width:0;">
-              <div style="font-weight:800; font-size:0.88rem; color:var(--navy);">${toBn(idx + 1)}. ${getStage(item).icon} ${esc(item.title)}</div>
-              <div style="font-size:0.75rem; color:var(--muted);">শুরু: ${item.startDate} · লেভেল ${toBn(item.level)} · টানা ${toBn(getStreak(item))}/২৮ · ${toBn(getPoints(item))} পয়েন্ট</div>
+          <div class="promise-list-item ${active ? 'is-active' : ''} ${saved ? 'just-saved' : ''}">
+            <div class="pl-main" onclick="openPromiseEdit('${item.id}')">
+              <div class="pl-title">${toBn(idx + 1)}. ${getStage(item).icon} ${esc(item.title)}</div>
+              <div class="pl-meta">শুরু: ${formatDateBn(item.startDate)} · টানা ${toBn(getStreak(item))}/২৮ · ${toBn(getPoints(item))} পয়েন্ট</div>
+              ${saved ? `<span class="pl-active" style="color:var(--green);">✓ সংরক্ষিত</span>`
+                : active ? `<span class="pl-active">● ৪০ রাত ট্যাবে এটা দেখাচ্ছে</span>`
+                : `<button type="button" class="pl-switch" onclick="event.stopPropagation(); switchActivePromise('${item.id}')">৪০ রাত ট্যাবে দেখান</button>`}
             </div>
-            ${active
-              ? `<span style="font-size:0.74rem; font-weight:800; color:var(--gold); flex-shrink:0;">সক্রিয় ✓</span>`
-              : `<button type="button" class="btn btn-navy btn-sm" style="width:auto; flex-shrink:0;" onclick="switchActivePromise('${item.id}')">চালু করুন</button>`}
+            <button type="button" class="pl-edit" onclick="openPromiseEdit('${item.id}')">✎ এডিট</button>
           </div>`;
       }).join('');
+      document.getElementById('solveBox').innerHTML = renderSolveBox();
 
       const slots = getSlotInfo();
       document.getElementById('settingsAddBtnBox').innerHTML = slots.canAdd
         ? `<button type="button" class="btn btn-gold btn-sm" style="margin-bottom:12px;" onclick="openAddPromiseModal()">+ নতুন প্রমিস যোগ করুন</button>`
         : `<button type="button" class="btn btn-sm lock-btn" style="margin-bottom:12px; border:1px solid;" onclick="explainLock()">🔒 নতুন প্রমিস: টানা ২৮ ✓ হলে খুলবে</button>`;
 
-      document.getElementById('settingsUserName').value = state.userName || '';
-      document.getElementById('settingsPromiseTitle').value = p.title;
-      document.getElementById('settingsPromiseStart').value = p.startDate;
-      document.getElementById('settingsPromiseRules').value = p.rules || '';
-      document.getElementById('settingsPromiseIfThen').value = p.ifThen || '';
-      document.getElementById('settingsPromiseRitual').innerHTML =
-        `<option value="">— কোনো রিচুয়ালে নেই —</option>` +
-        state.rituals.map(r => `<option value="${r.id}" ${p.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('');
-      document.getElementById('settingsFirstWhen').value = p.setup.firstWhen || '';
-      document.getElementById('settingsFirstWhere').value = p.setup.firstWhere || '';
-      document.getElementById('settingsFirstWhat').value = p.setup.firstWhat || '';
+      const nameEl = document.getElementById('settingsUserName');
+      if (document.activeElement !== nameEl) nameEl.value = state.userName || '';
 
       const archived = state.promises.filter(x => x.archived);
       document.getElementById('settingsArchivedBox').innerHTML = archived.length ? `
@@ -6268,7 +7103,17 @@
       showToast('রিমাইন্ডার সেট হচ্ছে!');
     }
 
-    function updateGlobalUserName(val) { state.userName = val; saveState(); }
+    let nameTagTimer = null;
+    function updateGlobalUserName(val) {
+      state.userName = val;
+      saveState();
+      const tag = document.getElementById('nameSavedTag');
+      if (tag) {
+        tag.classList.add('show');
+        clearTimeout(nameTagTimer);
+        nameTagTimer = setTimeout(() => tag.classList.remove('show'), 1600);
+      }
+    }
 
     function updatePromiseMeta(field, val) {
       const p = getActivePromise();
