@@ -646,7 +646,7 @@
       background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       z-index: 60;
       box-shadow: 0 -3px 14px rgba(15, 29, 54, 0.08);
@@ -2313,6 +2313,21 @@
     .prob-review { margin-bottom: 12px; }
     .prob-review .pr-q { font-weight: 800; color: var(--navy); font-size: 0.95rem; }
     .prob-review .pr-sub { font-size: 0.74rem; color: var(--muted); margin: 1px 0 6px; }
+    /* ⋯ অন্যান্য: মেনু আর আলাদা পাতা */
+    .more-intro { padding: 4px 4px 10px; }
+    .more-intro p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .more-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
+    .more-g { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; color: var(--gold); padding: 11px 14px 4px; }
+    .more-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font-family: inherit; background: none; border: none; border-top: 1px solid #f0ead9; padding: 11px 14px; cursor: pointer; color: var(--text); }
+    .more-g + .more-row { border-top: none; }
+    .more-row:active { background: var(--gold-soft); }
+    .more-row .mr-ico { font-size: 1.2rem; width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--gold-soft); }
+    .more-row .mr-main { flex: 1; min-width: 0; }
+    .more-row b { display: block; font-size: 0.92rem; color: var(--navy); }
+    .more-row small { display: block; font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
+    .more-row .mr-go { font-size: 1.4rem; color: var(--gold); font-weight: 700; line-height: 1; }
+    .pg-back { font-family: inherit; display: inline-flex; align-items: center; gap: 4px; font-size: 0.86rem; font-weight: 800; color: var(--navy); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px 6px 10px; margin: 0 0 12px; cursor: pointer; box-shadow: var(--shadow); }
+    .solve-en { display: block; margin-top: 5px; font-style: italic; color: var(--muted); font-size: 0.76rem; }
   </style>
 </head>
 <body>
@@ -2389,8 +2404,34 @@
         <div id="homeReminderContainer"></div>
       </section>
 
-      <!-- TAB 2: ৪০ রাত -->
-      <section id="tab-nights" class="hidden">
+      <!-- TAB: 🪪 পরিচয় (শুধু পরিচয় আর 🧩 সমস্যা) -->
+      <section id="tab-strength" class="hidden">
+        <div id="identityBox"></div>
+      </section>
+
+      <!-- TAB: সেটিংস (শুধু আমার প্রমিস আর পরিবর্তন) -->
+      <section id="tab-settings" class="hidden">
+        <div class="card">
+          <div class="kicker">🎯 আমার প্রমিসসমূহ ও পরিবর্তন</div>
+            <p class="hint-line">কোনো প্রমিস বদলাতে <strong>✎ এডিট</strong> চাপুন। বদলানো শেষে নিচের <strong>সংরক্ষণ</strong> চাপলেই সেভ হবে, না চাপলে কিছুই বদলাবে না।</p>
+            <div id="settingsPromisesList"></div>
+            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “আজকের রাত” ট্যাবে <strong>↕ ক্রম সাজান</strong> চাপুন।</p>
+            <div id="settingsAddBtnBox"></div>
+
+            <label class="field-label">আপনার নাম <span class="saved-tag" id="nameSavedTag">✓ সংরক্ষিত</span></label>
+            <input type="text" id="settingsUserName" oninput="updateGlobalUserName(this.value)" placeholder="আপনার নাম" />
+            <div id="settingsArchivedBox"></div>
+        </div>
+      </section>
+
+      <!-- TAB: অন্যান্য (মেনু; প্রতিটা শিরোনাম আলাদা পাতায় যায়) -->
+      <section id="tab-more" class="hidden">
+        <div id="moreMenuBox"></div>
+      </section>
+
+      <!-- অন্যান্য › ৪০ রাত -->
+      <section id="tab-nights" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
         <div class="card">
           <div class="kicker">৪০ রাতের যাত্রা · লক্ষ্য টানা ২৮ ✓</div>
           <h2 class="card-title">রাত ১ থেকে ৪০</h2>
@@ -2422,8 +2463,9 @@
         </div>
       </section>
 
-      <!-- TAB 3: শব্দের পাতা -->
-      <section id="tab-words" class="hidden">
+      <!-- অন্যান্য › শব্দের পাতা -->
+      <section id="tab-words" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
         <div id="wordsSwitcher"></div>
         <div class="card">
           <h2 class="card-title" style="margin-bottom:4px;">শব্দের পাতা</h2>
@@ -2447,27 +2489,56 @@
         </div>
       </section>
 
-      <!-- TAB 4: শক্তি -->
-      <section id="tab-strength" class="hidden">
-        <div id="identityBox"></div>
-        <div class="tab-divider"><span>⚙️ প্রমিসের শক্তি</span></div>
+      <!-- অন্যান্য › অটোমেটিক -->
+      <section id="tab-auto" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
         <div class="card" id="autoCardBox"></div>
-        <div class="card" id="rankingBox"></div>
-        <div class="card" id="ritualBox"></div>
-        <details class="settings-collapse">
-          <summary>💡 ধাপগুলো কীভাবে ঠিক হয়</summary>
-          <div class="collapse-body" style="font-size:0.83rem;">
+        <div class="card pg-note" style="font-size:0.83rem;">
+            <div class="kicker">💡 ধাপগুলো কীভাবে ঠিক হয়</div>
             <p style="margin-top:0;">🌱 <strong>সচেতন চেষ্টা</strong>: শুরু, ইচ্ছাশক্তি লাগছে।<br/>
             🌿 <strong>স্থির হচ্ছে</strong>: টানা ৭টা ✓ পড়েছে।<br/>
             🌳 <strong>প্রায় স্বয়ংক্রিয়</strong>: টানা ২৮টা ✓ পূর্ণ।<br/>
             ⚙️ <strong>অটোমেটিক</strong>: রিভিউতে নিজেই বলেছেন, এটা না ভেবেই হয়।</p>
             <div class="quote-bar" style="margin-bottom:0;">ফল নয়, প্রক্রিয়াকে স্বয়ংক্রিয় করুন। যত বেশি কাজ অটোমেটিক, তত বেশি সচেতন শক্তি নতুন শেখা আর ভালো সিদ্ধান্তের জন্য খালি।</div>
           </div>
-        </details>
       </section>
 
-      <!-- TAB 5: সেটিংস -->
-      <section id="tab-settings" class="hidden">
+      <!-- অন্যান্য › পয়েন্ট অনুযায়ী -->
+      <section id="tab-rank" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card" id="rankingBox"></div>
+      </section>
+
+      <!-- অন্যান্য › অটল -->
+      <section id="tab-atol" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div id="atolBox"></div>
+      </section>
+
+      <!-- অন্যান্য › এক সুতোয় গাঁথা -->
+      <section id="tab-thread" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div id="threadBox"></div>
+      </section>
+
+      <!-- অন্যান্য › রিচুয়াল -->
+      <section id="tab-ritual" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card" id="ritualBox"></div>
+      </section>
+
+      <!-- অন্যান্য › দিন বন্ধের নকশা -->
+      <section id="tab-close" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card">
+          <div class="kicker">🌙 দিন বন্ধের নকশা ও অগ্রগতির সংজ্ঞা</div>
+          <div id="closeSettingsBox"></div>
+        </div>
+      </section>
+
+      <!-- অন্যান্য › রাতের রিমাইন্ডার -->
+      <section id="tab-reminder" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
         <div class="card">
           <div class="kicker">🔔 রাতের রিমাইন্ডার</div>
           <div class="switch-wrap" style="margin-bottom:10px;">
@@ -2488,34 +2559,22 @@
             </div>
           </div>
         </div>
+      </section>
 
-        <details class="settings-collapse" open>
-          <summary>🎯 আমার প্রমিসসমূহ ও পরিবর্তন</summary>
-          <div class="collapse-body">
-            <p class="hint-line">কোনো প্রমিস বদলাতে <strong>✎ এডিট</strong> চাপুন। বদলানো শেষে নিচের <strong>সংরক্ষণ</strong> চাপলেই সেভ হবে, না চাপলে কিছুই বদলাবে না।</p>
-            <div id="settingsPromisesList"></div>
-            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “আজকের রাত” ট্যাবে <strong>↕ ক্রম সাজান</strong> চাপুন।</p>
-            <div id="settingsAddBtnBox"></div>
+      <!-- অন্যান্য › কী সমাধান করে -->
+      <section id="tab-solve" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card">
+          <div class="kicker">🧩 প্রমিস কিপার কী সমাধান করে</div>
+          <div id="solveBox"></div>
+        </div>
+      </section>
 
-            <label class="field-label">আপনার নাম <span class="saved-tag" id="nameSavedTag">✓ সংরক্ষিত</span></label>
-            <input type="text" id="settingsUserName" oninput="updateGlobalUserName(this.value)" placeholder="আপনার নাম" />
-            <div id="settingsArchivedBox"></div>
-          </div>
-        </details>
-
-        <details class="settings-collapse">
-          <summary>🌙 দিন বন্ধের নকশা ও অগ্রগতির সংজ্ঞা</summary>
-          <div class="collapse-body" id="closeSettingsBox"></div>
-        </details>
-
-        <details class="settings-collapse">
-          <summary>🧩 প্রমিস কিপার কী সমাধান করে</summary>
-          <div class="collapse-body" id="solveBox"></div>
-        </details>
-
-        <details class="settings-collapse">
-          <summary>📖 ছয়টা নিয়ম</summary>
-          <div class="collapse-body" style="font-size:0.83rem;">
+      <!-- অন্যান্য › ছয়টা নিয়ম -->
+      <section id="tab-rules" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card" style="font-size:0.83rem;">
+            <div class="kicker">📖 ছয়টা নিয়ম</div>
             <p style="margin-top:0;"><strong>১. প্রতিদিন সব প্রমিসে দাগ।</strong> ✓ হোক বা ✗, প্রতিদিন। প্রথম কথাটা এটাই: ১ মিনিট খুলে দাগ দেওয়া। হেডারের “চেক-ইন” এটাই গোনে।</p>
             <p><strong>২. টানা দুই ✗ মানে ছোট করার সময়।</strong> মানুষ ব্যর্থ নয়, কাজটা বড়।</p>
             <p><strong>৩. এমন ছোট, যেন ৪০ দিন টিক দেওয়া যায়।</strong> ✗ পড়া কথা ফেলে দেওয়া হয় না, আরও ছোট করা হয়।</p>
@@ -2523,28 +2582,32 @@
             <p><strong>৫. যা না ভেবেই হওয়া দরকার, তা 🎯 প্রমিস। যা রোজ ভেবে ঠিক করতে হয়, তা 🧭 সিদ্ধান্ত।</strong> প্রমিস মানে অটোমেটিক বানানো, তাই ওখানে ভাবনার জায়গা নেই। সিদ্ধান্তে থাকে ঠিক প্রশ্ন আর মেন্টাল মডেল, যেন ভুল প্রশ্নের সঠিক উত্তর না নিই। সিদ্ধান্ত থেকে আজ যা করব, সেটা যায় 📌 টাস্কে।</p>
             <p><strong>৬. তলার নিচে কখনো না।</strong> ১০০% কমিটমেন্ট ৯৮%-এর চেয়ে সহজ, কারণ ২% ছাড় মানে রোজ সকালে খোলা প্রশ্ন: “আজ কি সেই দিন?” প্রতিটা প্রমিসের একটা 🛡 তলা থাকে, তার ওপরে যত খুশি। মন ছাড় চাইলে আর আপনি না দিলে, সেটাই সবচেয়ে বড় অগ্রগতি।</p>
             <div class="quote-bar" style="margin-bottom:0;">স্থির প্রশ্ন একটাই: <strong>নিজের কাছে দেওয়া কথা কি রেখেছি?</strong></div>
-          </div>
-        </details>
+        </div>
+      </section>
 
-        <details class="settings-collapse">
-          <summary>💡 পয়েন্ট আর কথার দাম</summary>
-          <div class="collapse-body" style="font-size:0.83rem;">
+      <!-- অন্যান্য › পয়েন্ট আর কথার দাম -->
+      <section id="tab-points" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card" style="font-size:0.83rem;">
+            <div class="kicker">💡 পয়েন্ট আর কথার দাম</div>
             <p style="margin-top:0;">প্রতিটা ✓ = ১০০ পয়েন্ট। পয়েন্ট কখনো কমে না, ৪০ রাতে সর্বোচ্চ ৪০০০।</p>
             <p><strong>কথার দাম</strong> হলো নিজের কাছে দেওয়া সব কথার কতগুলো রেখেছেন, জীবনভরের হিসাবে। আপনার সাথে আপনার রেপুটেশন। ✗ পড়লে অল্প কমে, কাজটা ছোট করলে আবার বাড়ে।</p>
-          </div>
-        </details>
+        </div>
+      </section>
 
-        <details class="settings-collapse">
-          <summary>💾 ডেটা ব্যাকআপ, রিস্টোর ও রিসেট</summary>
-          <div class="collapse-body">
+      <!-- অন্যান্য › ব্যাকআপ -->
+      <section id="tab-backup" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div class="card">
+            <div class="kicker">💾 ডেটা ব্যাকআপ, রিস্টোর ও রিসেট</div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal('export')">ব্যাকআপ কপি</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal('import')">ব্যাকআপ রিস্টোর</button>
             </div>
             <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px; color:var(--red);" onclick="openResetAllModal()">নতুন করে সব রিসেট করুন</button>
-          </div>
-        </details>
+        </div>
       </section>
+
     </main>
 
     <!-- ⚡ মাথার ভেতর: যেকোনো সময় এক ট্যাপে ক্যাপচার -->
@@ -2559,14 +2622,6 @@
         <span class="nav-icon">✓</span>
         <span>আজকের রাত</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="nights" onclick="switchTab('nights', this)">
-        <span class="nav-icon">📅</span>
-        <span>৪০ রাত</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="words" onclick="switchTab('words', this)">
-        <span class="nav-icon">🏷️</span>
-        <span>শব্দের পাতা</span>
-      </button>
       <button type="button" class="nav-btn" data-tab="strength" onclick="switchTab('strength', this)">
         <span class="nav-icon">🪪</span>
         <span>পরিচয়</span>
@@ -2574,6 +2629,10 @@
       <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
         <span class="nav-icon">☰</span>
         <span>সেটিংস</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="more" onclick="switchTab('more', this)">
+        <span class="nav-icon">⋯</span>
+        <span>অন্যান্য</span>
       </button>
     </nav>
   </div>
@@ -6385,6 +6444,7 @@
       ['পড়ি অনেক, জীবনে বদল কম।', '📚 শেখা থেকে প্রতিটা উপলব্ধি নামে প্রমিসে, সিদ্ধান্তে, কাজে বা মডেলে। জীবনে প্রয়োগের প্রমাণ এলে তবেই ধাপ ৪।'],
       ['উৎসাহের আইডিয়া হারিয়ে যায়, বা বড় হয়ে ঘাড়ে চাপে।', '💡 খাতায় ধরে রাখে। শান্ত মাথায় ছোট করে ঠিক ঘরে পাঠায়।'],
       ['মাথায় হাজারটা ট্যাব খোলা, কখনো শাটডাউন হয় না।', '<strong>খোলা লুপ বন্ধ করে, ওয়ার্কিং মেমোরি খালি করে।</strong> যা মাথায় ঘোরে, ⚡ এক ট্যাপে নামিয়ে রাখা যায়। রাতে প্রতিটা লুপ পায় একটা জায়গা আর একটা সময়। নিজের ঠিক করা শর্ত পূরণ হলে 🌙 দিন বন্ধ: মাথা ছুটি পায়, আর বিশ্রামে থাকা ব্রেনই সবচেয়ে বুদ্ধিমান।'],
+      ['সারাদিন ভেতরে একটা টান থাকে, রাতেও শরীর-মন পুরো বিশ্রাম পায় না।', '<strong>নার্ভাস সিস্টেম স্থির রাখতে সাহায্য করে।</strong> খোলা লুপ জায়গা পেলে আর নিজের ঠিক করা শর্তে দিন বন্ধ হলে অনুভূতির মস্তিষ্ক (feeling brain) বুঝতে পারে, আজকের মতো কাজ শেষ। তখন সে সত্যিকারের শাটডাউন আর বিশ্রামের অভিজ্ঞতা পায়। রোজ এটা হলে শরীর শেখে, দিন শেষ মানে নিরাপদে থামা। <span class="solve-en">Stabilizes your nervous system by helping your feeling brain experience shutdown and rest.</span>'],
       ['অনেক কাজ করি, কিন্তু এগোচ্ছি কি না বুঝি না।', 'অগ্রগতির <strong>নিজের সংজ্ঞা</strong> লেখায়, রাতে সেটার সাথে মিলিয়ে স্পষ্ট রায় দেয়। আর প্রতিটা রাখা কথাকে নিজের 🪪 পরিচয়ের পক্ষে একটা ভোট হিসেবে গোনে, তাই অগ্রগতি চোখে দেখা যায়।'],
       ['ভাবনা আসে, আলাদা আলাদা পড়ে থাকে, লুপ বাড়তেই থাকে।', 'নতুন ভাবনাকে আগে পুরনো কিছুর সাথে 🔗 জোড়া লাগাতে বলে। জোড়া লাগলে নতুন লুপ খোলে না, আর জিনিসগুলোর মধ্যে সংযোগ দেখার চোখ তৈরি হয়।'],
       ['“আজ একদিন ছাড় দিলে কী হয়?”', '৯৮% মানে রোজ দরকষাকষি, ১০০% মানে প্রশ্নটাই বন্ধ। প্রতিটা প্রমিসের একটা 🛡 তলা থাকে, যার নিচে কখনো না। মন ছাড় চাইলে আর আপনি না দিলে, সেই অদৃশ্য জয়টা দ্বিগুণ ভোট হয়ে জমা হয়।']
@@ -7278,6 +7338,8 @@
     /* ================= TAB 4: শক্তি (অটোমেটিসিটি, র‍্যাঙ্কিং, রিচুয়াল) ================= */
     function renderStrengthTab() {
       document.getElementById('identityBox').innerHTML = renderIdentityTab();
+      document.getElementById('atolBox').innerHTML = renderAtolCard();
+      document.getElementById('threadBox').innerHTML = renderThreadCard();
       const live = livePromises();
       const rep = getReputation();
       const stageCounts = STAGES.map(st => live.filter(p => getStage(p) === st).length);
@@ -7566,8 +7628,8 @@
               <div class="pl-title">${toBn(idx + 1)}. ${getStage(item).icon} ${esc(item.title)}</div>
               <div class="pl-meta">শুরু: ${formatDateBn(item.startDate)} · টানা ${toBn(getStreak(item))}/২৮ · ${toBn(getPoints(item))} পয়েন্ট</div>
               ${saved ? `<span class="pl-active" style="color:var(--green);">✓ সংরক্ষিত</span>`
-                : active ? `<span class="pl-active">● ৪০ রাত ট্যাবে এটা দেখাচ্ছে</span>`
-                : `<button type="button" class="pl-switch" onclick="event.stopPropagation(); switchActivePromise('${item.id}')">৪০ রাত ট্যাবে দেখান</button>`}
+                : active ? `<span class="pl-active">● ৪০ রাত পাতায় এটা দেখাচ্ছে</span>`
+                : `<button type="button" class="pl-switch" onclick="event.stopPropagation(); switchActivePromise('${item.id}')">৪০ রাত পাতায় দেখান</button>`}
             </div>
             <button type="button" class="pl-edit" onclick="openPromiseEdit('${item.id}')">✎ এডিট</button>
           </div>`;
@@ -7804,18 +7866,82 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    function switchTab(tab, btn) {
+    /* ---------- নেভিগেশন: চারটা ট্যাব, বাকি সব “অন্যান্য” মেনুর আলাদা পাতায় ----------
+       মূল কথা (তাহসিন, ২০ ডিসেম্বর ২০২৬): ফিচার অনেক, কিন্তু চোখের সামনে কম।
+       নিচের বারে শুধু আজকের রাত · পরিচয় · সেটিংস · অন্যান্য। প্রতিটা শিরোনামে ট্যাপ করলে নিজের পাতা। */
+    const MORE_MENU = [
+      { g: 'হিসাব আর অগ্রগতি', items: [
+        { k: 'nights', e: '📅', t: '৪০ রাত', s: 'রাত ১ থেকে ৪০, মাইলফলক আর রিপোর্ট কার্ড' },
+        { k: 'words', e: '🏷️', t: 'শব্দের পাতা', s: 'কীসে বারবার আটকান' },
+        { k: 'auto', e: '⚙️', t: 'অটোমেটিক', s: 'কতটা জীবন এখন নিজে থেকে চলে' },
+        { k: 'rank', e: '🏆', t: 'পয়েন্ট অনুযায়ী', s: 'কোন কমিটমেন্ট কোথায়' },
+        { k: 'atol', e: '🛡', t: 'অটল', s: '১০০% বনাম ৯৮%' },
+        { k: 'thread', e: '🧵', t: 'এক সুতোয় গাঁথা', s: 'কোন ভাবনা কোথায় জোড়া লাগল' }
+      ] },
+      { g: 'বানানো আর সাজানো', items: [
+        { k: 'ritual', e: '🔗', t: 'রিচুয়াল', s: 'একই ধরনের প্রমিস একসাথে বাঁধুন' },
+        { k: 'close', e: '🌙', t: 'দিন বন্ধের নকশা', s: 'দিন বন্ধের শর্ত আর অগ্রগতির সংজ্ঞা' },
+        { k: 'reminder', e: '🔔', t: 'রাতের রিমাইন্ডার', s: 'প্রতি রাতে ১ মিনিট' }
+      ] },
+      { g: 'জানা আর ডেটা', items: [
+        { k: 'solve', e: '🧩', t: 'প্রমিস কিপার কী সমাধান করে', s: 'কোন সমস্যার জন্য এই অ্যাপ' },
+        { k: 'rules', e: '📖', t: 'ছয়টা নিয়ম', s: 'পুরো সিস্টেম ছয় লাইনে' },
+        { k: 'points', e: '💡', t: 'পয়েন্ট আর কথার দাম', s: 'হিসাবটা কীভাবে হয়' },
+        { k: 'backup', e: '💾', t: 'ব্যাকআপ, রিস্টোর ও রিসেট', s: 'ডেটা নিরাপদ রাখুন' }
+      ] }
+    ];
+    const MORE_KEYS = MORE_MENU.flatMap(g => g.items.map(i => i.k));
+    const STRENGTH_PAGES = ['strength', 'auto', 'rank', 'ritual', 'atol', 'thread'];
+    const SETTINGS_PAGES = ['settings', 'close', 'reminder', 'solve'];
+    function isMorePage(tab) { return MORE_KEYS.includes(tab); }
+
+    function switchTab(tab, btn, fromHistory) {
+      if (!document.getElementById(`tab-${tab}`)) tab = 'today';
+      // অন্যান্যের পাতায় ঢুকলে ফোনের ব্যাক বাটনে মেনুতে ফেরা যায়
+      if (isMorePage(tab) && !fromHistory && tab !== currentTab) {
+        try { history.pushState({ pkPage: tab }, ''); } catch (e) { /* নেই তো নেই */ }
+      }
       currentTab = tab;
       if (tab !== 'today') sortMode = false;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      const navKey = isMorePage(tab) ? 'more' : tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navKey));
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: fromHistory ? 'auto' : 'smooth' });
     }
 
-    function goTab(tab) { switchTab(tab, document.querySelector(`.nav-btn[data-tab="${tab}"]`)); }
+    function goTab(tab) { switchTab(tab); }
+
+    function backToMore() {
+      if (history.state && history.state.pkPage) history.back();
+      else switchTab('more');
+    }
+    window.addEventListener('popstate', () => {
+      if (isMorePage(currentTab)) switchTab('more', null, true);
+    });
+
+    function renderMoreTab() {
+      const box = document.getElementById('moreMenuBox');
+      if (box.dataset.built) return;
+      box.innerHTML = `
+        <div class="more-intro">
+          <div class="kicker">⋯ অন্যান্য</div>
+          <h2 class="card-title" style="margin-bottom:2px;">সব কিছু এখানে, চোখের সামনে কম</h2>
+          <p>যেটা দরকার, সেটায় ট্যাপ করুন।</p>
+        </div>
+        ${MORE_MENU.map(g => `
+          <div class="more-group">
+            <div class="more-g">${g.g}</div>
+            ${g.items.map(i => `
+              <button type="button" class="more-row" onclick="switchTab('${i.k}')">
+                <span class="mr-ico">${i.e}</span>
+                <span class="mr-main"><b>${i.t}</b><small>${i.s}</small></span>
+                <span class="mr-go">›</span>
+              </button>`).join('')}
+          </div>`).join('')}`;
+      box.dataset.built = '1';
+    }
 
     function renderAll() {
       if (!state.setupCompleted || !livePromises().length) return;
@@ -7823,8 +7949,9 @@
       if (currentTab === 'today') renderTodayTab();
       if (currentTab === 'nights') renderNightsTab();
       if (currentTab === 'words') renderWordsTab();
-      if (currentTab === 'strength') renderStrengthTab();
-      if (currentTab === 'settings') renderSettingsTab();
+      if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
+      if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
+      if (currentTab === 'more') renderMoreTab();
       updateFab();
       if (isOpen('nightModal')) renderNight();
     }
@@ -8879,8 +9006,6 @@
       }
       ids.forEach(x => { h += renderIdentityCard(x); });
       h += renderProblemsCard();
-      h += renderAtolCard();
-      h += renderThreadCard();
       const arch = state.identities.filter(x => x.archived);
       if (arch.length) h += `
         <details class="settings-collapse">
