@@ -8477,7 +8477,7 @@
       if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
       const t = e.target;
       if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
-      if (currentTab !== 'today') return;
+      if (currentTab !== 'today' && currentTab !== 'modes') return;
       const sortItem = t.closest('.pk-sortable');
       const lp = sortItem ? null : t.closest('[data-lp]');
       if (!sortItem && !lp) return;
@@ -8632,6 +8632,13 @@
       } else if (sl.startsWith('tasks:')) {
         const kind = sl.slice(6);
         fillSlots(state.tasks, t => t.kind === kind && !t.archived, keys.map(k => k.slice(2)));
+      } else if (sl.startsWith('bm:')) {
+        // Behavior Modes: same-mode list re-ordered, then order = position
+        const mode = sl.slice(3);
+        const all = state.behaviors.filter(b => b.mode === mode).sort((a, b) => a.order - b.order);
+        const ids = keys.map(k => k.slice(2));
+        if (!fillSlots(all, b => ids.includes(b.id), ids)) return;
+        all.forEach((b, i) => { b.order = i; });
       } else return;
       saveState();
     }
@@ -11051,7 +11058,7 @@
           ${dateLine}
           <div class="bm-modes">${modeBtn('auto')}${modeBtn('intent')}</div>
         </div>
-        <div class="bm-list">${items}</div>
+        <div class="bm-list pk-sort-list" data-sl="bm:${bmMode}">${items}</div>
         ${bmDate ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', '${bmMode}')">＋ নতুন ${BM[bmMode].name} আচরণ</button>`}
         ${bmCalendarHtml()}
         ${archHtml}`;
@@ -11077,7 +11084,7 @@
           <input type="text" class="bm-note" maxlength="300" value="${esc(e.note)}" placeholder="এক লাইনে প্রতিফলন (ঐচ্ছিক)" onchange="bmNote('${b.id}', this.value)" />
         </div>` : '';
       return `
-        <div class="bm-item bm-${b.mode} ${e.s === 'y' ? 'is-y' : e.s === 'n' ? 'is-n' : ''}">
+        <div class="bm-item pk-sortable bm-${b.mode} ${e.s === 'y' ? 'is-y' : e.s === 'n' ? 'is-n' : ''}" data-sk="b:${b.id}">
           <div class="bm-item-top">
             <div class="bm-item-name"><span class="bm-ico">${M.ico}</span>${esc(b.name)}</div>
             <button type="button" class="bm-edit" onclick="openBmEdit('${b.id}')" aria-label="এডিট">✎</button>
