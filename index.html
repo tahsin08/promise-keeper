@@ -2610,6 +2610,20 @@
     .bm-arch-row small { display: block; color: var(--muted); font-size: 0.72rem; }
     .bm-arch-row .btn { width: auto; }
     .bm-seg { grid-template-columns: 1fr 1fr; }
+
+    /* ===== আধুনিক চলাফেরা (২০ ডিসেম্বর ২০২৬): টেনে সাজানো, শিট টেনে বন্ধ, আজকের পাতার “আরও” ===== */
+    .today-more-label { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 800; color: var(--muted); letter-spacing: 0.4px; margin: 20px 4px 8px; }
+    .today-more-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .item-head, .ritual-head, .dec-top, .pk-sortable { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .pk-handle { flex-shrink: 0; width: 40px; height: 40px; margin: -6px -4px -6px 0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1; color: #98a1b1; border-radius: 10px; touch-action: none; cursor: grab; }
+    .pk-handle.sm { width: 36px; height: 36px; font-size: 1.15rem; }
+    .pk-handle:active { background: var(--gold-soft); color: var(--gold); }
+    .pk-sort-list .pk-sortable { position: relative; }
+    .pk-lifted { z-index: 30; transition: none !important; box-shadow: 0 16px 34px rgba(15, 29, 54, 0.24) !important; border-color: var(--gold) !important; }
+    body.pk-dragging-on, body.pk-dragging-on * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+    .modal-panel.sheet.pk-swiping { animation: none; }
+    .modal-panel.sheet .sheet-head { touch-action: none; }
+    .pg-back { min-height: 40px; }
   </style>
 </head>
 <body>
@@ -2674,18 +2688,26 @@
 
     <main class="container">
       <!-- TAB 1: আজকের রাত -->
+      <!-- আজকের রাত: ঢুকেই প্রমিস (তাহসিন, ২০ ডিসেম্বর ২০২৬)। বাকি সব নিচে, এক লাইনের ঢোকার পথ হয়ে। -->
       <section id="tab-today">
-        <div id="entryNoteContainer"></div>
         <div id="sectorSwitchContainer"></div>
-        <div id="bmStripContainer"></div>
-        <div id="ciStripContainer"></div>
-        <div id="repCardContainer"></div>
         <div id="yesterdayReminderContainer"></div>
+        <div id="todayCardContainer"></div>
         <div id="shrinkContainer"></div>
         <div id="neverMissBannerContainer"></div>
-        <div id="todayCardContainer"></div>
         <div id="nightQuestionContainer"></div>
+        <div class="today-more-label" id="todayMoreLabel">আরও</div>
+        <div id="repCardContainer"></div>
+        <div id="bmStripContainer"></div>
+        <div id="ciStripContainer"></div>
         <div id="homeReminderContainer"></div>
+        <div id="entryNoteContainer"></div>
+      </section>
+
+      <!-- আজকের রাত › 🤝 প্রাণকেন্দ্র (নিজের পাতা) -->
+      <section id="tab-core" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ আজকের রাত</button>
+        <div id="coreBox"></div>
       </section>
 
       <!-- TAB: 🪪 পরিচয় (শুধু পরিচয় আর 🧩 সমস্যা) -->
@@ -2699,7 +2721,7 @@
           <div class="kicker">🎯 আমার প্রমিসসমূহ ও পরিবর্তন</div>
             <p class="hint-line">কোনো প্রমিস বদলাতে <strong>✎ এডিট</strong> চাপুন। বদলানো শেষে নিচের <strong>সংরক্ষণ</strong> চাপলেই সেভ হবে, না চাপলে কিছুই বদলাবে না।</p>
             <div id="settingsPromisesList"></div>
-            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “আজকের রাত” ট্যাবে <strong>↕ ক্রম সাজান</strong> চাপুন।</p>
+            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “আজকের রাত” ট্যাবে যেকোনো প্রমিস <strong>চেপে ধরে টেনে</strong> উপরে-নিচে নিন।</p>
             <div id="settingsAddBtnBox"></div>
 
             <label class="field-label">আপনার নাম <span class="saved-tag" id="nameSavedTag">✓ সংরক্ষিত</span></label>
@@ -4159,14 +4181,40 @@
 
     /* ================= TAB 1: আজকের রাত ================= */
     function renderTodayTab() {
-      renderEntryNote();
       renderSectorSwitch();
-      renderBmStrip();
-      renderCiStrip();
       if (currentSector === 'habit') renderHabitSector();
       else if (currentSector === 'learn') renderLearnSector();
       else if (currentSector === 'recurring') renderDecisionSector();
       else renderTaskSector(currentSector);
+      pkSync();
+      // প্রমিসের নিচে: প্রাণকেন্দ্র, Behavior Modes, Commitment Inbox, তারপর একদম নিচে শব্দের পাতার চিরকুট
+      document.getElementById('repCardContainer').innerHTML = sortMode ? '' : renderCoreStrip();
+      document.getElementById('todayMoreLabel').classList.toggle('hidden', sortMode);
+      if (sortMode) {
+        ['bmStripContainer', 'ciStripContainer', 'entryNoteContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+      } else {
+        renderBmStrip();
+        renderCiStrip();
+        renderEntryNote();
+      }
+    }
+
+    /* 🤝 প্রাণকেন্দ্র: আজকের পাতায় শুধু এক লাইন, পুরোটা নিজের পাতায় */
+    function renderCoreStrip() {
+      const rep = getReputation();
+      const trend = getRepTrend();
+      const tr = trend === null ? '' : `<span class="bm-strip-m">${trend >= 0 ? '↑' : '↓'} ${toBn(Math.abs(trend))}%</span>`;
+      return `
+        <button type="button" class="bm-strip" onclick="switchTab('core')">
+          <span class="bm-strip-t">🤝 প্রাণকেন্দ্র</span>
+          <span class="bm-strip-m ${rep.total && rep.pct === 100 ? 'full' : ''}">কথার দাম ${rep.total ? toBn(rep.pct) + '%' : '—'}</span>
+          ${tr}
+          <span class="bm-strip-go">›</span>
+        </button>`;
+    }
+    function renderCorePage() {
+      const box = document.getElementById('coreBox');
+      if (box) box.innerHTML = renderRepCard();
     }
 
     function switchSector(sec) {
@@ -4274,7 +4322,7 @@
       const live = livePromises();
       const multi = live.length > 1;
 
-      document.getElementById('repCardContainer').innerHTML = sortMode ? '' : renderRepCard();
+      // 🤝 প্রাণকেন্দ্র এখন নিজের পাতায় (renderCorePage); আজকের পাতায় এক লাইন, renderTodayTab বসায়
 
       // গত রাতের ভুলে যাওয়া হিসাব
       const yList = live.filter(p => {
@@ -4326,7 +4374,7 @@
       const units = getUnits();
       let html = reviewHtml + `
         <div class="list-toolbar">
-          <div class="toolbar-title">দিনের নকশা<div class="field-sub" style="font-size:0.72rem;">${sortMode ? 'তীর চেপে আগে-পরে সাজান' : 'প্রতিটায় ✓ বা ✗, দাগ দিলে নিচে নেমে যাবে'}</div></div>
+          <div class="toolbar-title">দিনের নকশা<div class="field-sub" style="font-size:0.72rem;">${sortMode ? 'চেপে ধরে টেনে উপরে-নিচে সাজান' : 'প্রতিটায় ✓ বা ✗ · চেপে ধরে টেনে সাজানো যায়'}</div></div>
           <div class="toolbar-btns">
             <button type="button" class="tool-btn ${sortMode ? 'on' : ''}" onclick="toggleSortMode()">${sortMode ? '✓ শেষ' : '↕ ক্রম'}</button>
             ${sortMode ? '' : `<button type="button" class="tool-btn" onclick="openIdeasModal()">💡${openIdeas ? ' ' + toBn(openIdeas) : ''}</button>`}
@@ -4336,7 +4384,7 @@
       `;
 
       if (sortMode) {
-        html += `<div class="sort-hint">📐 <strong>Day Design:</strong> যেটা দিনে আগে করবেন, সেটা উপরে রাখুন। রিচুয়াল পুরোটা একসাথে সরে।</div>`;
+        html += `<div class="sort-hint">📐 <strong>Day Design:</strong> যেটা দিনে আগে করবেন, সেটা উপরে রাখুন। যেকোনো সারি চেপে ধরে টেনে নিন। রিচুয়াল পুরোটা একসাথে সরে।</div>`;
         html += renderSortUnits(units);
       } else {
         const pendingUnits = [], doneUnits = [], waitingUnits = [];
@@ -4415,7 +4463,7 @@
       const otherM = u.members.filter((m, i) => states[i] !== 'pending' && states[i] !== 'done');
       return `
         <div class="ritual-group ${allDone ? 'is-done' : ''}">
-          <div class="ritual-head">
+          <div class="ritual-head" data-lp="r:${u.ritual.id}">
             <div class="ritual-name">🔗 ${esc(u.ritual.name)}</div>
             <div class="ritual-prog">${toBn(doneN)}/${toBn(activeN)} দাগ<br/>⛓ চেইন ${toBn(getRitualChain(u.members))} দিন</div>
           </div>
@@ -4468,7 +4516,7 @@
 
       return `
         <div class="item-row ${st === 'done' ? 'is-done' : ''} ${st === 'upcoming' || st === 'review' ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${p.id}">
-          <div class="item-head" onclick="${headClick}">
+          <div class="item-head" data-lp="p:${p.id}" onclick="${headClick}">
             <div class="item-left">
               ${problemKick(p)}
               <div class="item-title">${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">লেভেল ${toBn(p.level)}</span>` : ''}${identityBadge(p.identityId)}${n0Resisted(p) ? ' <span class="atol-chip" title="মন ছাড় চেয়েছিল, দিইনি">🛡</span>' : ''}</div>
@@ -4484,54 +4532,59 @@
 
     function renderSortUnits(units) {
       if (!units.length) return `<div class="empty-state">কোনো প্রমিস নেই।</div>`;
-      const arrows = (onUp, onDown, canUp, canDown) => `
-        <div class="order-btns">
-          <button type="button" class="ord-btn" ${canUp ? '' : 'disabled'} onclick="${onUp}" aria-label="উপরে">▲</button>
-          <button type="button" class="ord-btn" ${canDown ? '' : 'disabled'} onclick="${onDown}" aria-label="নিচে">▼</button>
-        </div>`;
       const whenOf = p => {
         const inc = getIncomingPromise(p, Math.max(getNightIdx(p), 0));
         return inc.when ? `⏰ ${esc(inc.when)}` : (inc.what ? esc(inc.what) : 'সময় লেখা নেই');
       };
-      return units.map((u, i) => {
+      // চেপে ধরে টেনে সাজানো: data-sl = কোন তালিকা, data-sk = কোন জিনিস (pkSort দেখে)
+      return `<div class="pk-sort-list" data-sl="units">${units.map((u, i) => {
         const key = unitKey(u);
-        const canUp = i > 0, canDown = i < units.length - 1;
         if (u.type === 'promise') {
           const p = u.promise;
           return `
-            <div class="item-row">
-              <div class="item-head" style="cursor:default;">
+            <div class="item-row pk-sortable" data-sk="${key}">
+              <div class="item-head" style="cursor:grab;">
                 <div class="order-num">${toBn(i + 1)}</div>
                 <div class="item-left">
                   <div class="item-title">${getStage(p).icon} ${esc(p.title)}</div>
                   <div class="item-meta">${whenOf(p)}</div>
                 </div>
-                ${arrows(`moveUnit('${key}', -1)`, `moveUnit('${key}', 1)`, canUp, canDown)}
+                <span class="pk-handle" aria-label="টেনে সাজান">⠿</span>
               </div>
             </div>`;
         }
-        const members = u.members.map((m, j) => `
-          <div class="item-row">
-            <div class="item-head" style="cursor:default; padding:9px 10px;">
-              <div class="item-left">
-                <div class="item-title" style="font-size:0.88rem;">${toBn(i + 1)}.${toBn(j + 1)} · ${getStage(m).icon} ${esc(m.title)}</div>
-                <div class="item-meta">${whenOf(m)}</div>
+        const members = u.members.length > 1
+          ? `<div class="pk-sort-list" data-sl="mem:${u.ritual.id}">${u.members.map((m, j) => `
+            <div class="item-row pk-sortable" data-sk="m:${m.id}">
+              <div class="item-head" style="cursor:grab; padding:9px 10px;">
+                <div class="item-left">
+                  <div class="item-title" style="font-size:0.88rem;">${toBn(j + 1)} · ${getStage(m).icon} ${esc(m.title)}</div>
+                  <div class="item-meta">${whenOf(m)}</div>
+                </div>
+                <span class="pk-handle sm" aria-label="টেনে সাজান">⠿</span>
               </div>
-              ${arrows(`moveMember('${m.id}', -1)`, `moveMember('${m.id}', 1)`, j > 0, j < u.members.length - 1)}
-            </div>
-          </div>`).join('');
+            </div>`).join('')}</div>`
+          : u.members.map(m => `
+            <div class="item-row">
+              <div class="item-head" style="cursor:default; padding:9px 10px;">
+                <div class="item-left">
+                  <div class="item-title" style="font-size:0.88rem;">${getStage(m).icon} ${esc(m.title)}</div>
+                  <div class="item-meta">${whenOf(m)}</div>
+                </div>
+              </div>
+            </div>`).join('');
         return `
-          <div class="ritual-group">
-            <div class="ritual-head">
+          <div class="ritual-group pk-sortable" data-sk="${key}">
+            <div class="ritual-head" style="cursor:grab;">
               <div style="display:flex; gap:8px; align-items:center; min-width:0;">
                 <div class="order-num">${toBn(i + 1)}</div>
                 <div class="ritual-name">🔗 ${esc(u.ritual.name)}</div>
               </div>
-              ${arrows(`moveUnit('${key}', -1)`, `moveUnit('${key}', 1)`, canUp, canDown)}
+              <span class="pk-handle" aria-label="টেনে সাজান">⠿</span>
             </div>
             ${members}
           </div>`;
-      }).join('');
+      }).join('')}</div>`;
     }
 
     function toggleExpand(type, id) {
@@ -4945,22 +4998,19 @@
       if (!list.length) {
         html += `<div class="card empty-state">${isRec ? 'এখনো কোনো রিকারিং টাস্ক নেই। যেমন: সাপ্তাহিক রিভিউ, বাজার, বিল।' : 'এখনো কোনো টাস্ক নেই। একবারের কাজগুলো এখানে রাখুন।'}<br/><br/><button type="button" class="tool-btn gold" onclick="openTaskModal('${kind}')">+ প্রথমটা যোগ করুন</button></div>`;
       } else if (sortMode) {
-        html += `<div class="sort-hint">📐 যেটা আগে করবেন, সেটা উপরে রাখুন।</div>`;
-        html += list.map((t, i) => `
-          <div class="item-row">
-            <div class="item-head" style="cursor:default;">
+        html += `<div class="sort-hint">📐 যেটা আগে করবেন, সেটা উপরে রাখুন। যেকোনো সারি চেপে ধরে টেনে নিন।</div>`;
+        html += `<div class="pk-sort-list" data-sl="tasks:${list[0].kind}">` + list.map((t, i) => `
+          <div class="item-row pk-sortable" data-sk="t:${t.id}">
+            <div class="item-head" style="cursor:grab;">
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
                 <div class="item-title">${esc(t.title)}</div>
                 <div class="item-meta">${taskMetaText(t)}</div>
               </div>
-              <div class="order-btns">
-                <button type="button" class="ord-btn" ${i > 0 ? '' : 'disabled'} onclick="moveTask('${t.id}', -1)">▲</button>
-                <button type="button" class="ord-btn" ${i < list.length - 1 ? '' : 'disabled'} onclick="moveTask('${t.id}', 1)">▼</button>
-              </div>
+              <span class="pk-handle" aria-label="টেনে সাজান">⠿</span>
             </div>
           </div>
-        `).join('');
+        `).join('') + `</div>`;
       } else {
         let pending, done, other, otherLabel, old = [];
         if (isRec) {
@@ -5055,7 +5105,7 @@
         </div>` : '';
       return `
         <div class="item-row ${done ? 'is-done' : ''} ${!canTick ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
-          <div class="item-head" onclick="toggleExpand('t', '${t.id}')">
+          <div class="item-head" data-lp="t:${t.id}" onclick="toggleExpand('t', '${t.id}')">
             <div class="item-left">
               <div class="item-title" style="${done ? 'text-decoration:line-through;' : ''}">${esc(t.title)}</div>
               <div class="item-meta">${taskMetaText(t)}</div>
@@ -5339,22 +5389,19 @@
             </div>
           </div>`;
       } else if (sortMode) {
-        html += `<div class="sort-hint">📐 যে সিদ্ধান্ত সকালে আগে নেবেন, সেটা উপরে রাখুন।</div>`;
-        html += list.map((t, i) => `
-          <div class="item-row">
-            <div class="item-head" style="cursor:default;">
+        html += `<div class="sort-hint">📐 যে সিদ্ধান্ত সকালে আগে নেবেন, সেটা উপরে রাখুন। যেকোনো সারি চেপে ধরে টেনে নিন।</div>`;
+        html += `<div class="pk-sort-list" data-sl="tasks:${list[0].kind}">` + list.map((t, i) => `
+          <div class="item-row pk-sortable" data-sk="t:${t.id}">
+            <div class="item-head" style="cursor:grab;">
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
                 <div class="item-title">${esc(t.title)}</div>
                 <div class="item-meta">${daysLabel(t.days)}</div>
               </div>
-              <div class="order-btns">
-                <button type="button" class="ord-btn" ${i > 0 ? '' : 'disabled'} onclick="moveTask('${t.id}', -1)">▲</button>
-                <button type="button" class="ord-btn" ${i < list.length - 1 ? '' : 'disabled'} onclick="moveTask('${t.id}', 1)">▼</button>
-              </div>
+              <span class="pk-handle" aria-label="টেনে সাজান">⠿</span>
             </div>
           </div>
-        `).join('');
+        `).join('') + `</div>`;
       } else {
         const due = list.filter(isRecurringDueToday);
         const pending = due.filter(t => !t.doneLog[today]);
@@ -5458,7 +5505,7 @@
 
       return `
         <div class="dec-card ${mode === 'done' ? 'is-done' : ''} ${mode === 'other' ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
-          <div class="dec-top">
+          <div class="dec-top" data-lp="t:${t.id}">
             <div class="dec-icon">${icon}</div>
             <div class="dec-main">
               <div class="dec-title">${esc(t.title)}${identityBadge(t.identityId)}</div>
@@ -8227,6 +8274,7 @@
         { k: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE আর INTENTION, আলাদা দাগ' }
       ] },
       { g: 'হিসাব আর অগ্রগতি', items: [
+        { k: 'core', e: '🤝', t: 'প্রাণকেন্দ্র', s: 'নিজের কাছে আমার কথার দাম' },
         { k: 'nights', e: '📅', t: '৪০ রাত', s: 'রাত ১ থেকে ৪০, মাইলফলক আর রিপোর্ট কার্ড' },
         { k: 'words', e: '🏷️', t: 'শব্দের পাতা', s: 'কীসে বারবার আটকান' },
         { k: 'auto', e: '⚙️', t: 'অটোমেটিক', s: 'কতটা জীবন এখন নিজে থেকে চলে' },
@@ -8251,31 +8299,372 @@
     const SETTINGS_PAGES = ['settings', 'close', 'reminder', 'solve'];
     function isMorePage(tab) { return MORE_KEYS.includes(tab); }
 
+    /* ---------- ফোনের ব্যাক (তাহসিন, ২০ ডিসেম্বর ২০২৬) ----------
+       অ্যাপটা অ্যান্ড্রয়েডের WebView-এ চলে। ব্যাক চাপলে আগে সবচেয়ে উপরের শিট/বক্স বন্ধ হবে,
+       তারপর ক্রম সাজানো থেকে বের হবে, তারপর আগের পাতায় ফিরবে, তারপর আজকের রাতে।
+       আজকের রাতে কিছু খোলা না থাকলে তবেই ব্যাক অ্যাপের বাইরে যায়।
+       কৌশল: কিছু খোলা থাকলে ব্রাউজারের ইতিহাসে একটা “ফাঁদ” এন্ট্রি থাকে; ব্যাক সেটাকে খায়, আমরা এক ধাপ পেছাই। */
+    let pkNavStack = ['today'];
+    const PK_ROOT_TABS = ['today', 'strength', 'settings', 'more'];
+    const PK_TAB_LABEL = { today: 'আজকের রাত', strength: 'পরিচয়', settings: 'সেটিংস', more: 'অন্যান্য' };
+    function pkTabLabel(tab) {
+      if (PK_TAB_LABEL[tab]) return PK_TAB_LABEL[tab];
+      for (const g of MORE_MENU) for (const i of g.items) if (i.k === tab) return i.t;
+      return 'ফিরে যান';
+    }
+
     function switchTab(tab, btn, fromHistory) {
       if (!document.getElementById(`tab-${tab}`)) tab = 'today';
-      // অন্যান্যের পাতায় ঢুকলে ফোনের ব্যাক বাটনে মেনুতে ফেরা যায়
-      if (isMorePage(tab) && !fromHistory && tab !== currentTab) {
-        try { history.pushState({ pkPage: tab }, ''); } catch (e) { /* নেই তো নেই */ }
+      if (!fromHistory) {
+        if (PK_ROOT_TABS.includes(tab)) pkNavStack = tab === 'today' ? ['today'] : ['today', tab];
+        else {
+          const at = pkNavStack.indexOf(tab);
+          if (at >= 0) pkNavStack = pkNavStack.slice(0, at + 1);
+          else pkNavStack.push(tab);
+        }
       }
       currentTab = tab;
       if (tab !== 'today') sortMode = false;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      const navKey = isMorePage(tab) ? 'more' : tab;
+      const sec = document.getElementById(`tab-${tab}`);
+      sec.classList.remove('hidden');
+      const pb = sec.querySelector(':scope > .pg-back');
+      if (pb) pb.textContent = '‹ ' + pkTabLabel(pkNavStack[pkNavStack.length - 2] || 'more');
+      const navKey = (tab === 'core' && pkNavStack[pkNavStack.length - 2] !== 'more') ? 'today' : (isMorePage(tab) ? 'more' : tab);
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navKey));
       renderAll();
       window.scrollTo({ top: 0, behavior: fromHistory ? 'auto' : 'smooth' });
+      pkSync();
     }
 
     function goTab(tab) { switchTab(tab); }
 
-    function backToMore() {
-      if (history.state && history.state.pkPage) history.back();
-      else switchTab('more');
+    // পাতার ওপরের “‹ …” বোতাম = ফোনের ব্যাকের মতোই এক ধাপ পেছানো
+    function backToMore() { pkBackStep(); pkSync(); }
+
+    /* খোলা শিট/বক্সের ক্রম, কোনটা সবার উপরে */
+    const pkModalOrder = [];
+    const pkModalDirty = new Set();
+    const pkModalArmed = {};
+    function pkTopModal() {
+      for (let i = pkModalOrder.length - 1; i >= 0; i--) if (isOpen(pkModalOrder[i])) return pkModalOrder[i];
+      return null;
+    }
+    function pkWatchModals() {
+      const mo = new MutationObserver(muts => {
+        muts.forEach(m => {
+          const el = m.target;
+          const id = el.id, open = el.classList.contains('open'), at = pkModalOrder.indexOf(id);
+          if (open && at < 0) { pkModalOrder.push(id); pkModalDirty.delete(id); delete pkModalArmed[id]; }
+          else if (!open && at >= 0) pkModalOrder.splice(at, 1);
+        });
+        pkSync();
+      });
+      document.querySelectorAll('.modal-bg').forEach(el => {
+        if (el.classList.contains('open')) pkModalOrder.push(el.id);
+        mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+    }
+    function pkHasSave(bg) {
+      return [...bg.querySelectorAll('button[onclick]')].some(b => /save|create|Save|Create/.test(b.getAttribute('onclick')));
+    }
+
+    /* শিট/বক্স বন্ধ: নিজের বন্ধ করার বোতামই চাপা হয়, যাতে প্রতিটার নিজের নিয়ম (যেমন সেভ না করা লেখার সতর্কতা) বজায় থাকে */
+    function pkDismiss(id, how) {
+      const bg = document.getElementById(id);
+      if (!bg || !bg.classList.contains('open')) return;
+      const again = how === 'back' ? 'আবার ব্যাক চাপুন' : 'আবার চাপুন';
+      if (id === 'promiseEditModal' && typeof peCancel === 'function') {
+        peCancel();
+        if (isOpen(id)) showToast(`বদল সেভ হয়নি। বাদ দিতে ${again}, রাখতে “সংরক্ষণ”।`);
+        return;
+      }
+      if (pkModalDirty.has(id) && pkHasSave(bg)) {
+        const now = Date.now();
+        if (!pkModalArmed[id] || now - pkModalArmed[id] > 4000) {
+          pkModalArmed[id] = now;
+          showToast(`লেখা সেভ হয়নি। বাদ দিতে ${again}।`);
+          return;
+        }
+      }
+      const btn = bg.querySelector('.sheet-close')
+        || [...bg.querySelectorAll('button[onclick]')].find(b => b.getAttribute('onclick').replace(/\s/g, '').includes(`closeModal('${id}')`));
+      if (btn) btn.click(); else closeModal(id);
+    }
+
+    function pkBackStep() {
+      if (pkDrag) { pkDragEnd(true); return true; }
+      const top = pkTopModal();
+      if (top) { pkDismiss(top, 'back'); return true; }
+      if (sortMode && currentTab === 'today') { toggleSortMode(); return true; }
+      if (pkNavStack.length > 1) { pkNavStack.pop(); switchTab(pkNavStack[pkNavStack.length - 1], null, true); return true; }
+      if (currentTab !== 'today') { pkNavStack = ['today']; switchTab('today', null, true); return true; }
+      return false;
+    }
+
+    function pkIsRoot() {
+      if (!state.setupCompleted || document.getElementById('mainAppScreen').classList.contains('hidden')) return true;
+      return !pkTopModal() && currentTab === 'today' && pkNavStack.length <= 1 && !sortMode;
+    }
+    let pkHistBusy = false, pkSyncT = null, pkBusyT = null;
+    function pkSync() {
+      clearTimeout(pkSyncT);
+      pkSyncT = setTimeout(() => {
+        if (pkHistBusy) return;
+        const has = !!(history.state && history.state.pkTrap);
+        const want = !pkIsRoot();
+        try {
+          if (want && !has) history.pushState({ pkTrap: 1 }, '');
+          else if (!want && has) {
+            pkHistBusy = true;
+            clearTimeout(pkBusyT);
+            pkBusyT = setTimeout(() => { pkHistBusy = false; }, 700);
+            history.back();
+          }
+        } catch (e) { pkHistBusy = false; }
+      }, 30);
     }
     window.addEventListener('popstate', () => {
-      if (isMorePage(currentTab)) switchTab('more', null, true);
+      if (pkHistBusy) { pkHistBusy = false; clearTimeout(pkBusyT); pkSync(); return; }
+      pkBackStep();
+      pkSync();
     });
+
+    /* ---------- চেপে ধরে টেনে সাজানো (তাহসিন, ২০ ডিসেম্বর ২০২৬) ----------
+       • ক্রম মোডে: ⠿ হাতল ধরলেই টানা শুরু, সারির যেকোনো জায়গা একটু চেপে ধরলেও।
+       • সাধারণ তালিকায়: প্রমিস/রিচুয়াল/টাস্ক/সিদ্ধান্ত একটু চেপে ধরলে ক্রম মোড খোলে, আর সেটাই হাতে উঠে আসে।
+       • সেভের ধরন আগের মতোই: state.promises আর state.tasks-এর ক্রম (রিচুয়াল একসাথে থাকে)। */
+    const PK_LP_MS = 380;
+    let pkPress = null, pkDrag = null, pkSuppressClickUntil = 0, pkLastTouch = 0;
+
+    function pkPt(e) { const t = e.touches ? (e.touches[0] || e.changedTouches[0]) : (e.changedTouches ? e.changedTouches[0] : e); return { x: t.clientX, y: t.clientY }; }
+
+    function pkPressStart(e) {
+      if (e.type === 'touchstart') pkLastTouch = Date.now();
+      else if (Date.now() - pkLastTouch < 900 || e.button !== 0) return;
+      if (pkDrag || pkSheet) return;
+      if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
+      const t = e.target;
+      if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
+      if (currentTab !== 'today') return;
+      const sortItem = t.closest('.pk-sortable');
+      const lp = sortItem ? null : t.closest('[data-lp]');
+      if (!sortItem && !lp) return;
+      const pt = pkPt(e);
+      pkPress = { sortItem, lp, x: pt.x, y: pt.y, target: t, timer: null };
+      if (sortItem && t.closest('.pk-handle')) {
+        if (e.cancelable) e.preventDefault();
+        pkActivate();
+        return;
+      }
+      pkPress.timer = setTimeout(pkActivate, PK_LP_MS);
+    }
+    function pkPressCancel() { if (pkPress) { clearTimeout(pkPress.timer); pkPress = null; } }
+
+    function pkMove(e) {
+      if (e.type === 'mousemove' && Date.now() - pkLastTouch < 900) return;
+      if (pkDrag) { if (e.cancelable) e.preventDefault(); pkDrag.y = pkPt(e).y; pkDragLayout(); return; }
+      if (!pkPress) return;
+      const pt = pkPt(e);
+      if (Math.abs(pt.x - pkPress.x) > 10 || Math.abs(pt.y - pkPress.y) > 10) pkPressCancel();
+    }
+    function pkEnd(e, cancel) {
+      if (e.type === 'mouseup' && Date.now() - pkLastTouch < 900) return;
+      if (pkDrag) { if (e.cancelable) e.preventDefault(); pkDragEnd(!!cancel); return; }
+      pkPressCancel();
+    }
+
+    function pkKeepTouched(node) {
+      // আঙুল যে জিনিসে, সেটা DOM থেকে সরালে টাচ ইভেন্ট হারায়; তাই লুকানো এক কোণে রেখে দিই
+      let h = document.getElementById('pkTouchKeep');
+      if (!h) { h = document.createElement('div'); h.id = 'pkTouchKeep'; h.style.display = 'none'; document.body.appendChild(h); }
+      h.appendChild(node);
+    }
+
+    function pkActivate() {
+      const pr = pkPress;
+      pkPress = null;
+      if (!pr) return;
+      clearTimeout(pr.timer);
+      let el = pr.sortItem;
+      if (!el) {
+        const [k, id] = [pr.lp.dataset.lp.slice(0, 1), pr.lp.dataset.lp.slice(2)];
+        pkKeepTouched(pr.target.closest('.item-row, .ritual-group, .dec-card') || pr.target);
+        sortMode = true;
+        expandedKey = null;
+        renderTodayTab();
+        const q = key => document.querySelector(`#todayCardContainer .pk-sort-list > [data-sk="${key}"]`);
+        if (k === 'r') el = q('r:' + id);
+        else if (k === 't') el = q('t:' + id);
+        else {
+          el = q('m:' + id) || q('p:' + id);
+          const p = findPromise(id);
+          if (!el && p && p.ritualId) el = q('r:' + p.ritualId);
+        }
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        window.scrollBy(0, r.top + r.height / 2 - pr.y);
+      }
+      const list = el.parentElement;
+      if (!list || list.querySelectorAll(':scope > .pk-sortable').length < 2) return;
+      try { navigator.vibrate && navigator.vibrate(12); } catch (e) { /* কম্পন না থাকলেও চলে */ }
+      pkSuppressClickUntil = Date.now() + 800;
+      pkDragStart(el, list, pr.y);
+    }
+
+    function pkDragStart(el, list, y) {
+      const items = [...list.querySelectorAll(':scope > .pk-sortable')];
+      const idx = items.indexOf(el);
+      const sy = window.scrollY;
+      const tops = items.map(c => { const r = c.getBoundingClientRect(); return { top: r.top + sy, h: r.height }; });
+      const span = tops[idx].h + (parseFloat(getComputedStyle(el).marginBottom) || 8);
+      pkDrag = { el, list, items, idx, to: idx, tops, span, startY: y, y, startScroll: sy, raf: 0 };
+      el.classList.add('pk-lifted');
+      document.body.classList.add('pk-dragging-on');
+      items.forEach(c => { if (c !== el) c.style.transition = 'transform 0.18s ease'; });
+      const loop = () => {
+        if (!pkDrag) return;
+        const d = pkDrag, H = window.innerHeight;
+        let v = 0;
+        if (d.y < 90) v = -Math.min(14, (90 - d.y) / 5);
+        else if (d.y > H - 120) v = Math.min(14, (d.y - (H - 120)) / 5);
+        if (v) { window.scrollBy(0, v); pkDragLayout(); }
+        d.raf = requestAnimationFrame(loop);
+      };
+      pkDrag.raf = requestAnimationFrame(loop);
+      pkDragLayout();
+    }
+
+    function pkDragLayout() {
+      const d = pkDrag;
+      if (!d) return;
+      const first = d.tops[0], last = d.tops[d.tops.length - 1], me = d.tops[d.idx];
+      let dy = d.y - d.startY + (window.scrollY - d.startScroll);
+      dy = Math.max(first.top - me.top - 16, Math.min(last.top + last.h - (me.top + me.h) + 16, dy));
+      d.el.style.transform = `translateY(${dy}px) scale(1.02)`;
+      const center = me.top + me.h / 2 + dy;
+      let to = d.idx;
+      for (let k = d.idx + 1; k < d.items.length; k++) if (center > d.tops[k].top + d.tops[k].h / 2) to = k;
+      for (let k = d.idx - 1; k >= 0; k--) if (center < d.tops[k].top + d.tops[k].h / 2) to = k;
+      if (to !== d.to) { try { navigator.vibrate && navigator.vibrate(4); } catch (e) { /* — */ } }
+      d.to = to;
+      d.items.forEach((c, k) => {
+        if (c === d.el) return;
+        let sh = 0;
+        if (k > d.idx && k <= to) sh = -d.span;
+        else if (k < d.idx && k >= to) sh = d.span;
+        c.style.transform = sh ? `translateY(${sh}px)` : '';
+      });
+    }
+
+    function pkDragEnd(cancel) {
+      const d = pkDrag;
+      pkDrag = null;
+      if (!d) return;
+      cancelAnimationFrame(d.raf);
+      d.items.forEach(c => { c.style.transform = ''; c.style.transition = ''; });
+      d.el.classList.remove('pk-lifted');
+      document.body.classList.remove('pk-dragging-on');
+      const h = document.getElementById('pkTouchKeep');
+      if (h) h.innerHTML = '';
+      pkSuppressClickUntil = Date.now() + 450;
+      if (!cancel && d.to !== d.idx) {
+        const keys = d.items.map(c => c.dataset.sk);
+        const [mv] = keys.splice(d.idx, 1);
+        keys.splice(d.to, 0, mv);
+        pkApplyOrder(d.list.dataset.sl, keys);
+        try { navigator.vibrate && navigator.vibrate(8); } catch (e) { /* — */ }
+      }
+      renderAll();
+    }
+
+    function pkApplyOrder(sl, keys) {
+      const fillSlots = (arr, isIn, ids) => {
+        const slots = [];
+        arr.forEach((x, i) => { if (isIn(x)) slots.push(i); });
+        const ordered = ids.map(id => arr.find(x => x.id === id)).filter(Boolean);
+        if (ordered.length !== slots.length) return false;
+        slots.forEach((si, n) => { arr[si] = ordered[n]; });
+        return true;
+      };
+      if (sl === 'units') {
+        const units = getUnits();
+        const map = {};
+        units.forEach(u => { map[unitKey(u)] = u; });
+        const next = keys.map(k => map[k]).filter(Boolean);
+        units.forEach(u => { if (!next.includes(u)) next.push(u); });
+        flattenUnitsInto(state, next);
+      } else if (sl.startsWith('mem:')) {
+        const rid = sl.slice(4);
+        normalizeOrderOf(state);
+        fillSlots(state.promises, p => !p.archived && p.ritualId === rid, keys.map(k => k.slice(2)));
+      } else if (sl.startsWith('tasks:')) {
+        const kind = sl.slice(6);
+        fillSlots(state.tasks, t => t.kind === kind && !t.archived, keys.map(k => k.slice(2)));
+      } else return;
+      saveState();
+    }
+
+    /* ---------- শিট: ওপরের অংশ ধরে নিচে টানলে বন্ধ, বাইরে ট্যাপ করলেও বন্ধ ---------- */
+    let pkSheet = null, pkDownOnBg = null;
+    function pkSheetStart(e) {
+      const t = e.target;
+      if (!t || !t.closest || pkDrag) return;
+      const head = t.closest('.modal-panel.sheet .sheet-head');
+      if (!head || t.closest('button, input, textarea, select, a, [contenteditable]')) return;
+      const panel = head.closest('.modal-panel.sheet');
+      const bg = panel.closest('.modal-bg');
+      if (!bg || bg.id !== pkTopModal()) return;
+      pkSheet = { panel, id: bg.id, y0: pkPt(e).y, dy: 0, t0: Date.now() };
+    }
+    function pkSheetMove(e) {
+      if (!pkSheet) return;
+      const dy = Math.max(0, pkPt(e).y - pkSheet.y0);
+      pkSheet.dy = dy;
+      if (dy > 4) {
+        if (e.cancelable) e.preventDefault();
+        pkSheet.panel.classList.add('pk-swiping');
+        pkSheet.panel.style.transform = `translateY(${dy}px)`;
+      }
+    }
+    function pkSheetEnd() {
+      const sh = pkSheet;
+      pkSheet = null;
+      if (!sh) return;
+      const fast = sh.dy > 40 && sh.dy / Math.max(1, Date.now() - sh.t0) > 0.6;
+      const reset = () => {
+        sh.panel.style.transition = 'transform 0.2s ease';
+        sh.panel.style.transform = '';
+        setTimeout(() => { sh.panel.style.transition = ''; sh.panel.classList.remove('pk-swiping'); }, 220);
+      };
+      if (sh.dy > 110 || fast) {
+        pkSuppressClickUntil = Date.now() + 350;
+        pkDismiss(sh.id, 'swipe');
+        if (isOpen(sh.id)) reset();
+        else { sh.panel.style.transform = ''; sh.panel.classList.remove('pk-swiping'); }
+      } else if (sh.dy > 0) reset();
+    }
+
+    document.addEventListener('touchstart', e => { pkSheetStart(e); pkPressStart(e); }, { passive: false });
+    document.addEventListener('touchmove', e => { pkSheetMove(e); pkMove(e); }, { passive: false });
+    document.addEventListener('touchend', e => { pkSheetEnd(); pkEnd(e); }, { passive: false });
+    document.addEventListener('touchcancel', e => { pkSheetEnd(); pkEnd(e, true); }, { passive: false });
+    document.addEventListener('mousedown', pkPressStart);
+    document.addEventListener('mousemove', pkMove);
+    document.addEventListener('mouseup', e => pkEnd(e));
+    document.addEventListener('contextmenu', e => { if (pkPress || pkDrag) e.preventDefault(); });
+    document.addEventListener('click', e => {
+      if (e.isTrusted && Date.now() < pkSuppressClickUntil) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    document.addEventListener('pointerdown', e => { pkDownOnBg = e.target && e.target.classList && e.target.classList.contains('modal-bg') ? e.target : null; }, true);
+    document.addEventListener('click', e => {
+      const bg = e.target;
+      if (bg && bg.classList && bg.classList.contains('modal-bg') && bg.classList.contains('open') && pkDownOnBg === bg) pkDismiss(bg.id, 'tap');
+    });
+    document.addEventListener('input', e => {
+      const bg = e.target && e.target.closest && e.target.closest('.modal-bg.open');
+      if (bg) pkModalDirty.add(bg.id);
+    }, true);
 
     function renderMoreTab() {
       const box = document.getElementById('moreMenuBox');
@@ -8308,6 +8697,7 @@
       if (currentTab === 'modes') renderModesTab();
       if (currentTab === 'cinbox') renderCinboxTab();
       if (currentTab === 'problems') renderProblemsPage();
+      if (currentTab === 'core') renderCorePage();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
@@ -11285,6 +11675,9 @@
       }
       if (state.setupCompleted) renderAll();
     });
+
+    pkWatchModals();
+    if (history.state && history.state.pkTrap) { try { history.replaceState(null, ''); } catch (e) { /* — */ } }
 
     if (state.setupCompleted && livePromises().length > 0) {
       enterMainApp();
