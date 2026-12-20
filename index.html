@@ -2329,6 +2329,100 @@
     .pg-back { font-family: inherit; display: inline-flex; align-items: center; gap: 4px; font-size: 0.86rem; font-weight: 800; color: var(--navy); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px 6px 10px; margin: 0 0 12px; cursor: pointer; box-shadow: var(--shadow); }
     .solve-en { display: block; margin-top: 5px; font-style: italic; color: var(--muted); font-size: 0.76rem; }
 
+    /* 📥 Commitment Inbox: গাঢ় নেভি-কালো, সোনালি রেখা; ভাঙা দাগ = এখনো শুধু আইডিয়া */
+    .ci-strip { display: flex; gap: 8px; margin-bottom: 12px; }
+    .ci-strip-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-family: inherit; text-align: left; cursor: pointer; background: #0b1528; color: #e8ecf4; border: 1px dashed rgba(212, 166, 72, 0.5); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); }
+    .ci-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
+    .ci-strip-m { white-space: nowrap; font-size: 0.76rem; font-weight: 800; color: #dfe5ef; background: rgba(255, 255, 255, 0.07); border-radius: 999px; padding: 3px 9px; }
+    .ci-strip-hint { font-size: 0.74rem; color: #9fb0cc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ci-strip-go { color: var(--gold-bright); font-weight: 800; font-size: 1.1rem; }
+    .ci-strip-add { font-family: inherit; flex-shrink: 0; width: 46px; border-radius: 14px; border: none; cursor: pointer; background: var(--gold-bright); color: #0b1528; font-size: 1.4rem; font-weight: 800; box-shadow: var(--shadow); }
+
+    .ci-hero { background: linear-gradient(165deg, #070e1c 0%, #0b1528 50%, var(--navy) 100%); border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 18px; padding: 16px 14px 14px; color: #e8ecf4; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(15, 29, 54, 0.2); }
+    .ci-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px; color: var(--gold-bright); }
+    .ci-motto { font-size: 0.88rem; line-height: 1.55; color: #dfe5ef; margin: 6px 0 8px; }
+    .ci-flow { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; color: #9fb0cc; margin-bottom: 12px; }
+    .ci-flow span { border: 1px solid rgba(212, 166, 72, 0.3); border-radius: 999px; padding: 2px 9px; }
+    .ci-flow i { font-style: normal; color: var(--gold-bright); }
+    .ci-quick { display: flex; gap: 8px; margin: 0; }
+    .ci-quick input { flex: 1; min-width: 0; margin: 0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 166, 72, 0.35); color: #fff; font-size: 0.92rem; padding: 12px; border-radius: 12px; }
+    .ci-quick input::placeholder { color: #8796b0; }
+    .ci-quick button { font-family: inherit; flex-shrink: 0; border: none; border-radius: 12px; padding: 0 18px; font-weight: 800; font-size: 0.92rem; background: var(--gold-bright); color: #0b1528; cursor: pointer; }
+    .ci-more-cap { font-family: inherit; background: none; border: none; color: #b9c4d8; font-size: 0.76rem; font-weight: 700; padding: 8px 2px 2px; cursor: pointer; }
+    .ci-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; }
+    .ci-tile { font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 11px; cursor: pointer; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #9fb0cc; }
+    .ci-tile b { font-size: 1.05rem; color: #fff; }
+    .ci-tile span { font-size: 0.62rem; font-weight: 700; white-space: nowrap; }
+    .ci-tile.on { border-color: var(--gold-bright); background: rgba(212, 166, 72, 0.12); }
+    .ci-tile.on b, .ci-tile.on span { color: var(--gold-bright); }
+
+    .ci-tools { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .ci-filters, .ci-cats { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+    .ci-tools .ci-sort { margin-left: auto; }
+    .ci-chip, .ci-sort { font-family: inherit; font-size: 0.74rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; background: var(--card); color: var(--navy); border: 1px solid var(--border); white-space: nowrap; }
+    .ci-chip.on { background: #0b1528; color: var(--gold-bright); border-color: #0b1528; }
+    .ci-cats { margin-bottom: 12px; }
+    .ci-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 8px; }
+    .ci-sec span { font-size: 0.86rem; font-weight: 800; color: var(--navy); }
+    .ci-sec small { font-size: 0.72rem; color: var(--muted); }
+    .ci-sec button { font-family: inherit; font-size: 0.74rem; font-weight: 800; color: var(--gold); background: none; border: none; cursor: pointer; }
+    .ci-item { background: #0b1528; color: #e8ecf4; border: 1px dashed rgba(212, 166, 72, 0.45); border-radius: 14px; padding: 12px 14px; margin-bottom: 9px; cursor: pointer; }
+    .ci-item.ci-new { border-left: 3px solid var(--gold-bright); }
+    .ci-item.ci-later { opacity: 0.88; }
+    .ci-item.ci-committed { border-style: solid; border-color: rgba(212, 166, 72, 0.7); background: var(--navy); }
+    .ci-item.ci-discarded { opacity: 0.55; border-color: rgba(255, 255, 255, 0.18); }
+    .ci-item.ci-discarded .ci-item-title { text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.35); }
+    .ci-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .ci-item-title { font-size: 0.95rem; font-weight: 800; color: #fff; line-height: 1.35; }
+    .ci-badge { flex-shrink: 0; font-size: 0.66rem; font-weight: 800; color: #cfd7e6; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; padding: 2px 8px; }
+    .ci-badge.new { color: #0b1528; background: var(--gold-bright); border-color: var(--gold-bright); }
+    .ci-notes { font-size: 0.8rem; color: #b9c4d8; line-height: 1.45; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ci-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.7rem; font-weight: 700; color: #8796b0; }
+    .ci-restore { font-family: inherit; margin-left: auto; font-size: 0.74rem; font-weight: 800; color: #0b1528; background: var(--gold-bright); border: none; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+    .ci-link { font-size: 0.74rem; font-weight: 800; color: var(--gold-bright); margin-top: 7px; }
+    .ci-link.big { font-size: 0.84rem; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(212, 166, 72, 0.1); border: 1px solid rgba(212, 166, 72, 0.35); }
+    .ci-hist { margin-top: 12px; }
+    .ci-hist summary { font-size: 0.84rem; font-weight: 800; color: var(--navy); cursor: pointer; padding: 8px 2px; }
+    .ci-empty { background: var(--card); border: 1px dashed #d8cba8; border-radius: 14px; padding: 14px; font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin: 10px 0; }
+    .ci-empty b { color: var(--navy); }
+    .ci-foot { text-align: center; font-size: 0.74rem; color: var(--muted); margin: 16px 0 6px; }
+
+    #ciPanel .sheet-head { background: linear-gradient(160deg, #070e1c 0%, #0b1528 60%, var(--navy) 100%); }
+    #ciPanel .sheet-body { background: #0b1528; color: #e8ecf4; }
+    #ciPanel .sheet-foot { background: #070e1c; border-top-color: rgba(212, 166, 72, 0.2); }
+    #ciPanel .field-label { color: #dfe5ef; }
+    #ciPanel .field-sub { color: #8796b0; }
+    #ciPanel input[type="text"], #ciPanel textarea { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+    #ciPanel input[type="text"]::placeholder, #ciPanel textarea::placeholder { color: #7d8ba5; }
+    #ciPanel .ci-chip { background: rgba(255, 255, 255, 0.05); color: #dfe5ef; border-color: rgba(255, 255, 255, 0.16); }
+    #ciPanel .ci-chip.on { background: var(--gold-bright); color: #0b1528; border-color: var(--gold-bright); }
+    #ciPanel .btn-outline { background: transparent; color: #dfe5ef; border-color: rgba(255, 255, 255, 0.25); }
+    #ciPanel .btn-gold:disabled { opacity: 0.35; cursor: not-allowed; }
+    .ci-actions { grid-template-columns: 1.3fr 1fr 0.8fr !important; }
+    .ci-actions .btn { padding-left: 4px; padding-right: 4px; }
+    #ciPanel .ci-dis { color: #c7a9a9; }
+    .ci-reflect { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 4px; }
+    .ci-reflect summary { font-size: 0.86rem; font-weight: 800; color: var(--gold-bright); cursor: pointer; padding: 8px 0; }
+    .ci-reflect summary small { color: #8796b0; font-weight: 600; }
+    .ci-q { display: block; font-size: 0.78rem; font-weight: 700; color: #cfd7e6; margin: 8px 0 4px; line-height: 1.4; }
+    #ciPanel .ci-reflect textarea { min-height: 40px; font-size: 0.84rem; padding: 9px 11px; margin-bottom: 2px; resize: vertical; }
+    .ci-now { font-size: 0.72rem; color: #8796b0; margin: 10px 0 4px; }
+    .ci-gate-lbl { font-size: 0.8rem; font-weight: 800; color: #dfe5ef; margin-bottom: 8px; }
+    .ci-opt { font-family: inherit; width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px; border-radius: 13px; cursor: pointer; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); color: #e8ecf4; }
+    .ci-opt.on { border-color: var(--gold-bright); background: rgba(212, 166, 72, 0.12); }
+    .ci-opt-e { font-size: 1.3rem; }
+    .ci-opt b { display: block; font-size: 0.92rem; color: #fff; }
+    .ci-opt small { display: block; font-size: 0.74rem; color: #9fb0cc; }
+    .ci-seg { margin: 2px 0 10px; }
+    .ci-warn { font-size: 0.78rem; line-height: 1.45; color: #f0d79a; background: rgba(212, 166, 72, 0.1); border: 1px solid rgba(212, 166, 72, 0.3); border-radius: 11px; padding: 9px 11px; margin-bottom: 10px; }
+    .ci-gate { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--gold-bright); background: rgba(212, 166, 72, 0.08); cursor: pointer; }
+    .ci-gate input { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; accent-color: #d4a648; }
+    .ci-gate b { display: block; font-size: 0.92rem; line-height: 1.5; color: #fff; }
+    .ci-gate em { display: block; font-size: 0.74rem; line-height: 1.45; color: #9fb0cc; margin-top: 6px; }
+    .ci-undo { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; background: #0b1528; color: #e8ecf4; border: 1px solid var(--gold-bright); border-radius: 12px; padding: 9px 10px 9px 14px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); z-index: 3000; transition: all 0.2s ease; white-space: nowrap; }
+    .ci-undo.show { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+    .ci-undo button { font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #0b1528; background: var(--gold-bright); border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
     /* ◐ Behavior Modes: গাঢ় নেভি, সোনালি রেখা */
     .bm-strip { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .bm-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
@@ -2480,6 +2574,7 @@
         <div id="entryNoteContainer"></div>
         <div id="sectorSwitchContainer"></div>
         <div id="bmStripContainer"></div>
+        <div id="ciStripContainer"></div>
         <div id="repCardContainer"></div>
         <div id="yesterdayReminderContainer"></div>
         <div id="shrinkContainer"></div>
@@ -2518,6 +2613,12 @@
       <section id="tab-modes" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
         <div id="bmBox"></div>
+      </section>
+
+      <!-- অন্যান্য › 📥 Commitment Inbox -->
+      <section id="tab-cinbox" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div id="ciBox"></div>
       </section>
 
       <!-- অন্যান্য › ৪০ রাত -->
@@ -3016,6 +3117,12 @@
     <div class="modal-panel sheet" id="bmPanel"></div>
   </div>
 
+  <!-- 📥 Commitment Inbox (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="ciModal">
+    <div class="modal-panel sheet" id="ciPanel"></div>
+  </div>
+  <div class="ci-undo" id="ciUndo"><span></span><button type="button">↺ ফেরান</button></div>
+
   <div class="modal-bg sheet-bg" id="identityModal">
     <div class="modal-panel sheet" id="identityPanel"></div>
   </div>
@@ -3303,6 +3410,7 @@
       migrateLoopState(s);
       migrateProblemState(s);
       migrateBehaviorState(s);
+      migrateCinboxState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -3940,6 +4048,7 @@
       renderEntryNote();
       renderSectorSwitch();
       renderBmStrip();
+      renderCiStrip();
       if (currentSector === 'habit') renderHabitSector();
       else if (currentSector === 'learn') renderLearnSector();
       else if (currentSector === 'recurring') renderDecisionSector();
@@ -6361,7 +6470,8 @@
       { k: 'decision', e: '🧭', n: 'রোজকার সিদ্ধান্ত', s: 'রোজ ভেবে ঠিক করতে হবে। নতুন সিদ্ধান্ত, বা আগেরটায় নতুন প্রশ্ন' },
       { k: 'task', e: '📌', n: 'একবারের কাজ', s: 'একবার করলেই শেষ' },
       { k: 'model', e: '🧠', n: 'মেন্টাল মডেল', s: 'কাজ নয়, ভাবার নতুন উপায়। সিদ্ধান্তে লেন্স হবে, রোজ অনুশীলন করা যাবে' },
-      { k: 'later', e: '💡', n: 'পরে ঠিক করব', s: 'খাতায় থাকুক, শান্ত মাথায় ভাগ করব' }
+      { k: 'later', e: '💡', n: 'পরে ঠিক করব', s: 'খাতায় থাকুক, শান্ত মাথায় ভাগ করব' },
+      { k: 'cinbox', e: '📥', n: 'Commitment Inbox', s: 'প্রমিস হবে কি না, ভেবে দেখে ঠিক করব' }
     ];
     function openBridge(o) {
       o = o || {};
@@ -6418,6 +6528,7 @@
             <select onchange="br.mmLink=this.value" style="margin-bottom:6px;"><option value="">— বেছে নিন —</option>${mmAll().map(m => `<option value="${m.id}" ${br.mmLink === m.id ? 'selected' : ''}>${m.e} ${esc(m.n)}</option>`).join('')}</select>
             <div class="hint-line" style="margin:0;">লাইব্রেরিতে মডেলটার পাশে লেখা থাকবে কোন শেখা থেকে এলো।</div>`}
         </div>`;
+      if (br.dest === 'cinbox') extra = `<div class="ed-tip">📥 এখনই প্রমিস নয়। Commitment Inbox-এ জমা থাকবে, ভেবে দেখে কমিট বা বাদ দেবেন।</div>`;
       if (br.dest === 'later') extra = `<div class="ed-tip">💡 আইডিয়ার খাতায় থাকবে। 🎯 প্রমিস বা 🧭 সিদ্ধান্ত ট্যাব থেকে পরে ঠিক ঘরে পাঠাবেন।</div>`;
       const textLabel = br.dest === 'model' && br.mmMode === 'new' ? 'মডেলের নাম' : br.dest === 'decision' && br.decMode === 'add' ? 'নতুন প্রশ্ন' : 'কী নামাবেন জীবনে?';
       const body = `
@@ -6520,6 +6631,12 @@
         Object.assign(mmMetaEdit(m.id), { topic: tid, practice: !!br.mmPractice, at: today });
         markIdea();
         done(br.mmPractice ? '🧠 মডেল যোগ হলো, রোজ অনুশীলনে আছে। 🧭 সিদ্ধান্ত ট্যাবে গুনবেন।' : '🧠 মডেল লাইব্রেরিতে যোগ হলো। সিদ্ধান্তে লেন্স হিসেবে বাছতে পারবেন।');
+        return;
+      }
+      if (br.dest === 'cinbox') {
+        ciAdd({ title: text, from: inboxId ? 'capture' : ideaId ? 'idea' : '' });
+        markIdea();
+        done('📥 Commitment Inbox-এ জমা হলো। ভেবে দেখে কমিট করবেন।');
         return;
       }
       if (br.dest === 'later') {
@@ -7858,6 +7975,7 @@
     function openAddPromiseModal(prefill) {
       if (!getSlotInfo().canAdd) { explainLock(); return; }
       if (!prefill || typeof prefill !== 'object') { prefill = null; pendingIdeaId = null; pendingTopicLink = null; pendingInboxId = null; }
+      pendingCinboxId = (prefill && prefill._ci) || null;
       document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP');
       resetPromiseForm('newP', prefill);
       document.getElementById('newPDate').value = getLocalTodayISO();
@@ -7889,6 +8007,10 @@
       if (pendingInboxId) {
         closeInboxItem(pendingInboxId, 'routed', { dest: 'promise' });
         pendingInboxId = null;
+      }
+      if (pendingCinboxId) {
+        ciMarkCommitted(pendingCinboxId, 'promise', np.id);
+        pendingCinboxId = null;
       }
       state.activePromiseId = np.id;
       expandedKey = null;
@@ -7967,6 +8089,9 @@
        মূল কথা (তাহসিন, ২০ ডিসেম্বর ২০২৬): ফিচার অনেক, কিন্তু চোখের সামনে কম।
        নিচের বারে শুধু আজকের রাত · পরিচয় · সেটিংস · অন্যান্য। প্রতিটা শিরোনামে ট্যাপ করলে নিজের পাতা। */
     const MORE_MENU = [
+      { g: 'কমিট করার আগে', items: [
+        { k: 'cinbox', e: '📥', t: 'Commitment Inbox', s: 'আইডিয়া আগে জমা, ভেবে দেখে তবেই প্রমিস' }
+      ] },
       { g: 'আচরণ', items: [
         { k: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE আর INTENTION, আলাদা দাগ' }
       ] },
@@ -8050,6 +8175,7 @@
       if (currentTab === 'nights') renderNightsTab();
       if (currentTab === 'words') renderWordsTab();
       if (currentTab === 'modes') renderModesTab();
+      if (currentTab === 'cinbox') renderCinboxTab();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
@@ -8090,7 +8216,7 @@
       { name: 'যে কথা রাখে', emoji: '🛡️', meaning: 'আমি যা বলি, তা করি।', question: 'আজ কোন কথাটা রাখা সবচেয়ে জরুরি?' }
     ];
     const LIMIT_Q2 = 'এটা কি গতকালের চেয়ে মাত্র এক ধাপ বেশি, যেন ক্লান্ত দিনেও রাখতে পারি?';
-    const ROUTE_NAME = { promise: '🎯 প্রমিসে', decision: '🧭 সিদ্ধান্তে', task: '📌 টাস্কে', model: '🧠 মডেলে', later: '💡 খাতায়' };
+    const ROUTE_NAME = { promise: '🎯 প্রমিসে', decision: '🧭 সিদ্ধান্তে', task: '📌 টাস্কে', model: '🧠 মডেলে', later: '💡 খাতায়', cinbox: '📥 কমিটমেন্ট ইনবক্সে' };
 
     function migrateLoopState(s) {
       const today = getLocalTodayISO();
@@ -9993,11 +10119,12 @@
     }
 
     /* ---------- বানানো আর বদলানো (বটম শিট) ---------- */
-    function openBmEdit(id, mode) {
+    function openBmEdit(id, mode, prefill) {
       const b = id ? findBehavior(id) : null;
       bmEditId = b ? b.id : null;
       bmEditMode = b ? b.mode : (mode === 'intent' ? 'intent' : 'auto');
-      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue } : { name: '', trigger: '', action: '', intention: '', cue: '' };
+      bmCinboxId = !b && prefill && prefill.ci ? prefill.ci : null;
+      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '' };
       renderBmEdit();
       document.getElementById('bmModal').classList.add('open');
       if (!b) setTimeout(() => document.getElementById('bmfName')?.focus(), 250);
@@ -10053,10 +10180,14 @@
       b.mode = bmEditMode;
       ['name', 'trigger', 'action', 'intention', 'cue'].forEach(k => { b[k] = bmDraft[k] || ''; });
       bmMode = b.mode;
+      const fromCi = !bmEditId && bmCinboxId;
+      if (fromCi) ciMarkCommitted(bmCinboxId, 'behavior', b.id);
+      bmCinboxId = null;
       saveState();
       closeModal('bmModal');
       renderModesTab();
-      showToast(bmEditId ? 'বদল সংরক্ষিত' : 'নতুন আচরণ যোগ হলো');
+      if (fromCi) renderAll();
+      showToast(fromCi ? '✓ কমিটেড: ⚖️ আচরণ হিসেবে যোগ হলো' : bmEditId ? 'বদল সংরক্ষিত' : 'নতুন আচরণ যোগ হলো');
     }
     function bmArchive(id) {
       const b = findBehavior(id);
@@ -10076,6 +10207,454 @@
       saveState();
       renderModesTab();
       showToast('আবার চালু হলো');
+    }
+
+    /* =====================================================================
+       📥 Commitment Inbox (তাহসিন, ২০ ডিসেম্বর ২০২৬)
+       মূল কথা: আইডিয়া মানেই প্রমিস নয়। জমা → ভাবা → কমিট বা বাদ।
+       Capture freely. Commit selectively. Keep your promises.
+       ⚡ ক্যাপচার (state.inbox) থেকে আলাদা: ⚡ মাথা খালি করার খোলা লুপ; 📥 এখানে থাকে
+       সম্ভাব্য কমিটমেন্ট, যা ভেবেচিন্তে বাছাই হলে তবেই 🎯 প্রমিস বা ⚖️ আচরণ হয়।
+       ডেটা (নতুন ঘর, পুরনো ডেটায় খালি থাকে):
+         cinbox[] {id, title, notes, cat, created, at, status:'new'|'pending'|'later'|'committed'|'discarded',
+                   prev, reflect{why, real, align, willing, conflict}, reviewedISO, decidedISO, gateISO,
+                   link{kind:'promise'|'behavior', id}|null, from}
+       বাদ দিলেও মোছে না: ইতিহাসে থাকে, ফেরানো যায়।
+       ===================================================================== */
+    const CI_CATS = [
+      { k: 'habit', e: '🌱', n: 'অভ্যাস' },
+      { k: 'goal', e: '🏔', n: 'লক্ষ্য' },
+      { k: 'improve', e: '🔧', n: 'উন্নতি' },
+      { k: 'routine', e: '🕰', n: 'রুটিন' },
+      { k: 'idea', e: '💡', n: 'আইডিয়া' }
+    ];
+    const CI_ST = {
+      new: { e: '✦', n: 'নতুন' },
+      pending: { e: '⧗', n: 'বিবেচনায়' },
+      later: { e: '⏸', n: 'পরে দেখব' },
+      committed: { e: '✓', n: 'কমিটেড' },
+      discarded: { e: '✕', n: 'বাদ' }
+    };
+    const CI_Q = [
+      { k: 'why', q: 'কেন এটা জরুরি?', ph: 'এটা হলে কী বদলাবে?' },
+      { k: 'real', q: 'সত্যিই জরুরি, নাকি সাময়িক উত্তেজনা?', ph: 'এক সপ্তাহ পরেও কি একই রকম লাগবে?' },
+      { k: 'align', q: 'এখনকার অগ্রাধিকারের সাথে মেলে?', ph: 'কোন বড় লক্ষ্যের কাজে লাগে?' },
+      { k: 'willing', q: 'নিয়মিত করতে সত্যিই রাজি?', ph: 'ক্লান্ত দিনেও?' },
+      { k: 'conflict', q: 'কোন কমিটমেন্টের জায়গা নেবে, বা কোনটার সাথে টানাটানি হবে?', ph: 'সময় আর মনোযোগ কোথা থেকে আসবে?' }
+    ];
+    const CI_GATE_BN = 'আমি এটা ভেবেচিন্তে বেছে নিচ্ছি। এই কমিটমেন্টের দায় নিতে আমি রাজি।';
+    const CI_GATE_EN = 'I am choosing this deliberately. I am willing to take responsibility for this commitment.';
+    let ciView = '';
+    let ciCat = '';
+    let ciSort = 'new';
+    let ciRv = null;
+    let ciUndoTimer = null;
+    let pendingCinboxId = null;
+    let bmCinboxId = null;
+
+    function migrateCinboxState(s) {
+      if (!Array.isArray(s.cinbox)) s.cinbox = [];
+      s.cinbox = s.cinbox.filter(x => x && typeof x === 'object');
+      s.cinbox.forEach(x => {
+        if (!x.id) x.id = newId('ci_');
+        ['title', 'notes', 'cat', 'prev', 'reviewedISO', 'decidedISO', 'gateISO', 'from'].forEach(k => { if (typeof x[k] !== 'string') x[k] = ''; });
+        if (!x.title) x.title = 'আইডিয়া';
+        if (!CI_CATS.some(c => c.k === x.cat)) x.cat = '';
+        if (typeof x.created !== 'string' || !x.created) x.created = getLocalTodayISO();
+        if (typeof x.at !== 'number') x.at = parseISO(x.created).getTime();
+        if (!CI_ST[x.status]) x.status = 'new';
+        if (!x.reflect || typeof x.reflect !== 'object' || Array.isArray(x.reflect)) x.reflect = {};
+        CI_Q.forEach(q => { if (typeof x.reflect[q.k] !== 'string') x.reflect[q.k] = ''; });
+        if (!x.link || typeof x.link !== 'object' || !x.link.id) x.link = null;
+      });
+    }
+
+    function findCi(id) { return state.cinbox.find(x => x.id === id) || null; }
+    function ciCatOf(k) { return CI_CATS.find(c => c.k === k) || null; }
+    function ciReflectCount(x) { return CI_Q.filter(q => (x.reflect[q.k] || '').trim()).length; }
+    function ciCounts() {
+      const c = { new: 0, pending: 0, later: 0, committed: 0, discarded: 0 };
+      state.cinbox.forEach(x => { c[x.status]++; });
+      return c;
+    }
+    function ciAdd(o) {
+      const x = {
+        id: newId('ci_'), title: String(o.title || '').trim().slice(0, 160) || 'আইডিয়া',
+        notes: String(o.notes || '').trim().slice(0, 2000), cat: CI_CATS.some(c => c.k === o.cat) ? o.cat : '',
+        created: getLocalTodayISO(), at: Date.now(), status: 'new', prev: '',
+        reflect: {}, reviewedISO: '', decidedISO: '', gateISO: '', link: null, from: o.from || ''
+      };
+      CI_Q.forEach(q => { x.reflect[q.k] = ''; });
+      state.cinbox.push(x);
+      saveState();
+      return x;
+    }
+    function ciMarkCommitted(id, kind, refId) {
+      const x = findCi(id);
+      if (!x) return;
+      x.status = 'committed';
+      x.prev = '';
+      x.link = { kind, id: refId };
+      x.decidedISO = getLocalTodayISO();
+    }
+
+    /* ---------- আজকের রাত: এক লাইন, সাথে এক ট্যাপে জমা ---------- */
+    function renderCiStrip() {
+      const el = document.getElementById('ciStripContainer');
+      if (!el) return;
+      const c = ciCounts();
+      const chips = [];
+      if (c.new) chips.push(`<span class="ci-strip-m">${toBn(c.new)} নতুন</span>`);
+      if (c.pending) chips.push(`<span class="ci-strip-m">${toBn(c.pending)} বিবেচনায়</span>`);
+      el.innerHTML = `
+        <div class="ci-strip">
+          <button type="button" class="ci-strip-main" onclick="switchTab('cinbox')">
+            <span class="ci-strip-t">📥 Commitment Inbox</span>
+            ${chips.length ? chips.join('') : '<span class="ci-strip-hint">আইডিয়া আগে, প্রমিস পরে</span>'}
+            <span class="ci-strip-go">›</span>
+          </button>
+          <button type="button" class="ci-strip-add" onclick="openCiCapture()" aria-label="নতুন আইডিয়া জমা">＋</button>
+        </div>`;
+    }
+
+    /* ---------- 📥 পাতা ---------- */
+    function renderCinboxTab() {
+      const box = document.getElementById('ciBox');
+      if (!box) return;
+      const keepQuick = document.getElementById('ciQuick');
+      const quickVal = keepQuick ? keepQuick.value : '';
+      const c = ciCounts();
+      const tile = k => `
+        <button type="button" class="ci-tile ${ciView === k ? 'on' : ''}" onclick="ciSetView('${k}')">
+          <b>${toBn(c[k])}</b><span>${CI_ST[k].e} ${CI_ST[k].n}</span>
+        </button>`;
+      const usedCats = CI_CATS.filter(cat => state.cinbox.some(x => x.cat === cat.k));
+      const catChips = usedCats.length ? `
+        <div class="ci-filters">
+          <button type="button" class="ci-chip ${ciCat ? '' : 'on'}" onclick="ciSetCat('')">সব বিভাগ</button>
+          ${usedCats.map(cat => `<button type="button" class="ci-chip ${ciCat === cat.k ? 'on' : ''}" onclick="ciSetCat('${cat.k}')">${cat.e} ${cat.n}</button>`).join('')}
+        </div>` : '';
+      const pool = state.cinbox
+        .filter(x => !ciCat || x.cat === ciCat)
+        .sort((a, b) => ciSort === 'old' ? a.at - b.at : b.at - a.at);
+      const section = (k, list, note) => list.length ? `
+        <div class="ci-sec"><span>${CI_ST[k].e} ${CI_ST[k].n}</span><small>${toBn(list.length)}${note ? ' · ' + note : ''}</small></div>
+        ${list.map(ciItemHtml).join('')}` : '';
+      let body;
+      if (ciView) {
+        const list = pool.filter(x => x.status === ciView);
+        body = list.length ? list.map(ciItemHtml).join('') : `<div class="ci-empty">এই ঘরে এখন কিছু নেই।</div>`;
+        body = `<div class="ci-sec"><span>${CI_ST[ciView].e} ${CI_ST[ciView].n}</span><button type="button" onclick="ciSetView('')">সব দেখুন</button></div>` + body;
+      } else {
+        const active = ['new', 'pending', 'later'].map(k => section(k, pool.filter(x => x.status === k),
+          k === 'new' ? 'এখনো ভাবা হয়নি' : k === 'pending' ? 'সিদ্ধান্ত বাকি' : '')).join('');
+        const done = pool.filter(x => x.status === 'committed');
+        const gone = pool.filter(x => x.status === 'discarded');
+        body = (active || `<div class="ci-empty"><b>ইনবক্স খালি</b><br/>মাথায় যা আসে, ওপরে এক লাইনে জমা রাখুন। প্রমিস হবে কি না, পরে শান্ত মাথায় ঠিক করবেন।</div>`) +
+          (done.length ? `<details class="ci-hist"><summary>✓ কমিটেড (${toBn(done.length)})</summary>${done.map(ciItemHtml).join('')}</details>` : '') +
+          (gone.length ? `<details class="ci-hist"><summary>✕ বাদ দেওয়া (${toBn(gone.length)}) · ইতিহাস রাখা আছে</summary>${gone.map(ciItemHtml).join('')}</details>` : '');
+      }
+      box.innerHTML = `
+        <div class="ci-hero">
+          <div class="ci-kicker">📥 COMMITMENT INBOX</div>
+          <div class="ci-motto">আইডিয়া মানেই প্রমিস নয়।<br/>মন খুলে জমান · বেছে বেছে কমিট করুন · কথা রাখুন।</div>
+          <div class="ci-flow"><span>জমা</span><i>›</i><span>ভাবা</span><i>›</i><span>কমিট বা বাদ</span></div>
+          <form class="ci-quick" onsubmit="ciQuickAdd(event)">
+            <input type="text" id="ciQuick" maxlength="160" autocomplete="off" placeholder="মাথায় এল? এক লাইনে জমা রাখুন…" />
+            <button type="submit">জমা</button>
+          </form>
+          <button type="button" class="ci-more-cap" onclick="openCiCapture(document.getElementById('ciQuick').value)">＋ নোট আর বিভাগসহ জমা</button>
+          <div class="ci-tiles">${['new', 'pending', 'later', 'committed', 'discarded'].map(tile).join('')}</div>
+        </div>
+        <div class="ci-tools">
+          ${catChips}
+          <button type="button" class="ci-sort" onclick="ciToggleSort()">⇅ ${ciSort === 'old' ? 'পুরোনো আগে' : 'নতুন আগে'}</button>
+        </div>
+        <div class="ci-list">${body}</div>
+        <p class="ci-foot">লক্ষ্য বেশি প্রমিস নয়। প্রতিটা প্রমিসের ওজন বেশি।</p>`;
+      if (quickVal) document.getElementById('ciQuick').value = quickVal;
+    }
+
+    function ciItemHtml(x) {
+      const cat = ciCatOf(x.cat);
+      const rc = ciReflectCount(x);
+      let tail = '';
+      if (x.status === 'committed' && x.link) {
+        const ref = x.link.kind === 'promise' ? state.promises.find(p => p.id === x.link.id) : findBehavior(x.link.id);
+        tail = `<div class="ci-link">→ ${x.link.kind === 'promise' ? '🎯 প্রমিস' : '⚖️ আচরণ'}${ref ? '' : ' (আর নেই)'} · ${formatDateBn(x.decidedISO || x.created)}</div>`;
+      }
+      const restore = x.status === 'discarded'
+        ? `<button type="button" class="ci-restore" onclick="event.stopPropagation(); ciRestore('${x.id}')">↺ ফেরান</button>` : '';
+      return `
+        <div class="ci-item ci-${x.status}" role="button" tabindex="0" onclick="openCiReview('${x.id}')">
+          <div class="ci-item-top">
+            <span class="ci-item-title">${esc(x.title)}</span>
+            ${x.status === 'later' ? '<span class="ci-badge">⏸ পরে</span>' : x.status === 'new' ? '<span class="ci-badge new">নতুন</span>' : ''}
+          </div>
+          ${x.notes ? `<div class="ci-notes">${esc(x.notes)}</div>` : ''}
+          <div class="ci-meta">
+            <span>📅 ${formatDateBn(x.created)}</span>
+            ${cat ? `<span>${cat.e} ${cat.n}</span>` : ''}
+            ${x.status !== 'committed' && x.status !== 'discarded' ? `<span>🪞 ${toBn(rc)}/৫</span>` : ''}
+            ${restore}
+          </div>
+          ${tail}
+        </div>`;
+    }
+
+    function ciSetView(k) { ciView = ciView === k ? '' : k; renderCinboxTab(); }
+    function ciSetCat(k) { ciCat = k; renderCinboxTab(); }
+    function ciToggleSort() { ciSort = ciSort === 'old' ? 'new' : 'old'; renderCinboxTab(); }
+    function ciQuickAdd(ev) {
+      if (ev) ev.preventDefault();
+      const inp = document.getElementById('ciQuick');
+      const t = (inp.value || '').trim();
+      if (!t) { inp.focus(); return; }
+      ciAdd({ title: t });
+      inp.value = '';
+      ciView = '';
+      renderCinboxTab();
+      updateCiStripIfToday();
+      document.getElementById('ciQuick').focus();
+      showToast('📥 জমা হলো। প্রমিস নয়, এখনো শুধু আইডিয়া।');
+    }
+    function updateCiStripIfToday() { if (currentTab === 'today') renderCiStrip(); }
+
+    /* ---------- জমা (বটম শিট) ---------- */
+    function openCiCapture(text) {
+      ciRv = { mode: 'capture', title: String(text || ''), notes: '', cat: '' };
+      renderCiSheet();
+      document.getElementById('ciModal').classList.add('open');
+      setTimeout(() => document.getElementById('cifTitle')?.focus(), 250);
+    }
+    function ciCapSave() {
+      const t = (document.getElementById('cifTitle').value || '').trim();
+      if (!t) { showToast('এক লাইনে লিখুন, কী মাথায় এল'); document.getElementById('cifTitle').focus(); return; }
+      ciAdd({ title: t, notes: document.getElementById('cifNotes').value, cat: ciRv.cat });
+      const q = document.getElementById('ciQuick');
+      if (q) q.value = '';
+      closeModal('ciModal');
+      ciRv = null;
+      renderAll();
+      showToast('📥 জমা হলো। পরে ভেবে দেখবেন।');
+    }
+
+    /* ---------- ভাবা আর সিদ্ধান্ত (বটম শিট) ---------- */
+    function openCiReview(id) {
+      const x = findCi(id);
+      if (!x) return;
+      if (x.status === 'new') { x.status = 'pending'; x.reviewedISO = getLocalTodayISO(); saveState(); }
+      ciRv = { mode: 'review', id: x.id, kind: 'promise', bmode: 'auto', ok: false };
+      renderCiSheet();
+      document.getElementById('ciModal').classList.add('open');
+    }
+    function ciSet(k, v) {
+      const x = ciRv && findCi(ciRv.id);
+      if (!x) return;
+      if (k === 'title') x.title = String(v).slice(0, 160);
+      else if (k === 'notes') x.notes = String(v).slice(0, 2000);
+      else x.reflect[k] = String(v).slice(0, 600);
+      saveState();
+      if (k !== 'title' && k !== 'notes') {
+        const el = document.getElementById('ciRc');
+        if (el) el.textContent = toBn(ciReflectCount(x));
+      }
+    }
+    function ciPickCat(k) {
+      if (!ciRv) return;
+      if (ciRv.mode === 'capture') {
+        ciRv.title = document.getElementById('cifTitle').value;
+        ciRv.notes = document.getElementById('cifNotes').value;
+        ciRv.cat = ciRv.cat === k ? '' : k;
+      } else {
+        const x = findCi(ciRv.id);
+        if (!x) return;
+        x.cat = x.cat === k ? '' : k;
+        saveState();
+      }
+      renderCiSheet(true);
+    }
+    function ciCatRow(sel) {
+      return `<div class="ci-cats">${CI_CATS.map(c => `<button type="button" class="ci-chip ${sel === c.k ? 'on' : ''}" onclick="ciPickCat('${c.k}')">${c.e} ${c.n}</button>`).join('')}</div>`;
+    }
+    function ciCloseSheet() {
+      closeModal('ciModal');
+      ciRv = null;
+      renderAll();
+    }
+    function renderCiSheet(keepScroll) {
+      const panel = document.getElementById('ciPanel');
+      const oldBody = panel.querySelector('.sheet-body');
+      const keep = keepScroll && oldBody ? oldBody.scrollTop : 0;
+      if (!ciRv) return;
+      const head = (kicker, title, why) => `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="ciCloseSheet()" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">${kicker}</div>
+          <div class="sheet-title">${title}</div>
+          ${why ? `<div class="sheet-why">${why}</div>` : ''}
+        </div>`;
+
+      if (ciRv.mode === 'capture') {
+        panel.innerHTML = head('📥 COMMITMENT INBOX', 'নতুন আইডিয়া', 'এখনই প্রমিস নয়। শুধু জমা রাখুন, পরে ভেবে ঠিক করবেন।') + `
+          <div class="sheet-body">
+            <label class="field-label" for="cifTitle">শিরোনাম</label>
+            <input type="text" id="cifTitle" maxlength="160" value="${esc(ciRv.title)}" placeholder="যেমন: রাতের রুটিন ঠিক করা" />
+            <label class="field-label" for="cifNotes">নোট <span class="field-sub">· ঐচ্ছিক</span></label>
+            <textarea id="cifNotes" rows="3" maxlength="2000" placeholder="কেন মাথায় এল, কী ভাবছেন…">${esc(ciRv.notes)}</textarea>
+            <label class="field-label">বিভাগ <span class="field-sub">· ঐচ্ছিক</span></label>
+            ${ciCatRow(ciRv.cat)}
+          </div>
+          <div class="sheet-foot" style="grid-template-columns:1fr;">
+            <button type="button" class="btn btn-gold" onclick="ciCapSave()">📥 জমা রাখুন</button>
+          </div>`;
+        return;
+      }
+
+      const x = findCi(ciRv.id);
+      if (!x) { ciCloseSheet(); return; }
+      const st = CI_ST[x.status];
+
+      if (ciRv.mode === 'gate') {
+        const slot = getSlotInfo();
+        const opt = (k, e, n, s) => `
+          <button type="button" class="ci-opt ${ciRv.kind === k ? 'on' : ''}" onclick="ciGateKind('${k}')">
+            <span class="ci-opt-e">${e}</span><span><b>${n}</b><small>${s}</small></span>
+          </button>`;
+        panel.innerHTML = head('🔒 COMMITMENT GATE', esc(x.title), 'শেষ দরজা। এখান থেকে এটা আইডিয়া থাকবে না, কথা হবে।') + `
+          <div class="sheet-body">
+            <div class="ci-gate-lbl">কী হিসেবে নেবেন?</div>
+            ${opt('promise', '🎯', 'প্রমিস', 'রোজ রাতে ✓ বা ✗, ৪০ রাতের হিসাব')}
+            ${opt('behavior', '⚖️', 'আচরণ (Behavior Mode)', 'AUTOMATE বা INTENTION')}
+            ${ciRv.kind === 'behavior' ? `
+              <div class="seg ci-seg">
+                <button type="button" class="seg-btn ${ciRv.bmode === 'auto' ? 'active' : ''}" onclick="ciGateBmode('auto')">${BM.auto.ico} AUTOMATE</button>
+                <button type="button" class="seg-btn ${ciRv.bmode === 'intent' ? 'active' : ''}" onclick="ciGateBmode('intent')">${BM.intent.ico} INTENTION</button>
+              </div>` : ''}
+            ${ciRv.kind === 'promise' && !slot.canAdd ? `<div class="ci-warn">এখন নতুন প্রমিসের জায়গা খালি নেই। “পরে দেখব”-তে রাখতে পারেন, বা আচরণ হিসেবে নিতে পারেন।</div>` : ''}
+            <label class="ci-gate">
+              <input type="checkbox" id="ciGateOk" ${ciRv.ok ? 'checked' : ''} onchange="ciGateTick(this.checked)" />
+              <span><b>${CI_GATE_BN}</b><em>${CI_GATE_EN}</em></span>
+            </label>
+          </div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="ciBackToReview()">‹ ফিরে যান</button>
+            <button type="button" class="btn btn-gold" id="ciGateGo" ${ciRv.ok ? '' : 'disabled'} onclick="ciGateGo()">কমিট করুন</button>
+          </div>`;
+        return;
+      }
+
+      const closed = x.status === 'committed' || x.status === 'discarded';
+      const live = livePromises().length;
+      const liveB = state.behaviors.filter(b => !b.archived).length;
+      const prompts = CI_Q.map((q, i) => `
+        <label class="ci-q" for="ciq_${q.k}">${toBn(i + 1)}. ${q.q}</label>
+        <textarea id="ciq_${q.k}" rows="1" maxlength="600" placeholder="${q.ph}" oninput="ciSet('${q.k}', this.value)" ${closed ? 'readonly' : ''}>${esc(x.reflect[q.k])}</textarea>`).join('');
+      let foot;
+      if (x.status === 'discarded') {
+        foot = `<div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-gold" onclick="ciRestore('${x.id}')">↺ আবার বিবেচনায় আনুন</button></div>`;
+      } else if (x.status === 'committed') {
+        foot = `<div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-outline" onclick="ciCloseSheet()">বন্ধ</button></div>`;
+      } else {
+        foot = `
+          <div class="sheet-foot ci-actions">
+            <button type="button" class="btn btn-gold" onclick="ciStartCommit()">✓ কমিট</button>
+            <button type="button" class="btn btn-outline" onclick="ciLater('${x.id}')">⏸ পরে দেখব</button>
+            <button type="button" class="btn btn-outline ci-dis" onclick="ciDiscard('${x.id}')">✕ বাদ</button>
+          </div>`;
+      }
+      const linkLine = x.status === 'committed' && x.link
+        ? `<div class="ci-link big">→ ${x.link.kind === 'promise' ? '🎯 প্রমিস' : '⚖️ আচরণ'} হিসেবে নেওয়া হয়েছে · ${formatDateBn(x.decidedISO || x.created)}</div>` : '';
+      panel.innerHTML = head(`📥 COMMITMENT INBOX · ${st.e} ${st.n}`, 'ভেবে দেখা', `জমা: ${formatDateBn(x.created)}। আইডিয়া মানেই প্রমিস নয়।`) + `
+        <div class="sheet-body">
+          ${linkLine}
+          <label class="field-label" for="cirTitle">শিরোনাম</label>
+          <input type="text" id="cirTitle" maxlength="160" value="${esc(x.title)}" oninput="ciSet('title', this.value)" ${closed ? 'readonly' : ''} />
+          <label class="field-label" for="cirNotes">নোট <span class="field-sub">· ঐচ্ছিক</span></label>
+          <textarea id="cirNotes" rows="2" maxlength="2000" placeholder="কী ভাবছেন…" oninput="ciSet('notes', this.value)" ${closed ? 'readonly' : ''}>${esc(x.notes)}</textarea>
+          ${closed ? '' : `<label class="field-label">বিভাগ <span class="field-sub">· ঐচ্ছিক</span></label>${ciCatRow(x.cat)}`}
+          <details class="ci-reflect" ${closed ? '' : 'open'}>
+            <summary>🪞 ভেবে দেখুন <small>· ঐচ্ছিক · <span id="ciRc">${toBn(ciReflectCount(x))}</span>/৫</small></summary>
+            ${prompts}
+            <div class="ci-now">এখন চালু: ${toBn(live)}টা প্রমিস · ${toBn(liveB)}টা আচরণ</div>
+          </details>
+        </div>
+        ${foot}`;
+      const nb = panel.querySelector('.sheet-body');
+      if (nb) nb.scrollTop = keep;
+    }
+
+    function ciStartCommit() {
+      if (!ciRv) return;
+      const x = findCi(ciRv.id);
+      if (!x || !x.title.trim()) { showToast('আগে শিরোনাম লিখুন'); return; }
+      ciRv.mode = 'gate';
+      ciRv.ok = false;
+      renderCiSheet();
+    }
+    function ciBackToReview() { if (ciRv) { ciRv.mode = 'review'; renderCiSheet(); } }
+    function ciGateKind(k) { ciRv.kind = k === 'behavior' ? 'behavior' : 'promise'; renderCiSheet(true); }
+    function ciGateBmode(m) { ciRv.bmode = m === 'intent' ? 'intent' : 'auto'; renderCiSheet(true); }
+    function ciGateTick(v) {
+      ciRv.ok = !!v;
+      const b = document.getElementById('ciGateGo');
+      if (b) b.disabled = !ciRv.ok;
+    }
+    function ciGateGo() {
+      if (!ciRv || !ciRv.ok) { showToast('আগে নিশ্চিত করুন: ভেবেচিন্তে বেছে নিচ্ছেন'); return; }
+      const x = findCi(ciRv.id);
+      if (!x) return;
+      const kind = ciRv.kind, bmode = ciRv.bmode;
+      x.gateISO = getLocalTodayISO();
+      saveState();
+      closeModal('ciModal');
+      ciRv = null;
+      if (kind === 'promise') {
+        openAddPromiseModal({ Title: x.title, Problem: x.notes, _ci: x.id });
+      } else {
+        openBmEdit('', bmode, { name: x.title, ci: x.id });
+      }
+      showToast('শেষ ধাপ: ছকটা পূরণ করে সংরক্ষণ করুন');
+    }
+    function ciLater(id) {
+      const x = findCi(id);
+      if (!x) return;
+      x.status = 'later';
+      x.decidedISO = getLocalTodayISO();
+      saveState();
+      closeModal('ciModal');
+      ciRv = null;
+      renderAll();
+      showToast('⏸ পরে দেখার জন্য রাখা হলো');
+    }
+    function ciDiscard(id) {
+      const x = findCi(id);
+      if (!x) return;
+      x.prev = x.status;
+      x.status = 'discarded';
+      x.decidedISO = getLocalTodayISO();
+      saveState();
+      closeModal('ciModal');
+      ciRv = null;
+      renderAll();
+      const bar = document.getElementById('ciUndo');
+      bar.querySelector('span').textContent = 'বাদ দেওয়া হলো · ইতিহাসে আছে';
+      bar.querySelector('button').onclick = () => { ciRestore(id); bar.classList.remove('show'); };
+      bar.classList.add('show');
+      clearTimeout(ciUndoTimer);
+      ciUndoTimer = setTimeout(() => bar.classList.remove('show'), 6000);
+    }
+    function ciRestore(id) {
+      const x = findCi(id);
+      if (!x || x.status !== 'discarded') return;
+      x.status = ['new', 'pending', 'later'].includes(x.prev) ? x.prev : 'pending';
+      x.prev = '';
+      x.decidedISO = '';
+      saveState();
+      if (ciRv && ciRv.id === id) { closeModal('ciModal'); ciRv = null; }
+      renderAll();
+      showToast('↺ আবার ইনবক্সে ফিরল');
     }
 
     state = loadState();
