@@ -2632,6 +2632,181 @@
     .modal-panel.sheet.pk-swiping { animation: none; }
     .modal-panel.sheet .sheet-head { touch-action: none; }
     .pg-back { min-height: 40px; }
+
+    /* ================= Navigation v2 (Dec 21, 2026): ☰ faculty drawer, Problems tab in the middle ================= */
+    .hero-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .hero-left .brand-lockup { min-width: 0; gap: 8px; }
+    .hero-left .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
+    .hero-left .hero-brand-main { font-size: 0.98rem; letter-spacing: 0.6px; white-space: nowrap; }
+    .hero-left .hero-brand-sub { font-size: 0.58rem; letter-spacing: 1px; white-space: nowrap; }
+    @media (max-width: 360px) { .hero-left .brand-mark { display: none; } }
+    .hdr-menu { flex-shrink: 0; width: 42px; height: 42px; border-radius: 13px; border: 1px solid rgba(212, 166, 72, 0.45); background: rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; padding: 0; position: relative; }
+    .hdr-menu span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #f3dca6; }
+    .hdr-menu span:nth-child(2) { width: 13px; margin-left: -5px; }
+    .hdr-menu:active { background: rgba(212, 166, 72, 0.2); }
+
+    .drawer-bg { padding: 0; justify-content: flex-start; align-items: stretch; background: rgba(5, 10, 20, 0.55); }
+    .drawer-bg.open { animation: pkFade 0.2s ease; }
+    .drawer-bg.closing { animation: pkFadeOut 0.18s ease forwards; }
+    .fac-drawer { width: 84%; max-width: 330px; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(180deg, #0b1528 0%, #0f1d36 55%, #101f3a 100%); color: #e8ecf4; box-shadow: 10px 0 40px rgba(0, 0, 0, 0.35); border-right: 1px solid rgba(212, 166, 72, 0.28); padding: calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; animation: pkDrawerIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+    .drawer-bg.closing .fac-drawer { animation: pkDrawerOut 0.18s ease forwards; }
+    @keyframes pkDrawerIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+    @keyframes pkDrawerOut { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    @keyframes pkFade { from { background: rgba(5, 10, 20, 0); } to { background: rgba(5, 10, 20, 0.55); } }
+    @keyframes pkFadeOut { to { background: rgba(5, 10, 20, 0); } }
+    .fd-top { display: flex; align-items: center; gap: 10px; padding: 2px 2px 14px; border-bottom: 1px solid rgba(212, 166, 72, 0.18); }
+    .fd-brand { flex: 1; min-width: 0; }
+    .fd-brand b { display: block; font-size: 0.95rem; letter-spacing: 1.6px; color: #fff; font-weight: 800; }
+    .fd-brand small { display: block; font-size: 0.66rem; letter-spacing: 1.4px; color: var(--gold-bright); font-weight: 700; text-transform: uppercase; }
+    .fd-close { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05); color: #cfd7e6; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+    .fd-today { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; padding: 12px; border-radius: 16px; background: rgba(212, 166, 72, 0.08); border: 1px solid rgba(212, 166, 72, 0.25); width: 100%; text-align: left; font-family: inherit; color: inherit; cursor: pointer; }
+    .fd-ring { flex-shrink: 0; width: 46px; height: 46px; }
+    .fd-ring circle { fill: none; stroke-width: 5; }
+    .fd-ring .bg { stroke: rgba(255, 255, 255, 0.1); }
+    .fd-ring .fg { stroke: var(--gold-bright); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 0.4s ease; }
+    .fd-ring text { fill: #fff; font-size: 12px; font-weight: 800; text-anchor: middle; dominant-baseline: central; font-family: inherit; }
+    .fd-today-t b { display: block; font-size: 0.86rem; color: #fff; }
+    .fd-today-t small { display: block; font-size: 0.72rem; color: #9fb0cc; margin-top: 1px; }
+    .fd-label { font-size: 0.62rem; letter-spacing: 1.8px; font-weight: 800; color: #7d8ba5; text-transform: uppercase; margin: 14px 4px 6px; }
+    .fd-fac { border-radius: 14px; margin-bottom: 4px; }
+    .fd-fac.open { background: rgba(255, 255, 255, 0.035); }
+    .fd-row { display: flex; align-items: center; }
+    .fd-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; background: none; border: none; color: inherit; padding: 10px 6px; cursor: pointer; border-radius: 12px; }
+    .fd-main:active, .fd-item:active { background: rgba(212, 166, 72, 0.12); }
+    .fd-ico { flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.12rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 166, 72, 0.3); }
+    .fd-fac.cur .fd-ico { background: linear-gradient(145deg, #d4a648, #b8892c); border-color: transparent; }
+    .fd-name { flex: 1; min-width: 0; }
+    .fd-name b { display: block; font-size: 0.92rem; color: #fff; font-weight: 800; }
+    .fd-name small { display: block; font-size: 0.7rem; color: #8f9db7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fd-badge { flex-shrink: 0; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--gold-bright); color: #0b1528; font-size: 0.7rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .fd-exp { flex-shrink: 0; width: 34px; height: 38px; border: none; background: none; color: #8f9db7; font-size: 0.9rem; cursor: pointer; font-family: inherit; transition: transform 0.2s; }
+    .fd-fac.open .fd-exp { transform: rotate(180deg); color: var(--gold-bright); }
+    .fd-items { display: none; padding: 0 4px 8px 52px; }
+    .fd-fac.open .fd-items { display: block; }
+    .fd-item { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; font-family: inherit; background: none; border: none; color: #dfe5ef; font-size: 0.84rem; font-weight: 600; padding: 8px 8px; border-radius: 10px; cursor: pointer; }
+    .fd-item span { width: 20px; text-align: center; flex-shrink: 0; }
+    .fd-item i { margin-left: auto; font-style: normal; font-size: 0.68rem; font-weight: 800; color: var(--gold-bright); }
+    .fd-util { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+    .fd-util button { font-family: inherit; display: flex; align-items: center; gap: 7px; text-align: left; font-size: 0.74rem; font-weight: 700; color: #c4cee0; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 11px; padding: 9px 9px; cursor: pointer; }
+    .fd-foot { margin-top: auto; padding-top: 16px; font-size: 0.66rem; color: #5f6d87; text-align: center; letter-spacing: 0.4px; }
+
+    /* Bottom bar: Today · Identity · Problems (middle, raised) · Settings */
+    .nav-btn.nav-core { position: relative; color: var(--navy); }
+    .nav-btn.nav-core .nav-icon { width: 52px; height: 52px; margin-top: -24px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; background: radial-gradient(circle at 32% 28%, #22375e 0%, #0f1d36 70%); border: 2px solid var(--gold-bright); box-shadow: 0 6px 16px rgba(15, 29, 54, 0.35), 0 0 0 4px #fff; color: #f3dca6; }
+    .nav-btn.nav-core.active .nav-icon { background: radial-gradient(circle at 32% 28%, #f3c65f 0%, #b8892c 80%); color: #0b1528; border-color: #f3dca6; }
+    .nav-btn.nav-core.active { color: var(--gold); }
+    .nav-core .nav-dot { position: absolute; top: -26px; right: calc(50% - 30px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e0794a; color: #fff; font-size: 0.62rem; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; }
+
+    /* Home: Promises | Behavior Modes on one line */
+    .seg.seg2 { grid-template-columns: 1fr 1fr; }
+    .seg.seg2 .seg-btn { font-size: 0.84rem; padding: 10px 4px; }
+    .seg.seg3 { grid-template-columns: repeat(3, 1fr); }
+    #homeModesSlot .bm-hero { margin-top: 0; }
+    .plan-head { margin: 0 2px 12px; }
+    .plan-head .kicker { margin-bottom: 2px; }
+    .plan-head p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* ================= Problem Workspace page (premium) ================= */
+    body.pbx-on { background: #0a1322; }
+    body.pbx-on .container { background: transparent; }
+    #tab-problems .pg-back { background: rgba(255, 255, 255, 0.06); color: #f3dca6; border-color: rgba(212, 166, 72, 0.35); }
+    .pbx { color: #e8ecf4; }
+    .pbx-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 22px 18px 18px; background: radial-gradient(120% 90% at 100% 0%, rgba(212, 166, 72, 0.18) 0%, rgba(212, 166, 72, 0) 55%), linear-gradient(160deg, #13233f 0%, #0b1528 100%); border: 1px solid rgba(212, 166, 72, 0.35); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+    .pbx-hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 1px solid rgba(212, 166, 72, 0.18); }
+    .pbx-kicker { font-size: 0.64rem; letter-spacing: 2.4px; font-weight: 800; color: var(--gold-bright); text-transform: uppercase; }
+    .pbx-title { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif; font-size: 1.72rem; font-weight: 700; line-height: 1.15; color: #fff; margin: 6px 0 6px; letter-spacing: 0.2px; }
+    .pbx-motto { font-size: 0.84rem; line-height: 1.55; color: #b9c5da; margin: 0; max-width: 300px; }
+    .pbx-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; border-top: 1px solid rgba(212, 166, 72, 0.22); padding-top: 14px; }
+    .pbx-stat { text-align: center; }
+    .pbx-stat + .pbx-stat { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+    .pbx-stat b { display: block; font-family: Georgia, 'Noto Serif', serif; font-size: 1.55rem; font-weight: 700; color: #f3dca6; line-height: 1.1; }
+    .pbx-stat span { display: block; font-size: 0.64rem; letter-spacing: 1.2px; font-weight: 800; color: #8f9db7; text-transform: uppercase; margin-top: 3px; }
+    .pbx-new { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 14px 0 4px; padding: 14px; border-radius: 16px; border: none; font-family: inherit; font-size: 0.92rem; font-weight: 800; letter-spacing: 0.3px; color: #0b1528; background: linear-gradient(135deg, #f3c65f 0%, #d4a648 45%, #b8892c 100%); box-shadow: 0 10px 24px rgba(184, 137, 44, 0.3); cursor: pointer; }
+    .pbx-new:active { transform: scale(0.985); }
+    .pbx-sec { display: flex; align-items: center; gap: 10px; margin: 22px 4px 10px; }
+    .pbx-sec span { font-size: 0.64rem; letter-spacing: 2px; font-weight: 800; color: #8f9db7; text-transform: uppercase; white-space: nowrap; }
+    .pbx-sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212, 166, 72, 0.35), rgba(212, 166, 72, 0)); }
+    .pbx-sec i { font-style: normal; font-size: 0.66rem; font-weight: 800; color: var(--gold-bright); }
+    .pbx-card { position: relative; display: block; width: 100%; text-align: left; font-family: inherit; cursor: pointer; color: inherit; margin-bottom: 10px; padding: 15px 16px 14px 18px; border-radius: 18px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.09); overflow: hidden; }
+    .pbx-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #f3c65f, #b8892c); }
+    .pbx-card.paused::before { background: #5f6d87; }
+    .pbx-card.solved::before { background: linear-gradient(180deg, #7fd3a6, #34a56f); }
+    .pbx-card:active { background: rgba(212, 166, 72, 0.08); }
+    .pbx-top { display: flex; align-items: flex-start; gap: 10px; }
+    .pbx-name { flex: 1; min-width: 0; font-size: 1.04rem; font-weight: 800; color: #fff; line-height: 1.3; overflow-wrap: anywhere; }
+    .pbx-pill { flex-shrink: 0; font-size: 0.66rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #b9c5da; white-space: nowrap; }
+    .pbx-pill.v2, .pbx-pill.v1 { background: rgba(52, 165, 111, 0.15); border-color: rgba(127, 211, 166, 0.4); color: #a9e3c3; }
+    .pbx-pill.v0 { background: rgba(212, 166, 72, 0.12); border-color: rgba(212, 166, 72, 0.4); color: #f0d79a; }
+    .pbx-pill.due { background: rgba(224, 121, 74, 0.14); border-color: rgba(224, 121, 74, 0.45); color: #f6b896; }
+    .pbx-out { font-size: 0.8rem; color: #b9c5da; line-height: 1.45; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pbx-out em { font-style: normal; color: var(--gold-bright); font-weight: 800; margin-right: 4px; }
+    .pbx-bar { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 12px 0 8px; }
+    .pbx-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #b8892c, #f3c65f); }
+    .pbx-card.solved .pbx-bar span { background: linear-gradient(90deg, #34a56f, #7fd3a6); }
+    .pbx-meta { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #8f9db7; }
+    .pbx-meta .pbx-ic { letter-spacing: 2px; }
+    .pbx-meta .pbx-go { margin-left: auto; color: var(--gold-bright); font-weight: 800; font-size: 0.78rem; }
+    .pbx-next { margin-top: 8px; font-size: 0.74rem; line-height: 1.45; color: #d9c08a; }
+    .pbx-empty { text-align: center; padding: 26px 18px; border-radius: 18px; border: 1px dashed rgba(212, 166, 72, 0.35); color: #b9c5da; font-size: 0.86rem; line-height: 1.6; margin-top: 14px; }
+    .pbx-empty b { display: block; font-family: Georgia, 'Noto Serif', serif; font-size: 1.1rem; color: #fff; margin-bottom: 4px; }
+    .pbx-un { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font-family: inherit; color: #dfe5ef; font-size: 0.84rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 13px; padding: 11px 13px; margin-bottom: 6px; cursor: pointer; }
+    .pbx-un span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pbx-un b { flex-shrink: 0; color: var(--gold-bright); font-size: 0.74rem; }
+    .pbx-arch { margin-top: 18px; font-size: 0.74rem; color: #7d8ba5; line-height: 1.9; }
+    .pbx-arch button { font-family: inherit; font-size: 0.74rem; font-weight: 700; color: #c4cee0; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 3px 10px; margin: 0 4px 4px 0; cursor: pointer; }
+    .pbx-quote { margin: 22px 6px 8px; text-align: center; font-family: Georgia, 'Noto Serif', serif; font-style: italic; font-size: 0.86rem; color: #8f9db7; line-height: 1.55; }
+
+    /* Problem sheet: a touch more refined */
+    #problemPanel .sheet-title { font-family: Georgia, 'Noto Serif', serif; letter-spacing: 0.2px; }
+    #problemPanel .pbw-hero { background: radial-gradient(120% 90% at 100% 0%, rgba(212, 166, 72, 0.16) 0%, rgba(212, 166, 72, 0) 55%), linear-gradient(160deg, #13233f 0%, #0b1528 100%); border-color: rgba(212, 166, 72, 0.4); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); }
+    #problemPanel .pbw-prog-top b { font-family: Georgia, 'Noto Serif', serif; font-size: 1.3rem; }
+    #problemPanel .ed-sec { border-radius: 18px; }
+    #problemPanel .ed-sec-title { letter-spacing: 0.3px; }
+    .pbx-top, .pbx-meta { display: flex; }
+    .pbx-bar, .pbx-next, .pbx-name { display: block; }
+    .pbx-out { display: -webkit-box; }
+
+    /* Planner: drop bar while dragging */
+    .pk-dropbar { position: fixed; left: 0; right: 0; top: 0; z-index: 70; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; background: linear-gradient(180deg, rgba(11, 21, 40, 0.97), rgba(15, 29, 54, 0.94)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); border-bottom: 1px solid rgba(212, 166, 72, 0.35); animation: pkDropIn 0.18s ease; }
+    @keyframes pkDropIn { from { transform: translateY(-100%); } to { transform: none; } }
+    .pk-dropbar-t { font-size: 0.64rem; letter-spacing: 1.6px; font-weight: 800; color: var(--gold-bright); text-transform: uppercase; text-align: center; margin-bottom: 7px; }
+    .pk-dropbar-z { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 520px; margin: 0 auto; }
+    .pk-drop { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 6px; border-radius: 14px; font-size: 0.86rem; font-weight: 800; color: #fff; border: 1.5px dashed rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.05); transition: transform 0.12s, background 0.12s; }
+    .pk-drop.on { transform: scale(1.04); border-style: solid; }
+    .pk-drop.k-task.on { background: var(--k-task); border-color: var(--k-task); }
+    .pk-drop.k-dec.on { background: var(--k-dec); border-color: var(--k-dec); color: #0b1528; }
+    .pk-drop.k-learn.on { background: var(--k-learn); border-color: var(--k-learn); }
+
+    /* Kind colours: tasks, recurring tasks, leap decisions, learning */
+    :root { --k-task: #2f6fb0; --k-task-bg: #eef4fb; --k-rec: #138277; --k-rec-bg: #e8f6f4; --k-dec: #c0902e; --k-dec-bg: #fbf4e4; --k-learn: #7a4e9c; --k-learn-bg: #f4eef9; }
+    .plan-switch .seg-btn.k-task.active { color: var(--k-task); box-shadow: inset 0 -3px 0 var(--k-task); }
+    .plan-switch .seg-btn.k-dec.active { color: #8a6416; box-shadow: inset 0 -3px 0 var(--k-dec); }
+    .plan-switch .seg-btn.k-learn.active { color: var(--k-learn); box-shadow: inset 0 -3px 0 var(--k-learn); }
+    .plan-switch .seg-btn.k-task .seg-count:not(.zero) { background: var(--k-task); }
+    .plan-switch .seg-btn.k-dec .seg-count:not(.zero) { background: var(--k-dec); }
+    .plan-switch .seg-btn.k-learn .seg-count:not(.zero) { background: var(--k-learn); }
+    .item-row.k-task { border-left: 4px solid var(--k-task); }
+    .item-row.k-rec { border-left: 4px solid var(--k-rec); background: linear-gradient(90deg, var(--k-rec-bg), #fff 60%); }
+    .item-row.k-learn { border-left: 4px solid var(--k-learn); }
+    #planCardContainer .dec-card { border-left: 4px solid var(--k-dec); }
+    .kind-label { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin: 20px 2px 8px; }
+    .kind-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.25; }
+    .kind-label.k-task { color: var(--k-task); }
+    .kind-label.k-rec { color: var(--k-rec); }
+    .kind-label.k-dec { color: #8a6416; }
+    .kind-chip { display: inline-block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.6px; padding: 1px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 1px; }
+    .kind-chip.k-rec { background: var(--k-rec-bg); color: var(--k-rec); }
+    .leap-hero { border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; background: linear-gradient(150deg, #13233f 0%, #0b1528 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.45); }
+    .leap-hero b { display: block; font-family: Georgia, 'Noto Serif', serif; font-size: 1.15rem; color: #fff; }
+    .leap-hero p { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.5; color: #b9c5da; }
+    .mv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+    .mv-row button { font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; background: #fff; border: 1.5px solid var(--border); }
+    .mv-row button.k-task { color: var(--k-task); border-color: #c5d8ee; }
+    .mv-row button.k-dec { color: #8a6416; border-color: #ead6a6; }
+    .mv-row button.k-learn { color: var(--k-learn); border-color: #dccbe9; }
+    .tm-kind { margin-bottom: 10px; }
+    .tm-kind .seg-btn.k-task.active { color: var(--k-task); }
+    .tm-kind .seg-btn.k-rec.active { color: var(--k-rec); }
   </style>
 </head>
 <body>
@@ -2674,6 +2849,8 @@
   <div id="mainAppScreen" class="hidden">
     <header class="hero-header">
       <div class="hero-top">
+        <div class="hero-left">
+        <button type="button" class="hdr-menu" id="facMenuBtn" onclick="openFacDrawer()" aria-label="Open faculties"><span></span><span></span><span></span></button>
         <div class="brand-lockup">
           <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
             <defs><linearGradient id="bmGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3c65f" /><stop offset="100%" stop-color="#b8892c" /></linearGradient></defs>
@@ -2685,6 +2862,7 @@
             <h1 class="hero-brand-main">PROMISE KEEPER</h1>
             <div class="hero-brand-sub">SELF-TRUST BUILD</div>
           </div>
+        </div>
         </div>
         <div class="hero-badges">
           <div class="streak-pill" id="headerStreak">🗓 Check-in 0 days</div>
@@ -2701,6 +2879,9 @@
         <div id="sectorSwitchContainer"></div>
         <div id="yesterdayReminderContainer"></div>
         <div id="todayCardContainer"></div>
+        <!-- Habit Builder: Behavior Modes and Inbox sit beside Promises on the same switch (Tahsin, Dec 21, 2026) -->
+        <div id="homeModesSlot" class="hidden"><div id="bmBox"></div></div>
+        <div id="homeInboxSlot" class="hidden"><div id="ciBox"></div></div>
         <div id="bmStripContainer"></div>
         <div id="shrinkContainer"></div>
         <div id="neverMissBannerContainer"></div>
@@ -2750,21 +2931,26 @@
       </section>
 
       <!-- অন্যান্য › 🧩 সমস্যার খাতা (ওয়ার্কস্পেস) -->
-      <section id="tab-problems" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
+      <section id="tab-problems" class="hidden">
         <div id="pbPageBox"></div>
+      </section>
+
+      <!-- ☰ › Planner: Tasks (one-time on top, recurring below) · Leap Decisions · Learning -->
+      <section id="tab-plan" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
+        <div class="plan-head"><div class="kicker">🗓 Planner</div><p>Long-press an item and drop it on another tab to move it there.</p></div>
+        <div id="planSwitchContainer" class="plan-switch"></div>
+        <div id="planCardContainer"></div>
       </section>
 
       <!-- অন্যান্য › ⚖️ Behavior Modes -->
       <section id="tab-modes" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div id="bmBox"></div>
       </section>
 
       <!-- অন্যান্য › 📥 Commitment Inbox -->
       <section id="tab-cinbox" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div id="ciBox"></div>
       </section>
 
       <!-- অন্যান্য › ৪০ রাত -->
@@ -2964,15 +3150,24 @@
         <span class="nav-icon">🪪</span>
         <span>Identity</span>
       </button>
+      <button type="button" class="nav-btn nav-core" data-tab="problems" onclick="switchTab('problems', this)">
+        <span class="nav-icon">🧩</span>
+        <span>Problems</span>
+        <span class="nav-dot hidden" id="navProbDot"></span>
+      </button>
       <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
-        <span class="nav-icon">☰</span>
+        <span class="nav-icon">⚙️</span>
         <span>Settings</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="more" onclick="switchTab('more', this)">
-        <span class="nav-icon">⋯</span>
-        <span>Faculties</span>
-      </button>
     </nav>
+
+    <!-- While dragging in the Planner: drop on another tab to move the item there -->
+    <div class="pk-dropbar hidden" id="pkDropBar"></div>
+  </div>
+
+  <!-- ☰ Faculties side panel (opens from the left) -->
+  <div class="modal-bg drawer-bg" id="facDrawer">
+    <aside class="fac-drawer" id="facDrawerPanel" aria-label="Faculties"></aside>
   </div>
 
   <!-- 🌙 দিন বন্ধের রুটিন (বটম শিট) — অন্য সব শিটের নিচে থাকে, যেন এখান থেকে খোলা শিট উপরে আসে -->
@@ -3118,6 +3313,7 @@
     <div class="modal-panel">
       <div class="kicker" id="taskModalKicker">New task</div>
       <h3 style="margin:0 0 10px; color:var(--navy);" id="taskModalTitle">Add task</h3>
+      <div class="seg seg2 tm-kind" id="tmKind"></div>
       <div class="ed-tip" id="tmKindHint">📌 Task = something you do once, today or on a set day. Comes back daily? If it should happen without thinking, make it a <strong>🎯 Promise</strong>; if it needs thought each day, a <strong>🧭 Decision</strong>.</div>
 
       <label class="field-label">Task name</label>
@@ -3488,6 +3684,8 @@
           if (typeof t.why !== 'string') t.why = '';
           if (typeof t.autoTask !== 'boolean') t.autoTask = true;
           if (!t.log || typeof t.log !== 'object' || Array.isArray(t.log)) t.log = {};
+          // Dec 21, 2026: recurring tasks (no questions or models) live under Tasks; the rest are Leap Decisions
+          if (t.lane !== 'rec' && t.lane !== 'dec') t.lane = (t.questions.length || t.models.length || Object.keys(t.log).length) ? 'dec' : 'rec';
           Object.keys(t.log).forEach(iso => {
             const L = t.log[iso];
             if (!L || typeof L !== 'object') { delete t.log[iso]; return; }
@@ -4195,22 +4393,37 @@
 
     /* ================= TAB 1: আজকের রাত ================= */
     function renderTodayTab() {
-      renderSectorSwitch();
-      if (currentSector === 'habit') renderHabitSector();
-      else if (currentSector === 'learn') renderLearnSector();
-      else if (currentSector === 'recurring') renderDecisionSector();
-      else renderTaskSector(currentSector);
-      pkSync();
-      // প্রমিসের নিচে: প্রাণকেন্দ্র, Behavior Modes, Commitment Inbox, তারপর একদম নিচে শব্দের পাতার চিরকুট
-      document.getElementById('repCardContainer').innerHTML = sortMode ? '' : renderCoreStrip();
-      document.getElementById('todayMoreLabel').classList.toggle('hidden', sortMode);
-      if (sortMode) {
-        ['bmStripContainer', 'ciStripContainer', 'entryNoteContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
-      } else {
-        renderBmStrip();
-        renderCiStrip();
-        renderEntryNote();
+      // One render path for both pages that hold switches: Today (Habit Builder) and the Planner
+      if (currentTab === 'plan') {
+        if (!PLAN_SECTORS.includes(currentSector)) currentSector = planSector;
+        planSector = currentSector;
+        renderPlanTab();
+        return;
       }
+      if (!HOME_SECTORS.includes(currentSector)) {
+        if (PLAN_SECTORS.includes(currentSector)) planSector = currentSector;
+        currentSector = HOME_SECTORS.includes(homeSector) ? homeSector : 'habit';
+      }
+      homeSector = currentSector;
+      renderSectorSwitch();
+      const sec = currentSector;
+      document.getElementById('todayCardContainer').classList.toggle('hidden', sec !== 'habit');
+      document.getElementById('homeModesSlot').classList.toggle('hidden', sec !== 'modes');
+      document.getElementById('homeInboxSlot').classList.toggle('hidden', sec !== 'inbox');
+      if (sec === 'habit') renderHabitSector();
+      else {
+        ['yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+        if (sec === 'modes') renderModesTab(); else renderCinboxTab();
+      }
+      pkSync();
+      // Self-Trust moved to the Feedback faculty; Behavior Modes and Inbox are on the switch above
+      ['repCardContainer', 'bmStripContainer', 'ciStripContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+      const showMore = !sortMode && sec === 'habit';
+      document.getElementById('todayMoreLabel').classList.toggle('hidden', !showMore);
+      if (showMore) renderEntryNote();
+      else document.getElementById('entryNoteContainer').innerHTML = '';
+      const ml = document.getElementById('todayMoreLabel');
+      ml.classList.toggle('hidden', !showMore || !(document.getElementById('homeReminderContainer').innerHTML.trim() || document.getElementById('entryNoteContainer').innerHTML.trim()));
     }
 
     /* 🤝 প্রাণকেন্দ্র: আজকের পাতায় শুধু এক লাইন, পুরোটা নিজের পাতায় */
@@ -4232,30 +4445,55 @@
     }
 
     function switchSector(sec) {
-      currentSector = sec;
       sortMode = false;
       expandedKey = null;
+      currentSector = sec;
+      if (PLAN_SECTORS.includes(sec)) {
+        planSector = sec;
+        if (currentTab !== 'plan') { switchTab('plan'); return; }
+      } else {
+        homeSector = HOME_SECTORS.includes(sec) ? sec : 'habit';
+        currentSector = homeSector;
+        if (currentTab !== 'today') { switchTab('today'); return; }
+      }
       renderTodayTab();
     }
 
+    // Habit Builder (home): Promises · Behavior Modes · Inbox, all on one line
     function renderSectorSwitch() {
       const hc = getHabitTodayCounts();
-      const today = getLocalTodayISO();
-      const recPending = state.tasks.filter(t => t.kind === 'recurring' && !t.archived && isRecurringDueToday(t) && !t.doneLog[today]).length;
-      const taskPending = state.tasks.filter(t => t.kind === 'task' && !t.archived && !t.doneOn && (t.date || '') <= today).length;
+      const bmLeft = fdCounts().bmLeft;
+      const cc = ciCounts();
       const btn = (key, label, count) => `
         <button type="button" class="seg-btn ${currentSector === key ? 'active' : ''}" onclick="switchSector('${key}')">
           ${label} <span class="seg-count ${count ? '' : 'zero'}">${toBn(count)}</span>
         </button>`;
-      const learnActive = state.learn.topics.filter(t => t.status === 'active').length;
       document.getElementById('sectorSwitchContainer').innerHTML = `
-        <div class="seg seg4">
+        <div class="seg seg3 home-switch">
           ${btn('habit', '🎯 Promises', hc.pending)}
-          ${btn('recurring', '🧭 Decisions', recPending)}
-          ${btn('task', '📌 Tasks', taskPending)}
-          ${btn('learn', '📚 Learning', learnActive)}
+          ${btn('modes', '⚖️ Behavior Modes', bmLeft)}
+          ${btn('inbox', '📥 Inbox', (cc.new || 0) + (cc.pending || 0))}
         </div>
       `;
+    }
+
+    // Planner: Tasks · Leap Decisions · Learning. Each kind has its own colour.
+    function renderPlanTab() {
+      const c = planCounts();
+      const btn = (key, cls, label, count) => `
+        <button type="button" class="seg-btn ${cls} ${currentSector === key ? 'active' : ''}" data-plan="${key}" onclick="switchSector('${key}')">
+          ${label} <span class="seg-count ${count ? '' : 'zero'}">${toBn(count)}</span>
+        </button>`;
+      document.getElementById('planSwitchContainer').innerHTML = `
+        <div class="seg seg3">
+          ${btn('task', 'k-task', '📌 Tasks', c.task)}
+          ${btn('recurring', 'k-dec', '🚀 Decisions', c.recurring)}
+          ${btn('learn', 'k-learn', '📚 Learning', c.learn)}
+        </div>`;
+      if (currentSector === 'learn') renderLearnSector();
+      else if (currentSector === 'recurring') renderDecisionSector();
+      else renderTaskSector('task');
+      pkSync();
     }
 
     function renderRepCard() {
@@ -4989,32 +5227,17 @@
       return WEEK_ORDER.filter(d => days.includes(d)).map(d => BN_DAYS[d]).join(', ');
     }
 
-    function renderTaskSector(kind) {
-      ['repCardContainer', 'yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => {
-        document.getElementById(id).innerHTML = '';
-      });
-      const cardEl = document.getElementById('todayCardContainer');
-      const today = getLocalTodayISO();
-      const list = state.tasks.filter(t => t.kind === kind && !t.archived);
-      const archived = state.tasks.filter(t => t.kind === kind && t.archived);
-      const isRec = kind === 'recurring';
-
-      let html = `
-        <div class="list-toolbar">
-          <div class="toolbar-title">${isRec ? '🔁 Recurring Tasks' : '📌 Tasks'}<div class="field-sub" style="font-size:0.72rem;">${isRec ? 'Repeats on set days · Not counted in Self-Trust' : 'One-time tasks · Cleared when done'}</div></div>
-          <div class="toolbar-btns">
-            ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ Done</button>` : ''}
-            ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openTaskModal('${kind}')">+ New</button>`}
-          </div>
-        </div>
-      `;
-
-      if (!list.length) {
-        html += `<div class="card empty-state">${isRec ? 'No recurring tasks yet. E.g. weekly review, groceries, bills.' : 'No tasks yet. Keep your one-time tasks here.'}<br/><br/><button type="button" class="tool-btn gold" onclick="openTaskModal('${kind}')">+ Add the first one</button></div>`;
-      } else if (sortMode) {
-        html += `<div class="sort-hint">📐 Put what you will do first at the top. Press and hold any row, then drag.</div>`;
-        html += `<div class="pk-sort-list" data-sl="tasks:${list[0].kind}">` + list.map((t, i) => `
-          <div class="item-row pk-sortable" data-sk="t:${t.id}">
+    /* Planner › Tasks (Tahsin, Dec 21, 2026): one-time tasks on top, recurring tasks in their own section below.
+       Recurring tasks are the same data as before (kind 'recurring', lane 'rec'); they moved here from Decisions. */
+    function taskLane(t) {
+      if (t.lane === 'rec' || t.lane === 'dec') return t.lane;
+      return ((t.questions || []).length || (t.models || []).length) ? 'dec' : 'rec';
+    }
+    function isRecTask(t) { return t.kind === 'recurring' && taskLane(t) === 'rec'; }
+    function isLeapDecision(t) { return t.kind === 'recurring' && taskLane(t) === 'dec'; }
+    function taskSortListHtml(list, sl) {
+      return `<div class="pk-sort-list" data-sl="${sl}">` + list.map((t, i) => `
+          <div class="item-row pk-sortable ${t.kind === 'recurring' ? 'k-rec' : 'k-task'}" data-sk="t:${t.id}">
             <div class="item-head" style="cursor:grab;">
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
@@ -5023,46 +5246,80 @@
               </div>
               <span class="pk-handle" aria-label="Drag to reorder">⠿</span>
             </div>
-          </div>
-        `).join('') + `</div>`;
+          </div>`).join('') + `</div>`;
+    }
+    function taskGroupHtml(list, isRec) {
+      const today = getLocalTodayISO();
+      let html = '';
+      let pending, done, other, otherLabel, old = [];
+      if (isRec) {
+        const due = list.filter(isRecurringDueToday);
+        pending = due.filter(t => !t.doneLog[today]);
+        done = due.filter(t => t.doneLog[today]);
+        other = list.filter(t => !isRecurringDueToday(t));
+        otherLabel = 'Not scheduled today';
       } else {
-        let pending, done, other, otherLabel, old = [];
-        if (isRec) {
-          const due = list.filter(isRecurringDueToday);
-          pending = due.filter(t => !t.doneLog[today]);
-          done = due.filter(t => t.doneLog[today]);
-          other = list.filter(t => !isRecurringDueToday(t));
-          otherLabel = 'Not scheduled today';
-        } else {
-          pending = list.filter(t => !t.doneOn && (t.date || '') <= today);
-          done = list.filter(t => t.doneOn === today);
-          other = list.filter(t => !t.doneOn && (t.date || '') > today).sort((a, b) => a.date.localeCompare(b.date));
-          otherLabel = 'Upcoming';
-          old = list.filter(t => t.doneOn && t.doneOn < today);
-        }
-        if (pending.length) {
-          html += `<div class="section-label">Remaining · ${toBn(pending.length)}</div>`;
-          html += pending.map(renderTaskRow).join('');
-        } else if (done.length) {
-          html += `<div class="all-done-banner">All of today’s ${isRec ? 'recurring tasks' : 'tasks'} done ✓</div>`;
-        } else {
-          html += `<div class="empty-state">Nothing scheduled for today.</div>`;
-        }
-        if (done.length) {
-          html += `<div class="section-label done-label">Done today · ${toBn(done.length)}</div>`;
-          html += done.map(renderTaskRow).join('');
-        }
-        if (other.length) {
-          html += `<div class="section-label">${otherLabel} · ${toBn(other.length)}</div>`;
-          html += other.map(renderTaskRow).join('');
-        }
-        if (old.length) {
-          html += `
-            <details class="settings-collapse" style="margin-top:10px;">
-              <summary>✓ Done earlier (${toBn(old.length)})</summary>
-              <div class="collapse-body">${old.map(renderTaskRow).join('')}</div>
-            </details>`;
-        }
+        pending = list.filter(t => !t.doneOn && (t.date || '') <= today);
+        done = list.filter(t => t.doneOn === today);
+        other = list.filter(t => !t.doneOn && (t.date || '') > today).sort((a, b) => a.date.localeCompare(b.date));
+        otherLabel = 'Upcoming';
+        old = list.filter(t => t.doneOn && t.doneOn < today);
+      }
+      if (pending.length) {
+        html += `<div class="section-label">Remaining · ${toBn(pending.length)}</div>`;
+        html += pending.map(renderTaskRow).join('');
+      } else if (done.length) {
+        html += `<div class="all-done-banner">All of today’s ${isRec ? 'recurring tasks' : 'tasks'} done ✓</div>`;
+      } else {
+        html += `<div class="empty-state">Nothing scheduled for today.</div>`;
+      }
+      if (done.length) {
+        html += `<div class="section-label done-label">Done today · ${toBn(done.length)}</div>`;
+        html += done.map(renderTaskRow).join('');
+      }
+      if (other.length) {
+        html += `<div class="section-label">${otherLabel} · ${toBn(other.length)}</div>`;
+        html += other.map(renderTaskRow).join('');
+      }
+      if (old.length) {
+        html += `
+          <details class="settings-collapse" style="margin-top:10px;">
+            <summary>✓ Done earlier (${toBn(old.length)})</summary>
+            <div class="collapse-body">${old.map(renderTaskRow).join('')}</div>
+          </details>`;
+      }
+      return html;
+    }
+    function renderTaskSector() {
+      ['repCardContainer', 'yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => {
+        document.getElementById(id).innerHTML = '';
+      });
+      const cardEl = document.getElementById('planCardContainer');
+      const list = state.tasks.filter(t => t.kind === 'task' && !t.archived);
+      const recs = state.tasks.filter(t => isRecTask(t) && !t.archived);
+      const archived = state.tasks.filter(t => (t.kind === 'task' || isRecTask(t)) && t.archived);
+
+      let html = `
+        <div class="list-toolbar">
+          <div class="toolbar-title">📌 Tasks<div class="field-sub" style="font-size:0.72rem;">One-time tasks on top · Recurring tasks below</div></div>
+          <div class="toolbar-btns">
+            ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ Done</button>` : ''}
+            ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openTaskModal('task')">+ New</button>`}
+          </div>
+        </div>
+      `;
+
+      if (!list.length && !recs.length) {
+        html += `<div class="card empty-state">No tasks yet. Add one-time tasks, or recurring ones like a weekly review or bills.<br/><br/><button type="button" class="tool-btn gold" onclick="openTaskModal('task')">+ Add a task</button> <button type="button" class="tool-btn" onclick="openTaskModal('recurring')">🔁 Add a recurring task</button></div>`;
+      } else if (sortMode) {
+        html += `<div class="sort-hint">📐 Put what you will do first at the top. Drop a row on another tab at the top to move it there.</div>`;
+        if (list.length) html += `<div class="kind-label k-task">📌 Tasks</div>` + taskSortListHtml(list, 'tasks:task');
+        if (recs.length) html += `<div class="kind-label k-rec">🔁 Recurring tasks</div>` + taskSortListHtml(recs, 'tasks:rec');
+      } else {
+        html += `<div class="kind-label k-task">📌 Tasks · ${toBn(list.length)}</div>`;
+        html += list.length ? taskGroupHtml(list, false) : `<div class="empty-state">No one-time tasks.</div>`;
+        html += `<div class="kind-label k-rec">🔁 Recurring tasks · ${toBn(recs.length)}</div>`;
+        html += recs.length ? taskGroupHtml(recs, true) : `<div class="empty-state">No recurring tasks. <button type="button" class="mini-link" onclick="openTaskModal('recurring')">+ Add one</button></div>`;
       }
 
       if (archived.length && !sortMode) {
@@ -5118,7 +5375,7 @@
           <button type="button" class="q-btn q-kept ${done ? 'on' : ''}" onclick="toggleTaskDone('${t.id}')" aria-label="Done">✓</button>
         </div>` : '';
       return `
-        <div class="item-row ${done ? 'is-done' : ''} ${!canTick ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
+        <div class="item-row ${t.kind === 'recurring' ? 'k-rec' : 'k-task'} ${done ? 'is-done' : ''} ${!canTick ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
           <div class="item-head" data-lp="t:${t.id}" onclick="toggleExpand('t', '${t.id}')">
             <div class="item-left">
               <div class="item-title" style="${done ? 'text-decoration:line-through;' : ''}">${esc(t.title)}</div>
@@ -5133,6 +5390,7 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="openTaskModal('${t.kind}', '${t.id}')">✎ Edit</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="archiveTask('${t.id}')">🗄 Archive</button>
               </div>
+              ${planMoveRow('t:' + t.id)}
             </div>` : ''}
         </div>
       `;
@@ -5190,12 +5448,12 @@
     }
 
     function openTaskModal(kind, editId) {
-      // রোজ ফিরে আসা জিনিস এখন 🧭 সিদ্ধান্ত (নিয়ম ৫)
+      // Tasks hold one-time and recurring tasks; a leap decision opens its own editor
       const ex = editId ? findTask(editId) : null;
-      if ((ex && ex.kind === 'recurring') || (!ex && kind === 'recurring')) { openDecModal(editId || null); return; }
+      if ((ex && isLeapDecision(ex)) || (!ex && kind === 'decision')) { openDecModal(editId || null); return; }
       editingTaskId = editId || null;
       const t = ex;
-      taskModalKind = 'task';
+      taskModalKind = t ? t.kind : (kind === 'recurring' ? 'recurring' : 'task');
       taskModalDays = t ? [...t.days] : [0, 1, 2, 3, 4, 5, 6];
       document.getElementById('tmTitle').value = t ? t.title : '';
       document.getElementById('tmDate').value = t ? (t.date || '') : getLocalTodayISO();
@@ -5210,9 +5468,17 @@
     }
 
     function setTaskModalKind(k) {
-      taskModalKind = 'task';
-      document.getElementById('tmDateWrap').classList.remove('hidden');
-      document.getElementById('tmDaysWrap').classList.add('hidden');
+      taskModalKind = k === 'recurring' ? 'recurring' : 'task';
+      const rec = taskModalKind === 'recurring';
+      document.getElementById('tmDateWrap').classList.toggle('hidden', rec);
+      document.getElementById('tmDaysWrap').classList.toggle('hidden', !rec);
+      document.getElementById('tmKind').innerHTML = `
+        <button type="button" class="seg-btn k-task ${rec ? '' : 'active'}" onclick="setTaskModalKind('task')">📌 Task</button>
+        <button type="button" class="seg-btn k-rec ${rec ? 'active' : ''}" onclick="setTaskModalKind('recurring')">🔁 Recurring</button>`;
+      document.getElementById('tmKindHint').innerHTML = rec
+        ? '🔁 Recurring task = comes back on the days you pick. It sits under Tasks, below the one-time tasks.'
+        : '📌 Task = something you do once, today or on a set day. Small daily habits belong in <strong>🌱 Habit Builder</strong>; big 10x choices in <strong>🚀 Leap Decisions</strong>.';
+      if (rec) renderTaskDays();
     }
 
     function renderTaskDays() {
@@ -5245,15 +5511,19 @@
       const wasEditing = !!editingTaskId;
       if (editingTaskId) {
         const t = findTask(editingTaskId);
-        if (t) Object.assign(t, data);
+        if (t) {
+          Object.assign(t, data);
+          if (t.kind === 'recurring') { pkEnsureRecFields(t); if (t.lane !== 'dec') t.lane = 'rec'; }
+        }
       } else {
-        const nt = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', archived: false }, data);
+        const nt = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', archived: false, decId: '', srcTopics: [] }, data);
+        if (nt.kind === 'recurring') { pkEnsureRecFields(nt); nt.lane = 'rec'; }
         state.tasks.push(nt);
         pbAfterCreate('task', nt.id);
       }
       saveState();
       closeModal('taskModal');
-      currentSector = taskModalKind;
+      currentSector = 'task';
       sortMode = false;
       expandedKey = null;
       editingTaskId = null;
@@ -5374,14 +5644,17 @@
       ['repCardContainer', 'yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => {
         document.getElementById(id).innerHTML = '';
       });
-      const cardEl = document.getElementById('todayCardContainer');
+      const cardEl = document.getElementById('planCardContainer');
       const today = getLocalTodayISO();
-      const list = state.tasks.filter(t => t.kind === 'recurring' && !t.archived);
-      const archived = state.tasks.filter(t => t.kind === 'recurring' && t.archived);
+      // Leap Decisions (Tahsin, Dec 21, 2026): only the big decisions for a quantum leap / 10x growth.
+      // Recurring tasks moved to Tasks; small daily things belong in Habit Builder.
+      const list = state.tasks.filter(t => isLeapDecision(t) && !t.archived);
+      const archived = state.tasks.filter(t => isLeapDecision(t) && t.archived);
 
       let html = `
+        <div class="leap-hero"><b>🚀 Leap Decisions</b><p>Only the decisions that can bring a quantum leap or 10x growth. Small, daily things live in 🌱 Habit Builder.</p></div>
         <div class="list-toolbar">
-          <div class="toolbar-title">🧭 Daily Decisions<div class="field-sub" style="font-size:0.72rem;">What needs daily thought · Right question → Decision → Task</div></div>
+          <div class="toolbar-title">🚀 Decisions<div class="field-sub" style="font-size:0.72rem;">Right question → big decision → next action</div></div>
           <div class="toolbar-btns">
             ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ Done</button>` : ''}
             ${sortMode ? '' : `<button type="button" class="tool-btn" onclick="openMMLibrary()" aria-label="Model library">🧠</button>`}
@@ -5394,18 +5667,18 @@
       if (!list.length) {
         html += renderTrio() + `
           <div class="card" style="text-align:center;">
-            <div style="font-size:1.6rem;">🧭</div>
-            <div style="font-weight:800; color:var(--navy); margin-top:4px;">Which decision do you make every day?</div>
-            <div style="font-size:0.82rem; color:var(--muted); margin:4px 0 14px; line-height:1.5;">E.g. what are today’s 3 most important tasks. Attach your own questions and mental models to each decision; in the morning, just answer.</div>
+            <div style="font-size:1.6rem;">🚀</div>
+            <div style="font-weight:800; color:var(--navy); margin-top:4px;">Which decision could change everything?</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin:4px 0 14px; line-height:1.5;">Pick a decision that could bring 10x growth, not a small daily one. Attach your own questions and mental models, then come back on the days you set and answer them.</div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="openDecModal(null, 'blank')">✏️ From scratch</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="openDecModal(null, 'moves')">🚀 Start with 3 Moves</button>
             </div>
           </div>`;
       } else if (sortMode) {
-        html += `<div class="sort-hint">📐 Put the decision you make first each morning at the top. Press and hold any row, then drag.</div>`;
-        html += `<div class="pk-sort-list" data-sl="tasks:${list[0].kind}">` + list.map((t, i) => `
-          <div class="item-row pk-sortable" data-sk="t:${t.id}">
+        html += `<div class="sort-hint">📐 Put the most important decision at the top. Drop a row on another tab at the top to move it there.</div>`;
+        html += `<div class="pk-sort-list" data-sl="tasks:dec">` + list.map((t, i) => `
+          <div class="item-row pk-sortable k-dec" data-sk="t:${t.id}">
             <div class="item-head" style="cursor:grab;">
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
@@ -5442,8 +5715,8 @@
             <summary>💡 What is this for?</summary>
             <div class="collapse-body" style="font-size:0.83rem;">
               ${renderTrio()}
-              <p style="margin:0 0 8px;">What you want to make automatic is a promise. No thinking there, just doing.</p>
-              <p style="margin:0 0 8px;">Some things need fresh thought every day, like which tasks matter most today. Those live here, each with your own questions and mental models.</p>
+              <p style="margin:0 0 8px;">This is the place for quantum-leap decisions: the few choices that can bring 10x growth. Small daily choices and habits belong in 🌱 Habit Builder; one-time and recurring work in 📌 Tasks.</p>
+              <p style="margin:0 0 8px;">Each leap decision keeps your own questions and mental models, so you think it through the same careful way every time.</p>
               <p style="margin:0 0 8px;">For the rest of the day’s decisions, one question is enough: <strong>Reversible?</strong> If yes, decide fast (↩); if not, pause (🚪). Counting them daily in the practice above builds decision skill, and fewer open decisions pile up in your head.</p>
               <div class="quote-bar" style="margin-bottom:0;">Most of the work is asking the right question. The right answer to the wrong question is the biggest waste.</div>
             </div>
@@ -5475,20 +5748,20 @@
       if (mode === 'other' || t.days.length !== 7) meta.push(daysLabel(t.days));
       if (t.time) meta.push('⏰ ' + toBn(t.time));
       if (mode !== 'done') {
-        if (qn) meta.push(`${toBn(qn)} questions`);
-        if (mn) meta.push(`${toBn(mn)} models`);
+        if (qn) meta.push(`${toBn(qn)} ${qn === 1 ? 'question' : 'questions'}`);
+        if (mn) meta.push(`${toBn(mn)} ${mn === 1 ? 'model' : 'models'}`);
       }
       const st = getRecurringStreak(t);
       if (st > 1) meta.push('🔥 ' + toBn(st));
 
-      let icon = '🧭', body = '';
+      let icon = '🚀', body = '';
       if (mode === 'pending') {
         const draft = t.draft && t.draft.iso === today;
-        const need = t.outCount ? `${toBn(t.outCount)} decisions` : 'today’s decision';
+        const need = t.outCount ? `${toBn(t.outCount)} ${t.outCount === 1 ? 'decision' : 'decisions'}` : 'today’s decision';
         body = `
           ${t.why ? `<div class="dec-why">${esc(t.why)}</div>` : ''}
           <button type="button" class="dec-go" onclick="openDecSession('${t.id}')">
-            <span>${draft ? 'Continue where you left off' : 'Decide'}<span class="go-sub">${qn ? `${toBn(qn)} questions` : 'No questions'}${mn ? ` · ${toBn(mn)} models` : ''} → ${need}</span></span>
+            <span>${draft ? 'Continue where you left off' : 'Decide'}<span class="go-sub">${qn ? `${toBn(qn)} ${qn === 1 ? 'question' : 'questions'}` : 'No questions'}${mn ? ` · ${toBn(mn)} ${mn === 1 ? 'model' : 'models'}` : ''} → ${need}</span></span>
             <span class="go-arr">→</span>
           </button>`;
       } else if (mode === 'done') {
@@ -5523,12 +5796,12 @@
             <div class="dec-icon">${icon}</div>
             <div class="dec-main">
               <div class="dec-title">${esc(t.title)}${identityBadge(t.identityId)}</div>
-              <div class="dec-meta">${meta.join(' · ') || 'Daily decision'}</div>
+              <div class="dec-meta">${meta.join(' · ') || 'Leap decision'}</div>
             </div>
             <button type="button" class="dec-more" onclick="toggleExpand('t', '${t.id}')" aria-label="More">${open ? '▴' : '⋯'}</button>
           </div>
           ${body}
-          ${open ? renderDecDetail(t) : ''}
+          ${open ? renderDecDetail(t) + `<div style="padding:0 12px 12px;">${planMoveRow('t:' + t.id)}</div>` : ''}
         </div>`;
     }
 
@@ -6130,7 +6403,7 @@
         const t = findTask(de.id);
         if (t) Object.assign(t, data);
       } else {
-        const nd = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '' }, data);
+        const nd = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '', lane: 'dec' }, data);
         state.tasks.push(nd);
         pbAfterCreate('task', nd.id);
       }
@@ -6937,7 +7210,7 @@
       else if (learnView === 'overview') html += learnOverview();
       else if (learnView === 'topics') html += learnTopicsView();
       else html += learnHistoryView();
-      document.getElementById('todayCardContainer').innerHTML = html;
+      document.getElementById('planCardContainer').innerHTML = html;
     }
 
     function setLearnView(v) { learnView = v; renderLearnSector(); }
@@ -7082,7 +7355,7 @@
       if (topicApplyProven(t)) applyTag = `<span class="ltag green">Application proven</span>`;
       else if (liveParts.length) applyTag = `<span class="ltag gold">🌉 ${liveParts.join(' · ')}</span>`;
       return `
-        <div class="item-row ${t.status === 'archived' || t.status === 'paused' ? 'is-muted' : ''}">
+        <div class="item-row k-learn ${t.status === 'archived' ? '' : 'pk-sortable'} ${t.status === 'archived' || t.status === 'paused' ? 'is-muted' : ''}" data-sk="l:${t.id}">
           <div class="item-head" onclick="openLearnTopic('${t.id}')">
             <div class="item-left">
               <div class="item-title">${esc(t.name)}</div>
@@ -7127,7 +7400,7 @@
       return `
         <input type="text" id="learnSearch" placeholder="Search topics, fields or notes" value="${esc(learnQ)}" oninput="setLearnQuery(this.value)" />
         <div class="switcher">${chips}</div>
-        <div id="learnTopicList">${L.length ? L.map(t => learnTopicRow(t, last[t.id])).join('') : '<div class="empty-state">Nothing here yet.</div>'}</div>
+        <div id="learnTopicList" class="pk-sort-list" data-sl="learn">${L.length ? L.map(t => learnTopicRow(t, last[t.id])).join('') : '<div class="empty-state">Nothing here yet.</div>'}</div>
       `;
     }
 
@@ -7224,6 +7497,7 @@
           <div class="kicker">🌉 From knowledge to life</div>
           ${rows.length ? rows.join('') : `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Not in your life yet.</div>`}
           ${proof ? `<div class="proof-line">🏆 Proof: ${esc(proof)}</div>` : ''}
+          ${planMoveRow('l:' + t.id)}
           <button type="button" class="btn btn-sm btn-navy" style="margin-top:6px;" onclick="topicBridgeFromModal('${t.id}')">🌉 Bring into life from here</button>
         </div>
       `;
@@ -8280,24 +8554,25 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Five faculty tiles; a tap opens that faculty page (tab-faculty), and from there the modules.
        Module types: k = own page (tab-k), sector = Today sector, go = bottom bar tab, fn = opens a sheet.
        Names are only labels; no data field changed. */
+    /* Navigation v2 (Tahsin, Dec 21, 2026): faculties open from the ☰ side panel; Habit Builder is first and is the home page.
+       Item kinds: k = own page (tab-k), sector = a switch on Today or the Planner, go = bottom bar tab, fn = opens a sheet. */
     const FACULTIES = [
-      { k: 'commit', e: '🎯', t: 'Commitment', s: 'Make, bind and keep promises', items: [
-        { go: 'settings', e: '🎯', t: 'Promises', s: 'Add, edit and archive promises' },
+      { k: 'habit', e: '🌱', t: 'Habit Builder', s: 'Promises, behaviors and ideas, kept daily', items: [
+        { sector: 'habit', e: '🎯', t: 'Promises', s: 'Today’s promises, ✓ or ✗ on each' },
+        { sector: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE and INTENTION, separate marks' },
+        { sector: 'inbox', e: '📥', t: 'Inbox', s: 'Ideas you might add to your Day Design' },
         { k: 'ritual', e: '🔗', t: 'Rituals', s: 'Bundle similar promises together' },
         { k: 'atol', e: '🛡', t: 'Unshakeable', s: '100% vs 98%, a floor for every promise' },
-        { k: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE and INTENTION, separate marks' },
-        { k: 'cinbox', e: '📥', t: 'Commitment Inbox', s: 'Capture ideas first, promise only after thought' }
+        { go: 'settings', e: '✎', t: 'Manage Promises', s: 'Add, edit and archive promises' }
       ] },
-      { k: 'plan', e: '🗓', t: 'Planner', s: 'What to do today, what returns on which day', items: [
-        { sector: 'habit', e: '✓', t: 'Day Design', s: 'Today’s promises, ✓ or ✗ on each' },
-        { sector: 'task', e: '📌', t: 'Tasks', s: 'One-time tasks that clear when done' },
-        { sector: 'recurring', e: '🔁', t: 'Recurring Tasks', s: 'Tasks that return on set days (shares a page with Decisions)' }
-      ] },
-      { k: 'solve', e: '🧩', t: 'Problem Solving', s: 'Problems, decisions and thinking lenses', items: [
-        { k: 'problems', e: '🧩', t: 'Problem Workspace', s: 'One problem, many paths, one place' },
-        { sector: 'recurring', e: '🧭', t: 'Decisions', s: 'What you decide fresh each day' },
-        { fn: 'openMMLibrary()', e: '🧠', t: 'Mental Models', s: 'Thinking lenses, and how often you used each' },
+      { k: 'plan', e: '🗓', t: 'Planner', s: 'Tasks, leap decisions and learning', items: [
+        { sector: 'task', e: '📌', t: 'Tasks', s: 'One-time tasks on top, recurring tasks below' },
+        { sector: 'recurring', e: '🚀', t: 'Leap Decisions', s: 'Big decisions for 10x growth' },
         { sector: 'learn', e: '📚', t: 'Learning', s: 'From learning to a promise, decision, task or model' }
+      ] },
+      { k: 'solve', e: '🧩', t: 'Problem Solving', s: 'Problems and thinking lenses', items: [
+        { go: 'problems', e: '🧩', t: 'Problem Workspace', s: 'One problem, many paths, one place' },
+        { fn: 'openMMLibrary()', e: '🧠', t: 'Mental Models', s: 'Thinking lenses, and how often you used each' }
       ] },
       { k: 'focus', e: '🛡', t: 'Focus Defense', s: 'A clear mind, and real rest at day’s end', items: [
         { fn: 'openCapture()', e: '⚡', t: 'Open Loops', s: 'Put down what is on your mind in one tap' },
@@ -8305,7 +8580,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { k: 'close', e: '🧭', t: 'Progress & Shutdown', s: 'What progress means today, and when to shut down' }
       ] },
       { k: 'feedback', e: '🪞', t: 'Feedback', s: 'See your own work clearly', items: [
-        { k: 'core', e: '🤝', t: 'Self-Trust', s: 'How much my word is worth to myself' },
+        { k: 'core', e: '🤝', t: 'Self-Trust', s: 'How often you keep your word, in %' },
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
         { k: 'nights', e: '📅', t: '40 Nights', s: 'Nights 1 to 40, milestones and report card' },
@@ -8323,8 +8598,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'solve', e: '🧩', t: 'What It Solves', s: 'Which problems this app is for' }
     ];
     const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL);
-    const MORE_KEYS = ['faculty'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
-    let currentFaculty = 'commit';
+    const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
+    const HOME_SECTORS = ['habit', 'modes', 'inbox'];
+    const PLAN_SECTORS = ['task', 'recurring', 'learn'];
+    let homeSector = 'habit', planSector = 'task', pkFromDrawer = false;
+    let currentFaculty = 'habit';
     const STRENGTH_PAGES = ['strength', 'auto', 'rank', 'ritual', 'atol', 'thread'];
     const SETTINGS_PAGES = ['settings', 'close', 'reminder', 'solve'];
     function isMorePage(tab) { return MORE_KEYS.includes(tab); }
@@ -8335,8 +8613,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Only when nothing is open on Today does back leave the app.
        Trick: while something is open, history holds one “trap” entry; back consumes it and we step back once. */
     let pkNavStack = ['today'];
-    const PK_ROOT_TABS = ['today', 'strength', 'settings', 'more'];
-    const PK_TAB_LABEL = { today: 'Today', strength: 'Identity', settings: 'Settings', more: 'Faculties' };
+    const PK_ROOT_TABS = ['today', 'strength', 'problems', 'settings', 'more'];
+    const PK_TAB_LABEL = { today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
     function pkTabLabel(tab) {
       if (PK_TAB_LABEL[tab]) return PK_TAB_LABEL[tab];
       if (tab === 'faculty') { const f = FACULTIES.find(x => x.k === currentFaculty); return f ? f.t : 'Faculties'; }
@@ -8345,23 +8623,31 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     function switchTab(tab, btn, fromHistory) {
+      // Behavior Modes and Inbox now live on Today (Habit Builder); old links still land there
+      if (tab === 'modes' || tab === 'cinbox') { homeSector = tab === 'modes' ? 'modes' : 'inbox'; tab = 'today'; }
       if (!document.getElementById(`tab-${tab}`)) tab = 'today';
+      if (tab === 'plan') { if (!PLAN_SECTORS.includes(currentSector)) currentSector = planSector; planSector = currentSector; }
+      else if (tab === 'today') { if (PLAN_SECTORS.includes(currentSector)) planSector = currentSector; currentSector = HOME_SECTORS.includes(homeSector) ? homeSector : 'habit'; }
+      if (isOpen('facDrawer')) closeFacDrawer(true);
       if (!fromHistory) {
         if (PK_ROOT_TABS.includes(tab)) pkNavStack = tab === 'today' ? ['today'] : ['today', tab];
+        else if (pkFromDrawer) pkNavStack = ['today', tab];
         else {
           const at = pkNavStack.indexOf(tab);
           if (at >= 0) pkNavStack = pkNavStack.slice(0, at + 1);
           else pkNavStack.push(tab);
         }
       }
+      if (tab !== currentTab || !['today', 'plan'].includes(tab)) sortMode = false;
       currentTab = tab;
-      if (tab !== 'today') sortMode = false;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       const sec = document.getElementById(`tab-${tab}`);
       sec.classList.remove('hidden');
       const pb = sec.querySelector(':scope > .pg-back');
-      if (pb) pb.textContent = '‹ ' + pkTabLabel(pkNavStack[pkNavStack.length - 2] || 'more');
-      const navKey = (tab === 'core' && !['more', 'faculty'].includes(pkNavStack[pkNavStack.length - 2])) ? 'today' : (isMorePage(tab) ? 'more' : tab);
+      if (pb) pb.textContent = '‹ ' + pkTabLabel(pkNavStack[pkNavStack.length - 2] || 'today');
+      // Highlight the bottom tab you came from; pages opened from ☰ highlight none
+      const navKey = PK_ROOT_TABS.includes(tab) ? tab : (pkNavStack.filter(t => PK_ROOT_TABS.includes(t) && t !== 'today').pop() || '');
+      document.body.classList.toggle('pbx-on', tab === 'problems');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navKey));
       renderAll();
       window.scrollTo({ top: 0, behavior: fromHistory ? 'auto' : 'smooth' });
@@ -8404,6 +8690,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pkDismiss(id, how) {
       const bg = document.getElementById(id);
       if (!bg || !bg.classList.contains('open')) return;
+      if (id === 'facDrawer') { closeFacDrawer(); return; }
       const again = how === 'back' ? 'press back again' : 'tap again';
       if (id === 'promiseEditModal' && typeof peCancel === 'function') {
         peCancel();
@@ -8427,7 +8714,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (pkDrag) { pkDragEnd(true); return true; }
       const top = pkTopModal();
       if (top) { pkDismiss(top, 'back'); return true; }
-      if (sortMode && currentTab === 'today') { toggleSortMode(); return true; }
+      if (sortMode && (currentTab === 'today' || currentTab === 'plan')) { toggleSortMode(); return true; }
       if (pkNavStack.length > 1) { pkNavStack.pop(); switchTab(pkNavStack[pkNavStack.length - 1], null, true); return true; }
       if (currentTab !== 'today') { pkNavStack = ['today']; switchTab('today', null, true); return true; }
       return false;
@@ -8477,7 +8764,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
       const t = e.target;
       if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
-      if (currentTab !== 'today' && currentTab !== 'modes') return;
+      if (currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan') return;
       const sortItem = t.closest('.pk-sortable');
       const lp = sortItem ? null : t.closest('[data-lp]');
       if (!sortItem && !lp) return;
@@ -8494,7 +8781,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     function pkMove(e) {
       if (e.type === 'mousemove' && Date.now() - pkLastTouch < 900) return;
-      if (pkDrag) { if (e.cancelable) e.preventDefault(); pkDrag.y = pkPt(e).y; pkDragLayout(); return; }
+      if (pkDrag) { if (e.cancelable) e.preventDefault(); const pt = pkPt(e); pkDrag.y = pt.y; pkDrag.x = pt.x; pkDragLayout(); return; }
       if (!pkPress) return;
       const pt = pkPt(e);
       if (Math.abs(pt.x - pkPress.x) > 10 || Math.abs(pt.y - pkPress.y) > 10) pkPressCancel();
@@ -8524,7 +8811,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         sortMode = true;
         expandedKey = null;
         renderTodayTab();
-        const q = key => document.querySelector(`#todayCardContainer .pk-sort-list > [data-sk="${key}"]`);
+        const q = key => document.querySelector(`#${currentTab === 'plan' ? 'planCardContainer' : 'todayCardContainer'} .pk-sort-list > [data-sk="${key}"]`);
         if (k === 'r') el = q('r:' + id);
         else if (k === 't') el = q('t:' + id);
         else {
@@ -8537,19 +8824,20 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         window.scrollBy(0, r.top + r.height / 2 - pr.y);
       }
       const list = el.parentElement;
-      if (!list || list.querySelectorAll(':scope > .pk-sortable').length < 2) return;
+      if (!list || list.querySelectorAll(':scope > .pk-sortable').length < (currentTab === 'plan' ? 1 : 2)) return;
       try { navigator.vibrate && navigator.vibrate(12); } catch (e) { /* fine without vibration too */ }
       pkSuppressClickUntil = Date.now() + 800;
-      pkDragStart(el, list, pr.y);
+      pkDragStart(el, list, pr.y, pr.x);
     }
 
-    function pkDragStart(el, list, y) {
+    function pkDragStart(el, list, y, x) {
       const items = [...list.querySelectorAll(':scope > .pk-sortable')];
       const idx = items.indexOf(el);
       const sy = window.scrollY;
       const tops = items.map(c => { const r = c.getBoundingClientRect(); return { top: r.top + sy, h: r.height }; });
       const span = tops[idx].h + (parseFloat(getComputedStyle(el).marginBottom) || 8);
-      pkDrag = { el, list, items, idx, to: idx, tops, span, startY: y, y, startScroll: sy, raf: 0 };
+      pkDrag = { el, list, items, idx, to: idx, tops, span, startY: y, y, x: x || 0, startScroll: sy, raf: 0, drop: '' };
+      if (currentTab === 'plan' && /^[tl]:/.test(el.dataset.sk || '')) pkDropBarShow(el.dataset.sk);
       el.classList.add('pk-lifted');
       document.body.classList.add('pk-dragging-on');
       items.forEach(c => { if (c !== el) c.style.transition = 'transform 0.18s ease'; });
@@ -8557,7 +8845,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (!pkDrag) return;
         const d = pkDrag, H = window.innerHeight;
         let v = 0;
-        if (d.y < 90) v = -Math.min(14, (90 - d.y) / 5);
+        const bar = document.getElementById('pkDropBar');
+        const barH = bar && !bar.classList.contains('hidden') ? bar.getBoundingClientRect().bottom : 0;
+        if (barH && d.y < barH + 24) v = 0;
+        else if (d.y < 90 + barH) v = -Math.min(14, (90 + barH - d.y) / 5);
         else if (d.y > H - 120) v = Math.min(14, (d.y - (H - 120)) / 5);
         if (v) { window.scrollBy(0, v); pkDragLayout(); }
         d.raf = requestAnimationFrame(loop);
@@ -8571,7 +8862,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!d) return;
       const first = d.tops[0], last = d.tops[d.tops.length - 1], me = d.tops[d.idx];
       let dy = d.y - d.startY + (window.scrollY - d.startScroll);
-      dy = Math.max(first.top - me.top - 16, Math.min(last.top + last.h - (me.top + me.h) + 16, dy));
+      if (currentTab !== 'plan') dy = Math.max(first.top - me.top - 16, Math.min(last.top + last.h - (me.top + me.h) + 16, dy));
+      pkDropBarHover();
       d.el.style.transform = `translateY(${dy}px) scale(1.02)`;
       const center = me.top + me.h / 2 + dy;
       let to = d.idx;
@@ -8599,7 +8891,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const h = document.getElementById('pkTouchKeep');
       if (h) h.innerHTML = '';
       pkSuppressClickUntil = Date.now() + 450;
-      if (!cancel && d.to !== d.idx) {
+      pkDropBarHide();
+      if (!cancel && d.drop) {
+        // Planner: dropped on another tab, so the item moves there
+        sortMode = false;
+        planMoveItem(d.el.dataset.sk, d.drop);
+        try { navigator.vibrate && navigator.vibrate([10, 40, 10]); } catch (e) { /* — */ }
+      } else if (!cancel && d.to !== d.idx && d.list.dataset.sl) {
         const keys = d.items.map(c => c.dataset.sk);
         const [mv] = keys.splice(d.idx, 1);
         keys.splice(d.to, 0, mv);
@@ -8607,6 +8905,105 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         try { navigator.vibrate && navigator.vibrate(8); } catch (e) { /* — */ }
       }
       renderAll();
+    }
+
+    /* ---------- Planner: move items between Tasks, Leap Decisions and Learning (Tahsin, Dec 21, 2026) ----------
+       Long-press an item, drag it onto another tab in the bar at the top, and let go. Or open it and tap "Move to".
+       Tasks ⇄ Decisions: the same item changes place, with its id, history and problem links kept.
+       To or from Learning: a new item is made with the same text, and the original goes to the archive (never deleted). */
+    const PLAN_TAB = { task: { e: '📌', t: 'Tasks', c: 'k-task' }, recurring: { e: '🚀', t: 'Decisions', c: 'k-dec' }, learn: { e: '📚', t: 'Learning', c: 'k-learn' } };
+    function pkEnsureRecFields(t) {
+      if (!Array.isArray(t.days) || !t.days.length) t.days = [0, 1, 2, 3, 4, 5, 6];
+      if (!t.doneLog || typeof t.doneLog !== 'object') t.doneLog = {};
+      if (!Array.isArray(t.questions)) t.questions = [];
+      if (!Array.isArray(t.models)) t.models = [];
+      if (typeof t.outCount !== 'number') t.outCount = 0;
+      if (typeof t.why !== 'string') t.why = '';
+      if (typeof t.autoTask !== 'boolean') t.autoTask = true;
+      if (!t.log || typeof t.log !== 'object' || Array.isArray(t.log)) t.log = {};
+      if (!Array.isArray(t.srcTopics)) t.srcTopics = [];
+      if (typeof t.startDate !== 'string' || !t.startDate) t.startDate = getLocalTodayISO();
+    }
+    function planSectorOf(key) {
+      if (!key) return '';
+      if (key.startsWith('l:')) return findLearnTopic(key.slice(2)) ? 'learn' : '';
+      const t = key.startsWith('t:') ? findTask(key.slice(2)) : null;
+      if (!t) return '';
+      return isLeapDecision(t) ? 'recurring' : 'task';
+    }
+    function planMoveRow(key) {
+      const from = planSectorOf(key);
+      if (!from) return '';
+      const dests = Object.keys(PLAN_TAB).filter(k => k !== from);
+      return `<div class="mv-row">⇄ Move to ${dests.map(k => `<button type="button" class="${PLAN_TAB[k].c}" onclick="event.stopPropagation(); planMoveItem('${key}', '${k}')">${PLAN_TAB[k].e} ${PLAN_TAB[k].t}</button>`).join('')}</div>`;
+    }
+    function planMoveItem(key, dest) {
+      const from = planSectorOf(key);
+      if (!from || !PLAN_TAB[dest] || from === dest) return false;
+      const today = getLocalTodayISO();
+      let name = '';
+      if (key.startsWith('t:')) {
+        const t = findTask(key.slice(2));
+        name = t.title;
+        if (dest === 'recurring') {
+          // Task or recurring task → Leap Decision: same item, now with room for questions and models
+          if (t.kind !== 'recurring') { t.kind = 'recurring'; t.days = [0, 1, 2, 3, 4, 5, 6]; t.startDate = today; }
+          pkEnsureRecFields(t);
+          t.lane = 'dec';
+        } else if (dest === 'task') {
+          // Leap Decision → Tasks: stays on its days, as a recurring task; questions and history stay with it
+          pkEnsureRecFields(t);
+          t.lane = 'rec';
+          if (t.date) t.kind = 'task'; // it began as a one-time task, so it goes back to being one
+        } else {
+          const parts = [t.why, t.notes, (t.questions || []).map(q => '• ' + q).join('\n')].filter(x => x && x.trim());
+          const lt = { id: newId('lt_'), name: t.title, area: '', status: 'queued', level: 1, goal: '', notes: parts.join('\n\n'), sources: '', promiseIds: [], history: [{ d: today, l: 1 }], created: today };
+          state.learn.topics.push(lt);
+          t.archived = true;
+        }
+      } else {
+        const lt = findLearnTopic(key.slice(2));
+        name = lt.name;
+        const notes = [lt.goal, lt.notes, lt.sources].filter(x => x && x.trim()).join('\n\n');
+        const nt = { id: newId('t_'), kind: 'task', title: lt.name, notes, time: '', date: today, days: [0, 1, 2, 3, 4, 5, 6], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', identityId: '', srcTopics: [lt.id] };
+        if (dest === 'recurring') { nt.kind = 'recurring'; nt.date = ''; nt.notes = ''; pkEnsureRecFields(nt); nt.why = [lt.goal, lt.notes].filter(x => x && x.trim()).join('\n\n'); nt.lane = 'dec'; }
+        state.tasks.push(nt);
+        lt.status = 'archived';
+      }
+      expandedKey = null;
+      if (isOpen('learnTopicModal')) { closeModal('learnTopicModal'); editingTopicId = null; }
+      saveState();
+      renderAll();
+      const to = PLAN_TAB[dest];
+      const kept = from === 'learn' || dest === 'learn' ? ' The original is in the archive.' : '';
+      showToast(`Moved to ${to.e} ${to.t}: “${name.length > 28 ? name.slice(0, 28) + '…' : name}”.${kept}`);
+      return true;
+    }
+    function pkDropBarShow(key) {
+      const bar = document.getElementById('pkDropBar');
+      const from = planSectorOf(key);
+      if (!bar || !from) return;
+      const dests = Object.keys(PLAN_TAB).filter(k => k !== from);
+      bar.innerHTML = `<div class="pk-dropbar-t">Drop here to move</div><div class="pk-dropbar-z">${dests.map(k => `<div class="pk-drop ${PLAN_TAB[k].c}" data-drop="${k}">${PLAN_TAB[k].e} ${PLAN_TAB[k].t}</div>`).join('')}</div>`;
+      bar.classList.remove('hidden');
+    }
+    function pkDropBarHide() {
+      const bar = document.getElementById('pkDropBar');
+      if (bar) { bar.classList.add('hidden'); bar.innerHTML = ''; }
+    }
+    function pkDropBarHover() {
+      const d = pkDrag;
+      const bar = document.getElementById('pkDropBar');
+      if (!d || !bar || bar.classList.contains('hidden')) return;
+      let hit = '';
+      bar.querySelectorAll('.pk-drop').forEach(z => {
+        const r = z.getBoundingClientRect();
+        const on = d.y >= r.top - 14 && d.y <= r.bottom + 22 && d.x >= r.left - 6 && d.x <= r.right + 6;
+        z.classList.toggle('on', on);
+        if (on) hit = z.dataset.drop;
+      });
+      if (hit !== d.drop) { try { navigator.vibrate && navigator.vibrate(hit ? 14 : 4); } catch (e) { /* — */ } }
+      d.drop = hit;
     }
 
     function pkApplyOrder(sl, keys) {
@@ -8631,7 +9028,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         fillSlots(state.promises, p => !p.archived && p.ritualId === rid, keys.map(k => k.slice(2)));
       } else if (sl.startsWith('tasks:')) {
         const kind = sl.slice(6);
-        fillSlots(state.tasks, t => t.kind === kind && !t.archived, keys.map(k => k.slice(2)));
+        const isIn = kind === 'rec' ? isRecTask : kind === 'dec' ? isLeapDecision : (t => t.kind === kind);
+        fillSlots(state.tasks, t => isIn(t) && !t.archived, keys.map(k => k.slice(2)));
       } else if (sl.startsWith('bm:')) {
         // Behavior Modes: same-mode list re-ordered, then order = position
         const mode = sl.slice(3);
@@ -8714,8 +9112,171 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               </button>`;
     }
     function openFaculty(k) { currentFaculty = k; switchTab('faculty'); }
-    // সেক্টর হলো আজকের রাতের অংশ: সেখানে নিয়ে গিয়ে সেক্টর বদলাই
-    function facSector(sec) { switchTab('today'); switchSector(sec); }
+    // A sector is a switch on Today (Habit Builder) or on the Planner page
+    function facSector(sec) { switchSector(sec); }
+    function facAct(i) {
+      if (i.k) switchTab(i.k);
+      else if (i.go) switchTab(i.go);
+      else if (i.sector) switchSector(i.sector);
+      else if (i.fn) (new Function(i.fn))();
+    }
+
+    /* ---------- ☰ Faculty panel (Tahsin, Dec 21, 2026) ----------
+       Faculties sit one thumb-reach away at the top left, not in a bottom corner.
+       The panel shows today's progress and, on each faculty, how many things wait for you.
+       Tap a faculty to go to its main page; tap ▾ to jump straight to one of its parts. */
+    let fdOpen = '';
+    function pbNeedsCheck(x) {
+      if (x.archived || x.status !== 'open' || x.paused) return false;
+      const c = lastProbCheck(x);
+      return !c || c.iso <= addDaysISO(getLocalTodayISO(), -7);
+    }
+    function fdCounts() {
+      const t = getLocalTodayISO();
+      const hc = getHabitTodayCounts();
+      const a = bmDayStats('auto', t), n = bmDayStats('intent', t);
+      return { total: hc.active + a.total + n.total, done: hc.done + a.done + n.done, bmLeft: (a.total - a.marked) + (n.total - n.marked) };
+    }
+    function planCounts() {
+      const today = getLocalTodayISO();
+      const live = state.tasks.filter(t => !t.archived);
+      const task = live.filter(t => t.kind === 'task' && !t.doneOn && (t.date || '') <= today).length
+        + live.filter(t => isRecTask(t) && isRecurringDueToday(t) && !t.doneLog[today]).length;
+      const dec = live.filter(t => isLeapDecision(t) && isRecurringDueToday(t) && !t.doneLog[today]).length;
+      const learn = state.learn.topics.filter(x => x.status === 'active').length;
+      return { task, recurring: dec, learn };
+    }
+    function fdBadge(k) {
+      if (k === 'habit') { const c = fdCounts(); return getHabitTodayCounts().pending + c.bmLeft; }
+      if (k === 'plan') { const c = planCounts(); return c.task + c.recurring; }
+      if (k === 'solve') return liveProblems().filter(pbNeedsCheck).length;
+      if (k === 'focus') return openInbox().length;
+      return 0;
+    }
+    function fdCurrent() {
+      if (currentTab === 'today') return 'habit';
+      if (currentTab === 'plan') return 'plan';
+      if (currentTab === 'problems') return 'solve';
+      if (currentTab === 'faculty') return currentFaculty;
+      const f = FACULTIES.find(x => x.items.some(i => i.k === currentTab || i.go === currentTab));
+      return f ? f.k : '';
+    }
+    function openFacDrawer() {
+      const bg = document.getElementById('facDrawer');
+      if (!bg) return;
+      bg.classList.remove('closing');
+      renderFacDrawer();
+      bg.classList.add('open');
+      buzz([6]);
+    }
+    let fdCloseT = null;
+    function closeFacDrawer(now) {
+      const bg = document.getElementById('facDrawer');
+      if (!bg || !bg.classList.contains('open')) return;
+      clearTimeout(fdCloseT);
+      if (now) { bg.classList.remove('open', 'closing'); return; }
+      bg.classList.add('closing');
+      fdCloseT = setTimeout(() => bg.classList.remove('open', 'closing'), 170);
+    }
+    function fdToggle(k) { fdOpen = fdOpen === k ? '' : k; renderFacDrawer(); }
+    function fdGo(code) {
+      closeFacDrawer(true);
+      pkFromDrawer = true;
+      try {
+        if (code === 'today') { homeSector = 'habit'; switchSector('habit'); }
+        else if (code.startsWith('fac:')) {
+          const k = code.slice(4);
+          if (k === 'habit') switchTab('today');
+          else if (k === 'plan') switchTab('plan');
+          else if (k === 'solve') switchTab('problems');
+          else openFaculty(k);
+        } else if (code.startsWith('item:')) {
+          const [, fk, n] = code.split(':');
+          const f = FACULTIES.find(x => x.k === fk);
+          if (f && f.items[+n]) facAct(f.items[+n]);
+        } else if (code.startsWith('util:')) {
+          const i = MORE_UTIL[+code.slice(5)];
+          if (i) facAct(i);
+        }
+      } finally { pkFromDrawer = false; }
+      pkSync();
+    }
+    function renderFacDrawer() {
+      const el = document.getElementById('facDrawerPanel');
+      if (!el) return;
+      const c = fdCounts();
+      const pct = c.total ? Math.round(c.done * 100 / c.total) : 0;
+      const C = 2 * Math.PI * 18;
+      const left = c.total - c.done;
+      const line = !c.total ? 'Nothing to mark today' : left ? `${toBn(left)} left today` : 'All kept today. Well done.';
+      const cur = fdCurrent();
+      el.innerHTML = `
+        <div class="fd-top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px;flex-shrink:0;">
+            <path d="M24.5 6.2 A14 14 0 1 1 13 7.2" fill="none" stroke="#d4a648" stroke-width="4" stroke-linecap="round" />
+            <path d="M22 4 L29 2.5 L24 13 Z" fill="#d4a648" />
+            <circle cx="20" cy="21" r="4" fill="#d4a648" />
+          </svg>
+          <div class="fd-brand"><b>PROMISE KEEPER</b><small>Faculties</small></div>
+          <button type="button" class="fd-close" onclick="closeFacDrawer()" aria-label="Close">✕</button>
+        </div>
+        <button type="button" class="fd-today" onclick="fdGo('today')">
+          <svg class="fd-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="18" /><circle class="fg" cx="23" cy="23" r="18" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" /><text x="23" y="23">${c.total ? toBn(pct) + '%' : '—'}</text></svg>
+          <span class="fd-today-t"><b>Today · ${toBn(c.done)}/${toBn(c.total)}</b><small>${line}</small></span>
+        </button>
+        <div class="fd-label">Faculties</div>
+        ${FACULTIES.map(f => {
+          const b = fdBadge(f.k);
+          return `
+          <div class="fd-fac ${fdOpen === f.k ? 'open' : ''} ${cur === f.k ? 'cur' : ''}">
+            <div class="fd-row">
+              <button type="button" class="fd-main" onclick="fdGo('fac:${f.k}')">
+                <span class="fd-ico">${f.e}</span>
+                <span class="fd-name"><b>${f.t}</b><small>${f.s}</small></span>
+                ${b ? `<span class="fd-badge">${toBn(b)}</span>` : ''}
+              </button>
+              <button type="button" class="fd-exp" onclick="fdToggle('${f.k}')" aria-label="Show parts of ${f.t}">▾</button>
+            </div>
+            <div class="fd-items">${f.items.map((i, n) => `<button type="button" class="fd-item" onclick="fdGo('item:${f.k}:${n}')"><span>${i.e}</span>${i.t}</button>`).join('')}</div>
+          </div>`;
+        }).join('')}
+        <div class="fd-label">More</div>
+        <div class="fd-util">${MORE_UTIL.map((i, n) => `<button type="button" onclick="fdGo('util:${n}')"><span>${i.e}</span>${i.t}</button>`).join('')}</div>
+        <div class="fd-foot">Small promises, kept daily.</div>`;
+    }
+    // Swipe the panel to the left to close it
+    let fdSwipe = null;
+    document.addEventListener('touchstart', e => {
+      const p = e.target && e.target.closest && e.target.closest('#facDrawerPanel');
+      fdSwipe = p ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, lock: '' } : null;
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!fdSwipe) return;
+      const t = e.touches[0];
+      const dx = t.clientX - fdSwipe.x, dy = t.clientY - fdSwipe.y;
+      if (!fdSwipe.lock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) fdSwipe.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (fdSwipe.lock !== 'x') return;
+      fdSwipe.dx = Math.min(0, dx);
+      const p = document.getElementById('facDrawerPanel');
+      p.style.transition = 'none';
+      p.style.transform = `translateX(${fdSwipe.dx}px)`;
+    }, { passive: true });
+    document.addEventListener('touchend', () => {
+      if (!fdSwipe) return;
+      const p = document.getElementById('facDrawerPanel');
+      const far = fdSwipe.dx < -70;
+      p.style.transition = 'transform 0.18s ease';
+      p.style.transform = far ? 'translateX(-100%)' : '';
+      fdSwipe = null;
+      setTimeout(() => { p.style.transition = ''; p.style.transform = ''; if (far) closeFacDrawer(true); }, far ? 170 : 190);
+    });
+    function updateNavDots() {
+      const d = document.getElementById('navProbDot');
+      if (!d) return;
+      const n = liveProblems().filter(pbNeedsCheck).length;
+      d.textContent = toBn(n);
+      d.classList.toggle('hidden', !n);
+    }
 
     function renderMoreTab() {
       const box = document.getElementById('moreMenuBox');
@@ -8758,8 +9319,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (currentTab === 'today') renderTodayTab();
       if (currentTab === 'nights') renderNightsTab();
       if (currentTab === 'words') renderWordsTab();
-      if (currentTab === 'modes') renderModesTab();
-      if (currentTab === 'cinbox') renderCinboxTab();
+      if (currentTab === 'plan') renderTodayTab();
       if (currentTab === 'problems') renderProblemsPage();
       if (currentTab === 'core') renderCorePage();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
@@ -8767,6 +9327,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (currentTab === 'more') renderMoreTab();
       if (currentTab === 'faculty') renderFacultyPage();
       updateFab();
+      updateNavDots();
+      if (isOpen('facDrawer')) renderFacDrawer();
       if (isOpen('nightModal')) renderNight();
     }
 
@@ -10252,6 +10814,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (k === 'promise') return 'promise';
       if (k === 'bm') return it.mode === 'intent' ? 'intent' : 'auto';
       if (it.kind === 'task') return 'task';
+      if (it.lane === 'rec' || it.lane === 'dec') return it.lane;
       if (as === 'rec' || as === 'dec') return as;
       return (it.questions || []).length ? 'dec' : 'rec';
     }
@@ -10602,7 +11165,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (k === 'promise') openPromiseEdit(id);
       else if (k === 'task') {
         if (mode === 'session') openDecSession(id);
-        else if (it.kind === 'recurring') openDecModal(id);
+        else if (isLeapDecision(it)) openDecModal(id);
+        else if (it.kind === 'recurring') openTaskModal('recurring', id);
         else openTaskModal('task', id);
       } else openBmEdit(id);
       pbReturnGuard(rid);
@@ -10629,7 +11193,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         pendingInboxId = null;
         openAddPromiseModal({ ProbName: x.name });
       } else if (cat === 'task') openTaskModal('task');
-      else if (cat === 'rec') openDecModal(null, 'blank');
+      else if (cat === 'rec') openTaskModal('recurring');
       else if (cat === 'dec') openDecModal(null);
       else openBmEdit('', cat === 'intent' ? 'intent' : 'auto');
       pbReturnGuard(x.id);
@@ -10880,9 +11444,63 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <button type="button" class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="openNewProblem()">+ New problem</button>
         </div>`;
     }
+    /* 🧩 Problem Workspace page (Tahsin, Dec 21, 2026): the heart of the app, so it gets its own bottom tab
+       and a calm, premium look. Each problem card shows its goal, today's progress, how it moved, and the next step. */
     function renderProblemsPage() {
       const box = document.getElementById('pbPageBox');
-      if (box) box.innerHTML = renderProblemsCard();
+      if (!box) return;
+      const live = liveProblems();
+      const open = live.filter(x => x.status === 'open' && !x.paused);
+      const paused = live.filter(x => x.status === 'open' && x.paused);
+      const solved = live.filter(x => x.status === 'solved');
+      const arch = state.problems.filter(x => x.archived);
+      const unnamed = livePromises().filter(p => !findProblem(p.problemId));
+      const paths = live.reduce((a, x) => a + pbResources(x).filter(r => !r.item.archived).length, 0);
+      const card = x => {
+        const c = lastProbCheck(x);
+        const res = pbResources(x).map(r => Object.assign(r, { st: pbStatus(r) }));
+        const liveRes = res.filter(r => !r.item.archived);
+        const pg = pbProgress(res);
+        const cats = [...new Set(liveRes.map(r => pbCat(r.cat).e))].join('');
+        const st = x.status === 'solved' ? 'solved' : x.paused ? 'paused' : 'active';
+        const pill = st === 'solved' ? `<span class="pbx-pill v2">✓ Solved ${formatDateBn(x.solvedLog[x.solvedLog.length - 1] || x.created)}</span>`
+          : st === 'paused' ? '<span class="pbx-pill">⏸ Paused</span>'
+          : !c ? '<span class="pbx-pill due">Not measured</span>'
+          : pbNeedsCheck(x) ? '<span class="pbx-pill due">Weekly check due</span>'
+          : `<span class="pbx-pill v${c.v}">${PROB_LV[c.v].ico} ${PROB_LV[c.v].t}</span>`;
+        const pct = st === 'solved' ? 100 : pg.pct;
+        const next = st === 'active' ? problemReading(x).t.replace(/<[^>]+>/g, '') : '';
+        return `
+          <button type="button" class="pbx-card ${st}" onclick="openProblem('${x.id}')">
+            <span class="pbx-top"><span class="pbx-name">${esc(x.name)}</span>${pill}</span>
+            ${x.outcome ? `<span class="pbx-out"><em>Goal</em>${esc(x.outcome)}</span>` : ''}
+            <span class="pbx-bar"><span style="width:${pct}%"></span></span>
+            <span class="pbx-meta"><span class="pbx-ic">${cats}</span><span>${toBn(liveRes.length)} ${liveRes.length === 1 ? 'path' : 'paths'}${pg.tot && st !== 'solved' ? ` · ${pg.parts}` : ''}</span><span class="pbx-go">Open →</span></span>
+            ${next ? `<span class="pbx-next">→ ${next}</span>` : ''}
+          </button>`;
+      };
+      const sec = (label, n) => `<div class="pbx-sec"><span>${label}</span><i>${toBn(n)}</i></div>`;
+      box.innerHTML = `
+        <div class="pbx">
+          <div class="pbx-hero">
+            <div class="pbx-kicker">🧩 The heart of the app</div>
+            <h2 class="pbx-title">Problem Workspace</h2>
+            <p class="pbx-motto">One problem, many paths, one place. Keeping your word but the problem won’t move? Change the solution, not yourself.</p>
+            <div class="pbx-stats">
+              <div class="pbx-stat"><b>${toBn(open.length)}</b><span>Active</span></div>
+              <div class="pbx-stat"><b>${toBn(solved.length)}</b><span>Solved</span></div>
+              <div class="pbx-stat"><b>${toBn(paths)}</b><span>Paths</span></div>
+            </div>
+          </div>
+          <button type="button" class="pbx-new" onclick="openNewProblem()">＋ New problem</button>
+          ${!live.length ? `<div class="pbx-empty"><b>What is in your way?</b>Name a problem in a few words, like “Sleep”. Then link promises, tasks, decisions and behaviors to it, and watch it shrink.</div>` : ''}
+          ${open.length ? sec('Active', open.length) + open.map(card).join('') : ''}
+          ${paused.length ? sec('Paused', paused.length) + paused.map(card).join('') : ''}
+          ${unnamed.length ? sec(`Promises without a problem`, unnamed.length) + unnamed.map(p => `<button type="button" class="pbx-un" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><b>Name it →</b></button>`).join('') : ''}
+          ${solved.length ? sec('Solved', solved.length) + solved.map(card).join('') : ''}
+          ${arch.length ? `<div class="pbx-arch">🗄 Archived · tap to restore<br/>${arch.map(x => `<button type="button" onclick="restoreProblem('${x.id}')">${esc(x.name)} ↺</button>`).join('')}</div>` : ''}
+          <div class="pbx-quote">“Measure the problem, not just the effort.”</div>
+        </div>`;
     }
 
     /* ---------- 🔁 রিভিউতে: এই যাত্রায় সমস্যা কতটা কমল ---------- */
@@ -11480,7 +12098,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('ciQuick').focus();
       showToast('📥 Captured. Not a promise, just an idea for now.');
     }
-    function updateCiStripIfToday() { if (currentTab === 'today') renderCiStrip(); }
+    function updateCiStripIfToday() { if (currentTab === 'today') renderSectorSwitch(); }
 
     /* ---------- জমা (বটম শিট) ---------- */
     function openCiCapture(text) {
