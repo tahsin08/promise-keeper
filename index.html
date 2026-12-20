@@ -2330,6 +2330,110 @@
     .solve-en { display: block; margin-top: 5px; font-style: italic; color: var(--muted); font-size: 0.76rem; }
 
     /* 📥 Commitment Inbox: গাঢ় নেভি-কালো, সোনালি রেখা; ভাঙা দাগ = এখনো শুধু আইডিয়া */
+    /* 🧩 সমস্যার ওয়ার্কস্পেস (v10): গাঢ় নেভি আর সোনালি */
+    #problemPanel .sheet-head, #pbAddPanel .sheet-head { background: linear-gradient(160deg, #070e1c 0%, #0b1528 60%, var(--navy) 100%); }
+    #problemPanel .sheet-body, #pbAddPanel .sheet-body { background: #0b1528; color: #e8ecf4; }
+    #problemPanel .sheet-foot, #pbAddPanel .sheet-foot { background: #070e1c; border-top-color: rgba(212, 166, 72, 0.2); }
+    #problemPanel .btn-outline, #pbAddPanel .btn-outline { background: transparent; color: #dfe5ef; border-color: rgba(255, 255, 255, 0.25); }
+    #problemPanel .btn-outline.armed { border-color: #e0a84a; color: #f0d79a; }
+    #pbAddPanel .btn-gold:disabled { opacity: 0.35; cursor: not-allowed; }
+    #problemPanel .ed-sec { background: rgba(255, 255, 255, 0.035); border-color: rgba(255, 255, 255, 0.1); }
+    #problemPanel .ed-sec-title { color: var(--gold-bright); }
+    #problemPanel .ed-sec-sub { color: #9fb0cc; }
+    #problemPanel .field-label { color: #dfe5ef; }
+    #problemPanel .field-sub { color: #8796b0; }
+    #problemPanel input[type="text"], #problemPanel textarea, #pbAddPanel input[type="text"] { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+    #problemPanel input::placeholder, #problemPanel textarea::placeholder, #pbAddPanel input::placeholder { color: #7d8ba5; }
+    #problemPanel .pb-ck { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: #e8ecf4; }
+    #problemPanel .pb-ck span { color: #9fb0cc; }
+    #problemPanel .pb-ck.on { border-color: var(--gold-bright); background: rgba(212, 166, 72, 0.14); }
+    #problemPanel .pb-ck.on span { color: #fff; }
+    #problemPanel .pb-trail span { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
+    #problemPanel .pb-read.ok { background: rgba(52, 165, 111, 0.14); color: #a9e3c3; }
+    #problemPanel .pb-read.new { background: rgba(120, 150, 200, 0.12); color: #c7d5ec; }
+    #problemPanel .pb-read.warn { background: rgba(212, 166, 72, 0.12); color: #f0d79a; border-color: rgba(212, 166, 72, 0.35); }
+    #problemPanel .pb-read b { color: #fff; }
+    #problemPanel .hint-line { color: #8796b0; }
+    #problemPanel textarea.dz-ans { min-height: 68px; }
+    #problemPanel .mini-link { color: var(--gold-bright); }
+    .pbw-hero { position: relative; border-radius: 18px; padding: 14px; margin-bottom: 12px; color: #fff; border: 1px solid rgba(212, 166, 72, 0.55);
+      background: radial-gradient(circle at 95% -10%, rgba(212, 166, 72, 0.28) 0%, rgba(212, 166, 72, 0) 45%), linear-gradient(155deg, #0f1d36 0%, #172b4d 75%, #1d3560 100%); }
+    .pbw-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); }
+    .pbw-st button { font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 8px 2px; border: none; border-radius: 9px; background: transparent; color: #9fb0cc; cursor: pointer; }
+    .pbw-st button.on { background: var(--gold-bright); color: #0b1528; }
+    .pbw-st button.paused.on { background: #8796b0; color: #0b1528; }
+    .pbw-st button.solved.on { background: #34a56f; color: #fff; }
+    .pbw-since { font-size: 0.7rem; color: #8796b0; margin: 8px 2px 0; }
+    .pbw-desc { font-size: 0.86rem; line-height: 1.55; color: #dfe5ef; margin: 8px 2px 0; white-space: pre-wrap; }
+    .pbw-out { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(212, 166, 72, 0.1); border: 1px solid rgba(212, 166, 72, 0.35); }
+    .pbw-out span { display: block; font-size: 0.7rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.3px; }
+    .pbw-out b { display: block; font-size: 0.9rem; line-height: 1.5; color: #fff; margin-top: 2px; white-space: pre-wrap; }
+    .pbw-set { font-family: inherit; font-size: 0.8rem; font-weight: 700; color: #f0d79a; background: none; border: none; padding: 4px 0 0; cursor: pointer; text-align: left; }
+    .pbw-prog { margin-top: 12px; }
+    .pbw-prog-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.74rem; font-weight: 800; color: #cfd7e6; }
+    .pbw-prog-top b { font-size: 1.05rem; color: var(--gold-bright); }
+    .pbw-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin: 5px 0 4px; }
+    .pbw-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 0.35s ease; }
+    .pbw-nums { font-size: 0.72rem; color: #9fb0cc; }
+    .pbw-edit { font-family: inherit; margin-top: 10px; font-size: 0.76rem; font-weight: 700; color: #cfd7e6; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+    .pbw-add { width: 100%; margin: 10px 0 4px; }
+    .pbw-g { margin-top: 12px; }
+    .pbw-gh { display: flex; align-items: center; gap: 6px; padding: 0 2px 6px; border-bottom: 1px solid rgba(212, 166, 72, 0.22); margin-bottom: 6px; }
+    .pbw-gh .pbw-ge { font-size: 0.95rem; }
+    .pbw-gh b { font-size: 0.84rem; color: #fff; }
+    .pbw-gh i { font-style: normal; font-size: 0.7rem; font-weight: 800; color: #0b1528; background: var(--gold-bright); border-radius: 999px; padding: 0 7px; }
+    .pbw-gadd { margin-left: auto; font-family: inherit; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(212, 166, 72, 0.5); background: transparent; color: var(--gold-bright); font-size: 0.95rem; cursor: pointer; }
+    .pbw-res { border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); margin-bottom: 6px; }
+    .pbw-res.open { border-color: rgba(212, 166, 72, 0.5); }
+    .pbw-res.off { opacity: 0.55; }
+    .pbw-rrow { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 4px; }
+    .pbw-rmain { flex: 1; min-width: 0; font-family: inherit; text-align: left; background: none; border: none; padding: 6px 6px; cursor: pointer; color: #e8ecf4; }
+    .pbw-rmain b { display: block; font-size: 0.88rem; line-height: 1.35; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pbw-rmain small { display: block; font-size: 0.72rem; color: #9fb0cc; margin-top: 1px; }
+    .pbw-rmain small.ok { color: #7fd3a6; }
+    .pbw-rmain small.bad { color: #f0a8a0; }
+    .pbw-rmain small.warn { color: #f0d79a; }
+    .pbw-tick { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; border: 1.5px solid #7fd3a6; background: transparent; color: #7fd3a6; }
+    .pbw-tick.on { background: #34a56f; border-color: #34a56f; color: #fff; }
+    .pbw-go { flex-shrink: 0; font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 7px 10px; border-radius: 999px; border: none; background: var(--gold-bright); color: #0b1528; cursor: pointer; }
+    .pbw-more { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; font-family: inherit; font-size: 1rem; cursor: pointer; border: none; background: rgba(255, 255, 255, 0.06); color: #cfd7e6; }
+    .pbw-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 2px 8px 6px; }
+    .pbw-menu button { font-family: inherit; font-size: 0.76rem; font-weight: 800; padding: 8px 4px; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #e8ecf4; }
+    .pbw-menu button.warn { color: #f0a8a0; border-color: rgba(240, 168, 160, 0.35); }
+    .pbw-menu-note { font-size: 0.68rem; color: #8796b0; padding: 0 10px 8px; line-height: 1.45; }
+    .pbw-empty { font-size: 0.8rem; color: #cfd7e6; margin: 10px 2px 8px; }
+    .pbw-quick, .pa-new-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pbw-quick button, .pa-new-row button { font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.72rem; font-weight: 700; line-height: 1.3; padding: 10px 4px; border-radius: 12px; cursor: pointer; background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(212, 166, 72, 0.45); color: #e8ecf4; }
+    .pbw-quick button span, .pa-new-row button span { font-size: 1.1rem; }
+    .pbw-refl-btn { margin: 6px 0 4px; }
+    .pbw-refl { display: flex; gap: 8px; align-items: flex-start; padding: 9px 2px; border-top: 1px dashed rgba(255, 255, 255, 0.1); }
+    .pbw-refl span { flex-shrink: 0; font-size: 0.66rem; font-weight: 800; color: var(--gold-bright); padding-top: 3px; min-width: 52px; }
+    .pbw-refl p { flex: 1; margin: 0; font-size: 0.84rem; line-height: 1.5; color: #e8ecf4; white-space: pre-wrap; }
+    .pbw-refl.off p { color: #8796b0; }
+    .pbw-refl-x { flex-shrink: 0; font-family: inherit; border: none; background: none; cursor: pointer; font-size: 0.85rem; opacity: 0.6; padding: 2px 4px; }
+    .pbw-arch-link { margin-top: 6px; }
+    .pbw-arch { width: 100%; margin: 4px 0 6px; }
+    .pbw-arch-note { margin: 0 2px 14px !important; }
+    .pa-cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .pa-cats::-webkit-scrollbar { display: none; }
+    .pa-cats button { flex-shrink: 0; font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 7px 11px; border-radius: 999px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); color: #dfe5ef; white-space: nowrap; }
+    .pa-cats button i { font-style: normal; font-size: 0.68rem; opacity: 0.75; margin-left: 2px; }
+    .pa-cats button.on { background: var(--gold-bright); color: #0b1528; border-color: var(--gold-bright); }
+    .pa-search { margin-bottom: 10px !important; }
+    .pa-row { width: 100%; font-family: inherit; text-align: left; display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 6px; border-radius: 12px; cursor: pointer; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #e8ecf4; }
+    .pa-row.on { border-color: var(--gold-bright); background: rgba(212, 166, 72, 0.12); }
+    .pa-row.linked { opacity: 0.5; cursor: default; }
+    .pa-ck { flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.3); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; color: #0b1528; }
+    .pa-row.on .pa-ck { background: var(--gold-bright); border-color: var(--gold-bright); }
+    .pa-row.linked .pa-ck { background: rgba(127, 211, 166, 0.25); border-color: #7fd3a6; color: #7fd3a6; }
+    .pa-ico { flex-shrink: 0; font-size: 1.05rem; width: 22px; text-align: center; }
+    .pa-main { flex: 1; min-width: 0; }
+    .pa-main b { display: block; font-size: 0.88rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pa-main small { display: block; font-size: 0.72rem; color: #9fb0cc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pa-empty { font-size: 0.8rem; color: #9fb0cc; padding: 14px 4px; text-align: center; line-height: 1.5; }
+    .pa-new { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid rgba(212, 166, 72, 0.22); }
+    .pa-new-t { font-size: 0.78rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px; }
+    .pb-row.paused { opacity: 0.75; }
     .ci-strip { display: flex; gap: 8px; margin-bottom: 12px; }
     .ci-strip-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-family: inherit; text-align: left; cursor: pointer; background: #0b1528; color: #e8ecf4; border: 1px dashed rgba(212, 166, 72, 0.5); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); }
     .ci-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
@@ -2607,6 +2711,12 @@
       <!-- TAB: অন্যান্য (মেনু; প্রতিটা শিরোনাম আলাদা পাতায় যায়) -->
       <section id="tab-more" class="hidden">
         <div id="moreMenuBox"></div>
+      </section>
+
+      <!-- অন্যান্য › 🧩 সমস্যার খাতা (ওয়ার্কস্পেস) -->
+      <section id="tab-problems" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div id="pbPageBox"></div>
       </section>
 
       <!-- অন্যান্য › ⚖️ Behavior Modes -->
@@ -3130,6 +3240,10 @@
   <!-- 🧩 সমস্যার খাতা (বটম শিট) -->
   <div class="modal-bg sheet-bg" id="problemModal">
     <div class="modal-panel sheet" id="problemPanel"></div>
+  </div>
+  <!-- 🧩 ＋ সমস্যায় যোগ করুন (ওয়ার্কস্পেসের ওপরে) -->
+  <div class="modal-bg sheet-bg" id="pbAddModal">
+    <div class="modal-panel sheet" id="pbAddPanel"></div>
   </div>
 
   <!-- 🌙 দিন বন্ধের নকশা: শর্ত আর অগ্রগতির সংজ্ঞা (বটম শিট) -->
@@ -5069,7 +5183,9 @@
         const t = findTask(editingTaskId);
         if (t) Object.assign(t, data);
       } else {
-        state.tasks.push(Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', archived: false }, data));
+        const nt = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', archived: false }, data);
+        state.tasks.push(nt);
+        pbAfterCreate('task', nt.id);
       }
       saveState();
       closeModal('taskModal');
@@ -5953,7 +6069,9 @@
         const t = findTask(de.id);
         if (t) Object.assign(t, data);
       } else {
-        state.tasks.push(Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '' }, data));
+        const nd = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '' }, data);
+        state.tasks.push(nd);
+        pbAfterCreate('task', nd.id);
       }
       saveState();
       closeModal('decModal');
@@ -7784,6 +7902,7 @@
         const sv = document.getElementById('cycleProbSolved');
         if (cycleProbV === 2 && sv && sv.checked && px.status !== 'solved') {
           px.status = 'solved';
+          px.paused = false;
           px.solvedLog.push(today);
           probSolvedNow = true;
         }
@@ -8083,12 +8202,24 @@
       showToast('সব ডেটা রিসেট হয়েছে।');
     }
 
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      // 🧩 ওয়ার্কস্পেস থেকে কিছু খুললে বা বানালে, বন্ধ হলেই আবার ওয়ার্কস্পেসে ফেরা
+      if (pbReturnId && PB_RETURN_MODALS.includes(id)) {
+        const r = pbReturnId;
+        pbReturnId = null;
+        pendingProblemLink = null;
+        setTimeout(() => { if (!isOpen('problemModal') && findProblem(r)) openProblem(r); }, 140);
+      }
+    }
 
     /* ---------- নেভিগেশন: চারটা ট্যাব, বাকি সব “অন্যান্য” মেনুর আলাদা পাতায় ----------
        মূল কথা (তাহসিন, ২০ ডিসেম্বর ২০২৬): ফিচার অনেক, কিন্তু চোখের সামনে কম।
        নিচের বারে শুধু আজকের রাত · পরিচয় · সেটিংস · অন্যান্য। প্রতিটা শিরোনামে ট্যাপ করলে নিজের পাতা। */
     const MORE_MENU = [
+      { g: 'সমস্যা সমাধান', items: [
+        { k: 'problems', e: '🧩', t: 'সমস্যার খাতা', s: 'এক সমস্যা, অনেক পথ, এক জায়গায়' }
+      ] },
       { g: 'কমিট করার আগে', items: [
         { k: 'cinbox', e: '📥', t: 'Commitment Inbox', s: 'আইডিয়া আগে জমা, ভেবে দেখে তবেই প্রমিস' }
       ] },
@@ -8176,6 +8307,7 @@
       if (currentTab === 'words') renderWordsTab();
       if (currentTab === 'modes') renderModesTab();
       if (currentTab === 'cinbox') renderCinboxTab();
+      if (currentTab === 'problems') renderProblemsPage();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
@@ -9479,6 +9611,19 @@
       0: { ico: '＝', t: 'নড়েনি' }
     };
     const PROB_TRIED = 14; // এত রাত ✓ হলে তবেই সমাধানটার বিচার
+    // 🧩 ওয়ার্কস্পেস (v10): ছয় ঘর, তিন ধরনের জোড়া
+    const PB_LINK_KINDS = ['promise', 'task', 'bm'];
+    const PB_CATS = [
+      { k: 'promise', e: '🎯', n: 'প্রমিস' },
+      { k: 'task', e: '📌', n: 'টাস্ক' },
+      { k: 'rec', e: '🔁', n: 'রোজকার কাজ' },
+      { k: 'dec', e: '🧭', n: 'সিদ্ধান্ত' },
+      { k: 'intent', e: '◉', n: 'সচেতন আচরণ' },
+      { k: 'auto', e: '⟳', n: 'অটোমেটিক আচরণ' }
+    ];
+    const PB_RETURN_MODALS = ['addPromiseModal', 'taskModal', 'decModal', 'decSessionModal', 'bmModal', 'promiseEditModal'];
+    let pbReturnId = null;
+    let pendingProblemLink = null;
 
     function migrateProblemState(s) {
       const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -9497,11 +9642,35 @@
           if (typeof c.pid !== 'string') c.pid = '';
           if (typeof c.src !== 'string') c.src = '';
         });
+        // 🧩 ওয়ার্কস্পেস (v10): কাঙ্ক্ষিত ফল, থামানো, প্রতিফলন, সব মডিউলের লিংক
+        if (typeof x.outcome !== 'string') x.outcome = '';
+        x.paused = !!x.paused && x.status !== 'solved';
+        x.reflections = Array.isArray(x.reflections) ? x.reflections.filter(r => isObj(r) && typeof r.text === 'string' && r.text.trim()) : [];
+        x.reflections.forEach(r => {
+          if (!r.id) r.id = newId('pr_');
+          if (typeof r.iso !== 'string' || !r.iso) r.iso = today;
+          r.archived = !!r.archived;
+        });
+        const seen = new Set();
+        x.links = (Array.isArray(x.links) ? x.links : []).filter(l => {
+          if (!isObj(l) || !PB_LINK_KINDS.includes(l.k) || typeof l.id !== 'string' || !l.id) return false;
+          const key = l.k + ':' + l.id;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        x.links.forEach(l => {
+          if (typeof l.at !== 'string' || !l.at) l.at = today;
+          if (l.as !== 'rec' && l.as !== 'dec') l.as = '';
+        });
       });
       const ids = new Set(s.problems.map(x => x.id));
       s.promises.forEach(p => {
         if (typeof p.problemId !== 'string' || !ids.has(p.problemId)) p.problemId = '';
       });
+      // প্রমিসের মূল সমস্যা promise.problemId-তেই থাকে; একই সমস্যায় আলাদা লিংক থাকলে সেটা বাড়তি, বাদ
+      const primary = new Set(s.promises.filter(p => p.problemId).map(p => p.problemId + '|' + p.id));
+      s.problems.forEach(x => { x.links = x.links.filter(l => !(l.k === 'promise' && primary.has(x.id + '|' + l.id))); });
     }
 
     /* ---------- খোঁজা ---------- */
@@ -9517,7 +9686,11 @@
       const x = p ? findProblem(p.problemId) : null;
       return x && !x.archived ? x : null;
     }
-    function problemAttempts(x) { return state.promises.filter(p => p.problemId === x.id); }
+    // প্রমিসের মূল সমস্যা promise.problemId; অন্য সমস্যায় বাড়তি লিংক থাকলে সেটাও এই সমস্যার চেষ্টা
+    function problemAttempts(x) {
+      const extra = new Set((x.links || []).filter(l => l.k === 'promise').map(l => l.id));
+      return state.promises.filter(p => p.problemId === x.id || extra.has(p.id));
+    }
     function lastProbCheck(x) { return x.checks.length ? x.checks[x.checks.length - 1] : null; }
     function totalKept(p) { return keptCount(p) + p.history.reduce((a, h) => a + (parseInt(h.kept, 10) || 0), 0); }
     function wasTried(p) { return totalKept(p) >= PROB_TRIED || everGraduated(p) || p.automatic; }
@@ -9529,11 +9702,12 @@
       let x = findProblemByName(nm);
       let back = false;
       if (!x) {
-        x = { id: newId('pb_'), name: nm, note: String(note || '').trim(), status: 'open', archived: false, created: getLocalTodayISO(), solvedLog: [], checks: [] };
+        x = { id: newId('pb_'), name: nm, note: String(note || '').trim(), status: 'open', archived: false, created: getLocalTodayISO(), solvedLog: [], checks: [], outcome: '', paused: false, reflections: [], links: [] };
         state.problems.push(x);
       } else {
         x.archived = false;
         if (x.status === 'solved') { x.status = 'open'; back = true; }
+        x.paused = false;
         if (!x.note && note && String(note).trim()) x.note = String(note).trim();
       }
       return { x, back };
@@ -9602,6 +9776,123 @@
       </div>`;
     }
 
+    /* =====================================================================
+       🧩 সমস্যার ওয়ার্কস্পেস (v10, তাহসিন, ২০ ডিসেম্বর ২০২৬)
+       মূল কথা: One Problem. Multiple Approaches. One Unified Workspace.
+       প্রতিটা সমস্যায় ছয় ঘরের রিসোর্স জোড়া যায়:
+         🎯 প্রমিস · 📌 টাস্ক · 🔁 রোজকার কাজ · 🧭 সিদ্ধান্ত · ◉ সচেতন আচরণ · ⟳ অটোমেটিক আচরণ
+       অ্যাপে রোজকার কাজ আর সিদ্ধান্ত একই ঘরে থাকে (tasks kind 'recurring'):
+         প্রশ্ন ছাড়া = 🔁 রোজকার কাজ, প্রশ্নসহ = 🧭 সিদ্ধান্ত (যেখান থেকে যোগ হলো, সেটা link.as-এ থাকে)।
+       ডেটা: problem.links[{k:'promise'|'task'|'bm', id, at, as:''|'rec'|'dec'}] শুধু জোড়া, কোনো কপি নয়।
+         প্রমিসের মূল সমস্যা আগের মতোই promise.problemId; অন্য সমস্যায় বাড়তি জোড়া links-এ।
+         problem.outcome (কাঙ্ক্ষিত ফল) · problem.paused (চলছে/থামানো; status 'open'|'solved' আগের মতোই)
+         problem.reflections[{id, iso, text, archived}]
+       সরালে শুধু জোড়া খোলে, মূল জিনিস নিজের ঘরে থাকে। সমস্যা আর্কাইভ হলেও কিছুই মোছে না।
+       দাগ আর অবস্থা আসে মূল মডিউল থেকেই (একই ফাংশন), তাই দুই জায়গায় সবসময় এক।
+       ===================================================================== */
+    function pbCat(k) { return PB_CATS.find(c => c.k === k) || PB_CATS[0]; }
+    function pbItem(k, id) { return k === 'promise' ? findPromise(id) : k === 'task' ? findTask(id) : k === 'bm' ? findBehavior(id) : null; }
+    function pbItemTitle(k, it) { return k === 'bm' ? it.name : it.title; }
+    function pbCatOf(k, it, as) {
+      if (k === 'promise') return 'promise';
+      if (k === 'bm') return it.mode === 'intent' ? 'intent' : 'auto';
+      if (it.kind === 'task') return 'task';
+      if (as === 'rec' || as === 'dec') return as;
+      return (it.questions || []).length ? 'dec' : 'rec';
+    }
+    function pbResources(x) {
+      const out = [];
+      const seen = new Set();
+      const add = (k, id, as, primary) => {
+        const key = k + ':' + id;
+        const it = pbItem(k, id);
+        if (!it || seen.has(key)) return;
+        seen.add(key);
+        out.push({ k, id, key, item: it, cat: pbCatOf(k, it, as), primary });
+      };
+      state.promises.filter(p => p.problemId === x.id).forEach(p => add('promise', p.id, '', true));
+      (x.links || []).forEach(l => add(l.k, l.id, l.as, false));
+      return out;
+    }
+    function pbIsLinked(x, k, id) {
+      if (k === 'promise') { const p = findPromise(id); if (p && p.problemId === x.id) return true; }
+      return (x.links || []).some(l => l.k === k && l.id === id);
+    }
+    function pbLink(x, k, id, as) {
+      const it = pbItem(k, id);
+      if (!it || pbIsLinked(x, k, id)) return false;
+      if (k === 'promise' && (!it.problemId || !findProblem(it.problemId))) { it.problemId = x.id; return true; }
+      x.links.push({ k, id, at: getLocalTodayISO(), as: as === 'rec' || as === 'dec' ? as : '' });
+      return true;
+    }
+    function pbUnlinkRaw(x, k, id) {
+      x.links = x.links.filter(l => !(l.k === k && l.id === id));
+      if (k !== 'promise') return;
+      const p = findPromise(id);
+      if (!p || p.problemId !== x.id) return;
+      p.problemId = '';
+      // অন্য কোনো সমস্যায় বাড়তি জোড়া থাকলে সেটাই এখন মূল
+      const y = state.problems.find(z => z.id !== x.id && z.links.some(l => l.k === 'promise' && l.id === id));
+      if (y) { p.problemId = y.id; y.links = y.links.filter(l => !(l.k === 'promise' && l.id === id)); }
+    }
+    function pbAfterCreate(k, id) {
+      const L = pendingProblemLink;
+      if (!L) return;
+      const x = findProblem(L.pid);
+      if (x) pbLink(x, k, id, L.as);
+      pendingProblemLink = null;
+    }
+
+    // প্রতিটা রিসোর্সের অবস্থা, নিজের মডিউলের ডেটা থেকে
+    function pbStatus(r) {
+      const it = r.item;
+      const today = getLocalTodayISO();
+      if (it.archived) return { t: '🗄 আর্কাইভে · নিজের ঘরে রাখা আছে', due: false, done: false, cls: 'off' };
+      if (r.k === 'promise') {
+        const tried = wasTried(it) ? ' · পরীক্ষিত' : '';
+        if (it.automatic) return { t: `⚙️ অটোমেটিক · মোট ${toBn(totalKept(it))} ✓`, due: false, done: false, cls: 'ok' };
+        const st = getHabitTodayState(it);
+        const base = `টানা ${toBn(getStreak(it))}/২৮ · মোট ${toBn(totalKept(it))} ✓${tried}`;
+        if (st === 'upcoming') return { t: `শুরু হবে ${formatDateBn(it.startDate)}`, due: false, done: false, cls: '' };
+        if (st === 'review') return { t: `${base} · যাত্রা শেষ, রিভিউ বাকি`, due: false, done: false, cls: 'warn' };
+        if (st === 'done') {
+          const kept = it.nights[getDiffDays(it.startDate)].status === 'kept';
+          return { t: `${base} · আজ ${kept ? '✓ রাখা' : '✗ হয়নি'}`, due: true, done: kept, cls: kept ? 'ok' : 'bad' };
+        }
+        return { t: `${base} · আজকের দাগ বাকি`, due: true, done: false, cls: '' };
+      }
+      if (r.k === 'task' && it.kind === 'task') {
+        if (it.doneOn) return { t: `✓ সম্পন্ন · ${formatDateBn(it.doneOn)}`, due: true, done: true, cls: 'ok', tick: true, once: true };
+        if (it.date && it.date < today) return { t: `⏰ পেছানো · ছিল ${formatDateBn(it.date)}`, due: true, done: false, cls: 'bad', tick: true, once: true };
+        return { t: it.date ? `📅 ${it.date === today ? 'আজ' : formatDateBn(it.date)}` : 'খোলা · তারিখ নেই', due: true, done: false, cls: '', tick: true, once: true };
+      }
+      if (r.k === 'task') {
+        const due = isRecurringDueToday(it);
+        const done = !!it.doneLog[today];
+        const stk = getRecurringStreak(it);
+        const t = (due ? (done ? 'আজ ✓ হয়েছে' : 'আজ বাকি') : `আজ নেই · ${daysLabel(it.days)}`) + (stk ? ` · টানা ${toBn(stk)}` : '');
+        return { t, due, done, cls: due && done ? 'ok' : '', tick: due && r.cat === 'rec', decide: due && r.cat === 'dec' && !done };
+      }
+      const e = bmEntry(it, today);
+      const stk = bmStreak(it);
+      const M = BM[it.mode] || BM.auto;
+      const t = (e.s === 'y' ? `আজ ${M.yes}` : e.s === 'n' ? `আজ ${M.no}` : 'আজকের দাগ বাকি') + (stk ? ` · টানা ${toBn(stk)}` : '');
+      return { t, due: true, done: e.s === 'y', cls: e.s === 'y' ? 'ok' : e.s === 'n' ? 'bad' : '', tick: true };
+    }
+    // সার্বিক অগ্রগতি: আজকের রোজকার জিনিস + একবারের টাস্ক
+    function pbProgress(res) {
+      const live = res.filter(r => !r.item.archived);
+      const daily = live.filter(r => r.st.due && !r.st.once);
+      const once = live.filter(r => r.st.once);
+      const dd = daily.filter(r => r.st.done).length;
+      const od = once.filter(r => r.st.done).length;
+      const tot = daily.length + once.length;
+      const parts = [];
+      if (daily.length) parts.push(`আজ ${toBn(dd)}/${toBn(daily.length)}`);
+      if (once.length) parts.push(`📌 টাস্ক ${toBn(od)}/${toBn(once.length)} শেষ`);
+      return { pct: tot ? Math.round((dd + od) * 100 / tot) : 0, tot, parts: parts.join(' · ') || 'এখনো মাপার মতো কিছু নেই' };
+    }
+
     // কথা রাখা × সমস্যা কমা: কোন ঘরে আছি, পরের কাজ কী
     function problemReading(x) {
       const atts = problemAttempts(x);
@@ -9612,26 +9903,36 @@
         const names = (worked.length ? worked : atts).map(p => `“${esc(p.title)}”`).join(', ');
         return { cls: 'ok', t: `✓ সমাধান হয়েছে।${names ? ` কাজ করেছে: ${names}।` : ''} কোন সমাধান আসলে কাজ করে, এটাই সবচেয়ে দামি শেখা।` };
       }
-      if (!atts.some(p => !p.archived)) return { cls: 'new', t: 'এখন কোনো চলতি প্রমিস নেই। খোলা সমস্যা মাথায় একটা খোলা লুপ: একটা ছোট চেষ্টা দিন।' };
+      if (x.paused) return { cls: 'new', t: '⏸ থামানো আছে। জোড়া জিনিসগুলো নিজের ঘরে চলতেই থাকবে, শুধু এখন এটা মূল ফোকাস নয়।' };
+      const others = pbResources(x).filter(r => r.k !== 'promise' && !r.item.archived).length;
+      if (!atts.some(p => !p.archived) && !others) return { cls: 'new', t: 'এখন কোনো চলতি রিসোর্স নেই। খোলা সমস্যা মাথায় একটা খোলা লুপ: ওপরে ＋ দিয়ে একটা ছোট পথ যোগ করুন।' };
       if (!c) return { cls: 'new', t: tried ? 'কথা রাখছেন। এবার মেপে দেখুন: সমস্যাটা কি কমছে?' : 'এখনো মাপা হয়নি। সপ্তাহে একবার মাপলেই যথেষ্ট।' };
-      if (c.v === 2) return { cls: 'ok', t: 'অনেক কমেছে। সত্যিই মিটে গেছে মনে হলে নিচে “সমাধান হয়েছে” চাপুন।' };
+      if (c.v === 2) return { cls: 'ok', t: 'অনেক কমেছে। সত্যিই মিটে গেছে মনে হলে ওপরে “✓ সমাধান” চাপুন।' };
       if (c.v === 1) return { cls: 'ok', t: 'একটু কমেছে। পথ ঠিক আছে, এই পথেই থাকুন।' };
       return tried
-        ? { cls: 'warn', t: 'কথা রাখছেন, কিন্তু সমস্যা নড়ছে না। প্রক্রিয়া ঠিক চলছে, সমাধানটা হয়তো ঠিক না। <b>নিজেকে না, সমাধান বদলান:</b> এই সমস্যায় আরেকটা চেষ্টা যোগ করুন।' }
+        ? { cls: 'warn', t: 'কথা রাখছেন, কিন্তু সমস্যা নড়ছে না। প্রক্রিয়া ঠিক চলছে, সমাধানটা হয়তো ঠিক না। <b>নিজেকে না, সমাধান বদলান:</b> অন্য ঘর থেকে আরেকটা পথ যোগ করুন।' }
         : { cls: 'new', t: `এখনো নড়েনি। আগে কাজটা টানা রাখুন (অন্তত ${toBn(PROB_TRIED)} রাত ✓), তারপর সমাধানের বিচার। প্রমাণ ছাড়া সমাধান বদলাবেন না।` };
     }
 
-    /* ---------- 🧩 সমস্যার শিট ---------- */
+    /* ---------- 🧩 ওয়ার্কস্পেস শিট ---------- */
     let pb = null;
     function openProblem(id) {
       const x = findProblem(id);
       if (!x) return;
-      pb = { id: x.id, name: x.name, note: x.note, armed: false };
-      pb.orig = JSON.stringify([pb.name, pb.note]);
+      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false };
+      pb.orig = JSON.stringify([pb.name, pb.note, pb.outcome]);
       document.getElementById('problemModal').classList.add('open');
       renderProblemSheet(true);
     }
-    function pbDirty() { return !!pb && JSON.stringify([pb.name, pb.note]) !== pb.orig; }
+    function openNewProblem() {
+      pb = { id: null, isNew: true, name: '', note: '', outcome: '', armed: false, edit: true, menu: '', archArmed: false, refl: '', showArch: false };
+      pb.orig = JSON.stringify(['', '', '']);
+      document.getElementById('problemModal').classList.add('open');
+      renderProblemSheet(true);
+      setTimeout(() => { const el = document.getElementById('pbfName'); if (el) el.focus(); }, 250);
+    }
+    function pbDirty() { return !!pb && JSON.stringify([pb.name, pb.note, pb.outcome]) !== pb.orig; }
+    function pbUnsaved() { return pbDirty() || !!(pb && pb.refl && pb.refl.trim()); }
     function pbSet(k, val) {
       if (!pb) return;
       pb[k] = val;
@@ -9642,67 +9943,140 @@
       const el = document.getElementById('pbStatus');
       const btn = document.getElementById('pbCloseBtn');
       if (!el || !pb) return;
-      const d = pbDirty();
+      const d = pbUnsaved();
       el.className = 'pe-status ' + (d ? 'dirty' : 'clean');
       el.style.display = d || pb.armed ? '' : 'none';
       el.textContent = pb.armed
-        ? '⚠️ নাম বা নোটের পরিবর্তন বাদ যাবে। বাদ দিতে আবার চাপুন, রাখতে “সংরক্ষণ”।'
-        : d ? '● নাম বা নোটের পরিবর্তন এখনো সংরক্ষণ হয়নি' : '';
+        ? '⚠️ লেখা পরিবর্তন বাদ যাবে। বাদ দিতে আবার চাপুন, রাখতে “সংরক্ষণ”।'
+        : d ? '● লেখা পরিবর্তন এখনো সংরক্ষণ হয়নি' : '';
       if (btn) {
         btn.textContent = pb.armed ? 'বাদ দিন' : 'বন্ধ';
         btn.classList.toggle('armed', pb.armed);
       }
     }
     function pbClose() {
-      if (pb && pbDirty() && !pb.armed) { pb.armed = true; updatePbStatus(); return; }
+      if (pb && pbUnsaved() && !pb.armed) { pb.armed = true; updatePbStatus(); return; }
       closeModal('problemModal');
       pb = null;
     }
+    function pbEditFields() {
+      return `
+        <div class="ed-sec pbw-edit-sec">
+          <label class="field-label" for="pbfName">সমস্যার নাম <span class="field-sub">(অল্প কয়েক শব্দে)</span></label>
+          <input type="text" id="pbfName" maxlength="40" value="${esc(pb.name)}" oninput="pbSet('name', this.value)" placeholder="যেমন: ঘুম · ফোনে সময় · দেরিতে ওঠা" />
+          <label class="field-label">বিস্তারিত বিবরণ</label>
+          <textarea class="dz-ans" oninput="pbSet('note', this.value); autoGrow(this)" placeholder="কখন হয়, কেন হয় বলে মনে হয়, আর কী কী চেষ্টা করেছেন">${esc(pb.note)}</textarea>
+          <label class="field-label">🎯 কাঙ্ক্ষিত ফল <span class="field-sub">(সমাধান হলে কেমন দেখাবে)</span></label>
+          <textarea class="dz-ans" id="pbfOut" oninput="pbSet('outcome', this.value); autoGrow(this)" placeholder="যেমন: রাত ১১টার মধ্যে ঘুম, সকালে ক্লান্তি নেই">${esc(pb.outcome)}</textarea>
+        </div>`;
+    }
+    function pbRow(r) {
+      const s = r.st;
+      const quick = s.tick
+        ? `<button type="button" class="pbw-tick ${s.done ? 'on' : ''}" onclick="pbTick('${r.k}', '${r.id}')" aria-label="দাগ">✓</button>`
+        : s.decide ? `<button type="button" class="pbw-go" onclick="pbOpenRes('${r.k}', '${r.id}', 'session')">নিন →</button>` : '';
+      const menu = pb.menu === r.key ? `
+        <div class="pbw-menu">
+          <button type="button" onclick="pbOpenRes('${r.k}', '${r.id}')">↗ খুলুন</button>
+          <button type="button" onclick="openPbAdd('${r.cat}', '${r.key}')">⇄ বদলান</button>
+          <button type="button" class="warn" onclick="pbUnlink('${r.k}', '${r.id}')">✕ সরান</button>
+        </div>
+        <div class="pbw-menu-note">সরালে বা বদলালে শুধু জোড়া খোলে। মূল জিনিস নিজের ঘরে যেমন আছে তেমনই থাকে।</div>` : '';
+      return `
+        <div class="pbw-res ${r.item.archived ? 'off' : ''} ${pb.menu === r.key ? 'open' : ''}">
+          <div class="pbw-rrow">
+            <button type="button" class="pbw-rmain" onclick="pbOpenRes('${r.k}', '${r.id}')"><b>${esc(pbItemTitle(r.k, r.item))}</b><small class="${s.cls}">${s.t}</small></button>
+            ${quick}
+            <button type="button" class="pbw-more" onclick="pbMenu('${r.key}')" aria-label="আরও">⋯</button>
+          </div>${menu}
+        </div>`;
+    }
     function renderProblemSheet(reset) {
-      const x = pb && findProblem(pb.id);
+      if (!pb) return;
+      const panel = document.getElementById('problemPanel');
+      if (pb.isNew) {
+        keepScroll(panel, () => {
+          panel.innerHTML = sheetHead('🧩 নতুন সমস্যা', 'কোন সমস্যাটা সমাধান করবেন?', 'এক সমস্যা, অনেক পথ, এক জায়গায়। আগে সমস্যাটা লিখুন, তারপর প্রমিস, টাস্ক, সিদ্ধান্ত বা আচরণ জুড়ুন।', 'pbClose()') + `
+            <div class="sheet-body">${pbEditFields()}</div>
+            <div class="pe-status" id="pbStatus"></div>
+            <div class="sheet-foot">
+              <button type="button" class="btn btn-outline" id="pbCloseBtn" onclick="pbClose()">বন্ধ</button>
+              <button type="button" class="btn btn-gold" onclick="saveProblem()">তৈরি করুন ✓</button>
+            </div>`;
+        }, reset);
+        panel.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
+        updatePbStatus();
+        return;
+      }
+      const x = findProblem(pb.id);
       if (!x) { closeModal('problemModal'); pb = null; return; }
       const today = getLocalTodayISO();
       const tc = x.checks.find(c => c.iso === today);
-      const atts = problemAttempts(x);
-      const liveN = atts.filter(p => !p.archived).length;
+      const res = pbResources(x).map(r => Object.assign(r, { st: pbStatus(r) }));
+      const pg = pbProgress(res);
       const rd = problemReading(x);
       const trail = x.checks.slice(-8);
-      const attRow = p => {
-        const meta = p.archived ? `🗄 আর্কাইভ · মোট ${toBn(totalKept(p))} ✓`
-          : p.automatic ? `⚙️ অটোমেটিক · মোট ${toBn(totalKept(p))} ✓`
-          : `টানা ${toBn(getStreak(p))}/২৮ · মোট ${toBn(totalKept(p))} ✓${p.history.length ? ` · যাত্রা ${toBn(p.history.length + 1)}` : ''}`;
-        return `<div class="pb-att ${p.archived ? 'off' : ''}"><span class="pa-ico">${getStage(p).icon}</span><div class="pa-main"><b>${esc(p.title)}</b><small>${meta}</small></div>${wasTried(p) ? '<span class="pa-tag">পরীক্ষিত</span>' : ''}</div>`;
-      };
+      const stKey = x.status === 'solved' ? 'solved' : x.paused ? 'paused' : 'active';
       const solvedOn = x.solvedLog[x.solvedLog.length - 1];
+      const groups = PB_CATS.map(c => {
+        const rs = res.filter(r => r.cat === c.k);
+        if (!rs.length) return '';
+        return `
+          <div class="pbw-g">
+            <div class="pbw-gh"><span class="pbw-ge">${c.e}</span><b>${c.n}</b><i>${toBn(rs.length)}</i><button type="button" class="pbw-gadd" onclick="openPbAdd('${c.k}')" aria-label="${c.n} যোগ">＋</button></div>
+            ${rs.map(pbRow).join('')}
+          </div>`;
+      }).join('');
+      const refl = x.reflections.filter(r => !r.archived).slice().reverse();
+      const reflArch = x.reflections.filter(r => r.archived).slice().reverse();
       const body = `
-        <div class="pb-state ${x.status}">${x.status === 'solved' ? `✓ সমাধান হয়েছে · ${formatDateBn(solvedOn || today)}` : `🔍 চলছে · খাতায় উঠেছে ${formatDateBn(x.created)}`}</div>
+        <div class="pbw-hero">
+          <div class="pbw-st">
+            ${[['active', '▶ চলছে'], ['paused', '⏸ থামানো'], ['solved', '✓ সমাধান']].map(([k, t]) =>
+              `<button type="button" class="${k} ${stKey === k ? 'on' : ''}" onclick="pbSetStatus('${k}')">${t}</button>`).join('')}
+          </div>
+          <div class="pbw-since">${x.status === 'solved' ? `✓ সমাধান হয়েছে ${formatDateBn(solvedOn || today)}` : `খাতায় উঠেছে ${formatDateBn(x.created)}`}</div>
+          ${x.note ? `<div class="pbw-desc">${esc(x.note)}</div>` : ''}
+          <div class="pbw-out">
+            <span>🎯 কাঙ্ক্ষিত ফল</span>
+            ${x.outcome ? `<b>${esc(x.outcome)}</b>` : `<button type="button" class="pbw-set" onclick="pbToggleEdit(true)">+ লিখে রাখুন, সমাধান হলে কেমন দেখাবে</button>`}
+          </div>
+          <div class="pbw-prog">
+            <div class="pbw-prog-top"><span>সার্বিক অগ্রগতি</span><b>${pg.tot ? toBn(pg.pct) + '%' : '—'}</b></div>
+            <div class="pbw-bar"><span style="width:${pg.pct}%"></span></div>
+            <div class="pbw-nums">${pg.parts}</div>
+          </div>
+          <button type="button" class="pbw-edit" onclick="pbToggleEdit()">${pb.edit ? '▴ এডিট বন্ধ' : '✎ নাম, বিবরণ, কাঙ্ক্ষিত ফল'}</button>
+        </div>
+        ${pb.edit ? pbEditFields() : ''}
+        <div class="ed-sec">
+          <div class="ed-sec-title">🧰 রিসোর্স · ${toBn(res.length)}</div>
+          <div class="ed-sec-sub">এক সমস্যা, অনেক পথ। প্রতিটা জিনিস নিজের ঘরেই থাকে, এখানে শুধু জোড়া। এখানে দাগ দিলে নিজের ঘরেও একই দাগ।</div>
+          <button type="button" class="btn btn-gold pbw-add" onclick="openPbAdd()">＋ সমস্যায় যোগ করুন</button>
+          ${groups || `
+            <div class="pbw-empty">কোন দিক থেকে আক্রমণ করবেন? একটা বেছে নিন:</div>
+            <div class="pbw-quick">${PB_CATS.map(c => `<button type="button" onclick="pbCreate('${c.k}')"><span>${c.e}</span>${c.n}</button>`).join('')}</div>`}
+        </div>
         <div class="ed-sec">
           <div class="ed-sec-title">📏 শুরুর তুলনায় সমস্যাটা এখন কেমন?</div>
-          <div class="ed-sec-sub">কথা রাখা হলো প্রক্রিয়া, সমস্যা কমা হলো ফল। ফলটা সপ্তাহে একবার মেপে দেখুন।</div>
+          <div class="ed-sec-sub">দাগ দেওয়া হলো প্রক্রিয়া, সমস্যা কমা হলো ফল। ফলটা সপ্তাহে একবার মেপে দেখুন।</div>
           ${probCheckBtns(tc ? tc.v : null, 'probCheck')}
           ${trail.length ? `<div class="pb-trail">${trail.map(c => `<span class="pv${c.v}">${formatDateBn(c.iso)} ${PROB_LV[c.v].ico}</span>`).join('')}</div>` : ''}
           <div class="pb-read ${rd.cls}">${rd.t}</div>
         </div>
         <div class="ed-sec">
-          <div class="ed-sec-title">🎯 সমাধানের চেষ্টা · ${toBn(atts.length)}</div>
-          <div class="ed-sec-sub">প্রতিটা প্রমিস এই সমস্যার একটা চেষ্টা। “পরীক্ষিত” মানে অন্তত ${toBn(PROB_TRIED)} রাত রাখা হয়েছে, এখন সমাধানটার বিচার করা যায়।</div>
-          ${atts.length ? atts.map(attRow).join('') : '<div class="hint-line">এখনো কোনো প্রমিস নেই।</div>'}
-          <button type="button" class="btn btn-gold btn-sm" style="margin-top:6px;" onclick="newPromiseForProblem()">+ এই সমস্যার জন্য নতুন প্রমিস</button>
+          <div class="ed-sec-title">📝 নোট আর প্রতিফলন</div>
+          <div class="ed-sec-sub">কী কাজ করছে, কী করছে না, কী শিখলেন। তারিখসহ জমা থাকে, মোছে না।</div>
+          <textarea class="dz-ans" id="pbReflIn" oninput="pb.refl=this.value; autoGrow(this); updatePbStatus()" placeholder="আজ কী দেখলাম…">${esc(pb.refl)}</textarea>
+          <button type="button" class="btn btn-navy btn-sm pbw-refl-btn" onclick="pbAddRefl()">+ প্রতিফলন রাখুন</button>
+          ${refl.map(r => `<div class="pbw-refl"><span>${formatDateBn(r.iso)}</span><p>${esc(r.text)}</p><button type="button" class="pbw-refl-x" onclick="pbArchRefl('${r.id}', true)" aria-label="আর্কাইভ">🗄</button></div>`).join('')}
+          ${reflArch.length ? `<button type="button" class="mini-link pbw-arch-link" onclick="pb.showArch=!pb.showArch; renderProblemSheet()">🗄 আর্কাইভে ${toBn(reflArch.length)}টা · ${pb.showArch ? 'লুকান' : 'দেখান'}</button>` : ''}
+          ${pb.showArch ? reflArch.map(r => `<div class="pbw-refl off"><span>${formatDateBn(r.iso)}</span><p>${esc(r.text)}</p><button type="button" class="pbw-refl-x" onclick="pbArchRefl('${r.id}', false)" aria-label="ফেরান">↺</button></div>`).join('') : ''}
         </div>
-        <div class="ed-sec">
-          <label class="field-label">সমস্যার নাম <span class="field-sub">(অল্প কয়েক শব্দে)</span></label>
-          <input type="text" maxlength="40" value="${esc(pb.name)}" oninput="pbSet('name', this.value)" />
-          <label class="field-label">খুলে বলা · নোট</label>
-          <textarea class="dz-ans" oninput="pbSet('note', this.value); autoGrow(this)" placeholder="কখন হয়, কেন হয় বলে মনে হয়, আর কী কী চেষ্টা করেছেন">${esc(pb.note)}</textarea>
-          <div class="hint-line" style="margin:6px 0 0;">⚡ মাথার ভেতরের কোনো ভাবনা এই সমস্যার সাথে 🔗 জোড়া লাগালে এখানে যোগ হয়।</div>
-        </div>
-        ${x.status === 'open'
-          ? `<button type="button" class="btn btn-navy btn-sm" style="margin-bottom:8px;" onclick="markProblemSolved(true)">✓ সমস্যাটার সমাধান হয়েছে</button>`
-          : `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="markProblemSolved(false)">↺ আবার খুলুন (সমস্যা ফিরে এসেছে)</button>`}
-        ${!liveN ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archiveProblem()">🗄 আর্কাইভে রাখুন (কিছু মুছবে না)</button>` : ''}`;
-      const panel = document.getElementById('problemPanel');
+        <button type="button" class="btn btn-outline btn-sm pbw-arch ${pb.archArmed ? 'armed' : ''}" onclick="archiveProblem()">${pb.archArmed ? '⚠️ নিশ্চিত? আবার চাপুন' : '🗄 সমস্যাটা আর্কাইভে রাখুন'}</button>
+        <div class="hint-line pbw-arch-note">আর্কাইভ করলে জোড়া প্রমিস, টাস্ক, সিদ্ধান্ত বা আচরণের কিছুই মোছে না বা বদলায় না। পরে ফেরানো যায়।</div>`;
       keepScroll(panel, () => {
-        panel.innerHTML = sheetHead('🧩 সমস্যার খাতা', esc(x.name), 'কথা রাখা আর সমস্যা কমা আলাদা জিনিস। দুটো মিলিয়ে দেখলেই বোঝা যায় কোন সমাধান কাজ করে।', 'pbClose()') + `
+        panel.innerHTML = sheetHead('🧩 সমস্যার ওয়ার্কস্পেস', esc(x.name), '', 'pbClose()') + `
           <div class="sheet-body">${body}</div>
           <div class="pe-status" id="pbStatus"></div>
           <div class="sheet-foot">
@@ -9710,7 +10084,130 @@
             <button type="button" class="btn btn-gold" onclick="saveProblem()">সংরক্ষণ ✓</button>
           </div>`;
       }, reset);
+      panel.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
       updatePbStatus();
+    }
+    function pbToggleEdit(on) {
+      if (!pb) return;
+      pb.edit = on === undefined ? !pb.edit : !!on;
+      renderProblemSheet();
+      if (on === true) setTimeout(() => { const el = document.getElementById('pbfOut'); if (el) el.focus(); }, 60);
+    }
+    function pbMenu(key) {
+      if (!pb) return;
+      pb.menu = pb.menu === key ? '' : key;
+      renderProblemSheet();
+    }
+    function pbSetStatus(k) {
+      const x = pb && findProblem(pb.id);
+      if (!x) return;
+      const was = x.status === 'solved' ? 'solved' : x.paused ? 'paused' : 'active';
+      if (was === k) return;
+      if (k === 'solved') {
+        x.status = 'solved';
+        x.solvedLog.push(getLocalTodayISO());
+        x.paused = false;
+      } else {
+        x.status = 'open';
+        x.paused = k === 'paused';
+      }
+      saveState();
+      renderProblemSheet();
+      renderAll();
+      if (k === 'solved') { buzz([14, 40, 14]); launchConfetti(); }
+      showToast(k === 'solved' ? `🧩 “${x.name}”: সমাধান হয়েছে! কোন পথ কাজ করল, খাতায় থেকে গেল।`
+        : k === 'paused' ? '⏸ থামানো হলো। জোড়া জিনিসগুলো নিজের ঘরে চলতেই থাকবে।'
+        : was === 'solved' ? `🧩 “${x.name}” আবার খোলা হলো। ফিরে আসা ব্যর্থতা নয়, নতুন তথ্য।` : '▶ আবার চলছে।');
+    }
+    function markProblemSolved(on) { pbSetStatus(on ? 'solved' : 'active'); }
+    function pbTick(k, id) {
+      const it = pbItem(k, id);
+      if (!it || !pb) return;
+      if (k === 'task') {
+        toggleTaskDone(id); // মূল মডিউলের একই ফাংশন: সব জায়গায় একই দাগ
+      } else if (k === 'bm') {
+        const iso = getLocalTodayISO();
+        if (!it.log[iso]) it.log[iso] = { s: '', r: 0, note: '' };
+        it.log[iso].s = it.log[iso].s === 'y' ? '' : 'y';
+        saveState();
+        renderAll();
+        if (it.log[iso].s === 'y') showToast(`✓ ${BM[it.mode].yes}`);
+      }
+      buzz([10]);
+      renderProblemSheet();
+    }
+    function pbOpenRes(k, id, mode) {
+      const it = pbItem(k, id);
+      if (!it || !pb) return;
+      if (pbUnsaved()) { showToast('আগে “সংরক্ষণ” করুন, তারপর খুলুন।'); return; }
+      const rid = pb.id;
+      closeModal('problemModal');
+      pb = null;
+      pbReturnId = rid;
+      if (k === 'promise') openPromiseEdit(id);
+      else if (k === 'task') {
+        if (mode === 'session') openDecSession(id);
+        else if (it.kind === 'recurring') openDecModal(id);
+        else openTaskModal('task', id);
+      } else openBmEdit(id);
+      pbReturnGuard(rid);
+    }
+    // কিছু না খুললে সোজা ওয়ার্কস্পেসে ফেরা
+    function pbReturnGuard(rid) {
+      setTimeout(() => {
+        if (pbReturnId === rid && !PB_RETURN_MODALS.some(isOpen)) { pbReturnId = null; pendingProblemLink = null; openProblem(rid); }
+      }, 80);
+    }
+    function pbCreate(cat) {
+      const x = pb && findProblem(pb.id);
+      if (!x) return;
+      if (pbUnsaved()) { showToast('আগে “সংরক্ষণ” করুন।'); return; }
+      if (isOpen('pbAddModal')) closeModal('pbAddModal');
+      pa = null;
+      closeModal('problemModal');
+      pb = null;
+      pbReturnId = x.id;
+      pendingProblemLink = { pid: x.id, as: cat === 'rec' || cat === 'dec' ? cat : '' };
+      if (cat === 'promise') {
+        pendingIdeaId = null;
+        pendingTopicLink = null;
+        pendingInboxId = null;
+        openAddPromiseModal({ ProbName: x.name });
+      } else if (cat === 'task') openTaskModal('task');
+      else if (cat === 'rec') openDecModal(null, 'blank');
+      else if (cat === 'dec') openDecModal(null);
+      else openBmEdit('', cat === 'intent' ? 'intent' : 'auto');
+      pbReturnGuard(x.id);
+    }
+    function pbUnlink(k, id) {
+      const x = pb && findProblem(pb.id);
+      if (!x) return;
+      pbUnlinkRaw(x, k, id);
+      pb.menu = '';
+      saveState();
+      renderProblemSheet();
+      renderAll();
+      showToast('জোড়া খোলা হলো। মূল জিনিস নিজের ঘরে যেমন ছিল তেমনই আছে।');
+    }
+    function pbAddRefl() {
+      const x = pb && findProblem(pb.id);
+      if (!x) return;
+      const t = (pb.refl || '').trim();
+      if (!t) { showToast('আগে কয়েক শব্দ লিখুন।'); return; }
+      x.reflections.push({ id: newId('pr_'), iso: getLocalTodayISO(), text: t, archived: false });
+      pb.refl = '';
+      saveState();
+      renderProblemSheet();
+      showToast('📝 প্রতিফলন রাখা হলো');
+    }
+    function pbArchRefl(id, on) {
+      const x = pb && findProblem(pb.id);
+      const r = x && x.reflections.find(z => z.id === id);
+      if (!r) return;
+      r.archived = !!on;
+      saveState();
+      renderProblemSheet();
+      showToast(on ? 'আর্কাইভে রাখা হলো। মোছেনি।' : 'ফেরত আনা হলো।');
     }
     function probCheck(v) {
       const x = pb && findProblem(pb.id);
@@ -9723,47 +10220,45 @@
       renderAll();
     }
     function saveProblem() {
-      const x = pb && findProblem(pb.id);
-      if (!x) return;
+      if (!pb) return;
       const nm = normProb(pb.name);
       if (!nm) { showToast('সমস্যার একটা নাম দিন।'); return; }
+      if (pb.isNew) {
+        const had = findProblemByName(nm);
+        const r = ensureProblem(nm, pb.note.replace(/\s+$/, ''));
+        if (!r) return;
+        if (!r.x.outcome && pb.outcome.trim()) r.x.outcome = pb.outcome.trim();
+        saveState();
+        renderAll();
+        openProblem(r.x.id);
+        showToast(had ? `“${r.x.name}” খাতায় আগেই ছিল, সেটাই খোলা হলো।` : '🧩 খাতায় উঠল। এবার “＋ সমস্যায় যোগ করুন” দিয়ে পথগুলো জুড়ুন।');
+        return;
+      }
+      const x = findProblem(pb.id);
+      if (!x) return;
       const dup = findProblemByName(nm);
       if (dup && dup.id !== x.id) { showToast(`“${dup.name}” নামে আরেকটা সমস্যা খাতায় আছে।`); return; }
-      if (!pbDirty()) { closeModal('problemModal'); pb = null; return; }
+      if (!pbUnsaved()) { closeModal('problemModal'); pb = null; return; }
       x.name = nm;
       x.note = pb.note.replace(/\s+$/, '');
+      x.outcome = pb.outcome.trim();
+      if (pb.refl && pb.refl.trim()) x.reflections.push({ id: newId('pr_'), iso: getLocalTodayISO(), text: pb.refl.trim(), archived: false });
       saveState();
       closeModal('problemModal');
       pb = null;
       renderAll();
       showToast(`🧩 সংরক্ষিত: “${x.name}”`);
     }
-    function markProblemSolved(on) {
-      const x = pb && findProblem(pb.id);
-      if (!x) return;
-      if (on) {
-        x.status = 'solved';
-        x.solvedLog.push(getLocalTodayISO());
-      } else {
-        x.status = 'open';
-      }
-      saveState();
-      renderProblemSheet();
-      renderAll();
-      if (on) { buzz([14, 40, 14]); launchConfetti(); }
-      showToast(on ? `🧩 “${x.name}”: সমাধান হয়েছে! কোন চেষ্টা কাজ করল, খাতায় থেকে গেল।`
-        : `🧩 “${x.name}” আবার খোলা হলো। ফিরে আসা ব্যর্থতা নয়, নতুন তথ্য।`);
-    }
     function archiveProblem() {
       const x = pb && findProblem(pb.id);
       if (!x) return;
-      if (problemAttempts(x).some(p => !p.archived)) { showToast('চলতি প্রমিস আছে, তাই আর্কাইভ নয়।'); return; }
+      if (!pb.archArmed) { pb.archArmed = true; renderProblemSheet(); return; }
       x.archived = true;
       saveState();
       closeModal('problemModal');
       pb = null;
       renderAll();
-      showToast('আর্কাইভে রাখা হলো। কিছু মোছেনি।');
+      showToast('আর্কাইভে রাখা হলো। জোড়া কিছুই মোছেনি।');
     }
     function restoreProblem(id) {
       const x = findProblem(id);
@@ -9771,48 +10266,155 @@
       x.archived = false;
       saveState();
       renderAll();
-      showToast('খাতায় ফেরত আনা হলো।');
+      showToast('খাতায় ফেরত আনা হলো, জোড়াগুলোসহ।');
     }
-    function newPromiseForProblem() {
+    function newPromiseForProblem() { pbCreate('promise'); }
+
+    /* ---------- ＋ সমস্যায় যোগ করুন: ছয় ঘর, খোঁজা, একসাথে অনেকগুলো ---------- */
+    let pa = null;
+    function openPbAdd(cat, replaceKey) {
       const x = pb && findProblem(pb.id);
       if (!x) return;
-      if (pbDirty()) { showToast('আগে নাম বা নোট “সংরক্ষণ” করুন।'); return; }
-      closeModal('problemModal');
-      pb = null;
-      pendingIdeaId = null;
-      pendingTopicLink = null;
-      pendingInboxId = null;
-      openAddPromiseModal({ ProbName: x.name });
+      pa = { pid: x.id, cat: cat || 'all', q: '', sel: new Set(), replace: replaceKey || '' };
+      pb.menu = '';
+      document.getElementById('pbAddModal').classList.add('open');
+      renderPbAdd(true);
+    }
+    function paClose() { closeModal('pbAddModal'); pa = null; if (pb) renderProblemSheet(); }
+    function paAll(x) {
+      const out = [];
+      const push = (k, it, cat, sub) => out.push({ k, id: it.id, key: k + ':' + it.id, cat, title: pbItemTitle(k, it), sub, linked: pbIsLinked(x, k, it.id) });
+      state.promises.filter(p => !p.archived).forEach(p => {
+        const y = findProblem(p.problemId);
+        push('promise', p, 'promise', `${getStage(p).icon} টানা ${toBn(getStreak(p))}/২৮${y && y.id !== x.id ? ` · 🧩 ${y.name}` : ''}`);
+      });
+      state.tasks.filter(t => !t.archived).forEach(t => {
+        if (t.kind === 'task') push('task', t, 'task', t.doneOn ? '✓ সম্পন্ন' : t.date ? `📅 ${formatDateBn(t.date)}` : 'খোলা');
+        else {
+          const c = (t.questions || []).length ? 'dec' : 'rec';
+          push('task', t, c, daysLabel(t.days) + (c === 'dec' ? ` · ${toBn(t.questions.length)}টা প্রশ্ন` : ''));
+        }
+      });
+      state.behaviors.filter(b => !b.archived).forEach(b => push('bm', b, b.mode === 'intent' ? 'intent' : 'auto',
+        b.mode === 'intent' ? (b.intention ? `নিয়ত: ${b.intention}` : 'INTENTION') : (b.trigger ? `ট্রিগার: ${b.trigger}` : 'AUTOMATE')));
+      return out;
+    }
+    function renderPbAdd(reset) {
+      const x = pa && findProblem(pa.pid);
+      if (!x) { closeModal('pbAddModal'); pa = null; return; }
+      const all = paAll(x);
+      const cnt = k => all.filter(i => (k === 'all' || i.cat === k) && !i.linked).length;
+      const rep = pa.replace ? pbItem(pa.replace.split(':')[0], pa.replace.split(':')[1]) : null;
+      const cats = pa.cat === 'all' ? PB_CATS : [pbCat(pa.cat)];
+      const panel = document.getElementById('pbAddPanel');
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead(rep ? '⇄ বদলান' : '＋ সমস্যায় যোগ করুন', esc(x.name),
+          rep ? `“${esc(pbItemTitle(pa.replace.split(':')[0], rep))}”-এর জায়গায় কোনটা? আগেরটা শুধু এই সমস্যা থেকে সরবে, মুছবে না।` : 'আগের জিনিস বেছে নিন, বা নতুন বানান। কিছুই কপি হয় না, শুধু জোড়া লাগে।', 'paClose()') + `
+          <div class="sheet-body">
+            <div class="pa-cats">
+              <button type="button" class="${pa.cat === 'all' ? 'on' : ''}" onclick="paCat('all')">সব <i>${toBn(cnt('all'))}</i></button>
+              ${PB_CATS.map(c => `<button type="button" class="${pa.cat === c.k ? 'on' : ''}" onclick="paCat('${c.k}')">${c.e} ${c.n} <i>${toBn(cnt(c.k))}</i></button>`).join('')}
+            </div>
+            <input type="text" class="pa-search" id="paSearch" value="${esc(pa.q)}" oninput="pa.q=this.value; renderPaList()" placeholder="🔍 খুঁজুন…" />
+            <div id="paList"></div>
+            <div class="pa-new">
+              <div class="pa-new-t">＋ নতুন বানিয়ে সরাসরি যোগ</div>
+              <div class="pa-new-row">${cats.map(c => `<button type="button" onclick="pbCreate('${c.k}')"><span>${c.e}</span>${c.n}</button>`).join('')}</div>
+            </div>
+          </div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="paClose()">বাতিল</button>
+            <button type="button" class="btn btn-gold" id="paGo" onclick="paCommit()">যোগ করুন</button>
+          </div>`;
+      }, reset);
+      renderPaList();
+    }
+    function renderPaList() {
+      const x = pa && findProblem(pa.pid);
+      const box = document.getElementById('paList');
+      if (!x || !box) return;
+      const q = pa.q.trim().toLowerCase();
+      const list = paAll(x)
+        .filter(i => (pa.cat === 'all' || i.cat === pa.cat) && (!q || (i.title + ' ' + i.sub).toLowerCase().includes(q)))
+        .sort((a, b) => (a.linked ? 1 : 0) - (b.linked ? 1 : 0));
+      box.innerHTML = list.length ? list.map(i => {
+        const on = pa.sel.has(i.key);
+        return `
+          <button type="button" class="pa-row ${on ? 'on' : ''} ${i.linked ? 'linked' : ''}" ${i.linked ? 'disabled' : ''} onclick="paToggle('${i.key}')">
+            <span class="pa-ck">${i.linked || on ? '✓' : ''}</span>
+            <span class="pa-ico">${pbCat(i.cat).e}</span>
+            <span class="pa-main"><b>${esc(i.title)}</b><small>${i.linked ? 'এই সমস্যায় আগেই যুক্ত' : esc(i.sub)}</small></span>
+          </button>`;
+      }).join('') : `<div class="pa-empty">${q ? 'এই নামে কিছু পাওয়া যায়নি।' : pa.cat === 'all' ? 'এখনো কিছু নেই।' : `এই ঘরে এখনো কিছু নেই।`} নিচে থেকে নতুন বানিয়ে যোগ করুন।</div>`;
+      const go = document.getElementById('paGo');
+      if (go) {
+        go.disabled = !pa.sel.size;
+        go.textContent = pa.sel.size ? `যোগ করুন · ${toBn(pa.sel.size)}` : 'যোগ করুন';
+      }
+    }
+    function paCat(k) { if (!pa) return; pa.cat = k; renderPbAdd(true); }
+    function paToggle(key) {
+      if (!pa) return;
+      if (pa.sel.has(key)) pa.sel.delete(key); else pa.sel.add(key);
+      buzz([6]);
+      renderPaList();
+    }
+    function paCommit() {
+      const x = pa && findProblem(pa.pid);
+      if (!x) return;
+      if (!pa.sel.size) { showToast('অন্তত একটা বেছে নিন।'); return; }
+      const all = paAll(x);
+      const replaced = !!pa.replace;
+      if (pa.replace) {
+        const [k, id] = pa.replace.split(':');
+        pbUnlinkRaw(x, k, id);
+      }
+      let n = 0;
+      pa.sel.forEach(key => {
+        const i = all.find(z => z.key === key);
+        if (i && pbLink(x, i.k, i.id, i.cat)) n++;
+      });
+      saveState();
+      closeModal('pbAddModal');
+      pa = null;
+      if (pb) renderProblemSheet();
+      renderAll();
+      buzz([10]);
+      showToast(`🧩 ${toBn(n)}টা জোড়া লাগল${replaced ? ', আগেরটা শুধু সরানো হলো' : ''}। কিছুই কপি হয়নি।`);
     }
 
-    /* ---------- 🪪 ট্যাবে সমস্যার খাতা ---------- */
+    /* ---------- 🪪 ট্যাবে আর ⋯ অন্যান্য › 🧩 পাতায় সমস্যার খাতা ---------- */
     function renderProblemsCard() {
       const live = liveProblems();
-      const open = live.filter(x => x.status === 'open');
+      const open = live.filter(x => x.status === 'open' && !x.paused);
+      const paused = live.filter(x => x.status === 'open' && x.paused);
       const solved = live.filter(x => x.status === 'solved');
       const arch = state.problems.filter(x => x.archived);
-      const unnamed = livePromises().filter(p => !problemOf(p));
-      const tries = state.promises.filter(p => problemOf(p)).length;
+      const unnamed = livePromises().filter(p => !findProblem(p.problemId));
+      const tries = live.reduce((a, x) => a + pbResources(x).length, 0);
       const row = x => {
         const c = lastProbCheck(x);
-        const n = problemAttempts(x).filter(p => !p.archived).length;
+        const res = pbResources(x).filter(r => !r.item.archived);
+        const cats = [...new Set(res.map(r => pbCat(r.cat).e))].join('');
         const right = x.status === 'solved'
           ? `<i class="pv2">✓ ${formatDateBn(x.solvedLog[x.solvedLog.length - 1] || x.created)}</i>`
+          : x.paused ? '<i>⏸ থামানো</i>'
           : c ? `<i class="pv${c.v}">${PROB_LV[c.v].ico} ${PROB_LV[c.v].t}</i>` : '<i>মাপা হয়নি</i>';
-        return `<button type="button" class="pb-row ${x.status}" onclick="openProblem('${x.id}')"><span class="pb-name">🧩 ${esc(x.name)}</span><span class="pb-meta">${toBn(n)} প্রমিস · ${right}</span><span class="go">→</span></button>`;
+        return `<button type="button" class="pb-row ${x.status} ${x.paused ? 'paused' : ''}" onclick="openProblem('${x.id}')"><span class="pb-name">🧩 ${esc(x.name)}</span><span class="pb-meta">${cats ? cats + ' ' : ''}${toBn(res.length)} রিসোর্স · ${right}</span><span class="go">→</span></button>`;
       };
       return `
         <div class="card prob-card">
           <div class="kicker">🧩 সমস্যার খাতা</div>
-          <h2 class="card-title" style="margin-bottom:4px;">প্রতিটা কথা একটা সমস্যার জন্য</h2>
-          <p class="atol-p">কথা রাখা মানে প্রক্রিয়া চলছে। সমস্যা কমছে কি না, সেটা আলাদা প্রশ্ন। দুটো মিলিয়ে দেখলেই বোঝা যায় কোন সমাধান আসলে কাজ করে। <b>কথা রাখছেন অথচ সমস্যা নড়ছে না? নিজেকে না, সমাধান বদলান।</b></p>
+          <h2 class="card-title" style="margin-bottom:4px;">এক সমস্যা, অনেক পথ, এক জায়গায়</h2>
+          <p class="atol-p">প্রতিটা সমস্যা একটা ওয়ার্কস্পেস: 🎯 প্রমিস, 📌 টাস্ক, 🔁 রোজকার কাজ, 🧭 সিদ্ধান্ত আর ◉ ⟳ আচরণ জুড়ে একসাথে আক্রমণ। <b>কথা রাখছেন অথচ সমস্যা নড়ছে না? নিজেকে না, সমাধান বদলান।</b></p>
           <div class="idn-stats" style="margin:10px 0;">
             <div class="idn-stat"><b>${toBn(open.length)}</b><span>চলছে</span></div>
             <div class="idn-stat"><b>${toBn(solved.length)}</b><span>সমাধান হয়েছে</span></div>
-            <div class="idn-stat"><b>${toBn(tries)}</b><span>মোট চেষ্টা</span></div>
+            <div class="idn-stat"><b>${toBn(tries)}</b><span>মোট পথ</span></div>
           </div>
-          ${!live.length ? `<div class="pg-empty">প্রমিস বানানোর প্রথম প্রশ্নটাই: <b>কোন সমস্যার জন্য?</b> অল্প কয়েক শব্দে, যেমন: ঘুম।</div>` : ''}
+          ${!live.length ? `<div class="pg-empty">একটা সমস্যা লিখুন, তারপর যেকোনো ঘর থেকে পথ জুড়ুন। অল্প কয়েক শব্দে, যেমন: ঘুম।</div>` : ''}
           ${open.map(row).join('')}
+          ${paused.length ? `<div class="am-lbl" style="margin-top:12px;">⏸ থামানো</div>${paused.map(row).join('')}` : ''}
           ${unnamed.length ? `
             <div class="atol-missing">
               <div class="am-lbl">সমস্যার নাম নেই · ${toBn(unnamed.length)}টা প্রমিস</div>
@@ -9820,8 +10422,12 @@
             </div>` : ''}
           ${solved.length ? `<div class="am-lbl" style="margin-top:12px;">✓ সমাধান হয়েছে</div>${solved.map(row).join('')}` : ''}
           ${arch.length ? `<div class="pb-arch">🗄 আর্কাইভে: ${arch.map(x => `<button type="button" class="mini-link" onclick="restoreProblem('${x.id}')">${esc(x.name)} ↺</button>`).join(' ')}</div>` : ''}
-          <button type="button" class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="openAddPromiseModal()">+ নতুন সমস্যা আর তার প্রমিস</button>
+          <button type="button" class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="openNewProblem()">+ নতুন সমস্যা</button>
         </div>`;
+    }
+    function renderProblemsPage() {
+      const box = document.getElementById('pbPageBox');
+      if (box) box.innerHTML = renderProblemsCard();
     }
 
     /* ---------- 🔁 রিভিউতে: এই যাত্রায় সমস্যা কতটা কমল ---------- */
@@ -10176,6 +10782,7 @@
         b = { id: newId('bh_'), created: getLocalTodayISO(), archived: false, archivedISO: '', log: {},
               order: state.behaviors.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
         state.behaviors.push(b);
+        pbAfterCreate('bm', b.id);
       }
       b.mode = bmEditMode;
       ['name', 'trigger', 'action', 'intention', 'cue'].forEach(k => { b[k] = bmDraft[k] || ''; });
