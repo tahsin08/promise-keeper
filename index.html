@@ -2328,6 +2328,90 @@
     .more-row .mr-go { font-size: 1.4rem; color: var(--gold); font-weight: 700; line-height: 1; }
     .pg-back { font-family: inherit; display: inline-flex; align-items: center; gap: 4px; font-size: 0.86rem; font-weight: 800; color: var(--navy); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px 6px 10px; margin: 0 0 12px; cursor: pointer; box-shadow: var(--shadow); }
     .solve-en { display: block; margin-top: 5px; font-style: italic; color: var(--muted); font-size: 0.76rem; }
+
+    /* ◐ Behavior Modes: গাঢ় নেভি, সোনালি রেখা */
+    .bm-strip { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .bm-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
+    .bm-strip-m { font-size: 0.8rem; font-weight: 800; color: #dfe5ef; background: rgba(255, 255, 255, 0.07); border-radius: 999px; padding: 3px 10px; }
+    .bm-strip-m.full { color: var(--navy); background: var(--gold-bright); }
+    .bm-strip-hint { font-size: 0.76rem; color: #9fb0cc; }
+    .bm-strip-go { color: var(--gold-bright); font-weight: 800; font-size: 1.1rem; }
+
+    .bm-hero { background: linear-gradient(160deg, #0b1528 0%, var(--navy) 55%, var(--navy-2) 100%); border: 1px solid rgba(212, 166, 72, 0.25); border-radius: 18px; padding: 16px 14px 14px; color: #e8ecf4; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(15, 29, 54, 0.18); scroll-margin-top: 12px; }
+    .bm-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px; color: var(--gold-bright); }
+    .bm-motto { font-size: 0.88rem; line-height: 1.5; color: #dfe5ef; margin: 6px 0 10px; }
+    .bm-dateline { font-size: 0.76rem; color: #9fb0cc; margin-bottom: 12px; }
+    .bm-dateline.past { color: var(--gold-bright); font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bm-dateline button { font-family: inherit; font-size: 0.74rem; font-weight: 800; color: var(--navy); background: var(--gold-bright); border: none; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+    .bm-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bm-mode { font-family: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #cfd7e6; }
+    .bm-mode.on { background: rgba(212, 166, 72, 0.1); border-color: var(--gold-bright); }
+    .bm-mode-ico { font-size: 1.05rem; color: var(--gold-bright); line-height: 1; margin-bottom: 4px; }
+    .bm-mode-name { font-size: 0.86rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
+    .bm-mode-sub { font-size: 0.72rem; color: #9fb0cc; }
+    .bm-mode-count { font-size: 0.76rem; font-weight: 800; color: var(--gold-bright); margin-top: 6px; }
+    .bm-bar { display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 5px; }
+    .bm-bar i { display: block; height: 100%; background: var(--gold-bright); border-radius: 4px; }
+
+    .bm-item { background: var(--navy); border: 1px solid rgba(212, 166, 72, 0.18); border-left: 3px solid var(--gold-bright); border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; color: #e8ecf4; }
+    .bm-item.bm-intent { border-left-style: double; border-left-width: 4px; }
+    .bm-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .bm-item-name { font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.35; }
+    .bm-ico { color: var(--gold-bright); margin-right: 7px; }
+    .bm-edit { font-family: inherit; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: none; color: #cfd7e6; cursor: pointer; font-size: 0.85rem; }
+    .bm-line { font-size: 0.82rem; color: #cfd7e6; margin-top: 5px; line-height: 1.45; }
+    .bm-line em { font-style: normal; font-size: 0.68rem; font-weight: 800; color: var(--gold-bright); border: 1px solid rgba(212, 166, 72, 0.35); border-radius: 6px; padding: 1px 6px; margin-right: 7px; }
+    .bm-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .bm-mk { font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 11px 6px; min-height: 44px; border-radius: 11px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #dfe5ef; }
+    .bm-mk.y.on { background: var(--gold-bright); border-color: var(--gold-bright); color: var(--navy); }
+    .bm-mk.n.on { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+    .bm-reflect { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .bm-rq { font-size: 0.78rem; font-weight: 700; color: #dfe5ef; margin-bottom: 7px; }
+    .bm-rq small { color: #9fb0cc; font-weight: 500; }
+    .bm-rate { display: flex; gap: 6px; margin-bottom: 8px; }
+    .bm-rate button { font-family: inherit; flex: 1; height: 34px; border-radius: 9px; cursor: pointer; font-weight: 800; font-size: 0.82rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #cfd7e6; }
+    .bm-rate button.on { background: rgba(212, 166, 72, 0.22); border-color: var(--gold-bright); color: var(--gold-bright); }
+    .bm-item input.bm-note { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.14); color: #fff; font-size: 0.84rem; margin-bottom: 0; padding: 9px 11px; }
+    .bm-item input.bm-note::placeholder { color: #8796b0; }
+    .bm-week { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; }
+    .bm-dots { display: flex; gap: 5px; }
+    .bm-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: inline-block; }
+    .bm-dot.y { background: var(--gold-bright); border-color: var(--gold-bright); }
+    .bm-dot.n { background: rgba(255, 255, 255, 0.22); border-color: transparent; }
+    .bm-dot.x { border-color: transparent; background: rgba(255, 255, 255, 0.04); }
+    .bm-streak { font-size: 0.72rem; font-weight: 700; color: #9fb0cc; }
+    .bm-empty { background: var(--card); border: 1px dashed #d8cba8; border-radius: 14px; padding: 14px; font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .bm-empty b { color: var(--navy); }
+    .bm-add { font-family: inherit; width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 800; background: var(--card); color: var(--navy); border: 1px solid var(--gold); }
+
+    .bm-cal { background: var(--navy); border: 1px solid rgba(212, 166, 72, 0.18); border-radius: 16px; padding: 12px; margin-bottom: 12px; color: #e8ecf4; }
+    .bm-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .bm-cal-head span { font-size: 0.84rem; font-weight: 800; color: #fff; }
+    .bm-cal-head button { font-family: inherit; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: none; color: var(--gold-bright); font-size: 1rem; cursor: pointer; }
+    .bm-cal-head button:disabled { opacity: 0.25; cursor: default; }
+    .bm-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .bm-cw { font-size: 0.62rem; font-weight: 700; color: #8796b0; text-align: center; padding-bottom: 2px; }
+    .bm-cd { font-family: inherit; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 700; border-radius: 9px; border: 1px solid transparent; background: none; color: #9fb0cc; cursor: pointer; padding: 0; }
+    .bm-cd.blank, .bm-cd.future { cursor: default; }
+    .bm-cd.future { color: #4c5a75; }
+    .bm-cd.open { background: rgba(255, 255, 255, 0.04); }
+    .bm-cd.miss { background: rgba(255, 255, 255, 0.1); color: #cfd7e6; }
+    .bm-cd.part { background: rgba(212, 166, 72, 0.3); color: #fff; }
+    .bm-cd.full { background: var(--gold-bright); color: var(--navy); }
+    .bm-cd.today { border-color: rgba(255, 255, 255, 0.4); }
+    .bm-cd.sel { border-color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright); }
+    .bm-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 0.68rem; color: #8796b0; }
+    .bm-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .bm-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .bm-legend i.full { background: var(--gold-bright); }
+    .bm-legend i.part { background: rgba(212, 166, 72, 0.4); }
+    .bm-legend i.miss { background: rgba(255, 255, 255, 0.18); }
+    .bm-arch { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.84rem; }
+    .bm-arch summary { font-weight: 800; color: var(--navy); cursor: pointer; }
+    .bm-arch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid #f0e9d8; margin-top: 8px; }
+    .bm-arch-row small { display: block; color: var(--muted); font-size: 0.72rem; }
+    .bm-arch-row .btn { width: auto; }
+    .bm-seg { grid-template-columns: 1fr 1fr; }
   </style>
 </head>
 <body>
@@ -2395,6 +2479,7 @@
       <section id="tab-today">
         <div id="entryNoteContainer"></div>
         <div id="sectorSwitchContainer"></div>
+        <div id="bmStripContainer"></div>
         <div id="repCardContainer"></div>
         <div id="yesterdayReminderContainer"></div>
         <div id="shrinkContainer"></div>
@@ -2427,6 +2512,12 @@
       <!-- TAB: অন্যান্য (মেনু; প্রতিটা শিরোনাম আলাদা পাতায় যায়) -->
       <section id="tab-more" class="hidden">
         <div id="moreMenuBox"></div>
+      </section>
+
+      <!-- অন্যান্য › ⚖️ Behavior Modes -->
+      <section id="tab-modes" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <div id="bmBox"></div>
       </section>
 
       <!-- অন্যান্য › ৪০ রাত -->
@@ -2921,6 +3012,10 @@
   </div>
 
   <!-- 🪪 পরিচয় (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="bmModal">
+    <div class="modal-panel sheet" id="bmPanel"></div>
+  </div>
+
   <div class="modal-bg sheet-bg" id="identityModal">
     <div class="modal-panel sheet" id="identityPanel"></div>
   </div>
@@ -3207,6 +3302,7 @@
 
       migrateLoopState(s);
       migrateProblemState(s);
+      migrateBehaviorState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -3843,6 +3939,7 @@
     function renderTodayTab() {
       renderEntryNote();
       renderSectorSwitch();
+      renderBmStrip();
       if (currentSector === 'habit') renderHabitSector();
       else if (currentSector === 'learn') renderLearnSector();
       else if (currentSector === 'recurring') renderDecisionSector();
@@ -7870,6 +7967,9 @@
        মূল কথা (তাহসিন, ২০ ডিসেম্বর ২০২৬): ফিচার অনেক, কিন্তু চোখের সামনে কম।
        নিচের বারে শুধু আজকের রাত · পরিচয় · সেটিংস · অন্যান্য। প্রতিটা শিরোনামে ট্যাপ করলে নিজের পাতা। */
     const MORE_MENU = [
+      { g: 'আচরণ', items: [
+        { k: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE আর INTENTION, আলাদা দাগ' }
+      ] },
       { g: 'হিসাব আর অগ্রগতি', items: [
         { k: 'nights', e: '📅', t: '৪০ রাত', s: 'রাত ১ থেকে ৪০, মাইলফলক আর রিপোর্ট কার্ড' },
         { k: 'words', e: '🏷️', t: 'শব্দের পাতা', s: 'কীসে বারবার আটকান' },
@@ -7949,6 +8049,7 @@
       if (currentTab === 'today') renderTodayTab();
       if (currentTab === 'nights') renderNightsTab();
       if (currentTab === 'words') renderWordsTab();
+      if (currentTab === 'modes') renderModesTab();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
@@ -9634,6 +9735,347 @@
       } else {
         note.innerHTML = '';
       }
+    }
+
+    /* =====================================================================
+       ◐ Behavior Modes (তাহসিন, ২০ ডিসেম্বর ২০২৬)
+       মূল কথা: যা স্বয়ংক্রিয় হওয়া উচিত, তা অটোমেট করো। যেখানে সচেতনতা জরুরি, সেখানে নিয়ত রাখো।
+       • ⟳ AUTOMATE: আচরণ + ট্রিগার + ডিফল্ট কাজ। দাগ: হয়েছে / হয়নি।
+       • ◉ INTENTION: আচরণ + আজকের নিয়ত + চর্চার সংকেত। দাগ: চর্চা করেছি / করিনি, সাথে ঐচ্ছিক প্রতিফলন।
+       প্রমিস (🎯) আর সিদ্ধান্ত (🧭) থেকে আলাদা ফিচার; ওগুলোর কিছুই বদলায় না।
+       ডেটা (নতুন ঘর, পুরনো ডেটায় খালি থাকে):
+         behaviors[] {id, mode:'auto'|'intent', name, trigger, action, intention, cue,
+                      created, archived, archivedISO, order, log{iso:{s:'y'|'n'|'', r:০-৫, note}}}
+       মুছলে আর্কাইভ হয়, কখনো ডিলিট নয়; ইতিহাস থেকে যায়, ফেরানো যায়।
+       ===================================================================== */
+    const BM = {
+      auto: { name: 'AUTOMATE', sub: 'না ভেবেই হবে', ico: '⟳', yes: '✓ হয়েছে', no: '✗ হয়নি', unit: 'হয়েছে' },
+      intent: { name: 'INTENTION', sub: 'সচেতনভাবে চর্চা', ico: '◉', yes: '✓ চর্চা করেছি', no: '✗ করিনি', unit: 'চর্চা' }
+    };
+    let bmMode = 'auto';
+    let bmDate = '';
+    let bmCalMonth = '';
+    let bmEditId = null;
+    let bmEditMode = 'auto';
+    let bmDraft = null;
+
+    function migrateBehaviorState(s) {
+      if (!Array.isArray(s.behaviors)) s.behaviors = [];
+      s.behaviors = s.behaviors.filter(b => b && typeof b === 'object');
+      s.behaviors.forEach((b, i) => {
+        if (!b.id) b.id = newId('bh_');
+        if (b.mode !== 'intent') b.mode = 'auto';
+        ['name', 'trigger', 'action', 'intention', 'cue', 'archivedISO'].forEach(k => { if (typeof b[k] !== 'string') b[k] = ''; });
+        if (!b.name) b.name = 'আচরণ';
+        if (typeof b.created !== 'string' || !b.created) b.created = getLocalTodayISO();
+        b.archived = !!b.archived;
+        if (typeof b.order !== 'number') b.order = i;
+        if (!b.log || typeof b.log !== 'object' || Array.isArray(b.log)) b.log = {};
+        Object.keys(b.log).forEach(iso => {
+          let e = b.log[iso];
+          if (!e || typeof e !== 'object') e = { s: e === 'y' || e === 'n' ? e : '' };
+          if (e.s !== 'y' && e.s !== 'n') e.s = '';
+          e.r = Math.max(0, Math.min(5, parseInt(e.r, 10) || 0));
+          if (typeof e.note !== 'string') e.note = '';
+          b.log[iso] = e;
+        });
+      });
+    }
+
+    function bmViewISO() { return bmDate || getLocalTodayISO(); }
+    function bmActiveOn(b, iso) {
+      if (b.created > iso) return false;
+      return !b.archived || (!!b.archivedISO && b.archivedISO > iso);
+    }
+    function bmEntry(b, iso) { return b.log[iso] || { s: '', r: 0, note: '' }; }
+    function bmListOn(mode, iso) {
+      return state.behaviors.filter(b => b.mode === mode && bmActiveOn(b, iso)).sort((a, b) => a.order - b.order);
+    }
+    function bmDayStats(mode, iso) {
+      const list = bmListOn(mode, iso);
+      return { total: list.length, done: list.filter(b => bmEntry(b, iso).s === 'y').length, marked: list.filter(b => bmEntry(b, iso).s).length };
+    }
+    function bmStreak(b) {
+      let iso = getLocalTodayISO();
+      if (bmEntry(b, iso).s !== 'y') iso = addDaysISO(iso, -1);
+      let n = 0;
+      while (iso >= b.created && bmEntry(b, iso).s === 'y') { n++; iso = addDaysISO(iso, -1); }
+      return n;
+    }
+    function findBehavior(id) { return state.behaviors.find(b => b.id === id) || null; }
+
+    /* ---------- আজকের রাত: এক লাইনের ঢোকার পথ ---------- */
+    function renderBmStrip() {
+      const el = document.getElementById('bmStripContainer');
+      if (!el) return;
+      const t = getLocalTodayISO();
+      const a = bmDayStats('auto', t), n = bmDayStats('intent', t);
+      const part = (m, st) => st.total
+        ? `<span class="bm-strip-m ${st.done === st.total ? 'full' : ''}">${BM[m].ico} ${toBn(st.done)}/${toBn(st.total)}</span>` : '';
+      el.innerHTML = `
+        <button type="button" class="bm-strip" onclick="switchTab('modes')">
+          <span class="bm-strip-t">⚖️ Behavior Modes</span>
+          ${a.total || n.total ? part('auto', a) + part('intent', n) : '<span class="bm-strip-hint">শুরু করুন</span>'}
+          <span class="bm-strip-go">›</span>
+        </button>`;
+    }
+
+    /* ---------- ◐ পাতা ---------- */
+    function renderModesTab() {
+      const box = document.getElementById('bmBox');
+      if (!box) return;
+      const today = getLocalTodayISO();
+      if (bmDate && bmDate >= today) bmDate = '';
+      const iso = bmViewISO();
+      const d = parseISO(iso);
+      const dateLine = bmDate
+        ? `<div class="bm-dateline past">📅 ${formatDateBn(iso)} (${BN_DAYS[d.getDay()]}) দেখছেন <button type="button" onclick="bmPickDate('')">আজে ফিরুন</button></div>`
+        : `<div class="bm-dateline">আজ · ${formatDateBn(iso)}, ${BN_DAYS[d.getDay()]}বার</div>`;
+
+      const modeBtn = m => {
+        const st = bmDayStats(m, iso);
+        const pct = st.total ? Math.round(st.done * 100 / st.total) : 0;
+        return `
+          <button type="button" class="bm-mode ${bmMode === m ? 'on' : ''} bm-${m}" onclick="bmSetMode('${m}')">
+            <span class="bm-mode-ico">${BM[m].ico}</span>
+            <span class="bm-mode-name">${BM[m].name}</span>
+            <span class="bm-mode-sub">${BM[m].sub}</span>
+            <span class="bm-mode-count">${st.total ? `${toBn(st.done)}/${toBn(st.total)} ${BM[m].unit}` : 'এখনো নেই'}</span>
+            <span class="bm-bar"><i style="width:${pct}%"></i></span>
+          </button>`;
+      };
+
+      const list = bmListOn(bmMode, iso);
+      const items = list.length ? list.map(b => bmItemHtml(b, iso)).join('') : `
+        <div class="bm-empty">
+          ${bmMode === 'auto'
+            ? '<b>যা রোজ একইভাবে হওয়া উচিত</b><br/>যেমন: ঘুম থেকে ওঠার পর → ফোন দেখব না।'
+            : '<b>যেখানে মনোযোগ লাগে</b><br/>যেমন: সালাতে খুশু · আজকের নিয়ত: উপস্থিতি একটু বাড়াব, ০.০১% হলেও।'}
+        </div>`;
+
+      const archived = state.behaviors.filter(b => b.mode === bmMode && b.archived);
+      const archHtml = archived.length ? `
+        <details class="bm-arch">
+          <summary>🗄 আর্কাইভ (${toBn(archived.length)})</summary>
+          ${archived.map(b => `
+            <div class="bm-arch-row">
+              <span>${esc(b.name)}<small>${b.archivedISO ? formatDateBn(b.archivedISO) + ' থেকে' : ''} · ইতিহাস রাখা আছে</small></span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="bmRestore('${b.id}')">ফেরান</button>
+            </div>`).join('')}
+        </details>` : '';
+
+      box.innerHTML = `
+        <div class="bm-hero">
+          <div class="bm-kicker">⚖️ BEHAVIOR MODES</div>
+          <div class="bm-motto">যা অটোমেটিক হওয়া উচিত, তা অটোমেট করো।<br/>যেখানে সচেতনতা জরুরি, সেখানে নিয়ত রাখো।</div>
+          ${dateLine}
+          <div class="bm-modes">${modeBtn('auto')}${modeBtn('intent')}</div>
+        </div>
+        <div class="bm-list">${items}</div>
+        ${bmDate ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', '${bmMode}')">＋ নতুন ${BM[bmMode].name} আচরণ</button>`}
+        ${bmCalendarHtml()}
+        ${archHtml}`;
+    }
+
+    function bmItemHtml(b, iso) {
+      const e = bmEntry(b, iso);
+      const M = BM[b.mode];
+      const sub = b.mode === 'auto'
+        ? `${b.trigger ? `<div class="bm-line"><em>ট্রিগার</em>${esc(b.trigger)}</div>` : ''}${b.action ? `<div class="bm-line"><em>ডিফল্ট</em>${esc(b.action)}</div>` : ''}`
+        : `${b.intention ? `<div class="bm-line"><em>নিয়ত</em>${esc(b.intention)}</div>` : ''}${b.cue ? `<div class="bm-line"><em>সংকেত</em>${esc(b.cue)}</div>` : ''}`;
+      const dots = [];
+      for (let off = 6; off >= 0; off--) {
+        const di = addDaysISO(iso, -off);
+        const s = di < b.created ? 'x' : bmEntry(b, di).s;
+        dots.push(`<i class="bm-dot ${s === 'y' ? 'y' : s === 'n' ? 'n' : s === 'x' ? 'x' : ''}" title="${formatDateBn(di)}"></i>`);
+      }
+      const streak = bmStreak(b);
+      const reflect = b.mode === 'intent' && e.s ? `
+        <div class="bm-reflect">
+          <div class="bm-rq">আজ সচেতনতা কতটা ধরে রাখতে পেরেছি? <small>(ঐচ্ছিক)</small></div>
+          <div class="bm-rate">${[1, 2, 3, 4, 5].map(r => `<button type="button" class="${e.r >= r ? 'on' : ''}" onclick="bmRate('${b.id}', ${r})">${toBn(r)}</button>`).join('')}</div>
+          <input type="text" class="bm-note" maxlength="300" value="${esc(e.note)}" placeholder="এক লাইনে প্রতিফলন (ঐচ্ছিক)" onchange="bmNote('${b.id}', this.value)" />
+        </div>` : '';
+      return `
+        <div class="bm-item bm-${b.mode} ${e.s === 'y' ? 'is-y' : e.s === 'n' ? 'is-n' : ''}">
+          <div class="bm-item-top">
+            <div class="bm-item-name"><span class="bm-ico">${M.ico}</span>${esc(b.name)}</div>
+            <button type="button" class="bm-edit" onclick="openBmEdit('${b.id}')" aria-label="এডিট">✎</button>
+          </div>
+          ${sub}
+          <div class="bm-marks">
+            <button type="button" class="bm-mk y ${e.s === 'y' ? 'on' : ''}" onclick="bmMark('${b.id}', 'y')">${M.yes}</button>
+            <button type="button" class="bm-mk n ${e.s === 'n' ? 'on' : ''}" onclick="bmMark('${b.id}', 'n')">${M.no}</button>
+          </div>
+          ${reflect}
+          <div class="bm-week"><span class="bm-dots">${dots.join('')}</span><span class="bm-streak">${streak ? `টানা ${toBn(streak)} দিন` : 'শেষ ৭ দিন'}</span></div>
+        </div>`;
+    }
+
+    function bmCalendarHtml() {
+      const today = getLocalTodayISO();
+      if (!bmCalMonth) bmCalMonth = today.slice(0, 7);
+      const [y, m] = bmCalMonth.split('-').map(Number);
+      const first = new Date(y, m - 1, 1);
+      const daysIn = new Date(y, m, 0).getDate();
+      const lead = WEEK_ORDER.indexOf(first.getDay());
+      const cells = [];
+      for (let i = 0; i < lead; i++) cells.push('<span class="bm-cd blank"></span>');
+      for (let dd = 1; dd <= daysIn; dd++) {
+        const iso = `${y}-${String(m).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+        if (iso > today) { cells.push(`<span class="bm-cd future">${toBn(dd)}</span>`); continue; }
+        const st = bmDayStats(bmMode, iso);
+        let cls = '';
+        if (st.total) cls = st.done === st.total ? 'full' : st.done ? 'part' : st.marked ? 'miss' : 'open';
+        if (iso === bmViewISO()) cls += ' sel';
+        if (iso === today) cls += ' today';
+        cells.push(`<button type="button" class="bm-cd ${cls}" onclick="bmPickDate('${iso}')">${toBn(dd)}</button>`);
+      }
+      const canNext = bmCalMonth < today.slice(0, 7);
+      return `
+        <div class="bm-cal">
+          <div class="bm-cal-head">
+            <button type="button" onclick="bmShiftMonth(-1)" aria-label="আগের মাস">‹</button>
+            <span>${BM[bmMode].ico} ইতিহাস · ${BN_MONTHS[m - 1]} ${toBn(y)}</span>
+            <button type="button" onclick="bmShiftMonth(1)" ${canNext ? '' : 'disabled'} aria-label="পরের মাস">›</button>
+          </div>
+          <div class="bm-cal-grid">
+            ${WEEK_ORDER.map(w => `<span class="bm-cw">${BN_DAYS[w]}</span>`).join('')}
+            ${cells.join('')}
+          </div>
+          <div class="bm-legend"><span><i class="full"></i>সব</span><span><i class="part"></i>কিছু</span><span><i class="miss"></i>হয়নি</span><span>দিনে ট্যাপ করে সেই দিনের দাগ দিন</span></div>
+        </div>`;
+    }
+
+    function bmSetMode(m) { bmMode = m === 'intent' ? 'intent' : 'auto'; renderModesTab(); }
+    function bmPickDate(iso) {
+      bmDate = !iso || iso >= getLocalTodayISO() ? '' : iso;
+      renderModesTab();
+      const hero = document.querySelector('#bmBox .bm-hero');
+      if (hero && bmDate) hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function bmShiftMonth(delta) {
+      const [y, m] = (bmCalMonth || getLocalTodayISO().slice(0, 7)).split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      if (key > getLocalTodayISO().slice(0, 7)) return;
+      bmCalMonth = key;
+      renderModesTab();
+    }
+
+    function bmEntryFor(id) {
+      const b = findBehavior(id);
+      const iso = bmViewISO();
+      if (!b || iso > getLocalTodayISO()) return null;
+      if (!b.log[iso]) b.log[iso] = { s: '', r: 0, note: '' };
+      return b.log[iso];
+    }
+    function bmMark(id, s) {
+      const e = bmEntryFor(id);
+      if (!e) return;
+      e.s = e.s === s ? '' : s;
+      saveState();
+      renderModesTab();
+    }
+    function bmRate(id, r) {
+      const e = bmEntryFor(id);
+      if (!e) return;
+      e.r = e.r === r ? 0 : r;
+      saveState();
+      renderModesTab();
+    }
+    function bmNote(id, val) {
+      const e = bmEntryFor(id);
+      if (!e) return;
+      e.note = String(val || '').slice(0, 300);
+      saveState();
+      showToast('প্রতিফলন রাখা হলো');
+    }
+
+    /* ---------- বানানো আর বদলানো (বটম শিট) ---------- */
+    function openBmEdit(id, mode) {
+      const b = id ? findBehavior(id) : null;
+      bmEditId = b ? b.id : null;
+      bmEditMode = b ? b.mode : (mode === 'intent' ? 'intent' : 'auto');
+      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue } : { name: '', trigger: '', action: '', intention: '', cue: '' };
+      renderBmEdit();
+      document.getElementById('bmModal').classList.add('open');
+      if (!b) setTimeout(() => document.getElementById('bmfName')?.focus(), 250);
+    }
+    function bmReadForm() {
+      const v = k => (document.getElementById(k)?.value || '').trim();
+      bmDraft.name = v('bmfName');
+      if (bmEditMode === 'auto') { bmDraft.trigger = v('bmfA'); bmDraft.action = v('bmfB'); }
+      else { bmDraft.intention = v('bmfA'); bmDraft.cue = v('bmfB'); }
+    }
+    function bmEditSwitch(m) { bmReadForm(); bmEditMode = m; renderBmEdit(); }
+    function renderBmEdit() {
+      const auto = bmEditMode === 'auto';
+      const M = BM[bmEditMode];
+      const f = (id, label, val, ph) => `<label class="field-label" for="${id}">${label}</label><input type="text" id="${id}" maxlength="160" value="${esc(val)}" placeholder="${ph}" />`;
+      document.getElementById('bmPanel').innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="closeModal('bmModal')" aria-label="বন্ধ">✕</button>
+          <div class="sheet-kicker">⚖️ BEHAVIOR MODES</div>
+          <div class="sheet-title">${bmEditId ? 'আচরণ বদলান' : 'নতুন আচরণ'}</div>
+          <div class="sheet-why">${auto ? 'যা না ভেবেই হওয়া উচিত: একটা ট্রিগার, একটা ডিফল্ট কাজ।' : 'যেখানে মনোযোগ লাগে: রোজ একটা নিয়ত, একটা সংকেত।'}</div>
+        </div>
+        <div class="sheet-body">
+          <div class="card">
+            <div class="seg bm-seg">
+              <button type="button" class="seg-btn ${auto ? 'active' : ''}" onclick="bmEditSwitch('auto')">${BM.auto.ico} AUTOMATE</button>
+              <button type="button" class="seg-btn ${auto ? '' : 'active'}" onclick="bmEditSwitch('intent')">${BM.intent.ico} INTENTION</button>
+            </div>
+            ${f('bmfName', 'আচরণ', bmDraft.name, auto ? 'যেমন: সকালে ফোন না দেখা' : 'যেমন: সালাতে খুশু বাড়ানো')}
+            ${auto
+              ? f('bmfA', 'ট্রিগার <span class="field-sub">· কখন</span>', bmDraft.trigger, 'যেমন: ঘুম থেকে ওঠার পর') +
+                f('bmfB', 'ডিফল্ট কাজ <span class="field-sub">· তখন যা হবে</span>', bmDraft.action, 'যেমন: ফোন দেখব না')
+              : f('bmfA', 'আজকের নিয়ত <span class="field-sub">· রোজ মনে রাখার কথা</span>', bmDraft.intention, 'যেমন: উপস্থিতি একটু বাড়াব, ০.০১% হলেও') +
+                f('bmfB', 'চর্চার সংকেত <span class="field-sub">· কখন মনে পড়বে</span>', bmDraft.cue, 'যেমন: তাকবিরের সময় এক মুহূর্ত থামব')}
+            <p class="hint-line" style="margin:0;">দাগ: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · সাথে ঐচ্ছিক প্রতিফলন'}</p>
+          </div>
+        </div>
+        <div class="sheet-foot" style="grid-template-columns:${bmEditId ? '1fr 2fr' : '1fr'};">
+          ${bmEditId ? `<button type="button" class="btn btn-outline" onclick="bmArchive('${bmEditId}')">🗄 আর্কাইভ</button>` : ''}
+          <button type="button" class="btn btn-gold" onclick="bmSave()">সংরক্ষণ</button>
+        </div>`;
+    }
+    function bmSave() {
+      bmReadForm();
+      if (!bmDraft.name) { showToast('আচরণের নাম লিখুন'); document.getElementById('bmfName')?.focus(); return; }
+      let b = bmEditId ? findBehavior(bmEditId) : null;
+      if (!b) {
+        b = { id: newId('bh_'), created: getLocalTodayISO(), archived: false, archivedISO: '', log: {},
+              order: state.behaviors.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
+        state.behaviors.push(b);
+      }
+      b.mode = bmEditMode;
+      ['name', 'trigger', 'action', 'intention', 'cue'].forEach(k => { b[k] = bmDraft[k] || ''; });
+      bmMode = b.mode;
+      saveState();
+      closeModal('bmModal');
+      renderModesTab();
+      showToast(bmEditId ? 'বদল সংরক্ষিত' : 'নতুন আচরণ যোগ হলো');
+    }
+    function bmArchive(id) {
+      const b = findBehavior(id);
+      if (!b) return;
+      b.archived = true;
+      b.archivedISO = getLocalTodayISO();
+      saveState();
+      closeModal('bmModal');
+      renderModesTab();
+      showToast('আর্কাইভে রাখা হলো · ইতিহাস মোছেনি');
+    }
+    function bmRestore(id) {
+      const b = findBehavior(id);
+      if (!b) return;
+      b.archived = false;
+      b.archivedISO = '';
+      saveState();
+      renderModesTab();
+      showToast('আবার চালু হলো');
     }
 
     state = loadState();
