@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Promise Keeper</title>
   <meta name="theme-color" content="#0f1d36" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -3491,6 +3494,37 @@
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
   <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true"></div>
 
+  <script>
+    /* ---------- Self-update (Dec 21, 2026) ----------
+       The Android app may show an older cached copy of this page. On open (and when the app comes back
+       after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
+       If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
+       Every change to this file must bump PK_BUILD. */
+    const PK_BUILD = '2026-12-21.2';
+    (function () {
+      let lastCheck = 0;
+      function pkCheckUpdate() {
+        if (!/^https?:/.test(location.protocol) || !window.fetch) return;
+        const now = Date.now();
+        if (now - lastCheck < 30000) return;
+        lastCheck = now;
+        const base = location.href.split('#')[0].split('?')[0];
+        fetch(base + '?pkv=' + now, { cache: 'no-store' })
+          .then(r => (r.ok ? r.text() : ''))
+          .then(t => {
+            const m = t.match(/const PK_BUILD = '([^']+)'/);
+            if (!m || m[1] <= PK_BUILD) return;
+            const key = 'pk_reloaded_for';
+            try { if (sessionStorage.getItem(key) === m[1]) return; sessionStorage.setItem(key, m[1]); } catch (e) { /* — */ }
+            if (document.querySelector('.modal-bg.open')) return; // never interrupt an open form
+            location.replace(base + '?v=' + encodeURIComponent(m[1]));
+          })
+          .catch(() => {});
+      }
+      window.addEventListener('load', () => setTimeout(pkCheckUpdate, 800));
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pkCheckUpdate(); });
+    })();
+  </script>
   <script>
     // STORAGE_KEY একই রাখা হয়েছে — পুরনো সব ডেটা অক্ষত থাকবে
     const STORAGE_KEY = 'promise_keeper_final_v5';
