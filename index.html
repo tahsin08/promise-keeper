@@ -2314,6 +2314,14 @@
     .prob-review .pr-q { font-weight: 800; color: var(--navy); font-size: 0.95rem; }
     .prob-review .pr-sub { font-size: 0.74rem; color: var(--muted); margin: 1px 0 6px; }
     /* ⋯ অন্যান্য: মেনু আর আলাদা পাতা */
+    .fac-grid { display: grid; gap: 10px; margin-bottom: 16px; }
+    .fac-tile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font-family: inherit; cursor: pointer; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 14px; }
+    .fac-tile:active { background: var(--gold-soft); }
+    .fac-ico { font-size: 1.6rem; width: 48px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--gold-soft); border: 1px solid #ecdcb4; }
+    .fac-main { flex: 1; min-width: 0; }
+    .fac-main b { display: block; font-size: 1.04rem; color: var(--navy); }
+    .fac-main small { display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .fac-n { font-size: 0.72rem; font-weight: 800; color: #b8892c; background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; }
     .more-intro { padding: 4px 4px 10px; }
     .more-intro p { margin: 0; font-size: 0.82rem; color: var(--muted); }
     .more-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
@@ -2696,7 +2704,7 @@
         <div id="shrinkContainer"></div>
         <div id="neverMissBannerContainer"></div>
         <div id="nightQuestionContainer"></div>
-        <div class="today-more-label" id="todayMoreLabel">আরও</div>
+        <div class="today-more-label" id="todayMoreLabel">More</div>
         <div id="repCardContainer"></div>
         <div id="bmStripContainer"></div>
         <div id="ciStripContainer"></div>
@@ -2706,7 +2714,7 @@
 
       <!-- আজকের রাত › 🤝 প্রাণকেন্দ্র (নিজের পাতা) -->
       <section id="tab-core" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ আজকের রাত</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
         <div id="coreBox"></div>
       </section>
 
@@ -2718,10 +2726,10 @@
       <!-- TAB: সেটিংস (শুধু আমার প্রমিস আর পরিবর্তন) -->
       <section id="tab-settings" class="hidden">
         <div class="card">
-          <div class="kicker">🎯 আমার প্রমিসসমূহ ও পরিবর্তন</div>
+          <div class="kicker">🎯 Promises</div>
             <p class="hint-line">কোনো প্রমিস বদলাতে <strong>✎ এডিট</strong> চাপুন। বদলানো শেষে নিচের <strong>সংরক্ষণ</strong> চাপলেই সেভ হবে, না চাপলে কিছুই বদলাবে না।</p>
             <div id="settingsPromisesList"></div>
-            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “আজকের রাত” ট্যাবে যেকোনো প্রমিস <strong>চেপে ধরে টেনে</strong> উপরে-নিচে নিন।</p>
+            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">ক্রম সাজাতে “Today” ট্যাবে যেকোনো প্রমিস <strong>চেপে ধরে টেনে</strong> উপরে-নিচে নিন।</p>
             <div id="settingsAddBtnBox"></div>
 
             <label class="field-label">আপনার নাম <span class="saved-tag" id="nameSavedTag">✓ সংরক্ষিত</span></label>
@@ -2735,29 +2743,35 @@
         <div id="moreMenuBox"></div>
       </section>
 
+      <!-- Faculties › একটা ফ্যাকাল্টির পাতা (currentFaculty) -->
+      <section id="tab-faculty" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
+        <div id="facultyBox"></div>
+      </section>
+
       <!-- অন্যান্য › 🧩 সমস্যার খাতা (ওয়ার্কস্পেস) -->
       <section id="tab-problems" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="pbPageBox"></div>
       </section>
 
       <!-- অন্যান্য › ⚖️ Behavior Modes -->
       <section id="tab-modes" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="bmBox"></div>
       </section>
 
       <!-- অন্যান্য › 📥 Commitment Inbox -->
       <section id="tab-cinbox" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="ciBox"></div>
       </section>
 
       <!-- অন্যান্য › ৪০ রাত -->
       <section id="tab-nights" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card">
-          <div class="kicker">৪০ রাতের যাত্রা · লক্ষ্য টানা ২৮ ✓</div>
+          <div class="kicker">📅 40 Nights · লক্ষ্য টানা ২৮ ✓</div>
           <h2 class="card-title">রাত ১ থেকে ৪০</h2>
           <div id="nightsSwitcher"></div>
           <div id="nightsStrengthLine"></div>
@@ -2789,10 +2803,10 @@
 
       <!-- অন্যান্য › শব্দের পাতা -->
       <section id="tab-words" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="wordsSwitcher"></div>
         <div class="card">
-          <h2 class="card-title" style="margin-bottom:4px;">শব্দের পাতা</h2>
+          <h2 class="card-title" style="margin-bottom:4px;">Blocker Words</h2>
           <p style="font-size:0.84rem; color:var(--muted); margin:0 0 10px;">
             শব্দগুলো পাশাপাশি থাকলে দেখা যায়, কীসে আপনি বারবার আটকান।
           </p>
@@ -2815,7 +2829,7 @@
 
       <!-- অন্যান্য › অটোমেটিক -->
       <section id="tab-auto" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card" id="autoCardBox"></div>
         <div class="card pg-note" style="font-size:0.83rem;">
             <div class="kicker">💡 ধাপগুলো কীভাবে ঠিক হয়</div>
@@ -2829,42 +2843,42 @@
 
       <!-- অন্যান্য › পয়েন্ট অনুযায়ী -->
       <section id="tab-rank" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card" id="rankingBox"></div>
       </section>
 
       <!-- অন্যান্য › অটল -->
       <section id="tab-atol" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="atolBox"></div>
       </section>
 
       <!-- অন্যান্য › এক সুতোয় গাঁথা -->
       <section id="tab-thread" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="threadBox"></div>
       </section>
 
       <!-- অন্যান্য › রিচুয়াল -->
       <section id="tab-ritual" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card" id="ritualBox"></div>
       </section>
 
       <!-- অন্যান্য › দিন বন্ধের নকশা -->
       <section id="tab-close" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card">
-          <div class="kicker">🌙 দিন বন্ধের নকশা ও অগ্রগতির সংজ্ঞা</div>
+          <div class="kicker">🧭 Progress & Shutdown</div>
           <div id="closeSettingsBox"></div>
         </div>
       </section>
 
       <!-- অন্যান্য › রাতের রিমাইন্ডার -->
       <section id="tab-reminder" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card">
-          <div class="kicker">🔔 রাতের রিমাইন্ডার</div>
+          <div class="kicker">🔔 Night Reminder</div>
           <div class="switch-wrap" style="margin-bottom:10px;">
             <div>
               <strong style="color:var(--navy); font-size:1rem;">দৈনিক রিমাইন্ডার</strong>
@@ -2887,18 +2901,18 @@
 
       <!-- অন্যান্য › কী সমাধান করে -->
       <section id="tab-solve" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card">
-          <div class="kicker">🧩 প্রমিস কিপার কী সমাধান করে</div>
+          <div class="kicker">🧩 What It Solves</div>
           <div id="solveBox"></div>
         </div>
       </section>
 
       <!-- অন্যান্য › ছয়টা নিয়ম -->
       <section id="tab-rules" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card" style="font-size:0.83rem;">
-            <div class="kicker">📖 ছয়টা নিয়ম</div>
+            <div class="kicker">📖 Six Rules</div>
             <p style="margin-top:0;"><strong>১. প্রতিদিন সব প্রমিসে দাগ।</strong> ✓ হোক বা ✗, প্রতিদিন। প্রথম কথাটা এটাই: ১ মিনিট খুলে দাগ দেওয়া। হেডারের “চেক-ইন” এটাই গোনে।</p>
             <p><strong>২. টানা দুই ✗ মানে ছোট করার সময়।</strong> মানুষ ব্যর্থ নয়, কাজটা বড়।</p>
             <p><strong>৩. এমন ছোট, যেন ৪০ দিন টিক দেওয়া যায়।</strong> ✗ পড়া কথা ফেলে দেওয়া হয় না, আরও ছোট করা হয়।</p>
@@ -2911,9 +2925,9 @@
 
       <!-- অন্যান্য › পয়েন্ট আর কথার দাম -->
       <section id="tab-points" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card" style="font-size:0.83rem;">
-            <div class="kicker">💡 পয়েন্ট আর কথার দাম</div>
+            <div class="kicker">💡 How Points Work</div>
             <p style="margin-top:0;">প্রতিটা ✓ = ১০০ পয়েন্ট। পয়েন্ট কখনো কমে না, ৪০ রাতে সর্বোচ্চ ৪০০০।</p>
             <p><strong>কথার দাম</strong> হলো নিজের কাছে দেওয়া সব কথার কতগুলো রেখেছেন, জীবনভরের হিসাবে। আপনার সাথে আপনার রেপুটেশন। ✗ পড়লে অল্প কমে, কাজটা ছোট করলে আবার বাড়ে।</p>
         </div>
@@ -2921,9 +2935,9 @@
 
       <!-- অন্যান্য › ব্যাকআপ -->
       <section id="tab-backup" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ অন্যান্য</button>
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div class="card">
-            <div class="kicker">💾 ডেটা ব্যাকআপ, রিস্টোর ও রিসেট</div>
+            <div class="kicker">💾 Backup & Restore</div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal('export')">ব্যাকআপ কপি</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal('import')">ব্যাকআপ রিস্টোর</button>
@@ -2944,19 +2958,19 @@
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" data-tab="today" onclick="switchTab('today', this)">
         <span class="nav-icon">✓</span>
-        <span>আজকের রাত</span>
+        <span>Today</span>
       </button>
       <button type="button" class="nav-btn" data-tab="strength" onclick="switchTab('strength', this)">
         <span class="nav-icon">🪪</span>
-        <span>পরিচয়</span>
+        <span>Identity</span>
       </button>
       <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
         <span class="nav-icon">☰</span>
-        <span>সেটিংস</span>
+        <span>Settings</span>
       </button>
       <button type="button" class="nav-btn" data-tab="more" onclick="switchTab('more', this)">
         <span class="nav-icon">⋯</span>
-        <span>অন্যান্য</span>
+        <span>Faculties</span>
       </button>
     </nav>
   </div>
@@ -4160,12 +4174,12 @@
       el.innerHTML = `
         <div class="entry-note">
           <button type="button" class="en-close" onclick="dismissEntryNote()" aria-label="বন্ধ করুন">✕</button>
-          <div class="nmt-gentle-head" style="color:#3b5f8f; margin-bottom:3px;">📝 শব্দের পাতা থেকে একটা চিরকুট</div>
+          <div class="nmt-gentle-head" style="color:#3b5f8f; margin-bottom:3px;">📝 Blocker Words থেকে একটা চিরকুট</div>
           <div style="font-weight:800; color:var(--navy);">${esc(p.title)}</div>
           <div>${lastLine}</div>
           ${repeatLine}
           ${fixKey ? `<div class="map-fix" style="margin:8px 0 6px;">💡 <strong>আজকের ছোট প্রতিকার:</strong> ${MISSING_TYPES[fixKey].fix}</div>` : ''}
-          <button type="button" class="mini-link" onclick="openWordsFor('${p.id}')">শব্দের পাতা খুলুন →</button>
+          <button type="button" class="mini-link" onclick="openWordsFor('${p.id}')">Blocker Words খুলুন →</button>
         </div>
       `;
     }
@@ -4206,7 +4220,7 @@
       const tr = trend === null ? '' : `<span class="bm-strip-m">${trend >= 0 ? '↑' : '↓'} ${toBn(Math.abs(trend))}%</span>`;
       return `
         <button type="button" class="bm-strip" onclick="switchTab('core')">
-          <span class="bm-strip-t">🤝 প্রাণকেন্দ্র</span>
+          <span class="bm-strip-t">🤝 Self-Trust</span>
           <span class="bm-strip-m ${rep.total && rep.pct === 100 ? 'full' : ''}">কথার দাম ${rep.total ? toBn(rep.pct) + '%' : '—'}</span>
           ${tr}
           <span class="bm-strip-go">›</span>
@@ -4236,10 +4250,10 @@
       const learnActive = state.learn.topics.filter(t => t.status === 'active').length;
       document.getElementById('sectorSwitchContainer').innerHTML = `
         <div class="seg seg4">
-          ${btn('habit', '🎯 প্রমিস', hc.pending)}
-          ${btn('recurring', '🧭 সিদ্ধান্ত', recPending)}
-          ${btn('task', '📌 টাস্ক', taskPending)}
-          ${btn('learn', '📚 শেখা', learnActive)}
+          ${btn('habit', '🎯 Promises', hc.pending)}
+          ${btn('recurring', '🧭 Decisions', recPending)}
+          ${btn('task', '📌 Tasks', taskPending)}
+          ${btn('learn', '📚 Learning', learnActive)}
         </div>
       `;
     }
@@ -4268,7 +4282,7 @@
 
       return `
         <div class="rep-hero">
-          <div class="rh-kicker">🤝 প্রাণকেন্দ্র</div>
+          <div class="rh-kicker">🤝 Self-Trust</div>
           <div class="rh-title">নিজের কাছে আমার কথার দাম</div>
           <div class="rh-main">
             <div class="rh-ring">
@@ -4374,9 +4388,9 @@
       const units = getUnits();
       let html = reviewHtml + `
         <div class="list-toolbar">
-          <div class="toolbar-title">দিনের নকশা<div class="field-sub" style="font-size:0.72rem;">${sortMode ? 'চেপে ধরে টেনে উপরে-নিচে সাজান' : 'প্রতিটায় ✓ বা ✗ · চেপে ধরে টেনে সাজানো যায়'}</div></div>
+          <div class="toolbar-title">Day Design<div class="field-sub" style="font-size:0.72rem;">${sortMode ? 'চেপে ধরে টেনে উপরে-নিচে সাজান' : 'প্রতিটায় ✓ বা ✗ · চেপে ধরে টেনে সাজানো যায়'}</div></div>
           <div class="toolbar-btns">
-            <button type="button" class="tool-btn ${sortMode ? 'on' : ''}" onclick="toggleSortMode()">${sortMode ? '✓ শেষ' : '↕ ক্রম'}</button>
+            ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ শেষ</button>` : ''}
             ${sortMode ? '' : `<button type="button" class="tool-btn" onclick="openIdeasModal()">💡${openIdeas ? ' ' + toBn(openIdeas) : ''}</button>`}
             ${sortMode ? '' : renderAddButton('tool-btn')}
           </div>
@@ -4987,9 +5001,9 @@
 
       let html = `
         <div class="list-toolbar">
-          <div class="toolbar-title">${isRec ? '🔁 রিকারিং টাস্ক' : '📌 টাস্ক'}<div class="field-sub" style="font-size:0.72rem;">${isRec ? 'নির্দিষ্ট দিনে ফিরে আসা কাজ · কথার দামে গোনা হয় না' : 'একবারের কাজ · সম্পন্ন হলে সরে যায়'}</div></div>
+          <div class="toolbar-title">${isRec ? '🔁 Recurring Tasks' : '📌 Tasks'}<div class="field-sub" style="font-size:0.72rem;">${isRec ? 'নির্দিষ্ট দিনে ফিরে আসা কাজ · কথার দামে গোনা হয় না' : 'একবারের কাজ · সম্পন্ন হলে সরে যায়'}</div></div>
           <div class="toolbar-btns">
-            ${list.length > 1 ? `<button type="button" class="tool-btn ${sortMode ? 'on' : ''}" onclick="toggleSortMode()">${sortMode ? '✓ শেষ' : '↕ ক্রম'}</button>` : ''}
+            ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ শেষ</button>` : ''}
             ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openTaskModal('${kind}')">+ নতুন</button>`}
           </div>
         </div>
@@ -5367,9 +5381,9 @@
 
       let html = `
         <div class="list-toolbar">
-          <div class="toolbar-title">🧭 রোজকার সিদ্ধান্ত<div class="field-sub" style="font-size:0.72rem;">যা রোজ ভেবে ঠিক করতে হয় · ঠিক প্রশ্ন → সিদ্ধান্ত → টাস্ক</div></div>
+          <div class="toolbar-title">🧭 Daily Decisions<div class="field-sub" style="font-size:0.72rem;">যা রোজ ভেবে ঠিক করতে হয় · ঠিক প্রশ্ন → সিদ্ধান্ত → টাস্ক</div></div>
           <div class="toolbar-btns">
-            ${list.length > 1 ? `<button type="button" class="tool-btn ${sortMode ? 'on' : ''}" onclick="toggleSortMode()">${sortMode ? '✓ শেষ' : '↕ ক্রম'}</button>` : ''}
+            ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ শেষ</button>` : ''}
             ${sortMode ? '' : `<button type="button" class="tool-btn" onclick="openMMLibrary()" aria-label="মডেল লাইব্রেরি">🧠</button>`}
             ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openDecModal()">+ নতুন</button>`}
           </div>
@@ -6036,7 +6050,7 @@
         <div class="sheet-head">
           <div class="sheet-grip"></div>
           <button type="button" class="sheet-close" onclick="closeModal('decModal')" aria-label="বন্ধ">✕</button>
-          <div class="sheet-kicker">🧭 রোজকার সিদ্ধান্ত</div>
+          <div class="sheet-kicker">🧭 Daily Decisions</div>
           <div class="sheet-title">${isNew ? 'নতুন সিদ্ধান্ত যোগ করুন' : 'সিদ্ধান্ত এডিট'}</div>
           <div class="sheet-why">ঠিক প্রশ্ন + মেন্টাল মডেল → সকালে দ্রুত, পরিষ্কার সিদ্ধান্ত।</div>
         </div>
@@ -6548,7 +6562,7 @@
                 <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="mlRestore('${m.id}')">ফেরত আনুন</button>
               </div>`).join('')}</div>
           </details>` : ''}`;
-      panel.innerHTML = sheetHead('🧠 মেন্টাল মডেল লাইব্রেরি', 'ভাবার লেন্সগুলো', 'কোনটা কোন শেখা থেকে এলো, কতবার খাটালেন, সব এক জায়গায়।', "closeModal('mmLibModal')") + `
+      panel.innerHTML = sheetHead('🧠 Mental Models', 'ভাবার লেন্সগুলো', 'কোনটা কোন শেখা থেকে এলো, কতবার খাটালেন, সব এক জায়গায়।', "closeModal('mmLibModal')") + `
         <div class="sheet-body">${body}</div>
         <div class="sheet-foot" style="grid-template-columns:1fr;">
           <button type="button" class="btn btn-outline" onclick="closeModal('mmLibModal')">বন্ধ</button>
@@ -6911,7 +6925,7 @@
       const subBtn = (k, label) => `<button type="button" class="sw-chip ${learnView === k ? 'on' : ''}" onclick="setLearnView('${k}')">${label}</button>`;
       let html = `
         <div class="list-toolbar">
-          <div class="toolbar-title">📚 শেখা<div class="field-sub" style="font-size:0.72rem;">জ্ঞান থেকে জীবনে: শেখা থেকে প্রমিস, সিদ্ধান্ত, কাজ বা মডেল</div></div>
+          <div class="toolbar-title">📚 Learning<div class="field-sub" style="font-size:0.72rem;">জ্ঞান থেকে জীবনে: শেখা থেকে প্রমিস, সিদ্ধান্ত, কাজ বা মডেল</div></div>
           <div class="toolbar-btns">
             <button type="button" class="tool-btn" onclick="openLearnSession()">✍️ সেশন</button>
             <button type="button" class="tool-btn gold" onclick="openLearnTopic()">+ বিষয়</button>
@@ -7724,7 +7738,7 @@
       const stageCounts = STAGES.map(st => live.filter(p => getStage(p) === st).length);
 
       document.getElementById('autoCardBox').innerHTML = `
-        <div class="kicker">⚙️ ইচ্ছাশক্তি নয়, অটোমেটিসিটি</div>
+        <div class="kicker">⚙️ Automatic · ইচ্ছাশক্তি নয়, অটোমেটিসিটি</div>
         <h2 class="card-title" style="margin-bottom:6px;">কতটা জীবন এখন নিজে থেকে চলে</h2>
         <div class="rep-chips" style="margin:0 0 10px;">
           ${STAGES.map((st, i) => `<span class="rep-chip">${st.icon} ${st.name} ${toBn(stageCounts[i])}</span>`).join('')}
@@ -7740,7 +7754,7 @@
       const ranked = [...live].sort((a, b) =>
         getPoints(b) - getPoints(a) || getBestStreak(b) - getBestStreak(a));
       document.getElementById('rankingBox').innerHTML = `
-        <div class="kicker">🏆 পয়েন্ট অনুযায়ী</div>
+        <div class="kicker">🏆 Ranking</div>
         <h2 class="card-title" style="margin-bottom:4px;">কোন কমিটমেন্ট কোথায়</h2>
         <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">উপরেরগুলো কঠিন করার বা অটোমেটিক তাকে তোলার প্রার্থী।</p>
         ${ranked.map((p, i) => {
@@ -7804,7 +7818,7 @@
       }).join('');
 
       document.getElementById('ritualBox').innerHTML = `
-        <div class="kicker">🔗 রিচুয়াল</div>
+        <div class="kicker">🔗 Rituals</div>
         <h2 class="card-title" style="margin-bottom:4px;">একই ধরনের প্রমিসগুলো একসাথে বাঁধুন</h2>
         <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">যেমন “সকালের রিচুয়াল”: পানি, দুই মিনিট হাঁটা, এক পৃষ্ঠা পড়া। দিনের নকশায় এগুলো একসাথে থাকে, আর চেইন গোনে কত দিন টানা সবগুলোতে ✓ পড়েছে। 🏆 মানে সেই প্রমিসে টানা ২৮ পূর্ণ।</p>
         ${ritualsHtml}
@@ -8260,41 +8274,57 @@
       }
     }
 
-    /* ---------- নেভিগেশন: চারটা ট্যাব, বাকি সব “অন্যান্য” মেনুর আলাদা পাতায় ----------
+    /* ---------- নেভিগেশন: চারটা ট্যাব, চতুর্থটা “Faculties” হাব ----------
        মূল কথা (তাহসিন, ২০ ডিসেম্বর ২০২৬): ফিচার অনেক, কিন্তু চোখের সামনে কম।
-       নিচের বারে শুধু আজকের রাত · পরিচয় · সেটিংস · অন্যান্য। প্রতিটা শিরোনামে ট্যাপ করলে নিজের পাতা। */
-    const MORE_MENU = [
-      { g: 'সমস্যা সমাধান', items: [
-        { k: 'problems', e: '🧩', t: 'সমস্যার খাতা', s: 'এক সমস্যা, অনেক পথ, এক জায়গায়' }
-      ] },
-      { g: 'কমিট করার আগে', items: [
+       Faculties = জিনিস খুঁজে পাওয়ার মানচিত্র, রোজ চাপার বাড়তি ধাপ না। আজকের রাত (Today) হোমই থাকে।
+       পাঁচটা ফ্যাকাল্টি টাইল; ট্যাপ করলে সেই ফ্যাকাল্টির পাতা (tab-faculty), সেখান থেকে মডিউল।
+       মডিউলের ধরন: k = নিজের পাতা (tab-k), sector = আজকের রাতের সেক্টর, go = নিচের বারের ট্যাব, fn = শিট খোলা।
+       নাম শুধু লেবেল; ডেটার কোনো ঘর বদলায়নি। */
+    const FACULTIES = [
+      { k: 'commit', e: '🎯', t: 'Commitment', s: 'কথা দেওয়া, বাঁধা আর রাখা', items: [
+        { go: 'settings', e: '🎯', t: 'Promises', s: 'প্রমিস যোগ, এডিট আর আর্কাইভ' },
+        { k: 'ritual', e: '🔗', t: 'Rituals', s: 'একই ধরনের প্রমিস একসাথে বাঁধুন' },
+        { k: 'atol', e: '🛡', t: 'Unshakeable', s: '১০০% বনাম ৯৮%, প্রতিটা প্রমিসের তলা' },
+        { k: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE আর INTENTION, আলাদা দাগ' },
         { k: 'cinbox', e: '📥', t: 'Commitment Inbox', s: 'আইডিয়া আগে জমা, ভেবে দেখে তবেই প্রমিস' }
       ] },
-      { g: 'আচরণ', items: [
-        { k: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE আর INTENTION, আলাদা দাগ' }
+      { k: 'plan', e: '🗓', t: 'Planner', s: 'আজ কী করব, কোন দিনে কী ফেরে', items: [
+        { sector: 'habit', e: '✓', t: 'Day Design', s: 'আজকের প্রমিস, প্রতিটায় ✓ বা ✗' },
+        { sector: 'task', e: '📌', t: 'Tasks', s: 'একবারের কাজ, সম্পন্ন হলে সরে যায়' },
+        { sector: 'recurring', e: '🔁', t: 'Recurring Tasks', s: 'নির্দিষ্ট দিনে ফিরে আসা কাজ (Decisions-এর সাথে এক পাতায়)' }
       ] },
-      { g: 'হিসাব আর অগ্রগতি', items: [
-        { k: 'core', e: '🤝', t: 'প্রাণকেন্দ্র', s: 'নিজের কাছে আমার কথার দাম' },
-        { k: 'nights', e: '📅', t: '৪০ রাত', s: 'রাত ১ থেকে ৪০, মাইলফলক আর রিপোর্ট কার্ড' },
-        { k: 'words', e: '🏷️', t: 'শব্দের পাতা', s: 'কীসে বারবার আটকান' },
-        { k: 'auto', e: '⚙️', t: 'অটোমেটিক', s: 'কতটা জীবন এখন নিজে থেকে চলে' },
-        { k: 'rank', e: '🏆', t: 'পয়েন্ট অনুযায়ী', s: 'কোন কমিটমেন্ট কোথায়' },
-        { k: 'atol', e: '🛡', t: 'অটল', s: '১০০% বনাম ৯৮%' },
-        { k: 'thread', e: '🧵', t: 'এক সুতোয় গাঁথা', s: 'কোন ভাবনা কোথায় জোড়া লাগল' }
+      { k: 'solve', e: '🧩', t: 'Problem Solving', s: 'সমস্যা, সিদ্ধান্ত আর ভাবার লেন্স', items: [
+        { k: 'problems', e: '🧩', t: 'Problem Workspace', s: 'এক সমস্যা, অনেক পথ, এক জায়গায়' },
+        { sector: 'recurring', e: '🧭', t: 'Decisions', s: 'যা রোজ ভেবে ঠিক করতে হয়' },
+        { fn: 'openMMLibrary()', e: '🧠', t: 'Mental Models', s: 'ভাবার লেন্সগুলো, কোনটা কতবার খাটালেন' },
+        { sector: 'learn', e: '📚', t: 'Learning', s: 'শেখা থেকে প্রমিস, সিদ্ধান্ত, কাজ বা মডেল' }
       ] },
-      { g: 'বানানো আর সাজানো', items: [
-        { k: 'ritual', e: '🔗', t: 'রিচুয়াল', s: 'একই ধরনের প্রমিস একসাথে বাঁধুন' },
-        { k: 'close', e: '🌙', t: 'দিন বন্ধের নকশা', s: 'দিন বন্ধের শর্ত আর অগ্রগতির সংজ্ঞা' },
-        { k: 'reminder', e: '🔔', t: 'রাতের রিমাইন্ডার', s: 'প্রতি রাতে ১ মিনিট' }
+      { k: 'focus', e: '🛡', t: 'Focus Defense', s: 'মাথা খালি রাখা, দিন শেষে সত্যিকারের ছুটি', items: [
+        { fn: 'openCapture()', e: '⚡', t: 'Open Loops', s: 'যা মাথায় ঘুরছে, এক ট্যাপে নামিয়ে রাখুন' },
+        { fn: 'openNight()', e: '🌙', t: 'Day Close', s: 'রাতের ২ মিনিটের রুটিন' },
+        { k: 'close', e: '🧭', t: 'Progress & Shutdown', s: 'আজ এগোনো মানে কী, দিন বন্ধের শর্ত' }
       ] },
-      { g: 'জানা আর ডেটা', items: [
-        { k: 'solve', e: '🧩', t: 'প্রমিস কিপার কী সমাধান করে', s: 'কোন সমস্যার জন্য এই অ্যাপ' },
-        { k: 'rules', e: '📖', t: 'ছয়টা নিয়ম', s: 'পুরো সিস্টেম ছয় লাইনে' },
-        { k: 'points', e: '💡', t: 'পয়েন্ট আর কথার দাম', s: 'হিসাবটা কীভাবে হয়' },
-        { k: 'backup', e: '💾', t: 'ব্যাকআপ, রিস্টোর ও রিসেট', s: 'ডেটা নিরাপদ রাখুন' }
+      { k: 'feedback', e: '🪞', t: 'Feedback', s: 'নিজের কাজ নিজের চোখে দেখা', items: [
+        { k: 'core', e: '🤝', t: 'Self-Trust', s: 'নিজের কাছে আমার কথার দাম' },
+        { go: 'strength', e: '🪪', t: 'Identity', s: 'আমি কে হয়ে উঠছি' },
+        { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'কীসে বারবার আটকান' },
+        { k: 'nights', e: '📅', t: '40 Nights', s: 'রাত ১ থেকে ৪০, মাইলফলক আর রিপোর্ট কার্ড' },
+        { k: 'auto', e: '⚙️', t: 'Automatic', s: 'কতটা জীবন এখন নিজে থেকে চলে' },
+        { k: 'rank', e: '🏆', t: 'Ranking', s: 'কোন কমিটমেন্ট কোথায়' },
+        { k: 'thread', e: '🧵', t: 'One Thread', s: 'কোন ভাবনা কোথায় জোড়া লাগল' }
       ] }
     ];
-    const MORE_KEYS = MORE_MENU.flatMap(g => g.items.map(i => i.k));
+    // ছোট “More”: শুধু সেটিং আর জানার পাতা
+    const MORE_UTIL = [
+      { k: 'reminder', e: '🔔', t: 'Night Reminder', s: 'প্রতি রাতে ১ মিনিট' },
+      { k: 'backup', e: '💾', t: 'Backup & Restore', s: 'ডেটা নিরাপদ রাখুন' },
+      { k: 'rules', e: '📖', t: 'Six Rules', s: 'পুরো সিস্টেম ছয় লাইনে' },
+      { k: 'points', e: '💡', t: 'How Points Work', s: 'হিসাবটা কীভাবে হয়' },
+      { k: 'solve', e: '🧩', t: 'What It Solves', s: 'কোন সমস্যার জন্য এই অ্যাপ' }
+    ];
+    const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL);
+    const MORE_KEYS = ['faculty'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
+    let currentFaculty = 'commit';
     const STRENGTH_PAGES = ['strength', 'auto', 'rank', 'ritual', 'atol', 'thread'];
     const SETTINGS_PAGES = ['settings', 'close', 'reminder', 'solve'];
     function isMorePage(tab) { return MORE_KEYS.includes(tab); }
@@ -8306,11 +8336,12 @@
        কৌশল: কিছু খোলা থাকলে ব্রাউজারের ইতিহাসে একটা “ফাঁদ” এন্ট্রি থাকে; ব্যাক সেটাকে খায়, আমরা এক ধাপ পেছাই। */
     let pkNavStack = ['today'];
     const PK_ROOT_TABS = ['today', 'strength', 'settings', 'more'];
-    const PK_TAB_LABEL = { today: 'আজকের রাত', strength: 'পরিচয়', settings: 'সেটিংস', more: 'অন্যান্য' };
+    const PK_TAB_LABEL = { today: 'Today', strength: 'Identity', settings: 'Settings', more: 'Faculties' };
     function pkTabLabel(tab) {
       if (PK_TAB_LABEL[tab]) return PK_TAB_LABEL[tab];
-      for (const g of MORE_MENU) for (const i of g.items) if (i.k === tab) return i.t;
-      return 'ফিরে যান';
+      if (tab === 'faculty') { const f = FACULTIES.find(x => x.k === currentFaculty); return f ? f.t : 'Faculties'; }
+      const i = ALL_MODULES.find(x => x.k === tab);
+      return i ? i.t : 'ফিরে যান';
     }
 
     function switchTab(tab, btn, fromHistory) {
@@ -8330,7 +8361,7 @@
       sec.classList.remove('hidden');
       const pb = sec.querySelector(':scope > .pg-back');
       if (pb) pb.textContent = '‹ ' + pkTabLabel(pkNavStack[pkNavStack.length - 2] || 'more');
-      const navKey = (tab === 'core' && pkNavStack[pkNavStack.length - 2] !== 'more') ? 'today' : (isMorePage(tab) ? 'more' : tab);
+      const navKey = (tab === 'core' && !['more', 'faculty'].includes(pkNavStack[pkNavStack.length - 2])) ? 'today' : (isMorePage(tab) ? 'more' : tab);
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navKey));
       renderAll();
       window.scrollTo({ top: 0, behavior: fromHistory ? 'auto' : 'smooth' });
@@ -8666,26 +8697,52 @@
       if (bg) pkModalDirty.add(bg.id);
     }, true);
 
+    function facRow(i) {
+      const act = i.k ? `switchTab('${i.k}')` : i.go ? `switchTab('${i.go}')` : i.sector ? `facSector('${i.sector}')` : i.fn;
+      return `
+              <button type="button" class="more-row" onclick="${act}">
+                <span class="mr-ico">${i.e}</span>
+                <span class="mr-main"><b>${i.t}</b><small>${i.s}</small></span>
+                <span class="mr-go">›</span>
+              </button>`;
+    }
+    function openFaculty(k) { currentFaculty = k; switchTab('faculty'); }
+    // সেক্টর হলো আজকের রাতের অংশ: সেখানে নিয়ে গিয়ে সেক্টর বদলাই
+    function facSector(sec) { switchTab('today'); switchSector(sec); }
+
     function renderMoreTab() {
       const box = document.getElementById('moreMenuBox');
       if (box.dataset.built) return;
       box.innerHTML = `
         <div class="more-intro">
-          <div class="kicker">⋯ অন্যান্য</div>
-          <h2 class="card-title" style="margin-bottom:2px;">সব কিছু এখানে, চোখের সামনে কম</h2>
-          <p>যেটা দরকার, সেটায় ট্যাপ করুন।</p>
+          <div class="kicker">⋯ Faculties</div>
+          <h2 class="card-title" style="margin-bottom:2px;">পাঁচটা ফ্যাকাল্টি, সব কিছুর একটা ঘর</h2>
+          <p>যে কাজে এসেছেন, সেই ফ্যাকাল্টিতে ট্যাপ করুন।</p>
         </div>
-        ${MORE_MENU.map(g => `
-          <div class="more-group">
-            <div class="more-g">${g.g}</div>
-            ${g.items.map(i => `
-              <button type="button" class="more-row" onclick="switchTab('${i.k}')">
-                <span class="mr-ico">${i.e}</span>
-                <span class="mr-main"><b>${i.t}</b><small>${i.s}</small></span>
-                <span class="mr-go">›</span>
-              </button>`).join('')}
-          </div>`).join('')}`;
+        <div class="fac-grid">
+          ${FACULTIES.map(f => `
+            <button type="button" class="fac-tile" onclick="openFaculty('${f.k}')">
+              <span class="fac-ico">${f.e}</span>
+              <span class="fac-main"><b>${f.t}</b><small>${f.s}</small></span>
+              <span class="fac-n">${toBn(f.items.length)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="more-group">
+          <div class="more-g">More</div>
+          ${MORE_UTIL.map(facRow).join('')}
+        </div>`;
       box.dataset.built = '1';
+    }
+
+    function renderFacultyPage() {
+      const box = document.getElementById('facultyBox');
+      const f = FACULTIES.find(x => x.k === currentFaculty) || FACULTIES[0];
+      box.innerHTML = `
+        <div class="more-intro">
+          <div class="kicker">${f.e} ${f.t}</div>
+          <p>${f.s}</p>
+        </div>
+        <div class="more-group">${f.items.map(facRow).join('')}</div>`;
     }
 
     function renderAll() {
@@ -8701,6 +8758,7 @@
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
+      if (currentTab === 'faculty') renderFacultyPage();
       updateFab();
       if (isOpen('nightModal')) renderNight();
     }
@@ -9009,7 +9067,7 @@
       const today = getLocalTodayISO();
       const list = openInbox().slice().reverse();
       document.getElementById('capturePanel').innerHTML =
-        sheetHead('⚡ মাথার ভেতর', 'যা ঘুরছে, নামিয়ে রাখুন', 'এখন ভাগ করতে হবে না, ভাবতেও হবে না। রাতে প্রতিটা একটা জায়গা পাবে।', "closeModal('captureModal')") + `
+        sheetHead('⚡ Open Loops', 'যা ঘুরছে, নামিয়ে রাখুন', 'এখন ভাগ করতে হবে না, ভাবতেও হবে না। রাতে প্রতিটা একটা জায়গা পাবে।', "closeModal('captureModal')") + `
         <div class="sheet-body">
           <textarea id="capInput" class="cap-input grow" placeholder="একটা কাজ, দুশ্চিন্তা, ইনসাইট, কাউকে কিছু বলার কথা…" oninput="capDraft=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); saveCapture();}">${esc(capDraft)}</textarea>
           <div class="cap-hint">একটায় একটা জিনিস। “নামিয়ে রাখি” চাপলেই জমা, তারপর পরেরটা।</div>
@@ -9216,7 +9274,7 @@
         <button type="button" class="night-cta" onclick="openNight()">
           <span class="nc-moon">🌙</span>
           <span class="nc-main">
-            <span class="nc-kicker">দিন বন্ধের রুটিন · ২ মিনিট</span>
+            <span class="nc-kicker">Day Close · ২ মিনিট</span>
             <span class="nc-title">${metN === conds.length ? 'সব প্রস্তুত। দিনটা বন্ধ করুন' : 'লুপগুলো বন্ধ করে দিন শেষ করুন'}</span>
             <span class="nc-sub">${parts.join(' · ') || 'দাগ, মাথা খালি, অগ্রগতি, তারপর ছুটি'}</span>
             <span class="nc-bar">${met.map(m => `<i class="${m ? 'on' : ''}"></i>`).join('')}</span>
@@ -9395,7 +9453,7 @@
         <div class="sheet-head night-head">
           <div class="sheet-grip"></div>
           <button type="button" class="sheet-close" onclick="closeModal('nightModal')" aria-label="বন্ধ">✕</button>
-          <div class="sheet-kicker">🌙 দিন বন্ধের রুটিন</div>
+          <div class="sheet-kicker">🌙 Day Close</div>
           <div class="sheet-title">${closedLog ? 'দিন বন্ধ হয়েছিল · ' + repTime(closedLog.at) : 'লুপগুলো বন্ধ করি, তারপর ছুটি'}</div>
           <div class="sheet-why">অগ্রগতি না মিললে মাথা শাটডাউন হয় না। নিজের ঠিক করা শর্তগুলো পূরণ হলেই দিন বন্ধ।</div>
           <div class="sheet-steps">${conds.map((c, i) => `<div class="sheet-step ${met[i] ? 'full' : ''}">${condShort(c)}<i><s style="width:${met[i] ? 100 : 0}%"></s></i></div>`).join('')}</div>
@@ -9684,7 +9742,7 @@
         </div>
         <div class="quote-bar" style="margin-bottom:12px;">মাথাটা ৩০ বছর ধরে হাজার ট্যাব খোলা কম্পিউটার। আগে ঠিক করুন, কীভাবে শাটডাউন হবে।</div>`;
       keepScroll(panel, () => {
-        panel.innerHTML = sheetHead('🌙 দিন বন্ধের নকশা', 'কখন বলব “আজ এগিয়েছি”, কখন “দিন বন্ধ”', 'সংজ্ঞা আর শর্ত একবার ঠিক করুন। প্রতি রাতে শুধু মিলিয়ে দেখা।', "closeModal('closeSetupModal')") + `
+        panel.innerHTML = sheetHead('🧭 Progress & Shutdown', 'কখন বলব “আজ এগিয়েছি”, কখন “দিন বন্ধ”', 'সংজ্ঞা আর শর্ত একবার ঠিক করুন। প্রতি রাতে শুধু মিলিয়ে দেখা।', "closeModal('closeSetupModal')") + `
           <div class="sheet-body">${body}</div>
           <div class="sheet-foot" style="grid-template-columns:1fr;">
             <button type="button" class="btn btn-gold" onclick="closeModal('closeSetupModal'); renderAll();">ঠিক আছে ✓</button>
@@ -9741,7 +9799,7 @@
       const ids = liveIdentities();
       let h = `
         <div class="idn-intro">
-          <div class="kicker">🪪 আমি কে হয়ে উঠছি</div>
+          <div class="kicker">🪪 Identity · আমি কে হয়ে উঠছি</div>
           <h2 class="card-title" style="margin-bottom:4px;">প্রতিটা কাজ একটা ভোট</h2>
           <p class="idn-intro-p">রাখা কথা, নেওয়া সিদ্ধান্ত আর শেষ করা কাজ একটা পরিচয়ের পক্ষে ভোট দেয়। <b>পরিচয়ের শক্তি</b> মানে গত ২৮ দিনের কয় দিন সেই মানুষটার মতো কাজ করেছেন। ফলটা দেখা যায়, তাই অগ্রগতিও।</p>
           <button type="button" class="btn btn-gold btn-sm" onclick="openIdentity()">+ নতুন পরিচয়</button>
@@ -9822,7 +9880,7 @@
       const today = getLocalTodayISO();
       return `
         <div class="card atol-card">
-          <div class="kicker">🛡 অটল · ১০০% বনাম ৯৮%</div>
+          <div class="kicker">🛡 Unshakeable · ১০০% বনাম ৯৮%</div>
           <h2 class="card-title" style="margin-bottom:4px;">২% ছাড় মানে রোজ একটা খোলা লুপ</h2>
           <p class="atol-p">৯৮% মানে প্রতিদিন সকালে প্রশ্ন খোলা: “আজ কি সেই ২%-এর দিন?” ১০০% মানে সিদ্ধান্তটা একবারেই বন্ধ। তাই ১০০% সহজ। প্রতিটা প্রমিসের একটা <b>তলা</b> থাকে: তার নিচে কখনো না, ওপরে যত খুশি।</p>
           <div class="idn-stats" style="margin:10px 0;">
@@ -9849,7 +9907,7 @@
       const ico = { identity: '🪪', promise: '🎯', problem: '🧩', decision: '🧭', topic: '📚', idea: '💡', task: '📌' };
       return `
         <div class="card thread-card">
-          <div class="kicker">🧵 এক সুতোয় গাঁথা</div>
+          <div class="kicker">🧵 One Thread</div>
           <h2 class="card-title" style="margin-bottom:4px;">আলাদা নয়, জোড়া লাগানো</h2>
           <p class="atol-p">নতুন ভাবনা পুরনো কিছুর সাথে জোড়া লাগলে নতুন লুপ খোলে না। যত জোড়া, তত সংযোগ দেখার চোখ।</p>
           <div class="idn-stats" style="margin:10px 0 ${top.length ? '10px' : '0'};">
@@ -10466,7 +10524,7 @@
         <button type="button" class="btn btn-outline btn-sm pbw-arch ${pb.archArmed ? 'armed' : ''}" onclick="archiveProblem()">${pb.archArmed ? '⚠️ নিশ্চিত? আবার চাপুন' : '🗄 সমস্যাটা আর্কাইভে রাখুন'}</button>
         <div class="hint-line pbw-arch-note">আর্কাইভ করলে জোড়া প্রমিস, টাস্ক, সিদ্ধান্ত বা আচরণের কিছুই মোছে না বা বদলায় না। পরে ফেরানো যায়।</div>`;
       keepScroll(panel, () => {
-        panel.innerHTML = sheetHead('🧩 সমস্যার ওয়ার্কস্পেস', esc(x.name), '', 'pbClose()') + `
+        panel.innerHTML = sheetHead('🧩 Problem Workspace', esc(x.name), '', 'pbClose()') + `
           <div class="sheet-body">${body}</div>
           <div class="pe-status" id="pbStatus"></div>
           <div class="sheet-foot">
@@ -10794,7 +10852,7 @@
       };
       return `
         <div class="card prob-card">
-          <div class="kicker">🧩 সমস্যার খাতা</div>
+          <div class="kicker">🧩 Problem Workspace</div>
           <h2 class="card-title" style="margin-bottom:4px;">এক সমস্যা, অনেক পথ, এক জায়গায়</h2>
           <p class="atol-p">প্রতিটা সমস্যা একটা ওয়ার্কস্পেস: 🎯 প্রমিস, 📌 টাস্ক, 🔁 রোজকার কাজ, 🧭 সিদ্ধান্ত আর ◉ ⟳ আচরণ জুড়ে একসাথে আক্রমণ। <b>কথা রাখছেন অথচ সমস্যা নড়ছে না? নিজেকে না, সমাধান বদলান।</b></p>
           <div class="idn-stats" style="margin:10px 0;">
