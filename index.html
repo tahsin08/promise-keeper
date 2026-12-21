@@ -3065,6 +3065,193 @@
     .wt-nav { display: flex; align-items: center; gap: 10px; }
     .wt-nav .btn { flex: 1; }
     .wt-skip { background: none; border: none; font-family: inherit; font-size: 0.86rem; font-weight: 700; color: var(--muted); padding: 10px 14px; cursor: pointer; }
+
+    /* ===== ✦ Focus Manager additions (Dec 22, 2026) ===== */
+    /* Pull colour dot on linked items */
+    .fm-pdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 6px 1px 0; vertical-align: middle; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); flex-shrink: 0; }
+    /* Pull colour swatches */
+    .fm-sws { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fm-sws button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); cursor: pointer; padding: 0; }
+    .fm-sws button.on { box-shadow: 0 0 0 2px var(--navy); transform: scale(1.08); }
+    /* Empty-page hint */
+    .fm-empty { border: 1px dashed var(--border); border-radius: 14px; padding: 13px 14px; background: rgba(255, 255, 255, 0.55); font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin: 6px 0 10px; text-align: left; }
+    .fm-empty b { display: block; color: var(--navy); font-size: 0.9rem; margin-bottom: 2px; }
+    .fm-empty span { display: block; }
+    .fm-empty i { display: block; margin-top: 5px; font-style: normal; color: var(--gold); font-weight: 700; font-size: 0.78rem; }
+    /* Header search */
+    .hdr-search { flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(212, 166, 72, 0.45); background: rgba(255, 255, 255, 0.06); color: #f3d68f; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin-left: auto; margin-right: 8px; }
+    .hdr-search svg { width: 18px; height: 18px; }
+    @media (max-width: 440px) { .hero-header .brand-lockup .brand-mark { display: none; } .hdr-search { margin-right: 6px; } }
+    @media (max-width: 400px) { .hero-left .hero-brand-main { font-size: 3.1vw; letter-spacing: 0; } .hero-left .hero-brand-sub { font-size: 0.52rem; letter-spacing: 0.6px; } .hdr-search { width: 32px; height: 32px; margin-right: 0; border-radius: 10px; } .hero-header { padding-left: 12px; padding-right: 12px; } .hero-top { gap: 6px; } .hero-left { gap: 8px; } }
+    /* ＋ quick capture button, above the ⚡ button */
+    .fab-plus { position: fixed; right: max(20px, calc(50% - 260px + 20px)); bottom: calc(80px + 56px + 12px + env(safe-area-inset-bottom)); width: 48px; height: 48px; border-radius: 16px; border: 1px solid rgba(184, 137, 44, 0.6); background: linear-gradient(155deg, #f3c65f 0%, #c99a3a 100%); color: #0f1d36; font-size: 1.7rem; font-weight: 600; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px rgba(184, 137, 44, 0.35); z-index: 70; cursor: pointer; font-family: inherit; padding: 0 0 3px; transition: transform 0.15s ease; }
+    .fab-plus:active { transform: scale(0.92); }
+    /* Quick capture sheet */
+    .fm-qd { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fm-qd button { display: flex; align-items: center; gap: 9px; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 11px; font-family: inherit; cursor: pointer; color: var(--text); min-height: 58px; }
+    .fm-qd button:active { background: var(--gold-soft); }
+    .fm-qd button:last-child { grid-column: 1 / -1; }
+    .fm-qe { font-size: 1.25rem; flex-shrink: 0; }
+    .fm-qd b { display: block; font-size: 0.86rem; color: var(--navy); }
+    .fm-qd small { display: block; font-size: 0.7rem; color: var(--muted); line-height: 1.3; }
+    /* Choice chips (Hour Log, focus) */
+    .fm-chl { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.6px; color: var(--gold); text-transform: uppercase; margin: 10px 2px 6px; }
+    .fm-chg { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fm-chb { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 8px 13px 8px 10px; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--navy); cursor: pointer; }
+    .fm-chb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fm-chb i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+    .fm-chb.u i { border-radius: 2px; transform: rotate(45deg); width: 8px; height: 8px; }
+    .fm-chb.on { border-color: var(--c); box-shadow: 0 0 0 2px var(--c) inset; background: var(--gold-soft); }
+    .fm-chb.f, .fm-chb.o { font-weight: 600; color: var(--text); }
+    .fm-che { font-size: 0.95rem; line-height: 1; }
+    .fm-hnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; }
+    .fm-hnav button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 6px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: var(--navy); cursor: pointer; white-space: nowrap; }
+    .fm-hnav span { color: var(--muted); text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fm-hnote { margin-bottom: 4px !important; }
+    /* Timeline */
+    .fm-tl { display: flex; gap: 2px; height: 26px; margin: 8px 0 2px; }
+    .fm-tc { flex: 1; min-width: 0; border: none; padding: 0; border-radius: 4px; background: var(--c, #ece7db); cursor: pointer; }
+    .fm-tc.empty { background: #ece7db; box-shadow: inset 0 0 0 1px #ddd5c3; }
+    .fm-tc.fut { background: transparent; box-shadow: inset 0 0 0 1px #e8e1d1; cursor: default; }
+    .fm-tc.u { background: repeating-linear-gradient(135deg, var(--c) 0 4px, #e9a19f 4px 7px); }
+    .fm-tlx { position: relative; height: 14px; font-size: 0.6rem; color: var(--muted); margin-bottom: 6px; }
+    .fm-tlx span { position: absolute; top: 0; white-space: nowrap; transform: translateX(-2px); }
+    .fm-tlx span:last-child { transform: translateX(-80%); }
+    .fm-leg { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 0.74rem; color: var(--text); margin: 4px 0 6px; }
+    .fm-leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .fm-leg i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .fm-leg b { color: var(--navy); }
+    .fm-dc { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px 8px; margin-bottom: 14px; }
+    .fm-dc-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .fm-dc-h b { font-size: 0.88rem; color: var(--navy); }
+    .fm-dc-h span { font-size: 0.72rem; color: var(--muted); }
+    /* Hour Log page */
+    .fm-hl-day { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 8px; }
+    .fm-hl-day b { font-size: 1rem; color: var(--navy); }
+    .fm-hl-day button { width: 38px; height: 34px; border: 1px solid var(--border); background: #fff; border-radius: 10px; font-size: 1.1rem; color: var(--navy); cursor: pointer; }
+    .fm-hl-day button:disabled { opacity: 0.35; }
+    .fm-hrs { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .fm-hr { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: #fff; border-radius: 11px; padding: 8px 11px; font-family: inherit; text-align: left; cursor: pointer; color: var(--text); min-height: 42px; }
+    .fm-hr.fut { opacity: 0.4; cursor: default; }
+    .fm-hr-t { width: 46px; flex-shrink: 0; font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+    .fm-hr-c { width: 6px; align-self: stretch; border-radius: 3px; background: #ece7db; flex-shrink: 0; }
+    .fm-hr.u .fm-hr-c { background: repeating-linear-gradient(180deg, #c0504d 0 4px, #e9a19f 4px 7px) !important; }
+    .fm-hr-l { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 700; color: var(--navy); overflow: hidden; text-overflow: ellipsis; }
+    .fm-hr-l small { display: block; font-weight: 500; font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fm-hr-l em { font-style: normal; font-weight: 600; color: #b3ab99; }
+    /* Today: unlogged hours, report and backup cards */
+    .fm-hs { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--gold-bright); border-radius: 13px; padding: 6px 6px 6px 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .fm-hs-main { flex: 1; min-width: 0; background: none; border: none; padding: 2px 0; text-align: left; font-family: inherit; cursor: pointer; }
+    .fm-hs-k { display: block; font-size: 0.8rem; font-weight: 800; color: var(--navy); }
+    .fm-hs-chips { display: flex; gap: 4px; margin-top: 3px; overflow: hidden; }
+    .fm-hs-chips span { font-size: 0.64rem; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+    .fm-hs-chips em { font-size: 0.7rem; color: var(--muted); font-style: normal; }
+    .fm-hs-go, .fm-card-b { flex-shrink: 0; border: none; background: var(--navy); color: #fff; font-family: inherit; font-weight: 800; font-size: 0.76rem; border-radius: 9px; padding: 8px 12px; cursor: pointer; }
+    .fm-card-b.o { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+    .fm-x { flex-shrink: 0; width: 28px; height: 28px; border: none; background: none; color: #a7a091; font-size: 0.85rem; cursor: pointer; padding: 0; }
+    .fm-card { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 8px 6px 8px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .fm-card.rep { border-left: 3px solid var(--navy); }
+    .fm-card-m { flex: 1; min-width: 0; background: none; border: none; text-align: left; font-family: inherit; padding: 0; cursor: pointer; color: var(--text); }
+    .fm-card-m b { display: block; font-size: 0.84rem; color: var(--navy); }
+    .fm-card-m small { display: block; font-size: 0.72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* Focus bar (while a timer runs) */
+    .fm-fbar { position: fixed; left: max(12px, calc(50% - 260px + 12px)); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 69; display: none; align-items: center; gap: 8px; background: linear-gradient(155deg, #1d3560 0%, #0f1d36 100%); color: #fff; border: 1px solid rgba(212, 166, 72, 0.7); border-radius: 999px; padding: 6px 6px 6px 12px; box-shadow: 0 10px 22px rgba(15, 29, 54, 0.3); cursor: pointer; max-width: calc(100% - 110px); }
+    .fm-fbar.show { display: flex; }
+    .fm-fbar i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
+    .fm-fb-t { font-size: 0.78rem; font-weight: 700; color: #dfe5f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .fm-fbar b { font-variant-numeric: tabular-nums; font-size: 0.92rem; color: #ffe39e; letter-spacing: 0.3px; }
+    .fm-fbar button { border: none; background: rgba(255, 255, 255, 0.12); color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 0.7rem; cursor: pointer; flex-shrink: 0; }
+    .fm-fbig { text-align: center; font-size: 3.4rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; letter-spacing: 1px; margin-top: 6px; line-height: 1.1; }
+    .fm-fbig::before { content: ''; display: block; width: 46px; height: 5px; border-radius: 3px; background: var(--c); margin: 0 auto 12px; }
+    .fm-fsub { text-align: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .fm-dur { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fm-dur button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px 12px; font-family: inherit; font-weight: 700; font-size: 0.82rem; color: var(--navy); cursor: pointer; }
+    .fm-dur button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .fm-fw { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; padding: 6px 2px; border-bottom: 1px solid var(--border); }
+    .fm-fw i { width: 9px; height: 9px; border-radius: 50%; }
+    .fm-fw span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+    .fm-fw b { color: var(--navy); font-size: 0.8rem; }
+    /* Search */
+    .fm-s-head { padding-bottom: 12px; }
+    .fm-s-in { margin: 8px 0 0 !important; font-size: 1rem !important; }
+    .fm-sr { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 6px; font-family: inherit; cursor: pointer; color: var(--text); }
+    .fm-sr.arch { opacity: 0.6; }
+    .fm-sr-e { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .fm-sr-m { flex: 1; min-width: 0; }
+    .fm-sr-m b { display: block; font-size: 0.88rem; color: var(--navy); font-weight: 700; word-break: break-word; }
+    .fm-sr-m small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 1px; word-break: break-word; }
+    .fm-sr mark { background: #f6e3ad; color: inherit; border-radius: 3px; padding: 0 1px; }
+    /* Weekly report */
+    .fm-rep-sw { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 3px; margin: 2px 0 8px; }
+    .fm-rep-sw button { border: none; background: none; padding: 6px 11px; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--muted); border-radius: 8px; cursor: pointer; }
+    .fm-rep-sw button.on { background: var(--navy); color: #fff; }
+    .fm-rep-d { font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; }
+    .fm-rep-v { font-size: 0.88rem; color: var(--text); background: var(--gold-soft); border-radius: 11px; padding: 10px 12px; line-height: 1.5; }
+    .fm-rep-v b { color: var(--navy); }
+    .fm-rep-h { font-size: 0.76rem; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; margin: 16px 0 7px; text-transform: uppercase; }
+    .fm-rep-r { display: grid; grid-template-columns: 24px minmax(0, 1.3fr) minmax(0, 1fr) 36px; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .fm-rep-n { min-width: 0; }
+    .fm-rep-n b { display: block; font-size: 0.86rem; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fm-rep-n small { display: block; font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fm-rep-bar { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+    .fm-rep-bar i { display: block; height: 100%; border-radius: 4px; }
+    .fm-rep-p { font-size: 0.78rem; font-weight: 800; color: var(--navy); text-align: right; }
+    .fm-rep-u, .fm-rep-k { font-size: 0.88rem; color: var(--text); }
+    .fm-rep-k b { font-size: 1.15rem; color: var(--navy); }
+    /* Backup page */
+    .fm-auto { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 10px; background: #fff; }
+    .fm-auto > span { flex: 1; min-width: 0; }
+    .fm-auto b { display: block; font-size: 0.84rem; color: var(--navy); }
+    .fm-auto small { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+    /* Settings */
+    .fm-sw { margin-bottom: 10px; }
+    .fm-sw strong { color: var(--navy); font-size: 0.95rem; }
+    .fm-sw div div { font-size: 0.76rem; color: var(--muted); }
+    .fm-pt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 4px; }
+    .fm-pt label { display: flex; flex-direction: column; gap: 3px; font-size: 0.66rem; font-weight: 800; color: var(--muted); text-align: center; }
+    .fm-pt input { margin: 0 !important; padding: 6px 1px !important; font-size: 0.74rem !important; text-align: center; min-width: 0; width: 100%; }
+    .fm-pt input::-webkit-calendar-picker-indicator { display: none; }
+    .fm-set-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+    /* One Tap Check: a calm full screen */
+    .modal-bg.fm-check-bg { padding: 0; align-items: stretch; justify-content: stretch; background: #0b1528; }
+    .fm-check-panel { width: 100%; max-width: 560px; margin: 0 auto; height: 100%; overflow-y: auto; background: radial-gradient(circle at 85% 0%, rgba(243, 198, 95, 0.16), transparent 50%), linear-gradient(170deg, #0b1528 0%, #0f1d36 60%, #13264a 100%); color: #e8ecf4; animation: pkFade 0.25s ease; }
+    .fm-ck { position: relative; padding: calc(28px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom)); min-height: 100vh; display: flex; flex-direction: column; }
+    .fm-ck-x { position: absolute !important; top: calc(14px + env(safe-area-inset-top)) !important; right: 14px !important; background: rgba(255, 255, 255, 0.08) !important; color: #cfd7e6 !important; }
+    .fm-ck-k { font-size: 0.7rem; letter-spacing: 1.6px; font-weight: 800; color: #d4a648; margin-top: 24px; }
+    .fm-ck-q { font-size: 1.75rem; line-height: 1.2; font-weight: 800; color: #fff; margin: 10px 0 18px; letter-spacing: -0.2px; }
+    .fm-ck-q.sm { font-size: 1.15rem; margin: 20px 0 10px; }
+    .fm-ck-soft { font-size: 0.84rem; color: #f3d68f; background: rgba(212, 166, 72, 0.1); border: 1px solid rgba(212, 166, 72, 0.3); border-radius: 12px; padding: 9px 12px; margin: -6px 0 14px; line-height: 1.45; }
+    .fm-ck-soft a { color: #ffe39e; }
+    .fm-ck-g { display: flex; flex-direction: column; gap: 8px; }
+    .fm-ck-g.sm { flex-direction: row; flex-wrap: wrap; gap: 7px; }
+    .fm-ck-b { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 15px; padding: 15px 16px; font-family: inherit; font-size: 1.02rem; font-weight: 700; color: #fff; cursor: pointer; transition: background 0.15s; }
+    .fm-ck-b:active { background: rgba(255, 255, 255, 0.14); }
+    .fm-ck-b i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); }
+    .fm-ck-b.u i { border-radius: 3px; transform: rotate(45deg); width: 11px; height: 11px; }
+    .fm-ck-b.on { border-color: #d4a648; background: rgba(212, 166, 72, 0.16); }
+    .fm-ck-g.sm .fm-ck-b { width: auto; padding: 9px 13px; font-size: 0.86rem; font-weight: 600; border-radius: 999px; gap: 7px; color: #dfe5f0; }
+    .fm-ck-g.sm .fm-ck-b i { width: 9px; height: 9px; }
+    .fm-ck-g.sm .fm-ck-b.u i { width: 8px; height: 8px; }
+    .fm-ck-l { font-size: 0.68rem; letter-spacing: 1.2px; font-weight: 800; color: #8f9bb3; margin: 18px 0 8px; text-transform: uppercase; }
+    .fm-ck-skip { margin-top: auto; padding-top: 22px; background: none; border: none; color: #aeb8cc; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: center; }
+    .fm-ck-r { font-size: 1.25rem; line-height: 1.45; color: #fff; margin: 14px 0 14px; padding-left: 14px; border-left: 4px solid var(--c); }
+    .fm-ck-r b { color: #ffe39e; }
+    .fm-ck-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fm-ck-dots span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: #8f9bb3; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 4px 9px; }
+    .fm-ck-dots span i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #8f9bb3; }
+    .fm-ck-dots span.on { color: #ffe39e; border-color: rgba(212, 166, 72, 0.45); }
+    .fm-ck-dots span.on i { background: #d4a648; border-color: #d4a648; }
+    /* Undo bar (same look as the Inbox one) */
+    .fm-undo { z-index: 3001; }
+    /* Simple mode: only Pulls, Today and Promises */
+    body.fm-simple #sectorSwitchContainer, body.fm-simple #pullMapContainer, body.fm-simple #nextStepContainer, body.fm-simple #fmTodayContainer,
+    body.fm-simple .nav-btn[data-tab="problems"] { display: none !important; }
+    body.fm-simple .bottom-nav { grid-template-columns: repeat(3, 1fr); }
+    /* Dark mode: the whole page is turned to dark, while the navy parts (header, buttons, panels) keep their own colours */
+    html.fm-dark { filter: invert(1) hue-rotate(180deg); background: #fff; }
+    html.fm-dark .hero-header, html.fm-dark .fab, html.fm-dark .fab-plus, html.fm-dark .toast, html.fm-dark .ci-undo, html.fm-dark .fac-drawer,
+    html.fm-dark .fm-fbar, html.fm-dark .fm-check-panel, html.fm-dark #pkSplash, html.fm-dark .nx-line, html.fm-dark .sheet-head, html.fm-dark .btn-navy, html.fm-dark .fm-hs-go, html.fm-dark .fm-card-b:not(.o), html.fm-dark .fm-dur button.on, html.fm-dark .fm-rep-sw button.on, html.fm-dark img, html.fm-dark video, html.fm-dark canvas, html.fm-dark .shutdown-screen { filter: invert(1) hue-rotate(180deg); }
+    html.fm-dark .modal-bg.fm-check-bg { background: #f4eadb; }
   </style>
 </head>
 <body>
@@ -3168,6 +3355,7 @@
           </div>
         </div>
         </div>
+        <button type="button" class="hdr-search" onclick="openSearch()" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg></button>
         <div class="hero-badges">
           <div class="streak-pill" id="headerStreak">🗓 Check-in 0 days</div>
           <div class="today-pill" id="headerToday">Today 0/0 ✓</div>
@@ -3181,6 +3369,8 @@
       <section id="tab-today">
         <!-- 🧭 Focus Loop: the one next step, by time of day (Tahsin, Dec 21, 2026) -->
         <div id="nextStepContainer"></div>
+        <!-- ✦ Unlogged hours, the Saturday report and the weekly backup (Tahsin, Dec 22, 2026) -->
+        <div id="fmTodayContainer"></div>
         <!-- 🧲 Today's Pull (one line) and the Attention Map (Tahsin, Dec 21, 2026) -->
         <div id="goalLineContainer"></div>
         <div id="pullMapContainer"></div>
@@ -3212,6 +3402,7 @@
 
       <!-- TAB: সেটিংস (শুধু আমার প্রমিস আর পরিবর্তন) -->
       <section id="tab-settings" class="hidden">
+        <div id="fmSettingsBox"></div>
         <div class="card">
           <div class="kicker">🎯 Promises</div>
             <p class="hint-line">To change a promise, tap<strong>✎ Edit</strong>. When you are done, tap <strong>Save</strong> below to keep the changes; otherwise nothing changes.</p>
@@ -3445,11 +3636,29 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal('export')">Copy backup</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal('import')">Restore backup</button>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px; color:var(--red);" onclick="openResetAllModal()">Reset everything</button>
+            <div id="fmBackupExtra"></div>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:14px; color:var(--red);" onclick="openResetAllModal()">Reset everything</button>
         </div>
       </section>
 
+      <!-- ☰ › Focus Defense › 🕐 Hour Log -->
+      <section id="tab-hourlog" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
+        <div id="hourLogBox"></div>
+      </section>
+
+      <!-- ☰ › Feedback › 📊 Weekly Report -->
+      <section id="tab-weekrep" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
+        <div id="weekRepBox"></div>
+      </section>
+
     </main>
+
+    <!-- ＋ Quick capture, on every page -->
+    <button type="button" class="fab-plus" id="quickFab" onclick="openQuick()" aria-label="Quick capture">＋</button>
+    <!-- ⏱ Focus timer bar (shows while a timer runs) -->
+    <div class="fm-fbar" id="fmFocusBar" onclick="openFocus()" role="button" aria-label="Focus timer"></div>
 
     <!-- ⚡ মাথার ভেতর: যেকোনো সময় এক ট্যাপে ক্যাপচার -->
     <button type="button" class="fab" id="captureFab" onclick="openCapture()" aria-label="Capture">
@@ -3822,6 +4031,24 @@
     <div class="modal-panel sheet capture-sheet" id="capturePanel"></div>
   </div>
 
+  <!-- ✦ Focus Manager sheets (Dec 22, 2026) -->
+  <div class="modal-bg sheet-bg" id="fmHourModal">
+    <div class="modal-panel sheet" id="fmHourPanel"></div>
+  </div>
+  <div class="modal-bg sheet-bg" id="fmFocusModal">
+    <div class="modal-panel sheet" id="fmFocusPanel"></div>
+  </div>
+  <div class="modal-bg sheet-bg" id="fmQuickModal">
+    <div class="modal-panel sheet capture-sheet" id="fmQuickPanel"></div>
+  </div>
+  <div class="modal-bg sheet-bg" id="fmSearchModal">
+    <div class="modal-panel sheet capture-sheet" id="fmSearchPanel"></div>
+  </div>
+  <div class="modal-bg fm-check-bg" id="fmCheckModal">
+    <div class="fm-check-panel" id="fmCheckPanel"></div>
+  </div>
+  <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
+
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
   <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true"></div>
 
@@ -3831,7 +4058,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-21.6';
+    const PK_BUILD = '2026-12-22.1';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -3847,7 +4074,7 @@
             if (!m || m[1] <= PK_BUILD) return;
             const key = 'pk_reloaded_for';
             try { if (sessionStorage.getItem(key) === m[1]) return; sessionStorage.setItem(key, m[1]); } catch (e) { /* — */ }
-            if (document.querySelector('.modal-bg.open')) return; // never interrupt an open form
+            if (document.querySelector('.modal-bg.open:not(#fmCheckModal)')) return; // never interrupt an open form (the One Tap Check screen is not a form)
             location.replace(base + '?v=' + encodeURIComponent(m[1]));
           })
           .catch(() => {});
@@ -4126,6 +4353,7 @@
       migrateCinboxState(s);
       migrateGoalState(s);
       migrateGuideState(s);
+      migrateFmState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -4163,7 +4391,11 @@
     let pendingInboxId = null;
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      let data = '';
+      try { data = JSON.stringify(state); localStorage.setItem(STORAGE_KEY, data); } catch (e) {
+        // Out of room: drop the weekly automatic copy first, then try again (the app's own data comes first)
+        try { localStorage.removeItem('pk_auto_backup'); if (data) localStorage.setItem(STORAGE_KEY, data); } catch (e2) {}
+      }
     }
 
     function livePromises() { return state.promises.filter(p => !p.archived); }
@@ -4695,6 +4927,7 @@
       entryNoteDismissed = false;
       renderAll();
       guideMaybeWalk();
+      fmOnOpen();
     }
 
     function renderHeader() {
@@ -4773,6 +5006,7 @@
       }
       homeSector = currentSector;
       renderNextStep();
+      fmRenderToday();
       renderGoalLine();
       renderSectorSwitch();
       const sec = currentSector;
@@ -5132,7 +5366,7 @@
           <div class="item-head" data-lp="p:${p.id}" onclick="${headClick}">
             <div class="item-left">
               ${problemKick(p)}
-              <div class="item-title">${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">Level ${toBn(p.level)}</span>` : ''}${identityBadge(p.identityId)}${n0Resisted(p) ? ' <span class="atol-chip" title="My mind asked for a pass; I did not give it">🛡</span>' : ''}</div>
+              <div class="item-title">${pullDot(p.goalId)}${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">Level ${toBn(p.level)}</span>` : ''}${identityBadge(p.identityId)}${n0Resisted(p) ? ' <span class="atol-chip" title="My mind asked for a pass; I did not give it">🛡</span>' : ''}</div>
               <div class="item-meta">${meta}</div>
               ${sub ? `<div class="item-sub">${sub}</div>` : ''}
             </div>
@@ -5144,7 +5378,7 @@
     }
 
     function renderSortUnits(units) {
-      if (!units.length) return `<div class="empty-state">No promises.</div>`;
+      if (!units.length) return fmEmpty('No promises yet', 'A promise is a small thing you do every day until it runs by itself.', 'Read 2 pages after Fajr');
       const whenOf = p => {
         const inc = getIncomingPromise(p, Math.max(getNightIdx(p), 0));
         return inc.when ? `⏰ ${esc(inc.when)}` : (inc.what ? esc(inc.what) : 'No time set');
@@ -5159,7 +5393,7 @@
               <div class="item-head" style="cursor:grab;">
                 <div class="order-num">${toBn(i + 1)}</div>
                 <div class="item-left">
-                  <div class="item-title">${getStage(p).icon} ${esc(p.title)}</div>
+                  <div class="item-title">${pullDot(p.goalId)}${getStage(p).icon} ${esc(p.title)}</div>
                   <div class="item-meta">${whenOf(p)}</div>
                 </div>
                 <span class="pk-handle" aria-label="Drag to reorder">⠿</span>
@@ -5602,7 +5836,7 @@
             <div class="item-head" style="cursor:grab;">
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
-                <div class="item-title">${esc(t.title)}</div>
+                <div class="item-title">${pullDot(t.goalId)}${esc(t.title)}</div>
                 <div class="item-meta">${taskMetaText(t)}</div>
               </div>
               <span class="pk-handle" aria-label="Drag to reorder">⠿</span>
@@ -5632,7 +5866,7 @@
       } else if (done.length) {
         html += `<div class="all-done-banner">All of today’s ${isRec ? 'recurring tasks' : 'tasks'} done ✓</div>`;
       } else {
-        html += `<div class="empty-state">Nothing scheduled for today.</div>`;
+        html += fmEmpty('Nothing scheduled for today', 'One-time tasks with today’s date show here.', 'Call the printer about the book cover');
       }
       if (done.length) {
         html += `<div class="section-label done-label">Done today · ${toBn(done.length)}</div>`;
@@ -5678,9 +5912,9 @@
         if (recs.length) html += `<div class="kind-label k-rec">🔁 Recurring tasks</div>` + taskSortListHtml(recs, 'tasks:rec');
       } else {
         html += `<div class="kind-label k-task">📌 Tasks · ${toBn(list.length)}</div>`;
-        html += list.length ? taskGroupHtml(list, false) : `<div class="empty-state">No one-time tasks.</div>`;
+        html += list.length ? taskGroupHtml(list, false) : fmEmpty('No one-time tasks', 'Things you do once, today or on a set day.', 'Send the Batch 2 poster to the designer on Sunday');
         html += `<div class="kind-label k-rec">🔁 Recurring tasks · ${toBn(recs.length)}</div>`;
-        html += recs.length ? taskGroupHtml(recs, true) : `<div class="empty-state">No recurring tasks. <button type="button" class="mini-link" onclick="openTaskModal('recurring')">+ Add one</button></div>`;
+        html += recs.length ? taskGroupHtml(recs, true) : fmEmpty('No recurring tasks', 'Tasks that come back on the days you pick. <button type="button" class="mini-link" onclick="openTaskModal(\'recurring\')">+ Add one</button>', 'AMC weekly review every Friday');
       }
 
       if (archived.length && !sortMode) {
@@ -5739,7 +5973,7 @@
         <div class="item-row ${t.kind === 'recurring' ? 'k-rec' : 'k-task'} ${done ? 'is-done' : ''} ${!canTick ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
           <div class="item-head" data-lp="t:${t.id}" onclick="toggleExpand('t', '${t.id}')">
             <div class="item-left">
-              <div class="item-title" style="${done ? 'text-decoration:line-through;' : ''}">${esc(t.title)}</div>
+              <div class="item-title" style="${done ? 'text-decoration:line-through;' : ''}">${pullDot(t.goalId)}${esc(t.title)}</div>
               <div class="item-meta">${taskMetaText(t)}</div>
             </div>
             ${right}
@@ -6045,7 +6279,7 @@
             <div class="item-head" style="cursor:grab;">
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
-                <div class="item-title">${esc(t.title)}</div>
+                <div class="item-title">${pullDot(t.goalId)}${esc(t.title)}</div>
                 <div class="item-meta">${daysLabel(t.days)}</div>
               </div>
               <span class="pk-handle" aria-label="Drag to reorder">⠿</span>
@@ -6063,7 +6297,7 @@
         } else if (done.length) {
           html += `<div class="all-done-banner">All of today’s decisions made ✓ Now just do the work.</div>`;
         } else {
-          html += `<div class="empty-state">No decisions scheduled today.</div>`;
+          html += fmEmpty('No decisions scheduled today', 'Leap Decisions are the few big choices that could change your work ten times over.', 'Should AMC open Batch 3 in March?');
         }
         if (done.length) {
           html += `<div class="section-label done-label">Decided today · ${toBn(done.length)}</div>`;
@@ -6158,7 +6392,7 @@
           <div class="dec-top" data-lp="t:${t.id}">
             <div class="dec-icon">${icon}</div>
             <div class="dec-main">
-              <div class="dec-title">${esc(t.title)}${identityBadge(t.identityId)}</div>
+              <div class="dec-title">${pullDot(t.goalId)}${esc(t.title)}${identityBadge(t.identityId)}</div>
               <div class="dec-meta">${meta.join(' · ') || 'Leap decision'}</div>
             </div>
             <button type="button" class="dec-more" onclick="toggleExpand('t', '${t.id}')" aria-label="More">${open ? '▴' : '⋯'}</button>
@@ -7768,7 +8002,7 @@
       return `
         <input type="text" id="learnSearch" placeholder="Search topics, fields or notes" value="${esc(learnQ)}" oninput="setLearnQuery(this.value)" />
         <div class="switcher">${chips}</div>
-        <div id="learnTopicList" class="pk-sort-list" data-sl="learn">${L.length ? L.map(t => learnTopicRow(t, last[t.id])).join('') : '<div class="empty-state">Nothing here yet.</div>'}</div>
+        <div id="learnTopicList" class="pk-sort-list" data-sl="learn">${L.length ? L.map(t => learnTopicRow(t, last[t.id])).join('') : fmEmpty('Nothing here yet', 'Topics you are learning, each with its level and sessions.', 'Taleb’s Antifragile, one chapter a week')}</div>
       `;
     }
 
@@ -7781,7 +8015,7 @@
       const q = v.trim().toLowerCase();
       let L = state.learn.topics.filter(t => learnFilter === 'all' ? t.status !== 'archived' : t.status === learnFilter);
       if (q) L = L.filter(t => [t.name, t.area, t.notes, t.goal].join(' ').toLowerCase().includes(q));
-      box.innerHTML = L.length ? L.map(t => learnTopicRow(t)).join('') : '<div class="empty-state">Nothing here yet.</div>';
+      box.innerHTML = L.length ? L.map(t => learnTopicRow(t)).join('') : fmEmpty('Nothing here yet', 'Topics you are learning, each with its level and sessions.', 'Taleb’s Antifragile, one chapter a week');
     }
 
     function learnHistoryView() {
@@ -8648,6 +8882,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     /* ================= TAB 5: সেটিংস ================= */
     function renderSettingsTab() {
       const p = getActivePromise();
+      fmRenderSettings();
       const remOn = p.reminderEnabled !== false;
       document.getElementById('settingsReminderToggle').checked = remOn;
       document.getElementById('settingsReminderTime').value = p.reminderTime || '21:30';
@@ -8944,11 +9179,15 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { fn: 'openMMLibrary()', e: '🧠', t: 'Mental Models', s: 'Thinking lenses, and how often you used each' }
       ] },
       { k: 'focus', e: '🛡', t: 'Focus Defense', s: 'A clear mind, and real rest at day’s end', items: [
+        { fn: 'openCheck()', e: '◉', t: 'One Tap Check', s: 'What is pulling you right now?' },
+        { k: 'hourlog', e: '🕐', t: 'Hour Log', s: 'One tap each hour: where time and attention went' },
+        { fn: 'openFocus()', e: '⏱', t: 'Focus Timer', s: 'One Pull, one block of time' },
         { fn: 'openCapture()', e: '⚡', t: 'Open Loops', s: 'Put down what is on your mind in one tap' },
         { fn: 'openNight()', e: '🌙', t: 'Day Close', s: 'A 2-minute night routine' },
         { k: 'close', e: '🧭', t: 'Progress & Shutdown', s: 'What progress means today, and when to shut down' }
       ] },
       { k: 'feedback', e: '🪞', t: 'Feedback', s: 'See your own work clearly', items: [
+        { k: 'weekrep', e: '🗓', t: 'Weekly Report', s: 'Every Saturday: the week on one page' },
         { k: 'pullrev', e: '📊', t: 'Pulls Review', s: 'Weekly: which Pulls got more or less than their rank' },
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
@@ -8961,6 +9200,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     // ছোট “More”: শুধু সেটিং আর জানার পাতা
     const MORE_UTIL = [
       { k: 'reminder', e: '🔔', t: 'Night Reminder', s: '1 minute every night' },
+      { fn: 'openSearch()', e: '🔍', t: 'Search', s: 'Find any promise, task, problem or idea' },
       { k: 'backup', e: '💾', t: 'Backup & Restore', s: 'Keep your data safe' },
       { k: 'rules', e: '📖', t: 'Six Rules', s: 'The whole system in six lines' },
       { k: 'points', e: '💡', t: 'How Points Work', s: 'How the count works' },
@@ -9719,6 +9959,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (isOpen('facDrawer')) renderFacDrawer();
       if (isOpen('nightModal')) renderNight();
       if (isOpen('walkModal')) renderWalk();
+      fmAfterRender();
     }
 
     /* =====================================================================
@@ -10420,6 +10661,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
       const body = `
         <div class="sheet-body">
+          ${fmDayCloseHtml()}
           ${nightStep(1, 'Today’s marks', '✓ or ✗ on each. ✗ is an event, not a verdict.', marksHtml, { ok: marksOk && act.length })}
           ${nightStep(2, 'Clear your mind', 'Each loop closes once it has a place. First check whether it links to something older.', loopsHtml, { ok: loopsOk })}
           ${nightStep(3, 'Check progress', lines.length ? 'Compare with your definition. Tap what happened.' : '', progHtml, { ok: pr.state === 'yes' })}
@@ -11865,7 +12107,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const next = st === 'active' ? problemReading(x).t.replace(/<[^>]+>/g, '') : '';
         return `
           <button type="button" class="pbx-card ${st}" onclick="openProblem('${x.id}')">
-            <span class="pbx-top"><span class="pbx-name">${esc(x.name)}</span>${pill}</span>
+            <span class="pbx-top"><span class="pbx-name">${pullDot(x.goalId)}${esc(x.name)}</span>${pill}</span>
             ${x.outcome ? `<span class="pbx-out"><em>Goal</em>${esc(x.outcome)}</span>` : ''}
             <span class="pbx-bar"><span style="width:${pct}%"></span></span>
             <span class="pbx-meta"><span class="pbx-ic">${cats}</span><span>${toBn(liveRes.length)} ${liveRes.length === 1 ? 'path' : 'paths'}${pg.tot && st !== 'solved' ? ` · ${pg.parts}` : ''}</span><span class="pbx-go">Open →</span></span>
@@ -12097,7 +12339,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return `
         <div class="bm-item pk-sortable bm-${b.mode} ${e.s === 'y' ? 'is-y' : e.s === 'n' ? 'is-n' : ''}" data-sk="b:${b.id}">
           <div class="bm-item-top">
-            <div class="bm-item-name"><span class="bm-ico">${M.ico}</span>${esc(b.name)}</div>
+            <div class="bm-item-name"><span class="bm-ico">${M.ico}</span>${pullDot(b.goalId)}${esc(b.name)}</div>
             <button type="button" class="bm-edit" onclick="openBmEdit('${b.id}')" aria-label="Edit">✎</button>
           </div>
           ${sub}
@@ -12352,6 +12594,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function uninvitedPulls() { return goalsBy(g => !g.archived && isUninvited(g)); }
     function pullRank(g) { return activeGoals().findIndex(x => x.id === g.id) + 1; }
     function pullColor(g) {
+      if (g && typeof g.color === 'string' && /^#[0-9a-f]{6}$/i.test(g.color)) return g.color;
       const r = pullRank(g);
       return r > 0 ? PULL_COLORS[(r - 1) % PULL_COLORS.length] : '#8a8f99';
     }
@@ -12406,6 +12649,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       state.problems.forEach(x => {
         if ((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) add(x.goalId);
       });
+      // ✦ Hours logged on a Pull and finished focus sessions count too (Dec 22, 2026)
+      fmMovesInto(iso, add);
       return { by, none };
     }
     function goalMovesOn(g, iso) { return pullMovesByDay(iso).by[g.id] || 0; }
@@ -12414,7 +12659,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let total = 0;
       state.goals.forEach(g => { if (isUninvited(g) && g.hits[iso]) { by[g.id] = g.hits[iso]; total += g.hits[iso]; } });
       const loops = state.inbox.filter(x => x.iso === iso).length;
-      return { by, loops, total: total + loops };
+      const hours = fmUninvitedInto(iso, by);
+      return { by, loops, total: total + loops + hours };
     }
     function pullDays(win) {
       const today = getLocalTodayISO();
@@ -12511,7 +12757,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pullBarHtml(A, cls) {
       const seg = (n, color, title, extra) => n ? `<i style="flex:${n}; background:${color};" title="${esc(title)}" class="${extra || ''}"></i>` : '';
       if (!A.total) return `<div class="pm-bar ${cls || ''} empty"><i style="flex:1;"></i></div>`;
-      return `<div class="pm-bar ${cls || ''}">${A.rows.map(r => seg(r.n, PULL_COLORS[(r.rank - 1) % PULL_COLORS.length], r.g.title)).join('')}${seg(A.none, PULL_NONE_COLOR, 'No Pull')}${seg(A.uninv, '', 'Uninvited', 'un')}</div>`;
+      return `<div class="pm-bar ${cls || ''}">${A.rows.map(r => seg(r.n, pullColor(r.g), r.g.title)).join('')}${seg(A.none, PULL_NONE_COLOR, 'No Pull')}${seg(A.uninv, '', 'Uninvited', 'un')}</div>`;
     }
     function pullVerdict(A) {
       if (!A.chosen) return A.uninv ? 'Only uninvited Pulls so far. Do one move for your #1.' : 'Nothing counted yet. Keep a promise or finish a task to see where attention goes.';
@@ -12531,9 +12777,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const focusPct = tpRow && A.total ? pullShare(tpRow.n, A.total) : 0;
       const rowsHtml = A.rows.map(r => `
         <div class="pm-row">
-          <span class="pm-rank" style="background:${PULL_COLORS[(r.rank - 1) % PULL_COLORS.length]}">${toBn(r.rank)}</span>
+          <span class="pm-rank" style="background:${pullColor(r.g)}">${toBn(r.rank)}</span>
           <span class="pm-name">${esc(r.g.title)}</span>
-          <span class="pm-track"><i style="width:${pullShare(r.n, Math.max(1, ...A.rows.map(x => x.n), A.uninv))}%; background:${PULL_COLORS[(r.rank - 1) % PULL_COLORS.length]}"></i></span>
+          <span class="pm-track"><i style="width:${pullShare(r.n, Math.max(1, ...A.rows.map(x => x.n), A.uninv))}%; background:${pullColor(r.g)}"></i></span>
           <span class="pm-n">${toBn(r.n)}</span>
           <span class="pm-sig ${r.delta > 0 ? 'up' : r.delta < 0 ? 'dn' : ''}">${r.delta > 0 ? '▲' : r.delta < 0 ? '▼' : A.chosen ? '•' : ''}</span>
         </div>`).join('');
@@ -12567,7 +12813,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               <div class="pm-acts">
                 <button type="button" onclick="openGoalsSection()">🧲 Pulls</button>
                 <button type="button" onclick="openCapture()">⚡ Log a pull</button>
-                <button type="button" onclick="switchTab('pullrev')">📊 Weekly review</button>
+                <button type="button" onclick="openFocus()">⏱ Focus</button>
+                <button type="button" onclick="switchTab('hourlog')">🕐 Hours</button>
+                <button type="button" onclick="switchTab('weekrep')">📊 Weekly</button>
               </div>
             </div>` : ''}
         </div>`;
@@ -12604,7 +12852,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             const n = goalMovesOn(g, today);
             return `
               <button type="button" class="pp-row ${on ? 'on' : ''}" onclick="pullSetToday('${g.id}')">
-                <span class="pm-rank" style="background:${PULL_COLORS[i % PULL_COLORS.length]}">${toBn(i + 1)}</span>
+                <span class="pm-rank" style="background:${pullColor(g)}">${toBn(i + 1)}</span>
                 <span class="pp-name">${esc(g.title)}<small>${n ? `${toBn(n)} ${pullMovesWord(n)} today` : 'No move yet today'}</small></span>
                 <span class="pp-mark">${on ? (t.picked ? '◉' : '◉ #1') : '○'}</span>
               </button>`;
@@ -12688,7 +12936,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const nLinks = pullLinkCount(g);
         const row = W.rows.find(r => r.g.id === g.id);
         const share = row ? pullShare(row.n, W.total) : 0;
-        const color = PULL_COLORS[i % PULL_COLORS.length];
+        const color = pullColor(g);
         return `
           <div class="gl-card pl-card pk-sortable ${isF ? 'is-focus' : ''}" data-sk="g:${g.id}" style="--pc:${color}" onclick="openGoal('${g.id}')">
             <div class="gl-top">
@@ -12778,14 +13026,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (id && !g) return;
       const tp = pullToday();
       ge = g
-        ? { id: g.id, kind: g.kind, title: g.title, why: g.why, target: g.target, status: g.status,
+        ? { id: g.id, kind: g.kind, title: g.title, why: g.why, target: g.target, status: g.status, color: g.color || '',
             focus: !!(tp && tp.picked && tp.g.id === g.id),
             p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
             b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
             t: state.tasks.filter(t => t.goalId === g.id && pullTaskOk(t) && !isLeapDecision(t)).map(t => t.id),
             d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id),
             x: state.problems.filter(x => x.goalId === g.id && !x.archived).map(x => x.id) }
-        : { id: null, kind: kind === 'uninvited' ? 'uninvited' : 'chosen', title: '', why: '', target: '', status: 'active', focus: false, p: [], b: [], t: [], d: [], x: [] };
+        : { id: null, kind: kind === 'uninvited' ? 'uninvited' : 'chosen', title: '', why: '', target: '', status: 'active', focus: false, color: fmFreeColor(), p: [], b: [], t: [], d: [], x: [] };
       document.getElementById('goalModal').classList.add('open');
       renderGoalEditor(true);
       if (!g) setTimeout(() => document.getElementById('glfTitle')?.focus(), 250);
@@ -12857,6 +13105,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. So the ideas I teach live beyond the class">${esc(ge.why)}</textarea>
           <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional, for a Pull that ends)</span></label>
           <input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" style="margin-bottom:0;" />
+          <label class="field-label">Colour <span class="field-sub">(its dot on everything tied to it)</span></label>
+          <div class="fm-sws">${PULL_COLORS.concat(FM_EXTRA_COLORS).map(c => `<button type="button" class="${(ge.color || '').toLowerCase() === c.toLowerCase() ? 'on' : ''}" style="background:${c}" onclick="ge.color='${c}'; renderGoalEditor();" aria-label="Colour"></button>`).join('')}</div>
+          ${g ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="closeModal('goalModal'); openFocus('${g.id}');">⏱ Start a focus timer on this Pull</button>` : ''}
         </div>
         <div class="ed-sec">
           ${!isNew ? `
@@ -12905,6 +13156,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       }
       g.title = title;
       g.why = (ge.why || '').trim();
+      if (!un && /^#[0-9a-f]{6}$/i.test(ge.color || '')) g.color = ge.color;
       if (un) {
         saveState();
         closeModal('goalModal');
@@ -13014,7 +13266,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const unPct = pullShare(A.uninv, A.total);
       const misfit = A.rows.filter(r => r.delta !== 0);
       const rowHtml = r => {
-        const color = PULL_COLORS[(r.rank - 1) % PULL_COLORS.length];
+        const color = pullColor(r.g);
         const pct = pullShare(r.n, A.chosen);
         let say = '', act = '';
         if (!A.chosen) say = '<span class="pr-say">No moves counted this week.</span>';
@@ -13210,7 +13462,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let body;
       if (ciView) {
         const list = pool.filter(x => x.status === ciView);
-        body = list.length ? list.map(ciItemHtml).join('') : `<div class="ci-empty">Nothing here right now.</div>`;
+        body = list.length ? list.map(ciItemHtml).join('') : fmEmpty('Nothing here right now', 'Ideas wait here until you decide on them, so they do not crowd your day.', 'Start a weekly AMC live Q&A');
         body = `<div class="ci-sec"><span>${CI_ST[ciView].e} ${CI_ST[ciView].n}</span><button type="button" onclick="ciSetView('')">See all</button></div>` + body;
       } else {
         const active = ['new', 'pending', 'later'].map(k => section(k, pool.filter(x => x.status === k),
@@ -13524,6 +13776,1050 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       showToast('↺ Back in the inbox');
     }
 
+    /* =====================================================================
+       ✦ Focus Manager: twelve improvements (Tahsin, Dec 22, 2026)
+       ＋ quick capture · Simple mode · empty-page hints · weekly backup · search · focus timer ·
+       Saturday weekly report · Undo · dark mode · Pull colours · Hour Log · One Tap Check
+       Nothing old is removed; every new field comes in through migrateFmState.
+       state.fm = {
+         simple, dark, dayStart (first hour the Hour Log asks about),
+         check: {on, times[5] 'HH:MM'} (One Tap Check after each of the five prayers),
+         checks: {iso: [{at, k, id}]},
+         hours: {iso: {H: {k, id, note, at}}}   k: 'g' chosen Pull · 'u' uninvited Pull · 'f' fixed (sleep, prayer…) · 'o' other
+         focus: {run: null | {gid, start, min}, log: [{id, gid, iso, start, min}]},
+         backup: {autoISO, fileISO, hideWeek}, repSeen (week start), hourHide (iso) }
+       goal.color: each Pull keeps its own colour (first set from its rank colour, changeable in the Pull sheet).
+       Attention Map: a logged hour on a Pull and a finished focus session each count as one move;
+       an hour logged on an uninvited Pull counts with the uninvited Pulls.
+       ===================================================================== */
+    const FM_FIXED = [
+      { id: 'sleep', e: '😴', t: 'Sleep', c: '#c4cbd8' },
+      { id: 'prayer', e: '🕌', t: 'Prayer', c: '#a9d1bd' },
+      { id: 'meal', e: '🍽', t: 'Meal', c: '#e6d3a8' },
+      { id: 'rest', e: '☕', t: 'Rest', c: '#d9cfbf' },
+      { id: 'commute', e: '🚶', t: 'On the way', c: '#cfc7e0' }
+    ];
+    const FM_PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+    const FM_PRAYER_DEF = ['05:15', '12:15', '15:45', '17:20', '18:45'];
+    const FM_UN_COLOR = '#c0504d';
+    const FM_OTHER_COLOR = '#e2ddd2';
+    const FM_HEX = /^#[0-9a-f]{6}$/i;
+    const FM_HM = /^([01]\d|2[0-3]):[0-5]\d$/;
+    const FM_ISO = /^\d{4}-\d{2}-\d{2}$/;
+    const FM_AUTO_KEY = 'pk_auto_backup';
+    const FM_EXTRA_COLORS = ['#c2410c', '#0e7490', '#15803d', '#be185d', '#6d28d9'];
+    function fmFreeColor() {
+      const used = new Set(state.goals.filter(g => !g.archived && !isUninvited(g)).map(g => (g.color || '').toLowerCase()));
+      return PULL_COLORS.concat(FM_EXTRA_COLORS).find(c => !used.has(c.toLowerCase())) || PULL_COLORS[0];
+    }
+
+    function migrateFmState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      if (!isObj(s.fm)) s.fm = {};
+      const f = s.fm;
+      f.simple = !!f.simple;
+      f.dark = !!f.dark;
+      const ds = parseInt(f.dayStart, 10);
+      f.dayStart = isNaN(ds) ? 6 : Math.max(0, Math.min(12, ds));
+      if (!isObj(f.check)) f.check = {};
+      f.check.on = f.check.on !== false;
+      if (!Array.isArray(f.check.times) || f.check.times.length !== 5) f.check.times = FM_PRAYER_DEF.slice();
+      f.check.times = f.check.times.map((t, i) => (typeof t === 'string' && FM_HM.test(t) ? t : FM_PRAYER_DEF[i]));
+      if (!isObj(f.checks)) f.checks = {};
+      Object.keys(f.checks).forEach(iso => {
+        if (!FM_ISO.test(iso) || !Array.isArray(f.checks[iso])) { delete f.checks[iso]; return; }
+        f.checks[iso] = f.checks[iso].filter(c => isObj(c) && typeof c.at === 'number' && ['g', 'u', 'f', 'o'].includes(c.k) && typeof c.id === 'string');
+      });
+      if (!isObj(f.hours)) f.hours = {};
+      Object.keys(f.hours).forEach(iso => {
+        const d = f.hours[iso];
+        if (!FM_ISO.test(iso) || !isObj(d)) { delete f.hours[iso]; return; }
+        Object.keys(d).forEach(h => {
+          const e = d[h], H = parseInt(h, 10);
+          if (!(H >= 0 && H <= 23) || String(H) !== h || !isObj(e) || !['g', 'u', 'f', 'o'].includes(e.k) || typeof e.id !== 'string') { delete d[h]; return; }
+          if (typeof e.note !== 'string') e.note = '';
+          if (typeof e.at !== 'number') e.at = 0;
+        });
+        if (!Object.keys(d).length) delete f.hours[iso];
+      });
+      if (!isObj(f.focus)) f.focus = {};
+      if (!isObj(f.focus.run) || typeof f.focus.run.start !== 'number' || typeof f.focus.run.gid !== 'string') f.focus.run = null;
+      else f.focus.run.min = Math.max(0, Math.min(600, parseInt(f.focus.run.min, 10) || 0));
+      if (!Array.isArray(f.focus.log)) f.focus.log = [];
+      f.focus.log = f.focus.log.filter(x => isObj(x) && typeof x.gid === 'string' && FM_ISO.test(x.iso || '') && (parseInt(x.min, 10) || 0) > 0);
+      f.focus.log.forEach(x => { if (!x.id) x.id = newId('fs_'); x.min = Math.min(600, parseInt(x.min, 10)); if (typeof x.start !== 'number') x.start = 0; });
+      if (!isObj(f.backup)) f.backup = {};
+      ['autoISO', 'fileISO', 'hideWeek'].forEach(k => { if (typeof f.backup[k] !== 'string') f.backup[k] = ''; });
+      if (typeof f.repSeen !== 'string') f.repSeen = '';
+      if (typeof f.hourHide !== 'string') f.hourHide = '';
+      // Pull colours: each chosen Pull keeps its own colour; the first time, it gets the colour of its rank
+      const chosen = (s.goals || []).filter(g => g.kind !== 'uninvited').sort((a, b) => (a.archived - b.archived) || (a.order - b.order));
+      const used = new Set();
+      chosen.forEach(g => { if (typeof g.color === 'string' && FM_HEX.test(g.color)) used.add(g.color.toLowerCase()); else g.color = ''; });
+      chosen.forEach(g => {
+        if (g.color) return;
+        const c = PULL_COLORS.find(x => !used.has(x.toLowerCase())) || PULL_COLORS[used.size % PULL_COLORS.length];
+        g.color = c;
+        used.add(c.toLowerCase());
+      });
+      (s.goals || []).forEach(g => { if (g.kind === 'uninvited' && typeof g.color !== 'string') g.color = ''; });
+    }
+
+    /* ---------- small helpers ---------- */
+    function fmClock(H, M) {
+      const h = ((H + 11) % 12) + 1;
+      return `${h}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'AM' : 'PM'}`;
+    }
+    function fmHourLabel(H) { return fmClock(H % 24, 0); }
+    function fmHM(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+    function fmMinsNow() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+    function fmCut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; }
+    function pullDot(gid) {
+      const g = gid ? findGoal(gid) : null;
+      if (!g || isUninvited(g)) return '';
+      return `<span class="fm-pdot" style="background:${pullColor(g)}" title="${esc(g.title)}"></span>`;
+    }
+    function fmEmpty(title, what, eg) {
+      return `<div class="fm-empty"><b>${title}</b><span>${what}</span>${eg ? `<i>e.g. ${eg}</i>` : ''}</div>`;
+    }
+    // Everything that can fill an hour or answer a check, in one list
+    function fmChoices() {
+      const out = [];
+      activeGoals().forEach(g => out.push({ k: 'g', id: g.id, t: g.title, c: pullColor(g) }));
+      uninvitedPulls().forEach(g => out.push({ k: 'u', id: g.id, t: g.title, c: FM_UN_COLOR }));
+      FM_FIXED.forEach(x => out.push({ k: 'f', id: x.id, t: x.t, e: x.e, c: x.c }));
+      return out;
+    }
+    function fmInfo(e) {
+      if (!e) return null;
+      if (e.k === 'g' || e.k === 'u') {
+        const g = findGoal(e.id);
+        if (e.k === 'g') return { t: g ? g.title : 'A Pull', c: g ? pullColor(g) : '#8a8f99', cls: 'g' };
+        return { t: g ? g.title : 'Uninvited', c: FM_UN_COLOR, cls: 'u' };
+      }
+      if (e.k === 'f') { const x = FM_FIXED.find(f => f.id === e.id) || FM_FIXED[3]; return { t: x.t, e: x.e, c: x.c, cls: 'f' }; }
+      return { t: e.note ? fmCut(e.note, 24) : 'Other', c: FM_OTHER_COLOR, cls: 'o' };
+    }
+
+    /* ---------- Attention Map feeds: logged hours and focus sessions ---------- */
+    function fmMovesInto(iso, add) {
+      const f = state.fm;
+      if (!f) return;
+      const d = f.hours[iso];
+      if (d) Object.keys(d).forEach(h => { if (d[h].k === 'g') add(d[h].id); });
+      f.focus.log.forEach(x => { if (x.iso === iso) add(x.gid); });
+    }
+    function fmUninvitedInto(iso, by) {
+      const d = state.fm && state.fm.hours[iso];
+      let n = 0;
+      if (d) Object.keys(d).forEach(h => {
+        const e = d[h];
+        if (e.k !== 'u') return;
+        const g = findGoal(e.id);
+        if (!g || !isUninvited(g) || g.archived) return;
+        by[g.id] = (by[g.id] || 0) + 1;
+        n++;
+      });
+      return n;
+    }
+
+    /* =====================================================================
+       🕐 Hour Log: one tap each hour, so the day shows where time and attention went
+       ===================================================================== */
+    let fmHr = null;
+    function fmHourGet(iso, H) { const d = state.fm.hours[iso]; return d ? d[String(H)] || null : null; }
+    function fmHourSet(iso, H, e) {
+      const d = state.fm.hours[iso] = state.fm.hours[iso] || {};
+      if (e) d[String(H)] = e; else delete d[String(H)];
+      if (!Object.keys(d).length) delete state.fm.hours[iso];
+    }
+    function fmLastHour(iso) {
+      const today = getLocalTodayISO();
+      if (iso > today) return -1;
+      return iso === today ? new Date().getHours() - 1 : 23;
+    }
+    function fmUnlogged(iso) {
+      const out = [];
+      for (let H = state.fm.dayStart; H <= fmLastHour(iso); H++) if (!fmHourGet(iso, H)) out.push(H);
+      return out;
+    }
+    function fmHoursLogged(iso) { return Object.keys(state.fm.hours[iso] || {}).length; }
+    function openHour(iso, H) {
+      const today = getLocalTodayISO();
+      iso = iso || today;
+      if (typeof H !== 'number') {
+        const un = fmUnlogged(iso);
+        H = un.length ? un[0] : (iso === today ? new Date().getHours() : state.fm.dayStart);
+      }
+      const e = fmHourGet(iso, H);
+      fmHr = { iso, H, note: e ? e.note : '' };
+      document.getElementById('fmHourModal').classList.add('open');
+      renderHour();
+    }
+    function fmHourStep(d) {
+      if (!fmHr) return;
+      const today = getLocalTodayISO();
+      let H = fmHr.H + d, iso = fmHr.iso;
+      if (H < 0) { iso = addDaysISO(iso, -1); H = 23; }
+      if (H > 23) { iso = addDaysISO(iso, 1); H = 0; }
+      if (iso > today || (iso === today && H > new Date().getHours())) { showToast('That hour has not come yet.'); return; }
+      const e = fmHourGet(iso, H);
+      fmHr = { iso, H, note: e ? e.note : '' };
+      renderHour();
+    }
+    function renderHour() {
+      const panel = document.getElementById('fmHourPanel');
+      if (!panel || !fmHr) return;
+      const { iso, H } = fmHr;
+      const cur = fmHourGet(iso, H);
+      const today = getLocalTodayISO();
+      const un = fmUnlogged(iso).filter(h => h !== H);
+      const btn = c => {
+        const on = cur && cur.k === c.k && cur.id === c.id;
+        return `<button type="button" class="fm-chb ${c.k} ${on ? 'on' : ''}" style="--c:${c.c}" onclick="fmHourPick('${c.k}', '${c.id}')">${c.e ? `<span class="fm-che">${c.e}</span>` : '<i></i>'}<span>${esc(c.t)}</span></button>`;
+      };
+      const ch = fmChoices();
+      const g = ch.filter(c => c.k === 'g'), u = ch.filter(c => c.k === 'u'), f = ch.filter(c => c.k === 'f');
+      panel.innerHTML = sheetHead('🕐 HOUR LOG', `${fmHourLabel(H)} to ${fmHourLabel(H + 1)}`, `${iso === today ? 'Today' : formatDateBn(iso)} · What took this hour? One tap. ${un.length ? `${toBn(un.length)} more ${un.length === 1 ? 'hour' : 'hours'} to fill.` : ''}`, "closeModal('fmHourModal')") + `
+        <div class="sheet-body">
+          <div class="fm-hnav">
+            <button type="button" onclick="fmHourStep(-1)" aria-label="Earlier hour">‹ ${fmHourLabel((H + 23) % 24)}</button>
+            <span>${cur ? `<b style="color:${fmInfo(cur).c === FM_OTHER_COLOR ? 'var(--muted)' : fmInfo(cur).c}">● ${esc(fmInfo(cur).t)}</b>` : 'Not logged yet'}</span>
+            <button type="button" onclick="fmHourStep(1)" aria-label="Later hour">${fmHourLabel((H + 1) % 24)} ›</button>
+          </div>
+          <input type="text" id="fmHourNote" class="fm-hnote" maxlength="80" value="${esc(fmHr.note)}" oninput="fmHr.note=this.value" placeholder="One line, if you like (optional)" />
+          ${g.length ? `<div class="fm-chl">🧲 Your Pulls</div><div class="fm-chg">${g.map(btn).join('')}</div>` : `<div class="fm-chl">🧲 Your Pulls</div><div class="hint-line" style="margin:0 0 8px;">No ranked Pulls yet. <a href="#" onclick="closeModal('fmHourModal'); openGoalsSection(); return false;">Name your Pulls</a> to log hours on them.</div>`}
+          ${u.length ? `<div class="fm-chl">⚠️ Uninvited</div><div class="fm-chg">${u.map(btn).join('')}</div>` : ''}
+          <div class="fm-chl">Daily life</div>
+          <div class="fm-chg">${f.map(btn).join('')}${btn({ k: 'o', id: 'other', t: 'Other', c: FM_OTHER_COLOR })}</div>
+          ${cur ? `<button type="button" class="mini-link" style="margin-top:10px;" onclick="fmHourClear()">Clear this hour</button>` : ''}
+        </div>
+        <div class="sheet-foot" style="grid-template-columns:1fr 1fr;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('fmHourModal'); switchTab('hourlog');">Whole day</button>
+          <button type="button" class="btn btn-navy" onclick="closeModal('fmHourModal')">Done</button>
+        </div>`;
+    }
+    function fmHourPick(k, id) {
+      if (!fmHr) return;
+      const { iso, H } = fmHr;
+      const el = document.getElementById('fmHourNote');
+      const note = ((el && el.value) || fmHr.note || '').trim().slice(0, 80);
+      fmHourSet(iso, H, { k, id, note, at: Date.now() });
+      saveState();
+      buzz([10]);
+      const info = fmInfo(fmHourGet(iso, H));
+      const next = fmUnlogged(iso).find(h => h > H) ?? fmUnlogged(iso)[0];
+      if (typeof next === 'number') {
+        fmHr = { iso, H: next, note: '' };
+        renderHour();
+        showToast(`${fmHourLabel(H)} · ${info.t} ✓ Next: ${fmHourLabel(next)}`);
+      } else {
+        closeModal('fmHourModal');
+        showToast(`${fmHourLabel(H)} · ${info.t} ✓`);
+      }
+      renderAll();
+    }
+    function fmHourClear() {
+      if (!fmHr) return;
+      fmHourSet(fmHr.iso, fmHr.H, null);
+      fmHr.note = '';
+      saveState();
+      renderHour();
+      renderAll();
+    }
+    function fmHourHideToday() { state.fm.hourHide = getLocalTodayISO(); saveState(); renderAll(); }
+
+    // A coloured strip of the day: one cell per hour from the day's start
+    function fmTimelineHtml(iso, opts) {
+      opts = opts || {};
+      const last = fmLastHour(iso);
+      const cells = [];
+      for (let H = state.fm.dayStart; H <= 23; H++) {
+        const e = fmHourGet(iso, H), info = fmInfo(e);
+        const future = H > last && !(iso === getLocalTodayISO() && H === last + 1 && e);
+        cells.push(`<button type="button" class="fm-tc ${info ? info.cls : future ? 'fut' : 'empty'}" style="${info ? `--c:${info.c}` : ''}" title="${fmHourLabel(H)}${info ? ' · ' + esc(info.t) : ''}" onclick="${future && !e ? '' : `openHour('${iso}', ${H})`}"></button>`);
+      }
+      const marks = [state.fm.dayStart, 12, 18, 23].filter((h, i, a) => h >= state.fm.dayStart && a.indexOf(h) === i);
+      return `<div class="fm-tl ${opts.cls || ''}">${cells.join('')}</div>
+        <div class="fm-tlx">${marks.map(h => `<span style="left:${((h - state.fm.dayStart) * 100 / (24 - state.fm.dayStart)).toFixed(2)}%">${fmHourLabel(h)}</span>`).join('')}</div>`;
+    }
+    function fmDayTally(iso) {
+      const d = state.fm.hours[iso] || {};
+      const by = {};
+      Object.keys(d).forEach(h => {
+        const e = d[h], key = e.k + ':' + (e.k === 'o' ? 'other' : e.id);
+        if (!by[key]) by[key] = { e, n: 0 };
+        by[key].n++;
+      });
+      return Object.values(by).sort((a, b) => b.n - a.n);
+    }
+    function fmLegendHtml(iso, max) {
+      const t = fmDayTally(iso);
+      if (!t.length) return '';
+      return `<div class="fm-leg">${t.slice(0, max || 6).map(x => { const i = fmInfo(x.e); return `<span><i style="background:${i.c}"></i>${esc(fmCut(i.t, 16))} <b>${toBn(x.n)}h</b></span>`; }).join('')}</div>`;
+    }
+    // Day Close: the coloured timeline of the day
+    function fmDayCloseHtml() {
+      const iso = getLocalTodayISO();
+      const un = fmUnlogged(iso);
+      const t = fmDayTally(iso);
+      const lost = t.filter(x => x.e.k === 'u').reduce((a, x) => a + x.n, 0);
+      return `
+        <div class="fm-dc">
+          <div class="fm-dc-h"><b>🕐 Where your hours went today</b><span>${toBn(fmHoursLogged(iso))} logged${lost ? ` · ${toBn(lost)} to uninvited Pulls` : ''}</span></div>
+          ${fmTimelineHtml(iso)}
+          ${fmLegendHtml(iso, 5)}
+          ${un.length ? `<button type="button" class="mini-link" onclick="openHour('${iso}')">Fill ${toBn(un.length)} empty ${un.length === 1 ? 'hour' : 'hours'} →</button>` : ''}
+        </div>`;
+    }
+    // Hour Log page (☰ › Focus Defense › Hour Log)
+    let fmHlDay = '';
+    function fmHlShift(d) {
+      const today = getLocalTodayISO();
+      const nx = addDaysISO(fmHlDay || today, d);
+      if (nx > today) return;
+      fmHlDay = nx;
+      renderHourLogPage();
+    }
+    function renderHourLogPage() {
+      const box = document.getElementById('hourLogBox');
+      if (!box) return;
+      const today = getLocalTodayISO();
+      const iso = fmHlDay && fmHlDay <= today ? fmHlDay : today;
+      const last = fmLastHour(iso);
+      const rows = [];
+      for (let H = 0; H <= 23; H++) {
+        if (H < state.fm.dayStart && !fmHourGet(iso, H)) continue;
+        const e = fmHourGet(iso, H), info = fmInfo(e);
+        const future = H > last + (iso === today ? 1 : 0);
+        rows.push(`
+          <button type="button" class="fm-hr ${info ? info.cls : ''} ${future ? 'fut' : ''}" ${future ? 'disabled' : `onclick="openHour('${iso}', ${H})"`}>
+            <span class="fm-hr-t">${fmHourLabel(H)}</span>
+            <span class="fm-hr-c" style="${info ? `background:${info.c}` : ''}"></span>
+            <span class="fm-hr-l">${info ? `${info.e ? info.e + ' ' : ''}${esc(info.t)}${e.note && e.k !== 'o' ? `<small>${esc(e.note)}</small>` : ''}` : future ? '' : '<em>Tap to log</em>'}</span>
+          </button>`);
+      }
+      const logged = fmHoursLogged(iso);
+      box.innerHTML = `
+        <div class="card fm-hl">
+          <div class="kicker">🕐 Hour Log</div>
+          <div class="fm-hl-day">
+            <button type="button" onclick="fmHlShift(-1)" aria-label="Day before">‹</button>
+            <b>${iso === today ? 'Today' : formatDateBn(iso)}</b>
+            <button type="button" onclick="fmHlShift(1)" ${iso === today ? 'disabled' : ''} aria-label="Next day">›</button>
+          </div>
+          ${logged ? '' : fmEmpty('One minute each hour', 'Log what took each hour, in one tap. At night you see where your time and attention went.', '10 AM · AMC, 11 AM · Phone, 12 PM · Prayer')}
+          ${fmTimelineHtml(iso)}
+          ${fmLegendHtml(iso, 8)}
+          <div class="fm-hrs">${rows.join('')}</div>
+          <div class="hint-line" style="margin-top:12px;">This app cannot ring every hour by itself. A repeating alarm in your phone’s Clock app works best as the reminder. Hours logged on a Pull also count on the Attention Map.</div>
+          <label class="field-label" style="margin-top:12px;">My day starts at</label>
+          <select onchange="fmSetDayStart(this.value)" style="margin-bottom:0;">${Array.from({ length: 13 }, (_, h) => `<option value="${h}" ${h === state.fm.dayStart ? 'selected' : ''}>${fmHourLabel(h)}</option>`).join('')}</select>
+        </div>`;
+    }
+    function fmSetDayStart(v) { state.fm.dayStart = Math.max(0, Math.min(12, parseInt(v, 10) || 0)); saveState(); renderAll(); }
+
+    /* =====================================================================
+       ◉ One Tap Check: “What is pulling you right now?” after each of the five prayers
+       ===================================================================== */
+    let fmCk = null;
+    let fmLastAutoCheck = 0;
+    function fmWindowOf(mins) {
+      const t = state.fm.check.times.map(fmHM);
+      let idx = -1;
+      t.forEach((m, i) => { if (mins >= m) idx = i; });
+      return idx;
+    }
+    function fmWindowAt(at) { const d = new Date(at); return fmWindowOf(d.getHours() * 60 + d.getMinutes()); }
+    function fmChecks(iso) { return state.fm.checks[iso] || []; }
+    function fmWindowsDone(iso) {
+      const s = new Set();
+      fmChecks(iso).forEach(c => { const w = fmWindowAt(c.at); if (w >= 0) s.add(w); });
+      return s;
+    }
+    function fmShouldAutoCheck() {
+      const f = state.fm;
+      if (!f.check.on || !state.setupCompleted || !state.guide.walked) return false;
+      if (document.getElementById('mainAppScreen').classList.contains('hidden')) return false;
+      if (pkTopModal() || isOpen('facDrawer')) return false;
+      const list = fmChecks(getLocalTodayISO());
+      const last = list.length ? list[list.length - 1].at : 0;
+      return Date.now() - last > 45 * 60 * 1000;
+    }
+    function fmMaybeCheck() {
+      if (Date.now() - fmLastAutoCheck < 60 * 1000) return;
+      if (!fmShouldAutoCheck()) return;
+      fmLastAutoCheck = Date.now();
+      openCheck(true);
+    }
+    function openCheck(auto) {
+      const iso = getLocalTodayISO();
+      const w = fmWindowOf(fmMinsNow());
+      const done = fmWindowsDone(iso);
+      fmCk = { step: 1, auto: !!auto, w, missedPrev: w > 0 && !done.has(w) && !done.has(w - 1) && fmChecks(iso).length > 0 };
+      document.getElementById('fmCheckModal').classList.add('open');
+      renderCheck();
+    }
+    function fmCheckClose() { closeModal('fmCheckModal'); fmCk = null; if (currentTab !== 'today') switchTab('today'); else renderAll(); }
+    function renderCheck() {
+      const panel = document.getElementById('fmCheckPanel');
+      if (!panel || !fmCk) return;
+      const iso = getLocalTodayISO();
+      const w = fmCk.w;
+      const label = w >= 0 ? `After ${FM_PRAYERS[w]}` : 'Before Fajr';
+      if (fmCk.step === 1) {
+        const ch = fmChoices();
+        const btn = c => `<button type="button" class="fm-ck-b ${c.k}" style="--c:${c.c}" onclick="fmCheckPick('${c.k}', '${c.id}')">${c.e ? `<span class="fm-che">${c.e}</span>` : '<i></i>'}<span>${esc(c.t)}</span></button>`;
+        const g = ch.filter(c => c.k === 'g'), u = ch.filter(c => c.k === 'u'), f = ch.filter(c => c.k === 'f' && c.id !== 'sleep');
+        panel.innerHTML = `
+          <div class="fm-ck">
+            <button type="button" class="sheet-close fm-ck-x" onclick="fmCheckClose()" aria-label="Skip">✕</button>
+            <div class="fm-ck-k">◉ ONE TAP CHECK · ${label.toUpperCase()}</div>
+            <div class="fm-ck-q">What is pulling you right now?</div>
+            ${fmCk.missedPrev ? `<div class="fm-ck-soft">The last check passed by. Never miss twice: this one brings you back.</div>` : ''}
+            ${g.length ? `<div class="fm-ck-g">${g.map(btn).join('')}</div>` : `<div class="fm-ck-soft">Name and rank your Pulls first, then this check takes one tap. <a href="#" onclick="fmCheckClose(); openGoalsSection(); return false;">Name your Pulls</a></div>`}
+            ${u.length ? `<div class="fm-ck-l">Uninvited</div><div class="fm-ck-g sm">${u.map(btn).join('')}</div>` : ''}
+            <div class="fm-ck-l">Daily life</div>
+            <div class="fm-ck-g sm">${f.map(btn).join('')}</div>
+            <button type="button" class="fm-ck-skip" onclick="fmCheckClose()">Skip · go to Today</button>
+          </div>`;
+        return;
+      }
+      // Step 2: one reflecting line, then the next Pull
+      const list = fmChecks(iso);
+      const lastC = list[list.length - 1];
+      const info = fmInfo(lastC);
+      const doneW = fmWindowsDone(iso).size;
+      let line;
+      if (lastC.k === 'g') {
+        const same = list.filter(c => c.k === 'g' && c.id === lastC.id).length;
+        line = `Today ${toBn(same)} of ${toBn(list.length)} ${list.length === 1 ? 'check was' : 'checks were'} on <b>${esc(info.t)}</b>.`;
+      } else if (lastC.k === 'u') {
+        line = `<b>${esc(info.t)}</b> is pulling you. Seeing it is the first step to ordering it.`;
+      } else line = `Noted: <b>${esc(info.t)}</b>.`;
+      const nextName = w >= 0 && w < 4 ? FM_PRAYERS[w + 1] : w < 0 ? 'Fajr' : 'you sleep';
+      const tp = pullToday();
+      const g = activeGoals();
+      panel.innerHTML = `
+        <div class="fm-ck">
+          <button type="button" class="sheet-close fm-ck-x" onclick="fmCheckClose()" aria-label="Close">✕</button>
+          <div class="fm-ck-k">◉ ONE TAP CHECK · ${toBn(doneW)} OF 5 TODAY</div>
+          <div class="fm-ck-r" style="--c:${info.c}">${line}</div>
+          <div class="fm-ck-dots">${FM_PRAYERS.map((p, i) => `<span class="${fmWindowsDone(iso).has(i) ? 'on' : ''}"><i></i>${p}</span>`).join('')}</div>
+          ${g.length ? `
+            <div class="fm-ck-q sm">Which Pull until ${w >= 4 ? 'you sleep' : nextName}?</div>
+            <div class="fm-ck-g">${g.map(x => `<button type="button" class="fm-ck-b g ${tp && tp.g.id === x.id ? 'on' : ''}" style="--c:${pullColor(x)}" onclick="fmCheckNext('${x.id}')"><i></i><span>${esc(x.title)}</span></button>`).join('')}</div>` : ''}
+          <button type="button" class="fm-ck-skip" onclick="fmCheckClose()">${g.length ? 'Keep it as it is' : 'Go to Today'}</button>
+        </div>`;
+    }
+    function fmCheckPick(k, id) {
+      const iso = getLocalTodayISO();
+      const now = Date.now();
+      (state.fm.checks[iso] = state.fm.checks[iso] || []).push({ at: now, k, id });
+      // The check also fills this hour of the Hour Log
+      const H = new Date().getHours();
+      const prev = fmHourGet(iso, H);
+      fmHourSet(iso, H, { k, id, note: prev && prev.k === k && prev.id === id ? prev.note : '', at: now });
+      // keep the record small: checks older than ~4 months go
+      const cut = addDaysISO(iso, -120);
+      Object.keys(state.fm.checks).forEach(d => { if (d < cut) delete state.fm.checks[d]; });
+      saveState();
+      buzz([12]);
+      fmCk.step = 2;
+      renderCheck();
+      renderAll();
+    }
+    function fmCheckNext(id) {
+      const g = findGoal(id);
+      closeModal('fmCheckModal');
+      fmCk = null;
+      if (currentTab !== 'today') switchTab('today');
+      const tp = pullToday();
+      if (g && !(tp && tp.picked && tp.g.id === id)) pullSetToday(id);
+      else { renderAll(); showToast(`◉ ${g ? fmCut(g.title, 30) : 'Today’s Pull'} until the next check`); }
+    }
+
+    /* =====================================================================
+       ⏱ Focus timer: pick a Pull, run a timer; finished time goes to the Attention Map
+       ===================================================================== */
+    let fmFoc = null;
+    let fmTickT = null;
+    function fmRunLeft(run) { return run.min ? run.min * 60 - Math.floor((Date.now() - run.start) / 1000) : null; }
+    function fmRunElapsed(run) { return Math.max(0, Math.floor((Date.now() - run.start) / 1000)); }
+    function fmMMSS(sec) { sec = Math.max(0, sec); const m = Math.floor(sec / 60), s = sec % 60; return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`; }
+    function openFocus(gid) {
+      const run = state.fm.focus.run;
+      const tp = pullToday();
+      fmFoc = { gid: gid || (run ? run.gid : tp ? tp.g.id : ''), min: 25 };
+      document.getElementById('fmFocusModal').classList.add('open');
+      renderFocus();
+    }
+    function fmFocusWeek() {
+      const start = goalWeekStart(getLocalTodayISO());
+      const by = {};
+      state.fm.focus.log.forEach(x => { if (x.iso >= start) by[x.gid] = (by[x.gid] || 0) + x.min; });
+      return by;
+    }
+    function renderFocus() {
+      const panel = document.getElementById('fmFocusPanel');
+      if (!panel || !fmFoc) return;
+      const run = state.fm.focus.run;
+      const wk = fmFocusWeek();
+      const wkRows = Object.keys(wk).map(id => ({ g: findGoal(id), m: wk[id] })).filter(r => r.g).sort((a, b) => b.m - a.m);
+      const wkHtml = wkRows.length ? `
+        <div class="fm-chl" style="margin-top:16px;">This week</div>
+        ${wkRows.map(r => `<div class="fm-fw"><i style="background:${pullColor(r.g)}"></i><span>${esc(r.g.title)}</span><b>${toBn(r.m)} min</b></div>`).join('')}` : '';
+      if (run) {
+        const g = findGoal(run.gid);
+        const left = fmRunLeft(run);
+        panel.innerHTML = sheetHead('⏱ FOCUS', g ? esc(g.title) : 'Focus', run.min ? `${toBn(run.min)} minutes · when it ends, the time goes to the Attention Map.` : 'Open timer · stop when you are done.', "closeModal('fmFocusModal')") + `
+          <div class="sheet-body">
+            <div class="fm-fbig" id="fmFocusBig" style="--c:${g ? pullColor(g) : 'var(--navy)'}">${left !== null ? fmMMSS(left) : fmMMSS(fmRunElapsed(run))}</div>
+            <div class="fm-fsub">${left !== null ? 'left' : 'so far'}</div>
+            ${wkHtml}
+          </div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="fmFocusCancel()">Discard</button>
+            <button type="button" class="btn btn-gold" onclick="fmFocusFinish(true)">Finish now ✓</button>
+          </div>`;
+        return;
+      }
+      const goals = activeGoals();
+      if (!goals.find(g => g.id === fmFoc.gid)) fmFoc.gid = goals[0] ? goals[0].id : '';
+      panel.innerHTML = sheetHead('⏱ FOCUS TIMER', 'One Pull, one block of time', 'Pick a Pull and a length. When the time ends, it is added to the Attention Map by itself.', "closeModal('fmFocusModal')") + `
+        <div class="sheet-body">
+          ${goals.length ? `
+            <div class="fm-chl">Which Pull?</div>
+            <div class="fm-chg">${goals.map(g => `<button type="button" class="fm-chb g ${fmFoc.gid === g.id ? 'on' : ''}" style="--c:${pullColor(g)}" onclick="fmFoc.gid='${g.id}'; renderFocus();"><i></i><span>${esc(g.title)}</span></button>`).join('')}</div>
+            <div class="fm-chl" style="margin-top:12px;">How long?</div>
+            <div class="fm-dur">${[15, 25, 45, 60, 90, 0].map(m => `<button type="button" class="${fmFoc.min === m ? 'on' : ''}" onclick="fmFoc.min=${m}; renderFocus();">${m ? toBn(m) + ' min' : 'Open'}</button>`).join('')}</div>`
+          : fmEmpty('Name a Pull first', 'The timer counts focused time for one of your ranked Pulls.', 'AMC · 25 min')}
+          ${wkHtml}
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('fmFocusModal')">Close</button>
+          <button type="button" class="btn btn-gold" ${goals.length ? '' : 'disabled'} onclick="fmFocusStart()">▶ Start</button>
+        </div>`;
+    }
+    function fmFocusStart() {
+      if (!fmFoc || !findGoal(fmFoc.gid)) { showToast('Pick a Pull first.'); return; }
+      state.fm.focus.run = { gid: fmFoc.gid, start: Date.now(), min: fmFoc.min };
+      saveState();
+      buzz([15]);
+      closeModal('fmFocusModal');
+      fmFocusTick();
+      showToast(`⏱ Focus started${fmFoc.min ? ` · ${toBn(fmFoc.min)} min` : ''}`);
+    }
+    function fmFocusFinish(manual) {
+      const run = state.fm.focus.run;
+      if (!run) return;
+      const el = Math.floor(fmRunElapsed(run) / 60);
+      const min = run.min ? (manual ? Math.min(run.min, el) : run.min) : el;
+      state.fm.focus.run = null;
+      const g = findGoal(run.gid);
+      if (min >= 1) state.fm.focus.log.push({ id: newId('fs_'), gid: run.gid, iso: toISO(new Date(run.start)), start: run.start, min });
+      if (state.fm.focus.log.length > 600) state.fm.focus.log = state.fm.focus.log.slice(-600);
+      saveState();
+      if (isOpen('fmFocusModal')) closeModal('fmFocusModal');
+      fmFocusTick();
+      renderAll();
+      if (!manual) buzz([200, 120, 200]);
+      showToast(min >= 1 ? `⏱ ${toBn(min)} min on ${g ? fmCut(g.title, 24) : 'your Pull'} · added to the Attention Map` : 'Under a minute, so nothing was added.');
+    }
+    function fmFocusCancel() {
+      state.fm.focus.run = null;
+      saveState();
+      closeModal('fmFocusModal');
+      fmFocusTick();
+      showToast('Focus timer discarded.');
+    }
+    function fmFocusTick() {
+      const bar = document.getElementById('fmFocusBar');
+      const run = state && state.fm && state.fm.focus.run;
+      const on = !!run && !document.getElementById('mainAppScreen').classList.contains('hidden');
+      if (bar) bar.classList.toggle('show', on);
+      if (!run) { clearInterval(fmTickT); fmTickT = null; return; }
+      const left = fmRunLeft(run);
+      if (left !== null && left <= 0) { fmFocusFinish(false); return; }
+      const g = findGoal(run.gid);
+      if (bar) bar.innerHTML = `<i style="background:${g ? pullColor(g) : 'var(--gold)'}"></i><span class="fm-fb-t">${esc(fmCut(g ? g.title : 'Focus', 16))}</span><b>${left !== null ? fmMMSS(left) : fmMMSS(fmRunElapsed(run))}</b><button type="button" onclick="event.stopPropagation(); fmFocusFinish(true)">■</button>`;
+      const big = document.getElementById('fmFocusBig');
+      if (big && isOpen('fmFocusModal')) big.textContent = left !== null ? fmMMSS(left) : fmMMSS(fmRunElapsed(run));
+      if (!fmTickT) fmTickT = setInterval(fmFocusTick, 1000);
+    }
+
+    /* =====================================================================
+       ＋ Quick capture: type once, then choose where it goes
+       ===================================================================== */
+    let fmQ = '';
+    function openQuick() {
+      fmQ = '';
+      document.getElementById('fmQuickModal').classList.add('open');
+      renderQuick();
+      setTimeout(() => { const el = document.getElementById('fmQuickInput'); if (el) el.focus(); }, 220);
+    }
+    function renderQuick() {
+      const panel = document.getElementById('fmQuickPanel');
+      if (!panel) return;
+      const dest = [
+        { k: 'inbox', e: '📥', t: 'Inbox', s: 'An idea to decide on later' },
+        { k: 'task', e: '📌', t: 'Task', s: 'Something to do today' },
+        { k: 'problem', e: '🧩', t: 'Problem', s: 'Something in your way' },
+        { k: 'loop', e: '⚡', t: 'Open loop', s: 'On your mind, gets a place tonight' },
+        { k: 'uninvited', e: '🧲', t: 'Uninvited Pull', s: 'It pulled you, ＋1' }
+      ];
+      panel.innerHTML = sheetHead('＋ QUICK CAPTURE', 'Write it, then choose where it goes', '', "closeModal('fmQuickModal')") + `
+        <div class="sheet-body">
+          <textarea id="fmQuickInput" class="cap-input grow" maxlength="400" placeholder="Type anything: an idea, a task, a problem, what pulled you…" oninput="fmQ=this.value; autoGrow(this)">${esc(fmQ)}</textarea>
+          <div class="fm-chl" style="margin-top:4px;">Where does it go?</div>
+          <div class="fm-qd">${dest.map(d => `<button type="button" onclick="fmQuickTo('${d.k}')"><span class="fm-qe">${d.e}</span><span><b>${d.t}</b><small>${d.s}</small></span></button>`).join('')}</div>
+        </div>`;
+      const ta = document.getElementById('fmQuickInput');
+      if (ta) autoGrow(ta);
+    }
+    function fmQuickTo(k) {
+      const el = document.getElementById('fmQuickInput');
+      const text = ((el && el.value) || fmQ || '').trim();
+      if (!text) { showToast('Write one line first.'); if (el) el.focus(); return; }
+      const today = getLocalTodayISO();
+      const first = text.split('\n')[0].trim();
+      let msg = '';
+      if (k === 'inbox') {
+        ciAdd({ title: first.slice(0, 160), notes: text.includes('\n') ? text.slice(text.indexOf('\n') + 1) : '', from: 'quick' });
+        msg = '📥 In the Inbox. Decide on it in the weekly review.';
+      } else if (k === 'task') {
+        const nt = { id: newId('t_'), startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', srcTopics: [],
+          kind: 'task', title: first.slice(0, 160), notes: text.includes('\n') ? text.slice(text.indexOf('\n') + 1).trim() : '', time: '', date: today,
+          days: [0, 1, 2, 3, 4, 5, 6], identityId: '', goalId: '' };
+        state.tasks.push(nt);
+        msg = '📌 Task added for today (☰ › Planner).';
+      } else if (k === 'problem') {
+        const r = ensureProblem(first.slice(0, 80), text.includes('\n') ? text.slice(text.indexOf('\n') + 1) : '');
+        if (!r) { showToast('Name the problem in a few words.'); return; }
+        msg = r.back ? '🧩 That problem was there; it is open again.' : '🧩 Problem added. Work it in Problems.';
+      } else if (k === 'loop') {
+        state.inbox.push({ id: newId('ib_'), text, at: Date.now(), iso: today, status: 'open', link: null, dest: '', closedISO: '' });
+        msg = '⚡ Out of your head. It gets a place tonight.';
+      } else if (k === 'uninvited') {
+        const nm = first.slice(0, 60);
+        let g = state.goals.find(x => isUninvited(x) && x.title.trim().toLowerCase() === nm.toLowerCase());
+        if (!g) {
+          g = { id: newId('g_'), title: nm, why: '', target: '', status: 'active', achievedISO: '', archived: false, archivedISO: '',
+            created: today, kind: 'uninvited', hits: {}, color: '', order: state.goals.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
+          state.goals.push(g);
+        }
+        g.archived = false;
+        g.hits[today] = (g.hits[today] || 0) + 1;
+        msg = `🧲 ${fmCut(g.title, 24)} pulled you ${toBn(g.hits[today])}× today`;
+      }
+      saveState();
+      fmQ = '';
+      buzz([12]);
+      closeModal('fmQuickModal');
+      renderAll();
+      showToast(msg);
+    }
+
+    /* =====================================================================
+       🔍 Search across promises, tasks, problems, ideas and more
+       ===================================================================== */
+    let fmSq = '';
+    function openSearch() {
+      document.getElementById('fmSearchModal').classList.add('open');
+      renderSearch();
+      setTimeout(() => { const el = document.getElementById('fmSearchInput'); if (el) { el.focus(); el.select(); } }, 220);
+    }
+    function renderSearch() {
+      const panel = document.getElementById('fmSearchPanel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <div class="sheet-head fm-s-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="closeModal('fmSearchModal')" aria-label="Close">✕</button>
+          <div class="sheet-kicker">🔍 SEARCH</div>
+          <input type="search" id="fmSearchInput" class="fm-s-in" value="${esc(fmSq)}" placeholder="Promises, tasks, problems, ideas…" oninput="fmSq=this.value; fmSearchResults();" autocomplete="off" />
+        </div>
+        <div class="sheet-body" id="fmSearchRes"></div>`;
+      fmSearchResults();
+    }
+    function fmSearchItems() {
+      const out = [];
+      const add = (grp, e, t, sub, fn, arch) => out.push({ grp, e, t: String(t || ''), sub: String(sub || ''), fn, arch: !!arch });
+      state.promises.forEach(p => add('Promises', '🎯', p.title, p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
+      state.tasks.forEach(t => {
+        const dec = isLeapDecision(t);
+        add(dec ? 'Leap Decisions' : 'Tasks', dec ? '🚀' : t.kind === 'recurring' ? '🔁' : '📌', t.title, [t.notes, t.archived ? 'archived' : t.kind === 'task' && t.doneOn ? 'done' : ''].filter(Boolean).join(' · '),
+          dec ? `openDecModal('${t.id}')` : `openTaskModal('${t.kind}', '${t.id}')`, t.archived);
+      });
+      state.problems.forEach(x => add('Problems', '🧩', x.name, [x.note, x.archived ? 'archived' : x.status === 'solved' ? 'solved' : ''].filter(Boolean).join(' · '), `openProblem('${x.id}')`, x.archived));
+      state.cinbox.forEach(x => add('Ideas', '📥', x.title, [x.notes, x.status === 'discarded' ? 'set aside' : x.status === 'committed' ? 'committed' : 'Inbox'].filter(Boolean).join(' · '), `openCiReview('${x.id}')`, x.status === 'discarded'));
+      state.ideas.forEach(x => add('Ideas', '💡', x.text.split('\n')[0], x.status === 'open' ? 'Idea' : x.status, `openIdeasModal()`, x.status !== 'open'));
+      state.inbox.forEach(x => add('Open loops', '⚡', x.text.split('\n')[0], x.status === 'open' ? 'Open loop' : 'closed', `openCapture()`, x.status !== 'open'));
+      (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
+      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
+      return out;
+    }
+    function fmSearchResults() {
+      const box = document.getElementById('fmSearchRes');
+      if (!box) return;
+      const q = fmSq.trim().toLowerCase();
+      if (q.length < 2) {
+        box.innerHTML = fmEmpty('Find anything you wrote', 'Type two letters or more. Archived items are found too.', 'book · sleep · AMC');
+        return;
+      }
+      const words = q.split(/\s+/).filter(Boolean);
+      const hit = it => { const hay = (it.t + ' ' + it.sub).toLowerCase(); return words.every(w => hay.includes(w)); };
+      const res = fmSearchItems().filter(hit).sort((a, b) => (a.arch - b.arch) || ((b.t.toLowerCase().includes(q)) - (a.t.toLowerCase().includes(q))));
+      if (!res.length) { box.innerHTML = `<div class="fm-empty"><b>Nothing found</b><span>Try a shorter word, or another word for it.</span></div>`; return; }
+      const groups = [];
+      res.slice(0, 60).forEach(r => { let g = groups.find(x => x.n === r.grp); if (!g) groups.push(g = { n: r.grp, list: [] }); g.list.push(r); });
+      const mark = s => { let h = esc(s); words.forEach(w => { const re = new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); h = h.replace(re, '<mark>$1</mark>'); }); return h; };
+      box.innerHTML = groups.map(g => `
+        <div class="fm-chl">${g.n} · ${toBn(g.list.length)}</div>
+        ${g.list.map(r => `<button type="button" class="fm-sr ${r.arch ? 'arch' : ''}" onclick="closeModal('fmSearchModal'); ${r.fn}"><span class="fm-sr-e">${r.e}</span><span class="fm-sr-m"><b>${mark(fmCut(r.t, 90))}</b>${r.sub ? `<small>${mark(fmCut(r.sub, 90))}</small>` : ''}</span></button>`).join('')}`).join('') +
+        (res.length > 60 ? `<div class="hint-line">${toBn(res.length - 60)} more. Type more to narrow it.</div>` : '');
+    }
+
+    /* =====================================================================
+       📊 Weekly report (one page, every Saturday): attention per Pull, top uninvited Pull, promises kept
+       ===================================================================== */
+    let fmRepOff = -1;
+    function fmWeekISOs(start) { return Array.from({ length: 7 }, (_, i) => addDaysISO(start, i)); }
+    function fmReport(off) {
+      const today = getLocalTodayISO();
+      const start = addDaysISO(goalWeekStart(today), 7 * off);
+      const days = fmWeekISOs(start).filter(d => d <= today);
+      const by = {}, hrs = {}, fmin = {}, un = {};
+      let none = 0, loops = 0, kept = 0, marked = 0, checks = 0, logged = 0;
+      days.forEach(iso => {
+        const m = pullMovesByDay(iso);
+        Object.keys(m.by).forEach(k => { by[k] = (by[k] || 0) + m.by[k]; });
+        none += m.none;
+        const u = uninvitedOn(iso);
+        Object.keys(u.by).forEach(k => { un[k] = (un[k] || 0) + u.by[k]; });
+        loops += u.loops;
+        const d = state.fm.hours[iso] || {};
+        Object.keys(d).forEach(h => { logged++; if (d[h].k === 'g') hrs[d[h].id] = (hrs[d[h].id] || 0) + 1; });
+        state.fm.focus.log.forEach(x => { if (x.iso === iso) fmin[x.gid] = (fmin[x.gid] || 0) + x.min; });
+        checks += fmChecks(iso).length;
+        state.promises.forEach(p => { const st = statusOnDate(p, iso); if (st === 'kept') { kept++; marked++; } else if (st === 'broken') marked++; });
+      });
+      const rows = activeGoals().map((g, i) => ({ g, rank: i + 1, n: by[g.id] || 0, h: hrs[g.id] || 0, m: fmin[g.id] || 0 }));
+      const total = rows.reduce((a, r) => a + r.n, 0);
+      const unRows = state.goals.filter(isUninvited).map(g => ({ g, n: un[g.id] || 0 })).filter(r => r.n).sort((a, b) => b.n - a.n);
+      return { start, end: addDaysISO(start, 6), days, rows, total, none, unRows, loops, kept, marked, checks, logged };
+    }
+    function fmRepSet(o) { fmRepOff = o; renderWeekRep(); }
+    function renderWeekRep() {
+      const box = document.getElementById('weekRepBox');
+      if (!box) return;
+      const R = fmReport(fmRepOff);
+      const today = getLocalTodayISO();
+      if (fmRepOff === -1 && parseISO(today).getDay() === 6 && state.fm.repSeen !== goalWeekStart(today)) { state.fm.repSeen = goalWeekStart(today); saveState(); }
+      const max = Math.max(1, ...R.rows.map(r => r.n));
+      const top = R.rows.slice().sort((a, b) => b.n - a.n)[0];
+      const first = R.rows[0];
+      let verdict = '';
+      if (!R.total) verdict = 'No moves counted this week yet. A kept promise, a task done, a logged hour or a focus session each count.';
+      else if (first && top && top.g.id === first.g.id) verdict = `✓ Your #1, <b>${esc(first.g.title)}</b>, got the most attention: ${toBn(pullShare(first.n, R.total))}% of your moves.`;
+      else if (first && top) verdict = `<b>${esc(top.g.title)}</b> got the most attention, but <b>${esc(first.g.title)}</b> is your #1. Re-rank, or give #1 more next week.`;
+      const topUn = R.unRows[0];
+      const pct = R.marked ? Math.round(R.kept * 100 / R.marked) : 0;
+      box.innerHTML = `
+        <div class="card fm-rep">
+          <div class="kicker">📊 Weekly Report</div>
+          <div class="fm-rep-sw">
+            <button type="button" class="${fmRepOff === -1 ? 'on' : ''}" onclick="fmRepSet(-1)">Last week</button>
+            <button type="button" class="${fmRepOff === 0 ? 'on' : ''}" onclick="fmRepSet(0)">This week so far</button>
+          </div>
+          <div class="fm-rep-d">${formatDateBn(R.start)} to ${formatDateBn(R.end)} · Saturday to Friday</div>
+          <div class="fm-rep-v">${verdict}</div>
+
+          <div class="fm-rep-h">🧭 Attention per Pull</div>
+          ${R.rows.length ? R.rows.map(r => `
+            <div class="fm-rep-r">
+              <span class="pm-rank" style="background:${pullColor(r.g)}">${toBn(r.rank)}</span>
+              <span class="fm-rep-n"><b>${esc(r.g.title)}</b><small>${toBn(r.n)} ${pullMovesWord(r.n)}${r.h ? ` · ${toBn(r.h)}h logged` : ''}${r.m ? ` · ${toBn(r.m)} min focus` : ''}</small></span>
+              <span class="fm-rep-bar"><i style="width:${Math.round(r.n * 100 / max)}%; background:${pullColor(r.g)}"></i></span>
+              <span class="fm-rep-p">${toBn(pullShare(r.n, R.total))}%</span>
+            </div>`).join('') : fmEmpty('No ranked Pulls yet', 'Name and rank what deserves your attention, and this page shows how the week matched it.', 'Deen · AMC · Family')}
+          ${R.none ? `<div class="hint-line" style="margin-top:6px;">${toBn(R.none)} more ${pullMovesWord(R.none)} were not tied to a Pull.</div>` : ''}
+
+          <div class="fm-rep-h">⚠️ Top uninvited Pull</div>
+          ${topUn ? `<div class="fm-rep-u"><b>${esc(topUn.g.title)}</b> pulled you <b>${toBn(topUn.n)}×</b>${R.unRows[1] ? `, then ${esc(R.unRows[1].g.title)} (${toBn(R.unRows[1].n)}×)` : ''}.${R.loops ? ` Plus ${toBn(R.loops)} ⚡ open loops.` : ''}</div>`
+            : `<div class="fm-rep-u">${R.loops ? `No uninvited Pull logged · ${toBn(R.loops)} ⚡ open loops.` : 'Nothing logged. Tap ＋1 when something pulls you, so next week shows it.'}</div>`}
+
+          <div class="fm-rep-h">🎯 Promises kept</div>
+          <div class="fm-rep-k"><b>${toBn(R.kept)}</b> of ${toBn(R.marked)} marks kept${R.marked ? ` · ${toBn(pct)}%` : ''}</div>
+
+          <div class="fm-rep-h">◉ Checks and hours</div>
+          <div class="fm-rep-k">${toBn(R.checks)} One Tap ${R.checks === 1 ? 'Check' : 'Checks'} · ${toBn(R.logged)} hours logged</div>
+
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('pullrev')">📊 Re-rank Pulls</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('hourlog')">🕐 Hour Log</button>
+          </div>
+        </div>`;
+    }
+
+    /* =====================================================================
+       💾 Weekly backup: a copy kept inside the app every week, and a weekly nudge to save a file
+       ===================================================================== */
+    function fmBackupName() { return `focus-manager-backup-${getLocalTodayISO()}.json`; }
+    function fmSaveFile() {
+      const data = JSON.stringify(state);
+      let ok = false;
+      try {
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fmBackupName();
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+        ok = true;
+      } catch (e) { ok = false; }
+      if (ok) {
+        state.fm.backup.fileISO = getLocalTodayISO();
+        saveState();
+        renderAll();
+        showToast('💾 Backup file sent to your Downloads. If no file appears, use “Copy backup”.');
+      } else openBackupModal('export');
+    }
+    function fmCopyBackup() {
+      state.fm.backup.fileISO = getLocalTodayISO();
+      saveState();
+      openBackupModal('export');
+    }
+    function fmAutoBackup() {
+      const f = state.fm.backup, today = getLocalTodayISO();
+      if (f.autoISO && daysBetween(f.autoISO, today) < 7) return;
+      try {
+        const data = JSON.stringify(state);
+        // only when it fits easily, so the app's own data always has room
+        if (data.length < 1500000) localStorage.setItem(FM_AUTO_KEY, JSON.stringify({ iso: today, at: Date.now(), data }));
+        f.autoISO = today;
+        saveState();
+      } catch (e) {
+        try { localStorage.removeItem(FM_AUTO_KEY); } catch (e2) { /* — */ }
+      }
+    }
+    function fmAutoCopy() {
+      try { const x = JSON.parse(localStorage.getItem(FM_AUTO_KEY) || 'null'); return x && x.iso && x.data ? x : null; } catch (e) { return null; }
+    }
+    function fmRestoreAuto(armed) {
+      const x = fmAutoCopy();
+      if (!x) { showToast('No automatic copy yet.'); return; }
+      if (!armed) { showToast(`Tap “Restore” again to go back to ${formatDateBn(x.iso)}. Today’s data is replaced.`); fmRestoreArmed = Date.now(); renderBackupExtra(); return; }
+      try {
+        const parsed = JSON.parse(x.data);
+        if (!Array.isArray(parsed.promises) || !parsed.promises.length) throw new Error();
+        parsed.setupCompleted = true;
+        state = migrateState(parsed);
+        saveState();
+        enterMainApp();
+        showToast(`Restored the copy from ${formatDateBn(x.iso)}.`);
+      } catch (e) { showToast('That copy could not be read.'); }
+    }
+    let fmRestoreArmed = 0;
+    function renderBackupExtra() {
+      const el = document.getElementById('fmBackupExtra');
+      if (!el) return;
+      const x = fmAutoCopy();
+      const f = state.fm.backup;
+      const armed = Date.now() - fmRestoreArmed < 6000;
+      el.innerHTML = `
+        <div class="kicker" style="margin-top:16px;">🗓 Every week</div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="fmSaveFile()">💾 Save a backup file</button>
+        <div class="hint-line" style="margin:8px 0 0;">${f.fileISO ? `Last file or copy: ${formatDateBn(f.fileISO)}.` : 'No backup file yet.'} Once a week, Today reminds you to save one. If your phone does not save the file, “Copy backup” always works.</div>
+        <div class="fm-auto">
+          <span>${x ? `<b>Automatic copy inside the app</b><small>Made ${formatDateBn(x.iso)} · renewed every 7 days. It is lost if the app’s data is cleared, so keep a file too.</small>` : '<b>Automatic copy inside the app</b><small>Made once a week by itself. None yet.</small>'}</span>
+          ${x ? `<button type="button" class="btn btn-outline btn-sm" style="width:auto;${armed ? ' color:var(--red);' : ''}" onclick="fmRestoreAuto(${armed})">${armed ? 'Tap to confirm' : 'Restore'}</button>` : ''}
+        </div>`;
+    }
+    function fmBackupDue() {
+      const f = state.fm.backup, today = getLocalTodayISO();
+      if (f.hideWeek === goalWeekStart(today)) return false;
+      return !f.fileISO || daysBetween(f.fileISO, today) >= 7;
+    }
+    function fmBackupHide() { state.fm.backup.hideWeek = goalWeekStart(getLocalTodayISO()); saveState(); renderAll(); }
+
+    /* =====================================================================
+       Today: the small cards at the top (unlogged hours, Saturday report, weekly backup)
+       ===================================================================== */
+    function fmRenderToday() {
+      const el = document.getElementById('fmTodayContainer');
+      if (!el) return;
+      if (sortMode || state.fm.simple) { el.innerHTML = ''; return; }
+      const today = getLocalTodayISO();
+      const out = [];
+      const un = fmUnlogged(today);
+      if (un.length && state.fm.hourHide !== today) {
+        const shown = un.slice(-6);
+        out.push(`
+          <div class="fm-hs">
+            <button type="button" class="fm-hs-main" onclick="openHour('${today}')">
+              <span class="fm-hs-k">🕐 ${toBn(un.length)} ${un.length === 1 ? 'hour' : 'hours'} not logged</span>
+              <span class="fm-hs-chips">${un.length > shown.length ? '<em>…</em>' : ''}${shown.map(h => `<span>${fmHourLabel(h)}</span>`).join('')}</span>
+            </button>
+            <button type="button" class="fm-hs-go" onclick="openHour('${today}')">Fill</button>
+            <button type="button" class="fm-x" onclick="fmHourHideToday()" aria-label="Hide for today">✕</button>
+          </div>`);
+      }
+      if (parseISO(today).getDay() === 6 && state.fm.repSeen !== goalWeekStart(today) && state.goals.some(g => !g.archived)) {
+        const R = fmReport(-1);
+        const top = R.rows.slice().sort((a, b) => b.n - a.n)[0];
+        out.push(`
+          <div class="fm-card rep">
+            <button type="button" class="fm-card-m" onclick="switchTab('weekrep')"><b>📊 Your weekly report is ready</b><small>${R.total && top ? `Most attention: ${esc(fmCut(top.g.title, 26))} · ${toBn(R.kept)} promises kept` : 'Last week on one page'}</small></button>
+            <button type="button" class="fm-x" onclick="state.fm.repSeen=goalWeekStart(getLocalTodayISO()); saveState(); renderAll();" aria-label="Hide">✕</button>
+          </div>`);
+      }
+      if (fmBackupDue()) {
+        out.push(`
+          <div class="fm-card bk">
+            <div class="fm-card-m"><b>💾 Weekly backup</b><small>${state.fm.backup.fileISO ? `Last one ${formatDateBn(state.fm.backup.fileISO)}` : 'Keep a copy of your data on the phone'}</small></div>
+            <button type="button" class="fm-card-b" onclick="fmSaveFile()">Save file</button>
+            <button type="button" class="fm-card-b o" onclick="fmCopyBackup()">Copy</button>
+            <button type="button" class="fm-x" onclick="fmBackupHide()" aria-label="Hide for this week">✕</button>
+          </div>`);
+      }
+      el.innerHTML = out.join('');
+    }
+
+    /* =====================================================================
+       Settings: Display & focus (Simple mode, Dark mode, One Tap Check, Hour Log)
+       ===================================================================== */
+    function fmToggleRow(id, title, sub, on, fn) {
+      return `
+        <div class="switch-wrap fm-sw">
+          <div><strong>${title}</strong><div>${sub}</div></div>
+          <label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} onchange="${fn}(this.checked)" /><span class="slider"></span></label>
+        </div>`;
+    }
+    function fmRenderSettings() {
+      const el = document.getElementById('fmSettingsBox');
+      if (!el) return;
+      const f = state.fm;
+      el.innerHTML = `
+        <div class="card">
+          <div class="kicker">✦ Display & focus</div>
+          ${fmToggleRow('fmSimpleT', 'Simple mode', 'Only Pulls, Today and Promises show. Everything else stays in ☰.', f.simple, 'fmSetSimple')}
+          ${fmToggleRow('fmDarkT', 'Dark mode', 'Easier on the eyes at night.', f.dark, 'fmSetDark')}
+          ${fmToggleRow('fmCheckT', 'One Tap Check', 'When you open the app: “What is pulling you right now?” Best after each of the five prayers.', f.check.on, 'fmSetCheck')}
+          ${f.check.on ? `
+            <div class="fm-pt">${FM_PRAYERS.map((p, i) => `<label><span>${p}</span><input type="time" value="${f.check.times[i]}" onchange="fmSetPrayer(${i}, this.value)" /></label>`).join('')}</div>
+            <div class="hint-line" style="margin:2px 0 8px;">Set these near your prayer times, so each check knows which prayer it follows.</div>` : ''}
+          <div class="fm-set-links">
+            <button type="button" class="mini-link" onclick="switchTab('hourlog')">🕐 Hour Log</button>
+            <button type="button" class="mini-link" onclick="openFocus()">⏱ Focus timer</button>
+            <button type="button" class="mini-link" onclick="switchTab('weekrep')">📊 Weekly report</button>
+            <button type="button" class="mini-link" onclick="switchTab('backup')">💾 Backup</button>
+          </div>
+        </div>`;
+    }
+    function fmApplyLook() {
+      const f = state && state.fm;
+      document.documentElement.classList.toggle('fm-dark', !!(f && f.dark));
+      document.body.classList.toggle('fm-simple', !!(f && f.simple));
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#0f1d36');
+      const idn = document.querySelector('.nav-btn[data-tab="strength"] span:last-child');
+      if (idn) idn.textContent = f && f.simple ? 'Pulls' : 'Identity';
+    }
+    function fmSetSimple(on) {
+      state.fm.simple = !!on;
+      if (on) { homeSector = 'habit'; currentSector = 'habit'; }
+      saveState();
+      fmApplyLook();
+      renderAll();
+      showToast(on ? 'Simple mode on: Pulls, Today and Promises. The rest is in ☰.' : 'Simple mode off: everything is back.');
+    }
+    function fmSetDark(on) { state.fm.dark = !!on; saveState(); fmApplyLook(); renderAll(); }
+    function fmSetCheck(on) { state.fm.check.on = !!on; saveState(); renderAll(); showToast(on ? '◉ One Tap Check on' : 'One Tap Check off. Turn it on here any time.'); }
+    function fmSetPrayer(i, v) { if (!FM_HM.test(v || '')) return; state.fm.check.times[i] = v; saveState(); }
+
+    /* =====================================================================
+       ↺ Undo: five seconds to take back an archive or a move
+       ===================================================================== */
+    let fmUndoT = null;
+    function fmShowUndo(label, snap) {
+      const bar = document.getElementById('fmUndo');
+      if (!bar) return;
+      bar.querySelector('span').textContent = label;
+      bar.querySelector('button').onclick = () => {
+        bar.classList.remove('show');
+        clearTimeout(fmUndoT);
+        try {
+          state = migrateState(JSON.parse(snap));
+          saveState();
+          ['problemModal', 'goalModal', 'bmModal', 'taskModal', 'promiseEditModal'].forEach(id => { if (isOpen(id)) closeModal(id); });
+          renderAll();
+          showToast('↺ Undone');
+        } catch (e) { showToast('Could not undo.'); }
+      };
+      bar.classList.add('show');
+      clearTimeout(fmUndoT);
+      fmUndoT = setTimeout(() => bar.classList.remove('show'), 5000);
+    }
+    function fmWrapUndo(name, label) {
+      const orig = window[name];
+      if (typeof orig !== 'function' || orig.fmWrapped) return;
+      const w = function () {
+        let snap = null;
+        try { snap = JSON.stringify(state); } catch (e) { snap = null; }
+        const r = orig.apply(this, arguments);
+        try { if (snap && JSON.stringify(state) !== snap) fmShowUndo(label, snap); } catch (e) { /* — */ }
+        return r;
+      };
+      w.fmWrapped = true;
+      window[name] = w;
+    }
+    [['archiveIdea', 'Archived'], ['archiveTask', 'Archived · kept in history'], ['archiveDecFromEditor', 'Archived · kept in history'],
+     ['archivePromiseFromEdit', 'Archived · kept in history'], ['archiveCurrentPromise', 'Archived · kept in history'], ['archiveRep', 'Archived'],
+     ['mlArchive', 'Archived'], ['archiveProgressLine', 'Archived'], ['archiveCond', 'Archived'], ['archiveIdentity', 'Archived'],
+     ['archiveProblem', 'Archived · kept in history'], ['bmArchive', 'Archived · kept in history'], ['goalArchive', 'Archived · links kept'],
+     ['planMoveItem', 'Moved'], ['pullMove', 'Moved'], ['moveTask', 'Moved'], ['moveUnit', 'Moved']
+    ].forEach(([n, l]) => fmWrapUndo(n, l));
+    // Drag and drop: one Undo for the whole drop
+    (function () {
+      const orig = window.pkDragEnd;
+      if (typeof orig !== 'function') return;
+      window.pkDragEnd = function () {
+        let snap = null;
+        try { snap = JSON.stringify(state); } catch (e) { snap = null; }
+        const r = orig.apply(this, arguments);
+        setTimeout(() => { try { if (snap && JSON.stringify(state) !== snap) fmShowUndo('Moved', snap); } catch (e) { /* — */ } }, 0);
+        return r;
+      };
+    })();
+
+    /* ---------- wiring: after every render, and when the app opens or comes back ---------- */
+    function fmAfterRender() {
+      fmApplyLook();
+      fmFocusTick();
+      if (currentTab === 'hourlog') renderHourLogPage();
+      if (currentTab === 'weekrep') renderWeekRep();
+      if (currentTab === 'backup') renderBackupExtra();
+      if (isOpen('fmHourModal')) renderHour();
+    }
+    function fmOnOpen() {
+      fmApplyLook();
+      fmAutoBackup();
+      const run = state.fm.focus.run;
+      if (run && fmRunLeft(run) !== null && fmRunLeft(run) <= 0) fmFocusFinish(false);
+      fmFocusTick();
+      setTimeout(fmMaybeCheck, state.guide.walked ? 400 : 4000);
+    }
+    let fmHiddenAt = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { fmHiddenAt = Date.now(); return; }
+      if (!state || !state.setupCompleted) return;
+      fmFocusTick();
+      if (fmHiddenAt && Date.now() - fmHiddenAt > 5 * 60 * 1000) setTimeout(fmMaybeCheck, 300);
+    });
+
     state = loadState();
 
     let lastKnownDate = getLocalTodayISO();
@@ -13600,6 +14896,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         auto: () => state.cinbox.some(x => x.created === getLocalTodayISO()) },
       { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the problem down once and work it in one place, instead of carrying it in your head.', where: 'Problems',
         auto: () => false },
+      { id: 'd_check', ph: 'day', when: 'During the day', opt: true, t: 'One Tap Check after each prayer', d: 'After each of the five prayers, open the app and tap what is pulling you right now. Then pick the Pull until the next prayer.', where: 'Opens by itself · ☰ › Focus Defense',
+        auto: () => fmChecks(getLocalTodayISO()).length > 0 },
+      { id: 'd_hours', ph: 'day', when: 'During the day', opt: true, t: 'Log your hours', d: 'One tap for each hour that has passed. Empty hours show at the top of Today; a phone alarm every hour helps.', where: 'Today › hours not logged',
+        auto: () => fmHoursLogged(getLocalTodayISO()) > 0 && !fmUnlogged(getLocalTodayISO()).length },
       { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, name your progress, then rest.', where: '☰ › Day Close',
         auto: () => !!(state.shutdown && state.shutdown.log && state.shutdown.log[getLocalTodayISO()]) },
       { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, against your ranking. ▲ more than its rank, ▼ less.', where: 'Today › Attention Map',
@@ -13668,6 +14968,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         case 'd_idea': case 'w_inbox': switchSector('inbox'); break;
         case 'd_stuck': switchTab('problems'); break;
         case 'd_close': openNight(); break;
+        case 'd_check': openCheck(); break;
+        case 'd_hours': openHour(); break;
         case 'd_map':
           pullMapOpen = true;
           guideSetTick('d_map', true);
@@ -13837,6 +15139,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="wt-t">Morning, during the day, night</div>
           <div class="wt-list">
             <div><b>☀️ Morning</b>Pick Today’s Pull · look at your promises</div>
+            <div><b>◉ After each prayer</b>One Tap Check: what is pulling you right now?</div>
             <div><b>⏱ During the day</b>＋1 when attention slips · ideas to Inbox · stuck → Problems</div>
             <div><b>🌙 Night</b>Close the day · look at the Attention Map</div>
             <div><b>📊 Every week</b>Review and re-rank your Pulls · empty the Inbox</div>
