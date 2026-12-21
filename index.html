@@ -2893,6 +2893,107 @@
     .gl-mom b { font-size: 1.4rem; color: var(--navy); line-height: 1; }
     .gl-mom span { font-size: 0.78rem; color: #5a4512; line-height: 1.4; }
     .goal-pick-lbl { display: block; }
+    /* 🧲 Pulls (Tahsin, Dec 21, 2026): ranked Pulls, Today's Pull, Attention Map, uninvited Pulls, weekly review */
+    .pl-line { border-left-color: var(--pc, var(--gold)); }
+    .pl-line .gl-line-k { color: var(--pc, var(--gold)); }
+    .pl-card { border-left-color: var(--pc, var(--gold)); }
+    .pl-card.is-focus { border-left-color: var(--pc, var(--navy)); }
+    .pl-rank, .pm-rank { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px; color: #fff; font-size: 0.72rem; font-weight: 800; line-height: 1; }
+    .pl-rank { margin-top: 1px; }
+    .pm-rank.un { background: var(--red); }
+    .pm-rank.none { background: #c9c2b0; }
+    .pl-cap { font-size: 0.7rem; font-weight: 700; color: var(--muted); letter-spacing: 0.3px; margin: 2px 2px 8px; }
+    .pl-hero-acts { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pl-rev { font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; border-radius: 12px; padding: 10px 14px; background: rgba(255, 255, 255, 0.06); color: #e8ecf4; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .pl-rev.due { border-color: rgba(212, 166, 72, 0.6); color: var(--gold-bright); }
+    .gl-pill.up { color: #2f5f8a; background: #e8f0f8; }
+    .pm-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .pm-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .pm-title { flex: 1; text-align: left; font-family: inherit; background: none; border: none; padding: 0; cursor: pointer; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; color: var(--navy); text-transform: uppercase; }
+    .pm-caret { color: var(--gold); margin-left: 2px; }
+    .pm-win { display: flex; background: #f3efe4; border-radius: 9px; padding: 2px; }
+    .pm-win button { font-family: inherit; border: none; background: none; cursor: pointer; font-size: 0.68rem; font-weight: 800; color: var(--muted); padding: 4px 9px; border-radius: 7px; }
+    .pm-win button.on { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(15, 29, 54, 0.12); }
+    .pm-sum { display: block; width: 100%; text-align: left; font-family: inherit; background: none; border: none; padding: 0; cursor: pointer; color: inherit; }
+    .pm-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: #efeadd; gap: 2px; }
+    .pm-bar i { display: block; min-width: 4px; }
+    .pm-bar i.un, .pm-track i.un { background: repeating-linear-gradient(135deg, #d77a7a 0 4px, #c25e5e 4px 8px); }
+    .pm-bar.empty i { background: #efeadd; }
+    .pm-bar.dark { background: rgba(255, 255, 255, 0.08); height: 12px; margin: 10px 0 12px; }
+    .pm-bar.dark i { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+    .pm-verdict { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text); margin-top: 7px; line-height: 1.4; }
+    .pm-verdict em { font-style: normal; color: var(--muted); font-weight: 600; }
+    .pm-rows { margin-top: 10px; border-top: 1px solid #f0ead9; padding-top: 8px; }
+    .pm-cap { display: flex; justify-content: space-between; font-size: 0.64rem; font-weight: 700; color: var(--muted); letter-spacing: 0.3px; margin-bottom: 6px; }
+    .pm-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+    .pm-name { flex: 0 1 38%; min-width: 0; font-size: 0.8rem; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pm-row.un .pm-name, .pm-row.none .pm-name { color: var(--muted); font-weight: 600; }
+    .pm-track { flex: 1; height: 6px; background: #f1ece0; border-radius: 4px; overflow: hidden; }
+    .pm-track i { display: block; height: 100%; border-radius: 4px; }
+    .pm-track.wide { height: 7px; margin: 7px 0 6px; }
+    .pm-n { width: 22px; text-align: right; font-size: 0.78rem; font-weight: 800; color: var(--navy); }
+    .pm-sig { width: 14px; text-align: center; font-size: 0.7rem; font-weight: 800; color: #b9b2a2; }
+    .pm-sig.up { color: #2f5f8a; }
+    .pm-sig.dn { color: var(--red); }
+    .pm-empty { font-size: 0.78rem; color: var(--muted); padding: 4px 0; }
+    .pm-acts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .pm-acts button { flex: 1; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; border-radius: 10px; padding: 8px 6px; background: #f7f3e8; color: var(--navy); border: 1px solid var(--border); white-space: nowrap; }
+    .pp-row { display: flex; align-items: center; gap: 10px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; color: var(--text); }
+    .pp-row.on { border-color: var(--gold); background: #fffbf1; box-shadow: 0 0 0 1px var(--gold) inset; }
+    .pp-name { flex: 1; min-width: 0; font-size: 0.9rem; font-weight: 800; color: var(--navy); overflow-wrap: anywhere; }
+    .pp-name small { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .pp-mark { flex-shrink: 0; font-size: 0.82rem; font-weight: 800; color: var(--gold); }
+    .pu-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px 12px 10px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .pu-k { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.3px; color: var(--red); }
+    .pu-s { font-size: 0.76rem; color: var(--muted); line-height: 1.45; margin: 3px 0 8px; }
+    .pu-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid #f0ead9; padding: 7px 0; }
+    .pu-main { flex: 1; min-width: 0; font-family: inherit; text-align: left; background: none; border: none; padding: 0; cursor: pointer; color: inherit; }
+    .pu-main b { display: block; font-size: 0.86rem; color: var(--navy); overflow-wrap: anywhere; }
+    .pu-main small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+    .pu-plus { flex-shrink: 0; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; border-radius: 10px; padding: 8px 12px; border: 1px solid #f0c9c9; background: var(--red-bg); color: var(--red); }
+    .pu-plus:active { transform: scale(0.96); }
+    .pu-plus.soft { border-color: var(--border); background: #f7f3e8; color: var(--navy); }
+    .pu-add { display: block; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: none; border: 1px dashed #e1c5c5; border-radius: 12px; padding: 9px 12px; margin-top: 6px; font-size: 0.8rem; font-weight: 800; color: var(--red); }
+    .pu-add span { font-weight: 600; color: var(--muted); }
+    .pu-cap { margin: 4px 0 12px; }
+    .pu-cap-t { font-size: 0.72rem; font-weight: 800; color: var(--muted); letter-spacing: 0.3px; margin-bottom: 6px; }
+    .pu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pu-chip { font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 6px 12px; border: 1px solid #f0c9c9; background: var(--red-bg); color: var(--red); }
+    .pu-chip b { margin-left: 3px; }
+    .pu-chip.add { background: #fff; border-style: dashed; color: var(--muted); border-color: var(--border); }
+    .pu-today { display: flex; align-items: center; gap: 12px; background: var(--red-bg); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+    .pu-today > div { flex: 1; text-align: center; }
+    .pu-today b { display: block; font-size: 1.6rem; color: var(--red); line-height: 1.1; }
+    .pu-today span { font-size: 0.74rem; color: #7a4040; }
+    .pu-today button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #f0c9c9; background: #fff; color: var(--red); font-size: 1.2rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .pu-today button.plus { background: var(--red); color: #fff; border-color: var(--red); }
+    .pr-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 18px 16px 16px; margin-bottom: 12px; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.3); box-shadow: 0 12px 28px rgba(15, 29, 54, 0.16); }
+    .pr-range { font-size: 0.78rem; color: #aebbd2; margin-top: 4px; }
+    .pr-stats { display: flex; gap: 8px; }
+    .pr-stats > div { flex: 1; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 9px 8px; min-width: 0; }
+    .pr-stats b { display: block; font-size: 1.2rem; color: #fff; line-height: 1.1; }
+    .pr-stats span { display: block; font-size: 0.68rem; color: #aebbd2; margin-top: 3px; overflow-wrap: anywhere; }
+    .pr-note { font-size: 0.8rem; color: #dfe5f0; margin-top: 12px; line-height: 1.5; }
+    .pr-card .kicker { margin-bottom: 8px; }
+    .pr-row { border-top: 1px solid #f0ead9; padding: 10px 0; }
+    .pr-row:first-of-type { border-top: none; }
+    .pr-top { display: flex; align-items: center; gap: 8px; }
+    .pr-name { flex: 1; min-width: 0; font-size: 0.9rem; font-weight: 800; color: var(--navy); overflow-wrap: anywhere; }
+    .pr-n { flex-shrink: 0; font-size: 0.9rem; font-weight: 800; color: var(--navy); }
+    .pr-n small { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .pr-say { display: block; font-size: 0.76rem; line-height: 1.5; color: var(--muted); }
+    .pr-say.up { color: #2f5f8a; }
+    .pr-say.dn { color: var(--red); }
+    .pr-say.ok { color: var(--green); }
+    .pr-acts { margin-top: 7px; }
+    .pr-btn { font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; border-radius: 10px; padding: 7px 12px; background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+    .pr-none { font-size: 0.76rem; color: var(--muted); background: #f7f3e8; border-radius: 10px; padding: 8px 10px; margin-top: 6px; line-height: 1.45; }
+    .pr-foot { display: flex; gap: 8px; margin-top: 12px; }
+    .pr-foot .btn { flex: 1; }
+    .pr-un { display: flex; justify-content: space-between; gap: 10px; font-size: 0.84rem; padding: 7px 0; border-top: 1px solid #f0ead9; }
+    .pr-un:first-of-type { border-top: none; }
+    .pr-un span { color: var(--navy); font-weight: 700; overflow-wrap: anywhere; }
+    .pr-un b { color: var(--red); }
   </style>
 </head>
 <body>
@@ -3007,8 +3108,9 @@
       <!-- TAB 1: আজকের রাত -->
       <!-- আজকের রাত: ঢুকেই প্রমিস (তাহসিন, ২০ ডিসেম্বর ২০২৬)। বাকি সব নিচে, এক লাইনের ঢোকার পথ হয়ে। -->
       <section id="tab-today">
-        <!-- ◎ This week's main goal: one slim line at the very top (Tahsin, Dec 21, 2026) -->
+        <!-- 🧲 Today's Pull (one line) and the Attention Map (Tahsin, Dec 21, 2026) -->
         <div id="goalLineContainer"></div>
+        <div id="pullMapContainer"></div>
         <div id="sectorSwitchContainer"></div>
         <div id="yesterdayReminderContainer"></div>
         <div id="todayCardContainer"></div>
@@ -3116,6 +3218,12 @@
           </p>
           <button type="button" class="btn btn-navy" onclick="openReportCardModal()">📷 View and share report card</button>
         </div>
+      </section>
+
+      <!-- Feedback › 📊 Pulls Review -->
+      <section id="tab-pullrev" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
+        <div id="pullRevBox"></div>
       </section>
 
       <!-- অন্যান্য › শব্দের পাতা -->
@@ -3466,6 +3574,8 @@
       <label class="field-label">Note / when it counts as “done” <span class="field-sub">(optional)</span></label>
       <textarea id="tmNotes" placeholder="e.g. Done only when the payment is confirmed in the app."></textarea>
 
+      <div id="tmPullWrap"></div>
+
       <div id="tmIdentityWrap">
         <label class="field-label">🪪 A vote for which identity? <span class="field-sub">(optional)</span></label>
         <select id="tmIdentity"></select>
@@ -3590,6 +3700,11 @@
     <div class="modal-panel sheet" id="goalPanel"></div>
   </div>
 
+  <!-- ◉ Today's Pull picker -->
+  <div class="modal-bg sheet-bg" id="pullPickModal">
+    <div class="modal-panel sheet" id="pullPickPanel"></div>
+  </div>
+
   <div class="modal-bg sheet-bg" id="bmModal">
     <div class="modal-panel sheet" id="bmPanel"></div>
   </div>
@@ -3632,7 +3747,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-21.4';
+    const PK_BUILD = '2026-12-21.5';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5628,6 +5743,7 @@
       document.getElementById('tmNotes').value = t ? (t.notes || '') : '';
       document.getElementById('tmIdentity').innerHTML = identityOptions(t ? t.identityId : '');
       document.getElementById('tmIdentityWrap').classList.toggle('hidden', !liveIdentities().length);
+      document.getElementById('tmPullWrap').innerHTML = goalPickerHtml('tmPull', t ? (t.goalId || '') : '', '');
       document.getElementById('taskModalKicker').textContent = t ? 'Edit' : 'New task';
       document.getElementById('taskModalTitle').textContent = t ? 'Edit task' : 'Add a new task';
       setTaskModalKind(taskModalKind);
@@ -5673,7 +5789,8 @@
         time: document.getElementById('tmTime').value || '',
         date: taskModalKind === 'task' ? (document.getElementById('tmDate').value || '') : '',
         days: taskModalKind === 'recurring' ? [...taskModalDays].sort() : [0, 1, 2, 3, 4, 5, 6],
-        identityId: findIdentity(document.getElementById('tmIdentity').value) ? document.getElementById('tmIdentity').value : ''
+        identityId: findIdentity(document.getElementById('tmIdentity').value) ? document.getElementById('tmIdentity').value : '',
+        goalId: validGoalId((document.getElementById('tmPull') || {}).value || '')
       };
       const wasEditing = !!editingTaskId;
       if (editingTaskId) {
@@ -8753,6 +8870,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { k: 'close', e: '🧭', t: 'Progress & Shutdown', s: 'What progress means today, and when to shut down' }
       ] },
       { k: 'feedback', e: '🪞', t: 'Feedback', s: 'See your own work clearly', items: [
+        { k: 'pullrev', e: '📊', t: 'Pulls Review', s: 'Weekly: which Pulls got more or less than their rank' },
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
         { k: 'nights', e: '📅', t: '40 Nights', s: 'Nights 1 to 40, milestones and report card' },
@@ -9505,6 +9623,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (currentTab === 'plan') renderTodayTab();
       if (currentTab === 'problems') renderProblemsPage();
       if (currentTab === 'core') renderCorePage();
+      if (currentTab === 'pullrev') renderPullReview();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
@@ -9823,6 +9942,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="sheet-body">
           <textarea id="capInput" class="cap-input grow" placeholder="A task, a worry, an insight, something to tell someone…" oninput="capDraft=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); saveCapture();}">${esc(capDraft)}</textarea>
           <div class="cap-hint">One thing at a time. Press “Park it” to save, then the next.</div>
+          ${pullCaptureChips()}
           ${list.length ? `
             <div class="cap-list-title">Parked · gets a place tonight · ${toBn(list.length)}</div>
             ${list.slice(0, 12).map(x => `
@@ -11120,19 +11240,19 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function openProblem(id) {
       const x = findProblem(id);
       if (!x) return;
-      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false };
-      pb.orig = JSON.stringify([pb.name, pb.note, pb.outcome]);
+      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', goalId: x.goalId || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false };
+      pb.orig = JSON.stringify([pb.name, pb.note, pb.outcome, pb.goalId]);
       document.getElementById('problemModal').classList.add('open');
       renderProblemSheet(true);
     }
     function openNewProblem() {
-      pb = { id: null, isNew: true, name: '', note: '', outcome: '', armed: false, edit: true, menu: '', archArmed: false, refl: '', showArch: false };
-      pb.orig = JSON.stringify(['', '', '']);
+      pb = { id: null, isNew: true, name: '', note: '', outcome: '', goalId: '', armed: false, edit: true, menu: '', archArmed: false, refl: '', showArch: false };
+      pb.orig = JSON.stringify(['', '', '', '']);
       document.getElementById('problemModal').classList.add('open');
       renderProblemSheet(true);
       setTimeout(() => { const el = document.getElementById('pbfName'); if (el) el.focus(); }, 250);
     }
-    function pbDirty() { return !!pb && JSON.stringify([pb.name, pb.note, pb.outcome]) !== pb.orig; }
+    function pbDirty() { return !!pb && JSON.stringify([pb.name, pb.note, pb.outcome, pb.goalId || '']) !== pb.orig; }
     function pbUnsaved() { return pbDirty() || !!(pb && pb.refl && pb.refl.trim()); }
     function pbSet(k, val) {
       if (!pb) return;
@@ -11169,6 +11289,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <textarea class="dz-ans" oninput="pbSet('note', this.value); autoGrow(this)" placeholder="When it happens, why you think it happens, and what you have tried">${esc(pb.note)}</textarea>
           <label class="field-label">🎯 Desired outcome <span class="field-sub">(what solved looks like)</span></label>
           <textarea class="dz-ans" id="pbfOut" oninput="pbSet('outcome', this.value); autoGrow(this)" placeholder="e.g. Asleep by 11 PM, no tiredness in the morning">${esc(pb.outcome)}</textarea>
+          ${goalPickerHtml('pbfPull', pb.goalId || '', "pbSet('goalId', this.value)")}
         </div>`;
     }
     function pbRow(r) {
@@ -11430,6 +11551,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const r = ensureProblem(nm, pb.note.replace(/\s+$/, ''));
         if (!r) return;
         if (!r.x.outcome && pb.outcome.trim()) r.x.outcome = pb.outcome.trim();
+        if (validGoalId(pb.goalId)) r.x.goalId = pb.goalId;
         saveState();
         renderAll();
         openProblem(r.x.id);
@@ -11444,6 +11566,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       x.name = nm;
       x.note = pb.note.replace(/\s+$/, '');
       x.outcome = pb.outcome.trim();
+      x.goalId = validGoalId(pb.goalId);
       if (pb.refl && pb.refl.trim()) x.reflections.push({ id: newId('pr_'), iso: getLocalTodayISO(), text: pb.refl.trim(), archived: false });
       saveState();
       closeModal('problemModal');
@@ -12076,16 +12199,19 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* =====================================================================
-       ◎ Goals (Tahsin, Dec 21, 2026)
-       Core idea: Identity is who I am becoming; a Goal is a measured milestone on the way.
-       • Goals sit at the very top of the Identity page; one goal can be this week's main goal,
-         and it shows as one slim line at the top of Today.
-       • A promise, a ⚖️ behavior or a 🚀 Leap Decision can serve one goal (optional), so you can
-         see which actions move which goal.
-       Data (all new, empty in old data; old backups load as before):
-         goals[] {id, title, why, target ('' or ISO), status:'active'|'achieved', achievedISO,
-                  archived, archivedISO, created, order}
-         goalFocus {id, since}  · promise.goalId · behavior.goalId · task.goalId (Leap Decisions)
+       🧲 Pulls (Tahsin, Dec 21, 2026) · was ◎ Goals
+       Core idea: "You do not own your attention by guarding it, but by ordering everything that pulls it."
+       • A Pull holds attention; it never owns it. You rank your chosen Pulls (#1 should get the most).
+       • Every promise, behavior, task, Leap Decision and problem can serve one Pull.
+       • The Attention Map on Today shows where attention actually went, next to your ranking.
+       • Uninvited Pulls (phone, scrolling…) and ⚡ open loops are counted apart: attention nobody chose.
+       • Today's Pull: one Pull for singular focus; falls back to #1.
+       • Pulls Review (Feedback): which Pull got more or less than its rank, with one-tap re-ranking.
+       Data: the Goals store is kept as the Pulls store, so nothing is lost and every old link still works.
+         goals[] {id, title, why, target, status:'active'|'achieved', achievedISO, archived, archivedISO, created, order,
+                  kind:'chosen'|'uninvited', hits{iso:n}}
+         goalFocus {id, since} (kept, no longer used) · pullDay {iso, id} · pullReview {lastISO, log[{iso, order[]}]}
+         promise.goalId · behavior.goalId · task.goalId (all tasks) · problem.goalId
        Archive never deletes: links stay, and restore brings everything back.
        ===================================================================== */
     function migrateGoalState(s) {
@@ -12100,56 +12226,149 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         g.archived = !!g.archived;
         if (typeof g.created !== 'string' || !g.created) g.created = getLocalTodayISO();
         if (typeof g.order !== 'number') g.order = i;
+        if (g.kind !== 'uninvited') g.kind = 'chosen';
+        if (!isObj(g.hits)) g.hits = {};
+        Object.keys(g.hits).forEach(k => {
+          const n = parseInt(g.hits[k], 10);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !(n > 0)) delete g.hits[k]; else g.hits[k] = n;
+        });
       });
       if (!isObj(s.goalFocus)) s.goalFocus = { id: '', since: '' };
       if (typeof s.goalFocus.id !== 'string') s.goalFocus.id = '';
       if (typeof s.goalFocus.since !== 'string') s.goalFocus.since = '';
       const fg = s.goals.find(g => g.id === s.goalFocus.id);
       if (!fg || fg.archived || fg.status !== 'active') s.goalFocus = { id: '', since: '' };
+      if (!isObj(s.pullDay)) s.pullDay = { iso: '', id: '' };
+      if (typeof s.pullDay.iso !== 'string') s.pullDay.iso = '';
+      if (typeof s.pullDay.id !== 'string') s.pullDay.id = '';
+      if (!isObj(s.pullReview)) s.pullReview = { lastISO: '', log: [] };
+      if (typeof s.pullReview.lastISO !== 'string') s.pullReview.lastISO = '';
+      if (!Array.isArray(s.pullReview.log)) s.pullReview.log = [];
+      s.pullReview.log = s.pullReview.log.filter(x => isObj(x) && typeof x.iso === 'string' && Array.isArray(x.order)).slice(-60);
       (s.promises || []).forEach(p => { if (typeof p.goalId !== 'string') p.goalId = ''; });
       (s.behaviors || []).forEach(b => { if (typeof b.goalId !== 'string') b.goalId = ''; });
       (s.tasks || []).forEach(t => { if (typeof t.goalId !== 'string') t.goalId = ''; });
+      (s.problems || []).forEach(x => { if (typeof x.goalId !== 'string') x.goalId = ''; });
     }
 
+    const PULL_QUOTE_SHORT = 'A Pull holds your attention. It never owns it.';
+    const PULL_COLORS = ['#0f1d36', '#b8892c', '#2f7d78', '#7a4b8a', '#3c6ea8', '#a2603a', '#5b6b4a', '#8d5560', '#4f5d75', '#9a8a5a'];
+    const PULL_NONE_COLOR = '#d9d3c3';
     let ge = null;
+    let pullMapWin = 'day';
+    let pullMapOpen = false;
     function findGoal(id) { return id ? state.goals.find(g => g.id === id) || null : null; }
+    function isUninvited(g) { return !!g && g.kind === 'uninvited'; }
     function goalsBy(fn) { return state.goals.filter(fn).sort((a, b) => a.order - b.order); }
-    function activeGoals() { return goalsBy(g => !g.archived && g.status === 'active'); }
-    function focusGoal() {
-      const g = findGoal(state.goalFocus && state.goalFocus.id);
-      return g && !g.archived && g.status === 'active' ? g : null;
+    // Chosen, active Pulls in rank order (#1 first)
+    function activeGoals() { return goalsBy(g => !g.archived && g.status === 'active' && !isUninvited(g)); }
+    function uninvitedPulls() { return goalsBy(g => !g.archived && isUninvited(g)); }
+    function pullRank(g) { return activeGoals().findIndex(x => x.id === g.id) + 1; }
+    function pullColor(g) {
+      const r = pullRank(g);
+      return r > 0 ? PULL_COLORS[(r - 1) % PULL_COLORS.length] : '#8a8f99';
     }
+    // Today's Pull: the one picked today, or #1 when none is picked
+    function pullToday() {
+      const today = getLocalTodayISO();
+      const pd = state.pullDay || {};
+      if (pd.iso === today) {
+        const g = findGoal(pd.id);
+        if (g && !g.archived && g.status === 'active' && !isUninvited(g)) return { g, picked: true };
+      }
+      const top = activeGoals()[0];
+      return top ? { g: top, picked: false } : null;
+    }
+    function focusGoal() { const t = pullToday(); return t ? t.g : null; }
     function goalWeekStart(iso) { return addDaysISO(iso, -WEEK_ORDER.indexOf(parseISO(iso).getDay())); }
     function goalOptions(sel) {
-      const list = state.goals.filter(g => (!g.archived && g.status === 'active') || g.id === sel).sort((a, b) => a.order - b.order);
-      return `<option value="">— No goal —</option>` +
-        list.map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>◎ ${esc(g.title)}${g.status === 'achieved' ? ' (achieved)' : g.archived ? ' (archived)' : ''}</option>`).join('');
+      const list = state.goals.filter(g => !isUninvited(g) && ((!g.archived && g.status === 'active') || g.id === sel)).sort((a, b) => a.order - b.order);
+      return `<option value="">— No Pull —</option>` +
+        list.map(g => { const r = pullRank(g); return `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>${r ? '#' + r + ' ' : ''}${esc(g.title)}${g.status === 'achieved' ? ' (completed)' : g.archived ? ' (archived)' : ''}</option>`; }).join('');
     }
     function goalPickerHtml(id, sel, onchange) {
-      if (!state.goals.some(g => (!g.archived && g.status === 'active') || g.id === sel)) return '';
-      return `<label class="field-label goal-pick-lbl" for="${id}">◎ Which goal does it serve? <span class="field-sub">(optional)</span></label>
+      if (!state.goals.some(g => !isUninvited(g) && ((!g.archived && g.status === 'active') || g.id === sel))) return '';
+      return `<label class="field-label goal-pick-lbl" for="${id}">🧲 Which Pull does it serve? <span class="field-sub">(optional)</span></label>
         <select id="${id}" ${onchange ? `onchange="${onchange}"` : ''} style="margin-bottom:0;">${goalOptions(sel)}</select>`;
     }
-    function validGoalId(id) { return id && findGoal(id) ? id : ''; }
+    function validGoalId(id) { const g = id && findGoal(id); return g && !isUninvited(g) ? id : ''; }
+    function pullTaskOk(t) { return !t.archived && (t.kind === 'recurring' || !t.doneOn); }
     function goalLinks(g) {
       return {
         p: state.promises.filter(p => p.goalId === g.id && !p.archived),
         b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).sort((x, y) => x.order - y.order),
-        d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t))
+        t: state.tasks.filter(t => t.goalId === g.id && pullTaskOk(t) && !isLeapDecision(t)),
+        d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)),
+        x: state.problems.filter(x => x.goalId === g.id && !x.archived)
       };
     }
-    // One "move" = a kept promise, a behavior done, or a Leap Decision made, on that day
-    function goalMovesOn(g, iso) {
-      let n = 0;
-      state.promises.forEach(p => { if (p.goalId === g.id && statusOnDate(p, iso) === 'kept') n++; });
-      state.behaviors.forEach(b => { if (b.goalId === g.id && b.log[iso] && b.log[iso].s === 'y') n++; });
-      state.tasks.forEach(t => { if (t.goalId === g.id && t.kind === 'recurring' && t.doneLog && t.doneLog[iso]) n++; });
-      return n;
+    function pullLinkCount(g) { const L = goalLinks(g); return L.p.length + L.b.length + L.t.length + L.d.length + L.x.length; }
+
+    /* ---------- Where attention went: one "move" = a kept promise, a behavior done, a task done,
+       a Leap Decision made, or work on a problem (a check, a reflection or solving it) that day ---------- */
+    function pullMovesByDay(iso) {
+      const by = {};
+      let none = 0;
+      const add = gid => { const g = gid && findGoal(gid); if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++; };
+      state.promises.forEach(p => { if (statusOnDate(p, iso) === 'kept') add(p.goalId); });
+      state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y') add(b.goalId); });
+      state.tasks.forEach(t => {
+        if (t.kind === 'task') { if (t.doneOn === iso) add(t.goalId); }
+        else if ((t.doneLog && t.doneLog[iso]) || (t.log && t.log[iso])) add(t.goalId);
+      });
+      state.problems.forEach(x => {
+        if ((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) add(x.goalId);
+      });
+      return { by, none };
     }
+    function goalMovesOn(g, iso) { return pullMovesByDay(iso).by[g.id] || 0; }
+    function uninvitedOn(iso) {
+      const by = {};
+      let total = 0;
+      state.goals.forEach(g => { if (isUninvited(g) && g.hits[iso]) { by[g.id] = g.hits[iso]; total += g.hits[iso]; } });
+      const loops = state.inbox.filter(x => x.iso === iso).length;
+      return { by, loops, total: total + loops };
+    }
+    function pullDays(win) {
+      const today = getLocalTodayISO();
+      const n = win === 'week' ? 7 : 1;
+      const out = [];
+      for (let off = n - 1; off >= 0; off--) out.push(addDaysISO(today, -off));
+      return out;
+    }
+    // The whole picture for a window: chosen Pulls in rank order with their counts and where they "should" stand
+    function pullAttention(win) {
+      const days = pullDays(win);
+      const by = {}, un = {};
+      let none = 0, loops = 0;
+      days.forEach(iso => {
+        const m = pullMovesByDay(iso);
+        Object.keys(m.by).forEach(k => { by[k] = (by[k] || 0) + m.by[k]; });
+        none += m.none;
+        const u = uninvitedOn(iso);
+        Object.keys(u.by).forEach(k => { un[k] = (un[k] || 0) + u.by[k]; });
+        loops += u.loops;
+      });
+      const ranked = activeGoals();
+      const rows = ranked.map((g, i) => ({ g, rank: i + 1, n: by[g.id] || 0 }));
+      // Inactive Pulls (completed or archived) that still got moves are counted with “No Pull”
+      Object.keys(by).forEach(k => { if (!ranked.some(g => g.id === k)) none += by[k]; });
+      const chosen = rows.reduce((a, r) => a + r.n, 0);
+      const actual = [...rows].sort((a, b) => b.n - a.n || a.rank - b.rank);
+      actual.forEach((r, i) => { r.pos = i + 1; });
+      rows.forEach(r => { r.delta = chosen ? r.rank - r.pos : 0; });
+      const unRows = uninvitedPulls().map(g => ({ g, n: un[g.id] || 0 }));
+      const uninv = unRows.reduce((a, r) => a + r.n, 0) + loops;
+      return { days, rows, actual, chosen, none, unRows, loops, uninv, total: chosen + none + uninv };
+    }
+    function pullShare(n, total) { return total ? Math.round(n * 100 / total) : 0; }
     function goalWeek(g) {
       const today = getLocalTodayISO();
       const days = [];
-      for (let off = 6; off >= 0; off--) { const iso = addDaysISO(today, -off); days.push(iso < g.created ? null : goalMovesOn(g, iso)); }
+      for (let off = 6; off >= 0; off--) {
+        const iso = addDaysISO(today, -off);
+        days.push(iso < g.created ? null : isUninvited(g) ? (g.hits[iso] || 0) : goalMovesOn(g, iso));
+      }
       return { days, total: days.reduce((a, v) => a + (v || 0), 0) };
     }
     function goalDateText(g) {
@@ -12167,39 +12386,107 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const parts = [
         ...L.p.map(p => `${getStage(p).icon} ${esc(p.title)}`),
         ...L.b.map(b => `${BM[b.mode].ico} ${esc(b.name)}`),
-        ...L.d.map(t => `🚀 ${esc(t.title)}`)
+        ...L.t.map(t => `${t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`),
+        ...L.d.map(t => `🚀 ${esc(t.title)}`),
+        ...L.x.map(x => `🧩 ${esc(x.name)}`)
       ];
-      if (!parts.length) return '<span>Nothing linked yet. Tap to link promises, behaviors or Leap Decisions.</span>';
+      if (!parts.length) return '<span>Nothing tied to it yet. Tap to tie promises, behaviors, tasks, decisions or problems.</span>';
       const shown = parts.slice(0, 3).join(' · ');
-      return `<b>Moved by</b> ${shown}${parts.length > 3 ? ` · +${toBn(parts.length - 3)} more` : ''}`;
+      return `<b>Fed by</b> ${shown}${parts.length > 3 ? ` · +${toBn(parts.length - 3)} more` : ''}`;
     }
+    function pullMovesWord(n) { return n === 1 ? 'move' : 'moves'; }
 
-    /* ---------- Today: one slim line at the very top ---------- */
+    /* ---------- Today: Today's Pull (one line) + the Attention Map ---------- */
     function renderGoalLine() {
       const el = document.getElementById('goalLineContainer');
       if (!el) return;
-      if (sortMode) { el.innerHTML = ''; return; }
-      const g = focusGoal();
-      if (g) {
-        const dt = goalDateText(g);
-        const fresh = (state.goalFocus.since || '') >= goalWeekStart(getLocalTodayISO());
+      if (sortMode) { el.innerHTML = ''; renderPullMap(); return; }
+      const t = pullToday();
+      if (t) {
+        const n = goalMovesOn(t.g, getLocalTodayISO());
         el.innerHTML = `
-          <button type="button" class="gl-line" onclick="openGoalsSection()">
-            <span class="gl-line-k">◎ ${fresh ? 'This week' : 'New week'}</span>
-            <span class="gl-line-t">${esc(g.title)}</span>
-            ${dt ? `<span class="gl-line-d">${dt.short}</span>` : ''}
+          <button type="button" class="gl-line pl-line" onclick="openPullPick()" style="--pc:${pullColor(t.g)}">
+            <span class="gl-line-k">◉ Today’s Pull</span>
+            <span class="gl-line-t">${esc(t.g.title)}</span>
+            <span class="gl-line-d">${n ? `${toBn(n)} ${pullMovesWord(n)}` : (t.picked ? 'picked' : '#1')}</span>
             <span class="gl-line-go">›</span>
           </button>`;
-        return;
+      } else {
+        el.innerHTML = `
+          <button type="button" class="gl-line soft" onclick="openGoalsSection()">
+            <span class="gl-line-k">🧲 Pulls</span>
+            <span class="gl-line-t">Name what pulls your attention, and rank it</span>
+            <span class="gl-line-go">›</span>
+          </button>`;
       }
-      const any = activeGoals().length;
-      el.innerHTML = `
-        <button type="button" class="gl-line soft" onclick="openGoalsSection()">
-          <span class="gl-line-k">◎ Goal</span>
-          <span class="gl-line-t">${any ? 'Pick this week’s main goal' : 'Set a goal'}</span>
-          <span class="gl-line-go">›</span>
-        </button>`;
+      renderPullMap();
     }
+    function pullBarHtml(A, cls) {
+      const seg = (n, color, title, extra) => n ? `<i style="flex:${n}; background:${color};" title="${esc(title)}" class="${extra || ''}"></i>` : '';
+      if (!A.total) return `<div class="pm-bar ${cls || ''} empty"><i style="flex:1;"></i></div>`;
+      return `<div class="pm-bar ${cls || ''}">${A.rows.map(r => seg(r.n, PULL_COLORS[(r.rank - 1) % PULL_COLORS.length], r.g.title)).join('')}${seg(A.none, PULL_NONE_COLOR, 'No Pull')}${seg(A.uninv, '', 'Uninvited', 'un')}</div>`;
+    }
+    function pullVerdict(A) {
+      if (!A.chosen) return A.uninv ? 'Only uninvited Pulls so far. Do one move for your #1.' : 'Nothing counted yet. Keep a promise or finish a task to see where attention goes.';
+      const up = A.rows.filter(r => r.delta > 0).sort((a, b) => b.delta - a.delta)[0];
+      const dn = A.rows.filter(r => r.delta < 0).sort((a, b) => a.delta - b.delta)[0];
+      if (!up && !dn) return '✓ Attention follows your ranking.';
+      const cut = s => s.length > 18 ? s.slice(0, 18) + '…' : s;
+      return [up ? `▲ ${esc(cut(up.g.title))} above its rank` : '', dn ? `▼ ${esc(cut(dn.g.title))} below its rank` : ''].filter(Boolean).join(' · ');
+    }
+    function renderPullMap() {
+      const el = document.getElementById('pullMapContainer');
+      if (!el) return;
+      if (sortMode || !state.goals.some(g => !g.archived)) { el.innerHTML = ''; return; }
+      const A = pullAttention(pullMapWin);
+      const tp = pullToday();
+      const tpRow = tp && A.rows.find(r => r.g.id === tp.g.id);
+      const focusPct = tpRow && A.total ? pullShare(tpRow.n, A.total) : 0;
+      const rowsHtml = A.rows.map(r => `
+        <div class="pm-row">
+          <span class="pm-rank" style="background:${PULL_COLORS[(r.rank - 1) % PULL_COLORS.length]}">${toBn(r.rank)}</span>
+          <span class="pm-name">${esc(r.g.title)}</span>
+          <span class="pm-track"><i style="width:${pullShare(r.n, Math.max(1, ...A.rows.map(x => x.n), A.uninv))}%; background:${PULL_COLORS[(r.rank - 1) % PULL_COLORS.length]}"></i></span>
+          <span class="pm-n">${toBn(r.n)}</span>
+          <span class="pm-sig ${r.delta > 0 ? 'up' : r.delta < 0 ? 'dn' : ''}">${r.delta > 0 ? '▲' : r.delta < 0 ? '▼' : A.chosen ? '•' : ''}</span>
+        </div>`).join('');
+      const unHtml = `
+        <div class="pm-row un">
+          <span class="pm-rank un">!</span>
+          <span class="pm-name">Uninvited${A.unRows.filter(u => u.n).length ? ` · ${esc(A.unRows.filter(u => u.n).sort((a, b) => b.n - a.n).slice(0, 2).map(u => u.g.title).join(', '))}` : ''}${A.loops ? ` · ⚡ ${toBn(A.loops)}` : ''}</span>
+          <span class="pm-track"><i class="un" style="width:${pullShare(A.uninv, Math.max(1, ...A.rows.map(x => x.n), A.uninv))}%"></i></span>
+          <span class="pm-n">${toBn(A.uninv)}</span>
+          <span class="pm-sig"></span>
+        </div>`;
+      el.innerHTML = `
+        <div class="pm-card ${pullMapOpen ? 'open' : ''}">
+          <div class="pm-head">
+            <button type="button" class="pm-title" onclick="pullMapToggle()">🧭 Attention Map <span class="pm-caret">${pullMapOpen ? '▴' : '▾'}</span></button>
+            <div class="pm-win">
+              <button type="button" class="${pullMapWin === 'day' ? 'on' : ''}" onclick="pullMapSet('day')">Today</button>
+              <button type="button" class="${pullMapWin === 'week' ? 'on' : ''}" onclick="pullMapSet('week')">7 days</button>
+            </div>
+          </div>
+          <button type="button" class="pm-sum" onclick="pullMapToggle()">
+            ${pullBarHtml(A)}
+            <span class="pm-verdict">${pullVerdict(A)}${tpRow && A.total ? ` <em>· ${toBn(focusPct)}% on Today’s Pull</em>` : ''}</span>
+          </button>
+          ${pullMapOpen ? `
+            <div class="pm-rows">
+              <div class="pm-cap"><span>Your rank</span><span>Moves · ▲ more / ▼ less than its rank</span></div>
+              ${rowsHtml || '<div class="pm-empty">No ranked Pulls yet.</div>'}
+              ${A.none ? `<div class="pm-row none"><span class="pm-rank none">–</span><span class="pm-name">Not tied to a Pull</span><span class="pm-track"><i style="width:${pullShare(A.none, Math.max(1, ...A.rows.map(x => x.n), A.uninv, A.none))}%; background:${PULL_NONE_COLOR}"></i></span><span class="pm-n">${toBn(A.none)}</span><span class="pm-sig"></span></div>` : ''}
+              ${unHtml}
+              <div class="pm-acts">
+                <button type="button" onclick="openGoalsSection()">🧲 Pulls</button>
+                <button type="button" onclick="openCapture()">⚡ Log a pull</button>
+                <button type="button" onclick="switchTab('pullrev')">📊 Weekly review</button>
+              </div>
+            </div>` : ''}
+        </div>`;
+    }
+    function pullMapToggle() { pullMapOpen = !pullMapOpen; renderPullMap(); }
+    function pullMapSet(w) { pullMapWin = w === 'week' ? 'week' : 'day'; renderPullMap(); }
     function openGoalsSection() {
       if (currentTab !== 'strength') switchTab('strength');
       setTimeout(() => {
@@ -12208,113 +12495,206 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       }, 60);
     }
 
-    /* ---------- Identity page: the Goals section at the very top ---------- */
+    /* ---------- Today's Pull picker (a small sheet) ---------- */
+    function openPullPick() {
+      document.getElementById('pullPickModal').classList.add('open');
+      renderPullPick();
+    }
+    function renderPullPick() {
+      const panel = document.getElementById('pullPickPanel');
+      if (!panel) return;
+      const today = getLocalTodayISO();
+      const t = pullToday();
+      const list = activeGoals();
+      panel.innerHTML = sheetHead('◉ TODAY’S PULL', 'One Pull for today', 'Singular focus: the one that gets your best attention today. If you pick none, #1 leads.', "closeModal('pullPickModal')") + `
+        <div class="sheet-body">
+          ${list.map((g, i) => {
+            const on = t && t.g.id === g.id;
+            const n = goalMovesOn(g, today);
+            return `
+              <button type="button" class="pp-row ${on ? 'on' : ''}" onclick="pullSetToday('${g.id}')">
+                <span class="pm-rank" style="background:${PULL_COLORS[i % PULL_COLORS.length]}">${toBn(i + 1)}</span>
+                <span class="pp-name">${esc(g.title)}<small>${n ? `${toBn(n)} ${pullMovesWord(n)} today` : 'No move yet today'}</small></span>
+                <span class="pp-mark">${on ? (t.picked ? '◉' : '◉ #1') : '○'}</span>
+              </button>`;
+          }).join('') || '<div class="gl-empty">No ranked Pulls yet.</div>'}
+          ${t && t.picked ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="pullSetToday('')">Let #1 lead today</button>` : ''}
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('pullPickModal'); openGoalsSection();">🧲 All Pulls</button>
+          <button type="button" class="btn btn-gold" onclick="closeModal('pullPickModal')">Done</button>
+        </div>`;
+    }
+    function pullSetToday(id, toggle) {
+      const today = getLocalTodayISO();
+      const g = id ? findGoal(id) : null;
+      if (id && (!g || g.archived || g.status !== 'active' || isUninvited(g))) return;
+      const same = state.pullDay.iso === today && state.pullDay.id === id;
+      state.pullDay = g && !(toggle && same) ? { iso: today, id: g.id } : { iso: '', id: '' };
+      saveState();
+      renderAll();
+      if (isOpen('pullPickModal')) renderPullPick();
+      const t = pullToday();
+      showToast(t ? `◉ Today’s Pull: “${t.g.title.length > 30 ? t.g.title.slice(0, 30) + '…' : t.g.title}”${t.picked ? '' : ' (#1 leads)'}` : 'No Pull for today');
+    }
+    function goalSetFocus(id) { pullSetToday(id); }
+
+    /* ---------- Uninvited Pulls: log a pull in one tap ---------- */
+    function pullHit(id, d) {
+      const g = findGoal(id);
+      if (!g || !isUninvited(g) || g.archived) return;
+      const iso = getLocalTodayISO();
+      const n = Math.max(0, (g.hits[iso] || 0) + (d < 0 ? -1 : 1));
+      if (n) g.hits[iso] = n; else delete g.hits[iso];
+      saveState();
+      if (d >= 0) buzz([10]);
+      renderAll();
+      if (isOpen('captureModal')) renderCapture();
+      if (isOpen('goalModal') && ge && ge.id === id) renderGoalEditor();
+      if (d >= 0) showToast(`Noted · ${g.title} pulled you ${toBn(n)}× today`);
+    }
+    function pullCaptureChips() {
+      const iso = getLocalTodayISO();
+      const un = uninvitedPulls();
+      return `
+        <div class="pu-cap">
+          <div class="pu-cap-t">Pulled away? Tap what pulled you</div>
+          <div class="pu-chips">
+            ${un.map(g => `<button type="button" class="pu-chip" onclick="pullHit('${g.id}', 1)">${esc(g.title)}${g.hits[iso] ? ` <b>${toBn(g.hits[iso])}</b>` : ''}</button>`).join('')}
+            <button type="button" class="pu-chip add" onclick="openGoal(null, 'uninvited')">＋ Name one</button>
+          </div>
+        </div>`;
+    }
+
+    /* ---------- Identity page: the Pulls section at the very top ---------- */
     function renderGoalsSection() {
       const box = document.getElementById('goalsBox');
       if (!box) return;
       const today = getLocalTodayISO();
       const act = activeGoals();
-      const fg = focusGoal();
+      const t = pullToday();
+      const W = pullAttention('week');
       let focusHtml;
-      if (fg) {
-        const dt = goalDateText(fg);
-        const wk = goalWeek(fg);
-        const fresh = (state.goalFocus.since || '') >= goalWeekStart(today);
+      if (t) {
+        const n = goalMovesOn(t.g, today);
         focusHtml = `
-          <button type="button" class="gl-focus" onclick="openGoal('${fg.id}')">
-            <div class="gl-focus-l">${fresh ? '★ THIS WEEK’S MAIN GOAL' : '★ NEW WEEK · STILL THE MAIN GOAL?'}</div>
-            <div class="gl-focus-t">${esc(fg.title)}</div>
-            <div class="gl-focus-m">${toBn(wk.total)} ${wk.total === 1 ? 'move' : 'moves'} in the last 7 days${dt ? ` · ${dt.long}` : ''}</div>
+          <button type="button" class="gl-focus" onclick="openPullPick()">
+            <div class="gl-focus-l">◉ TODAY’S PULL${t.picked ? '' : ' · #1 LEADS'}</div>
+            <div class="gl-focus-t">${esc(t.g.title)}</div>
+            <div class="gl-focus-m">${toBn(n)} ${pullMovesWord(n)} today · tap to change</div>
           </button>`;
       } else {
         focusHtml = `
           <div class="gl-focus empty">
-            <div class="gl-focus-l">★ THIS WEEK’S MAIN GOAL</div>
-            <div class="gl-focus-t">${act.length ? 'Tap ☆ on a goal below to make it this week’s focus.' : 'Write your first goal, then make it this week’s focus.'}</div>
+            <div class="gl-focus-l">◉ TODAY’S PULL</div>
+            <div class="gl-focus-t">Name the Pulls that deserve your attention, then rank them. #1 leads each day.</div>
           </div>`;
       }
-      const cards = act.map(g => {
+      const cards = act.map((g, i) => {
         const dt = goalDateText(g);
         const wk = goalWeek(g);
-        const isF = fg && fg.id === g.id;
-        const L = goalLinks(g);
-        const nLinks = L.p.length + L.b.length + L.d.length;
+        const isF = t && t.g.id === g.id;
+        const nLinks = pullLinkCount(g);
+        const row = W.rows.find(r => r.g.id === g.id);
+        const share = row ? pullShare(row.n, W.total) : 0;
+        const color = PULL_COLORS[i % PULL_COLORS.length];
         return `
-          <div class="gl-card pk-sortable ${isF ? 'is-focus' : ''}" data-sk="g:${g.id}" onclick="openGoal('${g.id}')">
+          <div class="gl-card pl-card pk-sortable ${isF ? 'is-focus' : ''}" data-sk="g:${g.id}" style="--pc:${color}" onclick="openGoal('${g.id}')">
             <div class="gl-top">
+              <span class="pl-rank" style="background:${color}">${toBn(i + 1)}</span>
               <div class="gl-name">${esc(g.title)}</div>
-              <button type="button" class="gl-star ${isF ? 'on' : ''}" onclick="event.stopPropagation(); goalSetFocus('${g.id}')" aria-label="${isF ? 'This week’s main goal' : 'Make this week’s main goal'}">${isF ? '★' : '☆'}</button>
+              <button type="button" class="gl-star ${isF ? 'on' : ''}" onclick="event.stopPropagation(); pullSetToday('${g.id}', true)" aria-label="${isF ? 'Today’s Pull' : 'Make it Today’s Pull'}">${isF ? '◉' : '○'}</button>
               <span class="pk-handle sm" aria-label="Drag to reorder" onclick="event.stopPropagation()">⠿</span>
             </div>
             ${g.why ? `<div class="gl-why">${esc(g.why)}</div>` : ''}
             <div class="gl-meta">
-              ${isF ? '<span class="gl-pill navy">★ This week</span>' : ''}
+              ${isF ? '<span class="gl-pill navy">◉ Today</span>' : ''}
+              ${row && row.delta > 0 ? '<span class="gl-pill up">▲ More than its rank</span>' : row && row.delta < 0 ? '<span class="gl-pill late">▼ Less than its rank</span>' : ''}
               ${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}
-              <span class="gl-pill ${wk.total ? 'ok' : 'dim'}">${toBn(wk.total)} ${wk.total === 1 ? 'move' : 'moves'} · 7 days</span>
-              ${nLinks ? `<span class="gl-pill dim">🔗 ${toBn(nLinks)} linked</span>` : ''}
+              <span class="gl-pill ${wk.total ? 'ok' : 'dim'}">${toBn(wk.total)} ${pullMovesWord(wk.total)} · ${toBn(share)}% · 7 days</span>
+              ${nLinks ? `<span class="gl-pill dim">🔗 ${toBn(nLinks)} tied</span>` : ''}
             </div>
             <div class="gl-dots">${wk.days.map(v => `<i class="${v >= 2 ? 'on2' : v ? 'on' : ''}"></i>`).join('')}</div>
             <div class="gl-links">${goalLinkLine(g)}</div>
           </div>`;
       }).join('');
-      const won = goalsBy(g => !g.archived && g.status === 'achieved').sort((a, b) => (b.achievedISO || '').localeCompare(a.achievedISO || ''));
+      const un = uninvitedPulls();
+      const loopsToday = state.inbox.filter(x => x.iso === today).length;
+      const loopsWeek = W.loops;
+      const unHtml = `
+        <div class="pu-box">
+          <div class="pu-head">
+            <div><div class="pu-k">UNINVITED PULLS</div><div class="pu-s">What takes your attention without being chosen. Tap ＋1 each time it pulls you.</div></div>
+          </div>
+          ${un.map(g => {
+            const wk = goalWeek(g);
+            return `
+              <div class="pu-row">
+                <button type="button" class="pu-main" onclick="openGoal('${g.id}')"><b>${esc(g.title)}</b><small>${toBn(g.hits[today] || 0)} today · ${toBn(wk.total)} in 7 days</small></button>
+                <button type="button" class="pu-plus" onclick="pullHit('${g.id}', 1)" aria-label="It pulled me">＋1</button>
+              </div>`;
+          }).join('')}
+          <div class="pu-row loops">
+            <button type="button" class="pu-main" onclick="openCapture()"><b>⚡ Open loops</b><small>${toBn(loopsToday)} today · ${toBn(loopsWeek)} in 7 days · thoughts that came uninvited</small></button>
+            <button type="button" class="pu-plus soft" onclick="openCapture()" aria-label="Park a thought">⚡</button>
+          </div>
+          <button type="button" class="pu-add" onclick="openGoal(null, 'uninvited')">＋ Name an uninvited Pull <span>(e.g. Phone, Scrolling, News)</span></button>
+        </div>`;
+      const won = goalsBy(g => !g.archived && !isUninvited(g) && g.status === 'achieved').sort((a, b) => (b.achievedISO || '').localeCompare(a.achievedISO || ''));
       const arch = goalsBy(g => g.archived);
+      const wkStart = goalWeekStart(today);
+      const reviewed = (state.pullReview.lastISO || '') >= wkStart;
       box.innerHTML = `
         <section class="gl-sec" id="goalsSec">
           <div class="gl-hero">
-            <div class="gl-kicker">◎ GOALS</div>
-            <div class="gl-motto">Identity is who you are becoming.<br/>Goals are the milestones on the way.</div>
+            <div class="gl-kicker">🧲 PULLS OF ATTENTION</div>
+            <div class="gl-motto">${PULL_QUOTE_SHORT}<br/>Rank them. #1 gets your best.</div>
             ${focusHtml}
-            <button type="button" class="gl-add" onclick="openGoal()">＋ New goal</button>
+            <div class="pl-hero-acts">
+              <button type="button" class="gl-add" onclick="openGoal()">＋ New Pull</button>
+              <button type="button" class="pl-rev ${reviewed ? '' : 'due'}" onclick="switchTab('pullrev')">📊 Weekly review${reviewed ? ' ✓' : ''}</button>
+            </div>
           </div>
-          ${act.length ? `<div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : `
-            <div class="gl-empty"><b>One clear goal is enough to start.</b><br/>e.g. Finish the first draft of my book by March. Then link the promises and behaviors that move it.</div>`}
+          ${act.length ? `
+            <div class="pl-cap">Ranked · long-press ⠿ to reorder · ◉ = Today’s Pull</div>
+            <div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : `
+            <div class="gl-empty"><b>Start with three to five Pulls.</b><br/>e.g. Deen · AMC · Family · My book · Health. Put the one that deserves the most attention at #1, then tie your promises, tasks and problems to them.</div>`}
+          ${unHtml}
           ${won.length ? `
             <details class="gl-more">
-              <summary>🏆 Achieved (${toBn(won.length)})</summary>
+              <summary>🏁 Completed (${toBn(won.length)})</summary>
               ${won.map(g => `
                 <div class="gl-more-row">
-                  <span>${esc(g.title)}<small>${g.achievedISO ? 'Achieved ' + formatDateBn(g.achievedISO) : 'Achieved'}</small></span>
+                  <span>${esc(g.title)}<small>${g.achievedISO ? 'Completed ' + formatDateBn(g.achievedISO) : 'Completed'}</small></span>
                   <button type="button" class="btn btn-outline btn-sm" onclick="openGoal('${g.id}')">Open</button>
                 </div>`).join('')}
             </details>` : ''}
           ${arch.length ? `
             <details class="gl-more">
-              <summary>🗄 Archived goals (${toBn(arch.length)})</summary>
+              <summary>🗄 Archived Pulls (${toBn(arch.length)})</summary>
               ${arch.map(g => `
                 <div class="gl-more-row">
-                  <span>${esc(g.title)}<small>${g.archivedISO ? formatDateBn(g.archivedISO) + ' · ' : ''}links kept</small></span>
+                  <span>${esc(g.title)}<small>${isUninvited(g) ? 'Uninvited · ' : ''}${g.archivedISO ? formatDateBn(g.archivedISO) + ' · ' : ''}links kept</small></span>
                   <button type="button" class="btn btn-outline btn-sm" onclick="goalRestore('${g.id}')">Restore</button>
                 </div>`).join('')}
             </details>` : ''}
         </section>`;
     }
 
-    function goalSetFocus(id) {
-      const g = findGoal(id);
-      if (!g || g.archived || g.status !== 'active') return;
-      const fresh = (state.goalFocus.since || '') >= goalWeekStart(getLocalTodayISO());
-      if (state.goalFocus.id === id && fresh) {
-        state.goalFocus = { id: '', since: '' };
-        showToast('No main goal for this week');
-      } else {
-        state.goalFocus = { id, since: getLocalTodayISO() };
-        showToast(`★ This week’s main goal: “${g.title.length > 30 ? g.title.slice(0, 30) + '…' : g.title}”`);
-      }
-      saveState();
-      renderAll();
-    }
-
-    /* ---------- Goal sheet: write, edit, link ---------- */
-    function openGoal(id) {
+    /* ---------- Pull sheet: write, edit, tie items ---------- */
+    function openGoal(id, kind) {
       const g = id ? findGoal(id) : null;
       if (id && !g) return;
+      const tp = pullToday();
       ge = g
-        ? { id: g.id, title: g.title, why: g.why, target: g.target, status: g.status, focus: state.goalFocus.id === g.id,
+        ? { id: g.id, kind: g.kind, title: g.title, why: g.why, target: g.target, status: g.status,
+            focus: !!(tp && tp.picked && tp.g.id === g.id),
             p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
             b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
-            d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id) }
-        : { id: null, title: '', why: '', target: '', status: 'active', focus: !focusGoal(), p: [], b: [], d: [] };
+            t: state.tasks.filter(t => t.goalId === g.id && pullTaskOk(t) && !isLeapDecision(t)).map(t => t.id),
+            d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id),
+            x: state.problems.filter(x => x.goalId === g.id && !x.archived).map(x => x.id) }
+        : { id: null, kind: kind === 'uninvited' ? 'uninvited' : 'chosen', title: '', why: '', target: '', status: 'active', focus: false, p: [], b: [], t: [], d: [], x: [] };
       document.getElementById('goalModal').classList.add('open');
       renderGoalEditor(true);
       if (!g) setTimeout(() => document.getElementById('glfTitle')?.focus(), 250);
@@ -12326,7 +12706,37 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const panel = document.getElementById('goalPanel');
       const g = ge.id ? findGoal(ge.id) : null;
       const isNew = !g;
-      const other = gid => { const o = gid && gid !== ge.id ? findGoal(gid) : null; return o && !o.archived ? ` <span style="color:var(--muted); font-size:0.74rem;">(now in ◎ ${esc(o.title.length > 22 ? o.title.slice(0, 22) + '…' : o.title)})</span>` : ''; };
+      const un = ge.kind === 'uninvited';
+      if (un) {
+        const iso = getLocalTodayISO();
+        const wk = g ? goalWeek(g) : null;
+        const body = `
+          ${g ? `
+            <div class="pu-today">
+              <button type="button" onclick="pullHit('${g.id}', -1)" aria-label="One less">−</button>
+              <div><b>${toBn(g.hits[iso] || 0)}</b><span>times today · ${toBn(wk.total)} in 7 days</span></div>
+              <button type="button" class="plus" onclick="pullHit('${g.id}', 1)" aria-label="It pulled me">＋</button>
+            </div>
+            <div class="gl-dots" style="margin:-4px 0 14px;">${wk.days.map(v => `<i class="${v >= 3 ? 'on2' : v ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+          <div class="ed-sec">
+            <label class="field-label" for="glfTitle">What pulls you?</label>
+            <input type="text" id="glfTitle" maxlength="60" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. Phone · Scrolling · News · Other people’s urgency" />
+            <label class="field-label" for="glfWhy">When does it pull you? <span class="field-sub">(optional)</span></label>
+            <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. Right after Fajr, and whenever a task feels hard">${esc(ge.why)}</textarea>
+            <div class="hint-line" style="margin:6px 0 0;">Uninvited Pulls are counted apart from your ranked Pulls. Log them from here, from the Pulls page, or from ⚡.</div>
+          </div>
+          ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive (its count is kept)</button>` : ''}`;
+        keepScroll(panel, () => {
+          panel.innerHTML = sheetHead('🧲 UNINVITED PULL', isNew ? 'Name an uninvited Pull' : esc(g.title), 'Something that takes your attention without being chosen. Naming it is the first step to ordering it.', "closeModal('goalModal')") + `
+            <div class="sheet-body">${body}</div>
+            <div class="sheet-foot">
+              <button type="button" class="btn btn-outline" onclick="closeModal('goalModal')">Cancel</button>
+              <button type="button" class="btn btn-gold" onclick="goalSave()">Save ✓</button>
+            </div>`;
+        }, reset);
+        return;
+      }
+      const other = gid => { const o = gid && gid !== ge.id ? findGoal(gid) : null; return o && !o.archived ? ` <span style="color:var(--muted); font-size:0.74rem;">(now in 🧲 ${esc(o.title.length > 22 ? o.title.slice(0, 22) + '…' : o.title)})</span>` : ''; };
       const row = (kind, id, label, gid) => `
         <label class="check-row" style="margin-bottom:6px;">
           <input type="checkbox" ${ge[kind].includes(id) ? 'checked' : ''} onchange="geToggle('${kind}', '${id}', this.checked)" />
@@ -12334,48 +12744,53 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </label>`;
       const proms = livePromises();
       const behs = state.behaviors.filter(b => !b.archived).sort((x, y) => (x.mode === y.mode ? x.order - y.order : x.mode === 'auto' ? -1 : 1));
+      const tasks = state.tasks.filter(t => pullTaskOk(t) && !isLeapDecision(t)).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'task' ? -1 : 1));
       const decs = state.tasks.filter(t => !t.archived && isLeapDecision(t));
+      const probs = state.problems.filter(x => !x.archived && x.status !== 'solved');
       let mom = '';
       if (g) {
         const wk = goalWeek(g);
+        const r = pullRank(g);
         mom = `
           <div class="gl-mom">
             <b>${toBn(wk.total)}</b>
-            <span>${wk.total === 1 ? 'move' : 'moves'} in the last 7 days from what is linked below.<br/>A kept promise, a behavior done or a Leap Decision made each count as one.</span>
+            <span>${pullMovesWord(wk.total)} in the last 7 days${r ? ` · ranked #${toBn(r)}` : ''}.<br/>A kept promise, a behavior done, a task done, a decision made or work on a problem each count as one.</span>
           </div>`;
       }
       const body = `
         ${mom}
         <div class="ed-sec">
-          <label class="field-label" for="glfTitle">Goal</label>
-          <input type="text" id="glfTitle" maxlength="160" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. Finish the first draft of my book" />
-          <label class="field-label" for="glfWhy">Why it matters <span class="field-sub">(optional)</span></label>
+          <label class="field-label" for="glfTitle">Pull</label>
+          <input type="text" id="glfTitle" maxlength="160" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. AMC · Family · My book · Health" />
+          <label class="field-label" for="glfWhy">Why it deserves your attention <span class="field-sub">(optional)</span></label>
           <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. So the ideas I teach live beyond the class">${esc(ge.why)}</textarea>
-          <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional)</span></label>
+          <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional, for a Pull that ends)</span></label>
           <input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" style="margin-bottom:0;" />
         </div>
         <div class="ed-sec">
           ${!isNew ? `
             <div class="gl-st">
-              <button type="button" class="${ge.status === 'active' ? 'on' : ''}" onclick="ge.status='active'; renderGoalEditor();">◎ Active</button>
-              <button type="button" class="${ge.status === 'achieved' ? 'on won' : ''}" onclick="ge.status='achieved'; ge.focus=false; renderGoalEditor();">🏆 Achieved</button>
+              <button type="button" class="${ge.status === 'active' ? 'on' : ''}" onclick="ge.status='active'; renderGoalEditor();">🧲 Active</button>
+              <button type="button" class="${ge.status === 'achieved' ? 'on won' : ''}" onclick="ge.status='achieved'; ge.focus=false; renderGoalEditor();">🏁 Completed</button>
             </div>` : ''}
           <label class="check-row" style="margin:0;">
             <input type="checkbox" ${ge.focus ? 'checked' : ''} ${ge.status === 'achieved' ? 'disabled' : ''} onchange="ge.focus=this.checked" />
-            <span><strong>★ This week’s main goal</strong><br/><span style="color:var(--muted); font-size:0.76rem;">Only one at a time. It shows at the top of Today.</span></span>
+            <span><strong>◉ Today’s Pull</strong><br/><span style="color:var(--muted); font-size:0.76rem;">One at a time, for today. With none picked, #1 leads.</span></span>
           </label>
         </div>
         <div class="ed-sec">
-          <div class="ed-sec-title">🔗 What moves this goal?</div>
-          <div class="ed-sec-sub">Each item can serve one goal. You can also pick the goal while making a promise, a behavior or a Leap Decision.</div>
+          <div class="ed-sec-title">🔗 What feeds this Pull?</div>
+          <div class="ed-sec-sub">Each item serves one Pull. You can also pick the Pull while making a promise, behavior, task, decision or problem.</div>
           ${proms.length ? `<div class="gl-ed-group">🎯 Promises</div>${proms.map(p => row('p', p.id, `${getStage(p).icon} ${esc(p.title)}`, p.goalId)).join('')}` : ''}
           ${behs.length ? `<div class="gl-ed-group">⚖️ Behavior Modes</div>${behs.map(b => row('b', b.id, `${BM[b.mode].ico} ${esc(b.name)}`, b.goalId)).join('')}` : ''}
+          ${tasks.length ? `<div class="gl-ed-group">📌 Tasks</div>${tasks.map(t => row('t', t.id, `${t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${decs.length ? `<div class="gl-ed-group">🚀 Leap Decisions</div>${decs.map(t => row('d', t.id, `🚀 ${esc(t.title)}`, t.goalId)).join('')}` : ''}
-          ${proms.length || behs.length || decs.length ? '' : '<div class="hint-line">Nothing to link yet.</div>'}
+          ${probs.length ? `<div class="gl-ed-group">🧩 Problems</div>${probs.map(x => row('x', x.id, `🧩 ${esc(x.name)}`, x.goalId)).join('')}` : ''}
+          ${proms.length || behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
         </div>
-        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this goal (links are kept)</button>` : ''}`;
+        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this Pull (links are kept)</button>` : ''}`;
       keepScroll(panel, () => {
-        panel.innerHTML = sheetHead('◎ GOALS', isNew ? 'New goal' : 'Edit goal', 'A milestone on the way to who you are becoming.', "closeModal('goalModal')") + `
+        panel.innerHTML = sheetHead('🧲 PULLS', isNew ? 'New Pull' : 'Edit Pull', PULL_QUOTE_SHORT, "closeModal('goalModal')") + `
           <div class="sheet-body">${body}</div>
           <div class="sheet-foot">
             <button type="button" class="btn btn-outline" onclick="closeModal('goalModal')">Cancel</button>
@@ -12386,23 +12801,34 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function goalSave() {
       if (!ge) return;
       const title = (ge.title || '').trim();
-      if (!title) { showToast('Write the goal first.'); document.getElementById('glfTitle')?.focus(); return; }
+      if (!title) { showToast('Name the Pull first.'); document.getElementById('glfTitle')?.focus(); return; }
       const today = getLocalTodayISO();
       let g = findGoal(ge.id);
       const isNew = !g;
+      const un = ge.kind === 'uninvited';
       if (!g) {
-        g = { id: newId('g_'), created: today, archived: false, archivedISO: '', achievedISO: '',
+        g = { id: newId('g_'), created: today, archived: false, archivedISO: '', achievedISO: '', target: '', status: 'active',
+              kind: un ? 'uninvited' : 'chosen', hits: {},
               order: state.goals.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
         state.goals.push(g);
       }
-      const wasWon = g.status === 'achieved';
       g.title = title;
       g.why = (ge.why || '').trim();
+      if (un) {
+        saveState();
+        closeModal('goalModal');
+        ge = null;
+        renderAll();
+        if (isOpen('captureModal')) renderCapture();
+        showToast(isNew ? '🧲 Named. Tap ＋1 each time it pulls you.' : 'Saved');
+        return;
+      }
+      const wasWon = g.status === 'achieved';
       g.target = /^\d{4}-\d{2}-\d{2}$/.test(ge.target || '') ? ge.target : '';
       g.status = ge.status === 'achieved' ? 'achieved' : 'active';
       if (g.status === 'achieved' && !wasWon) g.achievedISO = today;
       if (g.status === 'active') g.achievedISO = '';
-      // Links: ticked items serve this goal; unticked ones that served it are freed (nothing deleted)
+      // Links: ticked items serve this Pull; unticked ones that served it are freed (nothing deleted)
       const link = (arr, ids, ok) => arr.forEach(x => {
         if (!ok(x)) return;
         if (ids.includes(x.id)) x.goalId = g.id;
@@ -12410,20 +12836,23 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       });
       link(state.promises, ge.p, p => !p.archived);
       link(state.behaviors, ge.b, b => !b.archived);
+      link(state.tasks, ge.t, t => pullTaskOk(t) && !isLeapDecision(t));
       link(state.tasks, ge.d, t => !t.archived && isLeapDecision(t));
-      if (g.status === 'active' && ge.focus) state.goalFocus = { id: g.id, since: today };
-      else if (state.goalFocus.id === g.id) state.goalFocus = { id: '', since: '' };
+      link(state.problems, ge.x, x => !x.archived && x.status !== 'solved');
+      if (g.status === 'active' && ge.focus) state.pullDay = { iso: today, id: g.id };
+      else if (state.pullDay.id === g.id) state.pullDay = { iso: '', id: '' };
       saveState();
       closeModal('goalModal');
       ge = null;
       renderAll();
-      showToast(g.status === 'achieved' && !wasWon ? `🏆 Goal achieved: “${g.title}”` : isNew ? '◎ New goal added' : '◎ Goal saved');
+      showToast(g.status === 'achieved' && !wasWon ? `🏁 Completed: “${g.title}”` : isNew ? '🧲 New Pull added' : '🧲 Pull saved');
     }
     function goalArchive() {
       const g = ge && findGoal(ge.id);
       if (!g) return;
       g.archived = true;
       g.archivedISO = getLocalTodayISO();
+      if (state.pullDay.id === g.id) state.pullDay = { iso: '', id: '' };
       if (state.goalFocus.id === g.id) state.goalFocus = { id: '', since: '' };
       saveState();
       closeModal('goalModal');
@@ -12438,7 +12867,122 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       g.archivedISO = '';
       saveState();
       renderAll();
-      showToast('Goal restored');
+      showToast('Pull restored');
+    }
+
+    /* ---------- 📊 Pulls Review (Feedback): did attention follow the ranking this week? ---------- */
+    function pullMove(id, toRank) {
+      const list = activeGoals();
+      const from = list.findIndex(g => g.id === id);
+      if (from < 0) return;
+      const to = Math.max(0, Math.min(list.length - 1, toRank - 1));
+      const [g] = list.splice(from, 1);
+      list.splice(to, 0, g);
+      pullApplyRanked(list);
+      showToast(`#${toBn(to + 1)} · ${g.title.length > 28 ? g.title.slice(0, 28) + '…' : g.title}`);
+    }
+    function pullApplyRanked(list) {
+      const ids = list.map(g => g.id);
+      const rest = state.goals.filter(g => !ids.includes(g.id)).sort((a, b) => a.order - b.order);
+      [...list, ...rest].forEach((g, i) => { g.order = i; });
+      state.pullReview.log.push({ iso: getLocalTodayISO(), order: ids });
+      state.pullReview.log = state.pullReview.log.slice(-60);
+      state.pullReview.lastISO = getLocalTodayISO();
+      saveState();
+      renderAll();
+    }
+    function pullApplySuggested() {
+      const A = pullAttention('week');
+      pullApplyRanked(A.actual.map(r => r.g));
+      showToast('Re-ranked by where your attention went this week');
+    }
+    function pullKeepOrder() {
+      state.pullReview.lastISO = getLocalTodayISO();
+      saveState();
+      renderAll();
+      showToast('✓ Ranking kept. Now guard it this week.');
+    }
+    function pullProblemFor(id) {
+      const g = findGoal(id);
+      if (!g) return;
+      const r = ensureProblem(g.title, g.why || 'An uninvited Pull on my attention');
+      if (!r) return;
+      saveState();
+      renderAll();
+      openProblem(r.x.id);
+    }
+    function renderPullReview() {
+      const box = document.getElementById('pullRevBox');
+      if (!box) return;
+      const today = getLocalTodayISO();
+      const A = pullAttention('week');
+      const reviewed = (state.pullReview.lastISO || '') >= goalWeekStart(today);
+      const top = A.rows[0];
+      const topPct = top ? pullShare(top.n, A.total) : 0;
+      const chosenPct = pullShare(A.chosen, A.total);
+      const unPct = pullShare(A.uninv, A.total);
+      const misfit = A.rows.filter(r => r.delta !== 0);
+      const rowHtml = r => {
+        const color = PULL_COLORS[(r.rank - 1) % PULL_COLORS.length];
+        const pct = pullShare(r.n, A.chosen);
+        let say = '', act = '';
+        if (!A.chosen) say = '<span class="pr-say">No moves counted this week.</span>';
+        else if (r.delta > 0) {
+          say = `<span class="pr-say up">▲ Got more than its rank: #${toBn(r.pos)} by attention. If that is right, move it up. If not, it is leaking attention from higher Pulls.</span>`;
+          act = `<button type="button" class="pr-btn" onclick="pullMove('${r.g.id}', ${r.pos})">Move up to #${toBn(r.pos)}</button>`;
+        } else if (r.delta < 0) {
+          say = `<span class="pr-say dn">▼ Got less than its rank: #${toBn(r.pos)} by attention. Protect time for it, or move it down.</span>`;
+          act = `<button type="button" class="pr-btn" onclick="pullMove('${r.g.id}', ${r.pos})">Move down to #${toBn(r.pos)}</button>`;
+        } else say = '<span class="pr-say ok">✓ Attention matched its rank.</span>';
+        return `
+          <div class="pr-row" style="--pc:${color}">
+            <div class="pr-top">
+              <span class="pm-rank" style="background:${color}">${toBn(r.rank)}</span>
+              <span class="pr-name">${esc(r.g.title)}</span>
+              <span class="pr-n">${toBn(r.n)} <small>${toBn(pct)}%</small></span>
+            </div>
+            <div class="pm-track wide"><i style="width:${pullShare(r.n, Math.max(1, ...A.rows.map(x => x.n)))}%; background:${color}"></i></div>
+            ${say}
+            ${act ? `<div class="pr-acts">${act}</div>` : ''}
+          </div>`;
+      };
+      const unSorted = [...A.unRows].sort((a, b) => b.n - a.n);
+      const worst = unSorted[0] && unSorted[0].n ? unSorted[0] : null;
+      box.innerHTML = `
+        <div class="pr-hero">
+          <div class="gl-kicker">📊 PULLS REVIEW · LAST 7 DAYS</div>
+          <div class="pr-range">${formatDateBn(A.days[0])} to ${formatDateBn(A.days[A.days.length - 1])}</div>
+          ${pullBarHtml(A, 'dark')}
+          <div class="pr-stats">
+            <div><b>${toBn(chosenPct)}%</b><span>to ranked Pulls</span></div>
+            <div><b>${toBn(topPct)}%</b><span>to #1${top ? ` · ${esc(top.g.title.length > 14 ? top.g.title.slice(0, 14) + '…' : top.g.title)}` : ''}</span></div>
+            <div><b>${toBn(unPct)}%</b><span>uninvited</span></div>
+          </div>
+          <div class="pr-note">${!A.total ? 'Nothing counted yet this week.' : !misfit.length && A.chosen ? '✓ This week your attention followed your ranking. Keep it.' : misfit.length ? `${toBn(misfit.length)} ${misfit.length === 1 ? 'Pull' : 'Pulls'} did not get the attention their rank asks for.` : 'Tie your items to Pulls to see them here.'}${reviewed ? ' · Reviewed this week ✓' : ''}</div>
+        </div>
+        <div class="card pr-card">
+          <div class="kicker">Your ranking vs. where attention went</div>
+          ${A.rows.length ? A.rows.map(rowHtml).join('') : `<div class="gl-empty">No ranked Pulls yet. <a href="#" onclick="openGoalsSection(); return false;">Name your Pulls</a>.</div>`}
+          ${A.none ? `<div class="pr-none">${toBn(A.none)} ${pullMovesWord(A.none)} went to items not tied to any Pull. Tie them so the map tells the truth.</div>` : ''}
+          ${A.chosen && misfit.length ? `
+            <div class="pr-foot">
+              <button type="button" class="btn btn-outline btn-sm" onclick="pullKeepOrder()">Keep my ranking</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="pullApplySuggested()">Re-rank by attention</button>
+            </div>` : A.chosen && !reviewed ? `<div class="pr-foot"><button type="button" class="btn btn-gold btn-sm" onclick="pullKeepOrder()">✓ Mark this week reviewed</button></div>` : ''}
+        </div>
+        <div class="card pr-card">
+          <div class="kicker">Uninvited Pulls this week</div>
+          ${unSorted.map(u => `
+            <div class="pr-un"><span>${esc(u.g.title)}</span><b>${toBn(u.n)}×</b></div>`).join('')}
+          <div class="pr-un"><span>⚡ Open loops</span><b>${toBn(A.loops)}</b></div>
+          ${worst ? `
+            <div class="pr-say dn" style="margin-top:8px;">The biggest uninvited Pull was <b>${esc(worst.g.title)}</b> (${toBn(worst.n)}×). Order it: give it a set time, or work on it as a problem.</div>
+            <div class="pr-acts"><button type="button" class="pr-btn" onclick="pullProblemFor('${worst.g.id}')">🧩 Work on it as a problem</button></div>` : ''}
+          <button type="button" class="pu-add" onclick="openGoal(null, 'uninvited')">＋ Name an uninvited Pull</button>
+        </div>
+        <div class="card pg-note" style="font-size:0.83rem;">
+          <div class="quote-bar" style="margin:0;">Ranking is a promise about attention. The review shows whether you kept it. Move a Pull only when the new place is true, not to make the chart look tidy.</div>
+        </div>`;
     }
 
     /* =====================================================================
