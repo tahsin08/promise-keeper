@@ -2810,6 +2810,67 @@
     .tm-kind { margin-bottom: 10px; }
     .tm-kind .seg-btn.k-task.active { color: var(--k-task); }
     .tm-kind .seg-btn.k-rec.active { color: var(--k-rec); }
+
+    /* ◎ Goals (Tahsin, Dec 21, 2026): top of Identity, one slim line on Today, links from promises, behaviors and Leap Decisions */
+    .gl-sec { margin-bottom: 16px; }
+    .gl-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 18px 16px 16px; margin-bottom: 12px; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.3); box-shadow: 0 12px 28px rgba(15, 29, 54, 0.16); }
+    .gl-hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 22px solid rgba(212, 166, 72, 0.07); pointer-events: none; }
+    .gl-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; color: var(--gold-bright); }
+    .gl-motto { font-size: 0.95rem; font-weight: 700; line-height: 1.45; color: #fff; margin: 6px 0 12px; }
+    .gl-focus { position: relative; z-index: 1; display: block; width: 100%; text-align: left; font-family: inherit; cursor: pointer; background: rgba(212, 166, 72, 0.12); border: 1px solid rgba(212, 166, 72, 0.38); border-radius: 14px; padding: 11px 13px; margin-bottom: 12px; color: inherit; }
+    .gl-focus-l { font-size: 0.64rem; font-weight: 800; letter-spacing: 1.4px; color: var(--gold-bright); }
+    .gl-focus-t { font-size: 1.02rem; font-weight: 800; color: #fff; margin-top: 3px; line-height: 1.35; overflow-wrap: anywhere; }
+    .gl-focus-m { font-size: 0.75rem; color: #aebbd2; margin-top: 4px; }
+    .gl-focus.empty { background: rgba(255, 255, 255, 0.04); border-style: dashed; border-color: rgba(255, 255, 255, 0.18); }
+    .gl-focus.empty .gl-focus-t { font-size: 0.84rem; font-weight: 600; color: #c9d3e4; }
+    .gl-add { position: relative; z-index: 1; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; border: none; border-radius: 12px; padding: 10px 16px; background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--navy); }
+    .gl-list { display: flex; flex-direction: column; }
+    .gl-card { position: relative; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 16px; padding: 13px 12px 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .gl-card.is-focus { border-color: #e3cf9e; border-left-color: var(--navy); background: linear-gradient(180deg, #fffdf7, #fff); }
+    .gl-top { display: flex; align-items: flex-start; gap: 6px; }
+    .gl-name { flex: 1; min-width: 0; font-size: 0.95rem; font-weight: 800; color: var(--navy); line-height: 1.35; overflow-wrap: anywhere; padding-top: 3px; }
+    .gl-star { flex-shrink: 0; width: 36px; height: 36px; margin: -4px 0 -4px; border: none; background: none; font-size: 1.15rem; line-height: 1; color: #c4b48f; cursor: pointer; border-radius: 10px; font-family: inherit; }
+    .gl-star.on { color: var(--gold); }
+    .gl-star:active { background: var(--gold-soft); }
+    .gl-why { font-size: 0.79rem; color: var(--muted); line-height: 1.5; margin: 3px 0 0; overflow-wrap: anywhere; }
+    .gl-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .gl-pill { font-size: 0.7rem; font-weight: 700; color: #5a4512; background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+    .gl-pill.navy { color: #fff; background: var(--navy); }
+    .gl-pill.late { color: var(--red); background: var(--red-bg); }
+    .gl-pill.ok { color: var(--green); background: var(--green-bg); }
+    .gl-pill.dim { color: var(--muted); background: #f1efe9; }
+    .gl-links { font-size: 0.74rem; color: var(--muted); margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+    .gl-links b { color: var(--text); font-weight: 700; }
+    .gl-dots { display: flex; gap: 3px; margin-top: 9px; }
+    .gl-dots i { flex: 1; height: 5px; border-radius: 3px; background: #ece6d6; }
+    .gl-dots i.on { background: var(--gold); }
+    .gl-dots i.on2 { background: var(--navy); }
+    .gl-empty { background: #fff; border: 1px dashed #d9c9a0; border-radius: 16px; padding: 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .gl-empty b { color: var(--navy); }
+    .gl-more { background: #fff; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; }
+    .gl-more summary { cursor: pointer; font-size: 0.82rem; font-weight: 800; color: var(--navy); padding: 11px 14px; list-style: none; }
+    .gl-more summary::-webkit-details-marker { display: none; }
+    .gl-more-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid #f0ead9; }
+    .gl-more-row span { flex: 1; min-width: 0; font-size: 0.84rem; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+    .gl-more-row small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+    .gl-more-row .btn { width: auto; flex-shrink: 0; }
+    .gl-line { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: #fff; border: 1px solid #e3cf9e; border-left: 4px solid var(--gold); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; box-shadow: var(--shadow); color: var(--text); }
+    .gl-line-k { flex-shrink: 0; font-size: 0.66rem; font-weight: 800; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+    .gl-line-t { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gl-line-d { flex-shrink: 0; font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .gl-line-go { flex-shrink: 0; color: var(--gold); font-weight: 800; }
+    .gl-line.soft { border-left-color: #d9c9a0; box-shadow: none; background: transparent; border-style: dashed; }
+    .gl-line.soft .gl-line-t { font-weight: 600; color: var(--muted); }
+    .gl-ed-group { font-size: 0.74rem; font-weight: 800; color: var(--gold); letter-spacing: 0.6px; margin: 10px 0 6px; text-transform: uppercase; }
+    .gl-ed-group:first-of-type { margin-top: 4px; }
+    .gl-st { display: flex; gap: 8px; margin: 2px 0 10px; }
+    .gl-st button { flex: 1; font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; border-radius: 12px; padding: 9px 6px; border: 1px solid var(--border); background: #fff; color: var(--muted); }
+    .gl-st button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .gl-st button.on.won { background: var(--green); border-color: var(--green); }
+    .gl-mom { display: flex; align-items: center; gap: 12px; background: var(--gold-soft); border-radius: 14px; padding: 11px 13px; margin-bottom: 12px; }
+    .gl-mom b { font-size: 1.4rem; color: var(--navy); line-height: 1; }
+    .gl-mom span { font-size: 0.78rem; color: #5a4512; line-height: 1.4; }
+    .goal-pick-lbl { display: block; }
   </style>
 </head>
 <body>
@@ -2879,6 +2940,8 @@
       <!-- TAB 1: আজকের রাত -->
       <!-- আজকের রাত: ঢুকেই প্রমিস (তাহসিন, ২০ ডিসেম্বর ২০২৬)। বাকি সব নিচে, এক লাইনের ঢোকার পথ হয়ে। -->
       <section id="tab-today">
+        <!-- ◎ This week's main goal: one slim line at the very top (Tahsin, Dec 21, 2026) -->
+        <div id="goalLineContainer"></div>
         <div id="sectorSwitchContainer"></div>
         <div id="yesterdayReminderContainer"></div>
         <div id="todayCardContainer"></div>
@@ -2904,6 +2967,7 @@
 
       <!-- TAB: 🪪 পরিচয় (শুধু পরিচয় আর 🧩 সমস্যা) -->
       <section id="tab-strength" class="hidden">
+        <div id="goalsBox"></div>
         <div id="identityBox"></div>
       </section>
 
@@ -3203,6 +3267,7 @@
       <div id="newPPromiseForm"></div>
       <label class="field-label">Bind to a ritual? <span class="field-sub">(optional)</span></label>
       <select id="newPRitual"></select>
+      <div id="newPGoalWrap"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('addPromiseModal')">Cancel</button>
         <button type="button" class="btn btn-gold" onclick="createNewPromise()">✨ Start ✓</button>
@@ -3458,6 +3523,10 @@
   </div>
 
   <!-- 🪪 পরিচয় (বটম শিট) -->
+  <div class="modal-bg sheet-bg" id="goalModal">
+    <div class="modal-panel sheet" id="goalPanel"></div>
+  </div>
+
   <div class="modal-bg sheet-bg" id="bmModal">
     <div class="modal-panel sheet" id="bmPanel"></div>
   </div>
@@ -3500,7 +3569,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-21.2';
+    const PK_BUILD = '2026-12-21.3';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -3793,6 +3862,7 @@
       migrateProblemState(s);
       migrateBehaviorState(s);
       migrateCinboxState(s);
+      migrateGoalState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -4439,6 +4509,7 @@
         currentSector = HOME_SECTORS.includes(homeSector) ? homeSector : 'habit';
       }
       homeSector = currentSector;
+      renderGoalLine();
       renderSectorSwitch();
       const sec = currentSector;
       document.getElementById('todayCardContainer').classList.toggle('hidden', sec !== 'habit');
@@ -6227,6 +6298,7 @@
       de.ideaId = '';
       de.inboxId = '';
       de.identityId = t ? (t.identityId || '') : '';
+      de.goalId = t ? (t.goalId || '') : '';
       if (!t && prefill) {
         if (prefill.title) de.title = prefill.title;
         if (prefill.srcTopic) de.srcTopics = [prefill.srcTopic];
@@ -6291,6 +6363,7 @@
           <input type="time" value="${esc(de.time)}" onchange="de.time=this.value" />
           <label class="field-label">🪪 Which identity does it support? <span class="field-sub">(optional · a vote when a task from here is ✓)</span></label>
           <select onchange="de.identityId=this.value" style="margin-bottom:0;">${identityOptions(de.identityId)}</select>
+          ${goalPickerHtml('de-goalId', de.goalId, 'de.goalId=this.value')}
         </div>
 
         <div class="ed-sec">
@@ -6424,7 +6497,8 @@
         outCount: de.outCount,
         autoTask: de.autoTask,
         srcTopics: [...de.srcTopics],
-        identityId: de.identityId && findIdentity(de.identityId) ? de.identityId : ''
+        identityId: de.identityId && findIdentity(de.identityId) ? de.identityId : '',
+        goalId: validGoalId(de.goalId)
       };
       const wasEdit = !!de.id;
       if (!wasEdit) data.srcAt = Object.fromEntries(de.srcTopics.map(x => [x, getLocalTodayISO()]));
@@ -6472,7 +6546,7 @@
         when: p.setup.firstWhen || '', where: p.setup.firstWhere || '', what: p.setup.firstWhat || '',
         startDate: p.startDate || getLocalTodayISO(), ritualId: p.ritualId || '',
         problem: p.problem || '', solution: p.solution || '',
-        floor: p.floor || '', identityId: p.identityId || '',
+        floor: p.floor || '', identityId: p.identityId || '', goalId: p.goalId || '',
         probName: (findProblem(p.problemId) || {}).name || ''
       };
       pe = { id, v, orig: JSON.stringify(v), armed: false };
@@ -6515,6 +6589,7 @@
           <label class="field-label">🪪 Which identity does it vote for?</label>
           <select id="pe-identityId" onchange="peSet('identityId', this.value)" style="margin-bottom:0;">${identityOptions(v.identityId)}</select>
           ${liveIdentities().length ? '' : `<div class="hint-line" style="margin:6px 0 0;">No identity yet. <button type="button" class="mini-link" onclick="openIdentity()">🪪 Set your identity →</button></div>`}
+          ${goalPickerHtml('pe-goalId', v.goalId, "peSet('goalId', this.value)")}
         </div>
         <div class="ed-sec">
           <div class="ed-sec-title">✏️ Plan</div>
@@ -6625,6 +6700,7 @@
       p.problemId = pr ? pr.x.id : '';
       p.floor = (v.floor || '').trim();
       p.identityId = v.identityId && findIdentity(v.identityId) ? v.identityId : '';
+      p.goalId = validGoalId(v.goalId);
       if (ritualChanged) normalizeOrderOf(state);
       saveState();
       closeModal('promiseEditModal');
@@ -8038,6 +8114,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* ================= TAB 4: শক্তি (অটোমেটিসিটি, র‍্যাঙ্কিং, রিচুয়াল) ================= */
     function renderStrengthTab() {
+      renderGoalsSection();
       document.getElementById('identityBox').innerHTML = renderIdentityTab();
       document.getElementById('atolBox').innerHTML = renderAtolCard();
       document.getElementById('threadBox').innerHTML = renderThreadCard();
@@ -8470,6 +8547,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('newPRitual').innerHTML =
         `<option value="">— Separate commitment —</option>` +
         state.rituals.map(r => `<option value="${r.id}">🔗 ${esc(r.name)}</option>`).join('');
+      document.getElementById('newPGoalWrap').innerHTML = goalPickerHtml('newPGoal', (prefill && prefill._goal) || '', '');
       document.getElementById('addPromiseModal').classList.add('open');
     }
 
@@ -8480,6 +8558,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const np = createPromiseObj(title, date);
       const pr = readPromiseForm('newP', np);
       np.ritualId = document.getElementById('newPRitual').value || '';
+      np.goalId = validGoalId((document.getElementById('newPGoal') || {}).value || '');
       state.promises.push(np);
       normalizeOrderOf(state);
       if (pendingIdeaId) {
@@ -8798,7 +8877,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
       const t = e.target;
       if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
-      if (currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan') return;
+      if (currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan' && currentTab !== 'strength') return;
       const sortItem = t.closest('.pk-sortable');
       const lp = sortItem ? null : t.closest('[data-lp]');
       if (!sortItem && !lp) return;
@@ -8896,7 +8975,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!d) return;
       const first = d.tops[0], last = d.tops[d.tops.length - 1], me = d.tops[d.idx];
       let dy = d.y - d.startY + (window.scrollY - d.startScroll);
-      if (currentTab !== 'plan') dy = Math.max(first.top - me.top - 16, Math.min(last.top + last.h - (me.top + me.h) + 16, dy));
+      if (currentTab !== 'plan') {
+        // keep the card near the list, but always let its centre pass the first/last item's centre (cards can differ in height)
+        const lo = Math.min(first.top - me.top - 16, first.top + first.h / 2 - (me.top + me.h / 2) - 8);
+        const hi = Math.max(last.top + last.h - (me.top + me.h) + 16, last.top + last.h / 2 - (me.top + me.h / 2) + 8);
+        dy = Math.max(lo, Math.min(hi, dy));
+      }
       pkDropBarHover();
       d.el.style.transform = `translateY(${dy}px) scale(1.02)`;
       const center = me.top + me.h / 2 + dy;
@@ -9071,6 +9155,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const ids = keys.map(k => k.slice(2));
         if (!fillSlots(all, b => ids.includes(b.id), ids)) return;
         all.forEach((b, i) => { b.order = i; });
+      } else if (sl === 'goals') {
+        // ◎ Goals: active goals re-ordered, then order = position (achieved and archived keep theirs after)
+        const ids = keys.map(k => k.slice(2));
+        const act = ids.map(findGoal).filter(Boolean);
+        const rest = state.goals.filter(g => !ids.includes(g.id)).sort((a, b) => a.order - b.order);
+        [...act, ...rest].forEach((g, i) => { g.order = i; });
       } else return;
       saveState();
     }
@@ -11837,7 +11927,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       bmEditId = b ? b.id : null;
       bmEditMode = b ? b.mode : (mode === 'intent' ? 'intent' : 'auto');
       bmCinboxId = !b && prefill && prefill.ci ? prefill.ci : null;
-      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '' };
+      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue, goalId: b.goalId || '' } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '', goalId: '' };
       renderBmEdit();
       document.getElementById('bmModal').classList.add('open');
       if (!b) setTimeout(() => document.getElementById('bmfName')?.focus(), 250);
@@ -11847,6 +11937,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       bmDraft.name = v('bmfName');
       if (bmEditMode === 'auto') { bmDraft.trigger = v('bmfA'); bmDraft.action = v('bmfB'); }
       else { bmDraft.intention = v('bmfA'); bmDraft.cue = v('bmfB'); }
+      if (document.getElementById('bmfGoal')) bmDraft.goalId = v('bmfGoal');
     }
     function bmEditSwitch(m) { bmReadForm(); bmEditMode = m; renderBmEdit(); }
     function renderBmEdit() {
@@ -11873,7 +11964,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
                 f('bmfB', 'Default action <span class="field-sub">· what happens then</span>', bmDraft.action, 'e.g. I will not check my phone')
               : f('bmfA', 'Today’s intention <span class="field-sub">· what to remember daily</span>', bmDraft.intention, 'e.g. Be a little more present, even by 0.01%') +
                 f('bmfB', 'Practice cue <span class="field-sub">· when you will remember</span>', bmDraft.cue, 'e.g. Pause for a moment at the takbir')}
-            <p class="hint-line" style="margin:0;">Mark: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · plus optional reflection'}</p>
+            ${goalPickerHtml('bmfGoal', bmDraft.goalId, '')}
+            <p class="hint-line" style="margin:${state.goals.length ? '10px' : '0'} 0 0;">Mark: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · plus optional reflection'}</p>
           </div>
         </div>
         <div class="sheet-foot" style="grid-template-columns:${bmEditId ? '1fr 2fr' : '1fr'};">
@@ -11893,6 +11985,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       }
       b.mode = bmEditMode;
       ['name', 'trigger', 'action', 'intention', 'cue'].forEach(k => { b[k] = bmDraft[k] || ''; });
+      b.goalId = validGoalId(bmDraft.goalId);
       bmMode = b.mode;
       const fromCi = !bmEditId && bmCinboxId;
       if (fromCi) ciMarkCommitted(bmCinboxId, 'behavior', b.id);
@@ -11921,6 +12014,372 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       saveState();
       renderModesTab();
       showToast('Active again');
+    }
+
+    /* =====================================================================
+       ◎ Goals (Tahsin, Dec 21, 2026)
+       Core idea: Identity is who I am becoming; a Goal is a measured milestone on the way.
+       • Goals sit at the very top of the Identity page; one goal can be this week's main goal,
+         and it shows as one slim line at the top of Today.
+       • A promise, a ⚖️ behavior or a 🚀 Leap Decision can serve one goal (optional), so you can
+         see which actions move which goal.
+       Data (all new, empty in old data; old backups load as before):
+         goals[] {id, title, why, target ('' or ISO), status:'active'|'achieved', achievedISO,
+                  archived, archivedISO, created, order}
+         goalFocus {id, since}  · promise.goalId · behavior.goalId · task.goalId (Leap Decisions)
+       Archive never deletes: links stay, and restore brings everything back.
+       ===================================================================== */
+    function migrateGoalState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      if (!Array.isArray(s.goals)) s.goals = [];
+      s.goals = s.goals.filter(g => isObj(g) && typeof g.title === 'string' && g.title.trim());
+      s.goals.forEach((g, i) => {
+        if (!g.id) g.id = newId('g_');
+        ['why', 'target', 'achievedISO', 'archivedISO'].forEach(k => { if (typeof g[k] !== 'string') g[k] = ''; });
+        if (g.target && !/^\d{4}-\d{2}-\d{2}$/.test(g.target)) g.target = '';
+        if (g.status !== 'achieved') g.status = 'active';
+        g.archived = !!g.archived;
+        if (typeof g.created !== 'string' || !g.created) g.created = getLocalTodayISO();
+        if (typeof g.order !== 'number') g.order = i;
+      });
+      if (!isObj(s.goalFocus)) s.goalFocus = { id: '', since: '' };
+      if (typeof s.goalFocus.id !== 'string') s.goalFocus.id = '';
+      if (typeof s.goalFocus.since !== 'string') s.goalFocus.since = '';
+      const fg = s.goals.find(g => g.id === s.goalFocus.id);
+      if (!fg || fg.archived || fg.status !== 'active') s.goalFocus = { id: '', since: '' };
+      (s.promises || []).forEach(p => { if (typeof p.goalId !== 'string') p.goalId = ''; });
+      (s.behaviors || []).forEach(b => { if (typeof b.goalId !== 'string') b.goalId = ''; });
+      (s.tasks || []).forEach(t => { if (typeof t.goalId !== 'string') t.goalId = ''; });
+    }
+
+    let ge = null;
+    function findGoal(id) { return id ? state.goals.find(g => g.id === id) || null : null; }
+    function goalsBy(fn) { return state.goals.filter(fn).sort((a, b) => a.order - b.order); }
+    function activeGoals() { return goalsBy(g => !g.archived && g.status === 'active'); }
+    function focusGoal() {
+      const g = findGoal(state.goalFocus && state.goalFocus.id);
+      return g && !g.archived && g.status === 'active' ? g : null;
+    }
+    function goalWeekStart(iso) { return addDaysISO(iso, -WEEK_ORDER.indexOf(parseISO(iso).getDay())); }
+    function goalOptions(sel) {
+      const list = state.goals.filter(g => (!g.archived && g.status === 'active') || g.id === sel).sort((a, b) => a.order - b.order);
+      return `<option value="">— No goal —</option>` +
+        list.map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>◎ ${esc(g.title)}${g.status === 'achieved' ? ' (achieved)' : g.archived ? ' (archived)' : ''}</option>`).join('');
+    }
+    function goalPickerHtml(id, sel, onchange) {
+      if (!state.goals.some(g => (!g.archived && g.status === 'active') || g.id === sel)) return '';
+      return `<label class="field-label goal-pick-lbl" for="${id}">◎ Which goal does it serve? <span class="field-sub">(optional)</span></label>
+        <select id="${id}" ${onchange ? `onchange="${onchange}"` : ''} style="margin-bottom:0;">${goalOptions(sel)}</select>`;
+    }
+    function validGoalId(id) { return id && findGoal(id) ? id : ''; }
+    function goalLinks(g) {
+      return {
+        p: state.promises.filter(p => p.goalId === g.id && !p.archived),
+        b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).sort((x, y) => x.order - y.order),
+        d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t))
+      };
+    }
+    // One "move" = a kept promise, a behavior done, or a Leap Decision made, on that day
+    function goalMovesOn(g, iso) {
+      let n = 0;
+      state.promises.forEach(p => { if (p.goalId === g.id && statusOnDate(p, iso) === 'kept') n++; });
+      state.behaviors.forEach(b => { if (b.goalId === g.id && b.log[iso] && b.log[iso].s === 'y') n++; });
+      state.tasks.forEach(t => { if (t.goalId === g.id && t.kind === 'recurring' && t.doneLog && t.doneLog[iso]) n++; });
+      return n;
+    }
+    function goalWeek(g) {
+      const today = getLocalTodayISO();
+      const days = [];
+      for (let off = 6; off >= 0; off--) { const iso = addDaysISO(today, -off); days.push(iso < g.created ? null : goalMovesOn(g, iso)); }
+      return { days, total: days.reduce((a, v) => a + (v || 0), 0) };
+    }
+    function goalDateText(g) {
+      if (!g.target) return null;
+      const today = getLocalTodayISO();
+      const left = daysBetween(today, g.target);
+      const d = parseISO(g.target);
+      const date = formatDateBn(g.target) + (d.getFullYear() !== parseISO(today).getFullYear() ? ' ' + d.getFullYear() : '');
+      if (left > 0) return { date, short: `${toBn(left)}d left`, long: `${toBn(left)} ${left === 1 ? 'day' : 'days'} left`, cls: left <= 7 ? 'navy' : '' };
+      if (left === 0) return { date, short: 'Due today', long: 'Due today', cls: 'navy' };
+      return { date, short: `${toBn(-left)}d past`, long: `${toBn(-left)} ${left === -1 ? 'day' : 'days'} past the date`, cls: 'late' };
+    }
+    function goalLinkLine(g) {
+      const L = goalLinks(g);
+      const parts = [
+        ...L.p.map(p => `${getStage(p).icon} ${esc(p.title)}`),
+        ...L.b.map(b => `${BM[b.mode].ico} ${esc(b.name)}`),
+        ...L.d.map(t => `🚀 ${esc(t.title)}`)
+      ];
+      if (!parts.length) return '<span>Nothing linked yet. Tap to link promises, behaviors or Leap Decisions.</span>';
+      const shown = parts.slice(0, 3).join(' · ');
+      return `<b>Moved by</b> ${shown}${parts.length > 3 ? ` · +${toBn(parts.length - 3)} more` : ''}`;
+    }
+
+    /* ---------- Today: one slim line at the very top ---------- */
+    function renderGoalLine() {
+      const el = document.getElementById('goalLineContainer');
+      if (!el) return;
+      if (sortMode) { el.innerHTML = ''; return; }
+      const g = focusGoal();
+      if (g) {
+        const dt = goalDateText(g);
+        const fresh = (state.goalFocus.since || '') >= goalWeekStart(getLocalTodayISO());
+        el.innerHTML = `
+          <button type="button" class="gl-line" onclick="openGoalsSection()">
+            <span class="gl-line-k">◎ ${fresh ? 'This week' : 'New week'}</span>
+            <span class="gl-line-t">${esc(g.title)}</span>
+            ${dt ? `<span class="gl-line-d">${dt.short}</span>` : ''}
+            <span class="gl-line-go">›</span>
+          </button>`;
+        return;
+      }
+      const any = activeGoals().length;
+      el.innerHTML = `
+        <button type="button" class="gl-line soft" onclick="openGoalsSection()">
+          <span class="gl-line-k">◎ Goal</span>
+          <span class="gl-line-t">${any ? 'Pick this week’s main goal' : 'Set a goal'}</span>
+          <span class="gl-line-go">›</span>
+        </button>`;
+    }
+    function openGoalsSection() {
+      if (currentTab !== 'strength') switchTab('strength');
+      setTimeout(() => {
+        const sec = document.getElementById('goalsSec');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    /* ---------- Identity page: the Goals section at the very top ---------- */
+    function renderGoalsSection() {
+      const box = document.getElementById('goalsBox');
+      if (!box) return;
+      const today = getLocalTodayISO();
+      const act = activeGoals();
+      const fg = focusGoal();
+      let focusHtml;
+      if (fg) {
+        const dt = goalDateText(fg);
+        const wk = goalWeek(fg);
+        const fresh = (state.goalFocus.since || '') >= goalWeekStart(today);
+        focusHtml = `
+          <button type="button" class="gl-focus" onclick="openGoal('${fg.id}')">
+            <div class="gl-focus-l">${fresh ? '★ THIS WEEK’S MAIN GOAL' : '★ NEW WEEK · STILL THE MAIN GOAL?'}</div>
+            <div class="gl-focus-t">${esc(fg.title)}</div>
+            <div class="gl-focus-m">${toBn(wk.total)} ${wk.total === 1 ? 'move' : 'moves'} in the last 7 days${dt ? ` · ${dt.long}` : ''}</div>
+          </button>`;
+      } else {
+        focusHtml = `
+          <div class="gl-focus empty">
+            <div class="gl-focus-l">★ THIS WEEK’S MAIN GOAL</div>
+            <div class="gl-focus-t">${act.length ? 'Tap ☆ on a goal below to make it this week’s focus.' : 'Write your first goal, then make it this week’s focus.'}</div>
+          </div>`;
+      }
+      const cards = act.map(g => {
+        const dt = goalDateText(g);
+        const wk = goalWeek(g);
+        const isF = fg && fg.id === g.id;
+        const L = goalLinks(g);
+        const nLinks = L.p.length + L.b.length + L.d.length;
+        return `
+          <div class="gl-card pk-sortable ${isF ? 'is-focus' : ''}" data-sk="g:${g.id}" onclick="openGoal('${g.id}')">
+            <div class="gl-top">
+              <div class="gl-name">${esc(g.title)}</div>
+              <button type="button" class="gl-star ${isF ? 'on' : ''}" onclick="event.stopPropagation(); goalSetFocus('${g.id}')" aria-label="${isF ? 'This week’s main goal' : 'Make this week’s main goal'}">${isF ? '★' : '☆'}</button>
+              <span class="pk-handle sm" aria-label="Drag to reorder" onclick="event.stopPropagation()">⠿</span>
+            </div>
+            ${g.why ? `<div class="gl-why">${esc(g.why)}</div>` : ''}
+            <div class="gl-meta">
+              ${isF ? '<span class="gl-pill navy">★ This week</span>' : ''}
+              ${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}
+              <span class="gl-pill ${wk.total ? 'ok' : 'dim'}">${toBn(wk.total)} ${wk.total === 1 ? 'move' : 'moves'} · 7 days</span>
+              ${nLinks ? `<span class="gl-pill dim">🔗 ${toBn(nLinks)} linked</span>` : ''}
+            </div>
+            <div class="gl-dots">${wk.days.map(v => `<i class="${v >= 2 ? 'on2' : v ? 'on' : ''}"></i>`).join('')}</div>
+            <div class="gl-links">${goalLinkLine(g)}</div>
+          </div>`;
+      }).join('');
+      const won = goalsBy(g => !g.archived && g.status === 'achieved').sort((a, b) => (b.achievedISO || '').localeCompare(a.achievedISO || ''));
+      const arch = goalsBy(g => g.archived);
+      box.innerHTML = `
+        <section class="gl-sec" id="goalsSec">
+          <div class="gl-hero">
+            <div class="gl-kicker">◎ GOALS</div>
+            <div class="gl-motto">Identity is who you are becoming.<br/>Goals are the milestones on the way.</div>
+            ${focusHtml}
+            <button type="button" class="gl-add" onclick="openGoal()">＋ New goal</button>
+          </div>
+          ${act.length ? `<div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : `
+            <div class="gl-empty"><b>One clear goal is enough to start.</b><br/>e.g. Finish the first draft of my book by March. Then link the promises and behaviors that move it.</div>`}
+          ${won.length ? `
+            <details class="gl-more">
+              <summary>🏆 Achieved (${toBn(won.length)})</summary>
+              ${won.map(g => `
+                <div class="gl-more-row">
+                  <span>${esc(g.title)}<small>${g.achievedISO ? 'Achieved ' + formatDateBn(g.achievedISO) : 'Achieved'}</small></span>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openGoal('${g.id}')">Open</button>
+                </div>`).join('')}
+            </details>` : ''}
+          ${arch.length ? `
+            <details class="gl-more">
+              <summary>🗄 Archived goals (${toBn(arch.length)})</summary>
+              ${arch.map(g => `
+                <div class="gl-more-row">
+                  <span>${esc(g.title)}<small>${g.archivedISO ? formatDateBn(g.archivedISO) + ' · ' : ''}links kept</small></span>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="goalRestore('${g.id}')">Restore</button>
+                </div>`).join('')}
+            </details>` : ''}
+        </section>`;
+    }
+
+    function goalSetFocus(id) {
+      const g = findGoal(id);
+      if (!g || g.archived || g.status !== 'active') return;
+      const fresh = (state.goalFocus.since || '') >= goalWeekStart(getLocalTodayISO());
+      if (state.goalFocus.id === id && fresh) {
+        state.goalFocus = { id: '', since: '' };
+        showToast('No main goal for this week');
+      } else {
+        state.goalFocus = { id, since: getLocalTodayISO() };
+        showToast(`★ This week’s main goal: “${g.title.length > 30 ? g.title.slice(0, 30) + '…' : g.title}”`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    /* ---------- Goal sheet: write, edit, link ---------- */
+    function openGoal(id) {
+      const g = id ? findGoal(id) : null;
+      if (id && !g) return;
+      ge = g
+        ? { id: g.id, title: g.title, why: g.why, target: g.target, status: g.status, focus: state.goalFocus.id === g.id,
+            p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
+            b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
+            d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id) }
+        : { id: null, title: '', why: '', target: '', status: 'active', focus: !focusGoal(), p: [], b: [], d: [] };
+      document.getElementById('goalModal').classList.add('open');
+      renderGoalEditor(true);
+      if (!g) setTimeout(() => document.getElementById('glfTitle')?.focus(), 250);
+    }
+    function geToggle(kind, id, on) {
+      ge[kind] = on ? [...new Set([...ge[kind], id])] : ge[kind].filter(x => x !== id);
+    }
+    function renderGoalEditor(reset) {
+      const panel = document.getElementById('goalPanel');
+      const g = ge.id ? findGoal(ge.id) : null;
+      const isNew = !g;
+      const other = gid => { const o = gid && gid !== ge.id ? findGoal(gid) : null; return o && !o.archived ? ` <span style="color:var(--muted); font-size:0.74rem;">(now in ◎ ${esc(o.title.length > 22 ? o.title.slice(0, 22) + '…' : o.title)})</span>` : ''; };
+      const row = (kind, id, label, gid) => `
+        <label class="check-row" style="margin-bottom:6px;">
+          <input type="checkbox" ${ge[kind].includes(id) ? 'checked' : ''} onchange="geToggle('${kind}', '${id}', this.checked)" />
+          <span>${label}${other(gid)}</span>
+        </label>`;
+      const proms = livePromises();
+      const behs = state.behaviors.filter(b => !b.archived).sort((x, y) => (x.mode === y.mode ? x.order - y.order : x.mode === 'auto' ? -1 : 1));
+      const decs = state.tasks.filter(t => !t.archived && isLeapDecision(t));
+      let mom = '';
+      if (g) {
+        const wk = goalWeek(g);
+        mom = `
+          <div class="gl-mom">
+            <b>${toBn(wk.total)}</b>
+            <span>${wk.total === 1 ? 'move' : 'moves'} in the last 7 days from what is linked below.<br/>A kept promise, a behavior done or a Leap Decision made each count as one.</span>
+          </div>`;
+      }
+      const body = `
+        ${mom}
+        <div class="ed-sec">
+          <label class="field-label" for="glfTitle">Goal</label>
+          <input type="text" id="glfTitle" maxlength="160" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. Finish the first draft of my book" />
+          <label class="field-label" for="glfWhy">Why it matters <span class="field-sub">(optional)</span></label>
+          <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. So the ideas I teach live beyond the class">${esc(ge.why)}</textarea>
+          <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional)</span></label>
+          <input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" style="margin-bottom:0;" />
+        </div>
+        <div class="ed-sec">
+          ${!isNew ? `
+            <div class="gl-st">
+              <button type="button" class="${ge.status === 'active' ? 'on' : ''}" onclick="ge.status='active'; renderGoalEditor();">◎ Active</button>
+              <button type="button" class="${ge.status === 'achieved' ? 'on won' : ''}" onclick="ge.status='achieved'; ge.focus=false; renderGoalEditor();">🏆 Achieved</button>
+            </div>` : ''}
+          <label class="check-row" style="margin:0;">
+            <input type="checkbox" ${ge.focus ? 'checked' : ''} ${ge.status === 'achieved' ? 'disabled' : ''} onchange="ge.focus=this.checked" />
+            <span><strong>★ This week’s main goal</strong><br/><span style="color:var(--muted); font-size:0.76rem;">Only one at a time. It shows at the top of Today.</span></span>
+          </label>
+        </div>
+        <div class="ed-sec">
+          <div class="ed-sec-title">🔗 What moves this goal?</div>
+          <div class="ed-sec-sub">Each item can serve one goal. You can also pick the goal while making a promise, a behavior or a Leap Decision.</div>
+          ${proms.length ? `<div class="gl-ed-group">🎯 Promises</div>${proms.map(p => row('p', p.id, `${getStage(p).icon} ${esc(p.title)}`, p.goalId)).join('')}` : ''}
+          ${behs.length ? `<div class="gl-ed-group">⚖️ Behavior Modes</div>${behs.map(b => row('b', b.id, `${BM[b.mode].ico} ${esc(b.name)}`, b.goalId)).join('')}` : ''}
+          ${decs.length ? `<div class="gl-ed-group">🚀 Leap Decisions</div>${decs.map(t => row('d', t.id, `🚀 ${esc(t.title)}`, t.goalId)).join('')}` : ''}
+          ${proms.length || behs.length || decs.length ? '' : '<div class="hint-line">Nothing to link yet.</div>'}
+        </div>
+        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this goal (links are kept)</button>` : ''}`;
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead('◎ GOALS', isNew ? 'New goal' : 'Edit goal', 'A milestone on the way to who you are becoming.', "closeModal('goalModal')") + `
+          <div class="sheet-body">${body}</div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="closeModal('goalModal')">Cancel</button>
+            <button type="button" class="btn btn-gold" onclick="goalSave()">Save ✓</button>
+          </div>`;
+      }, reset);
+    }
+    function goalSave() {
+      if (!ge) return;
+      const title = (ge.title || '').trim();
+      if (!title) { showToast('Write the goal first.'); document.getElementById('glfTitle')?.focus(); return; }
+      const today = getLocalTodayISO();
+      let g = findGoal(ge.id);
+      const isNew = !g;
+      if (!g) {
+        g = { id: newId('g_'), created: today, archived: false, archivedISO: '', achievedISO: '',
+              order: state.goals.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
+        state.goals.push(g);
+      }
+      const wasWon = g.status === 'achieved';
+      g.title = title;
+      g.why = (ge.why || '').trim();
+      g.target = /^\d{4}-\d{2}-\d{2}$/.test(ge.target || '') ? ge.target : '';
+      g.status = ge.status === 'achieved' ? 'achieved' : 'active';
+      if (g.status === 'achieved' && !wasWon) g.achievedISO = today;
+      if (g.status === 'active') g.achievedISO = '';
+      // Links: ticked items serve this goal; unticked ones that served it are freed (nothing deleted)
+      const link = (arr, ids, ok) => arr.forEach(x => {
+        if (!ok(x)) return;
+        if (ids.includes(x.id)) x.goalId = g.id;
+        else if (x.goalId === g.id) x.goalId = '';
+      });
+      link(state.promises, ge.p, p => !p.archived);
+      link(state.behaviors, ge.b, b => !b.archived);
+      link(state.tasks, ge.d, t => !t.archived && isLeapDecision(t));
+      if (g.status === 'active' && ge.focus) state.goalFocus = { id: g.id, since: today };
+      else if (state.goalFocus.id === g.id) state.goalFocus = { id: '', since: '' };
+      saveState();
+      closeModal('goalModal');
+      ge = null;
+      renderAll();
+      showToast(g.status === 'achieved' && !wasWon ? `🏆 Goal achieved: “${g.title}”` : isNew ? '◎ New goal added' : '◎ Goal saved');
+    }
+    function goalArchive() {
+      const g = ge && findGoal(ge.id);
+      if (!g) return;
+      g.archived = true;
+      g.archivedISO = getLocalTodayISO();
+      if (state.goalFocus.id === g.id) state.goalFocus = { id: '', since: '' };
+      saveState();
+      closeModal('goalModal');
+      ge = null;
+      renderAll();
+      showToast('Archived · links kept');
+    }
+    function goalRestore(id) {
+      const g = findGoal(id);
+      if (!g) return;
+      g.archived = false;
+      g.archivedISO = '';
+      saveState();
+      renderAll();
+      showToast('Goal restored');
     }
 
     /* =====================================================================
