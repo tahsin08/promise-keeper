@@ -2994,6 +2994,77 @@
     .pr-un:first-of-type { border-top: none; }
     .pr-un span { color: var(--navy); font-weight: 700; overflow-wrap: anywhere; }
     .pr-un b { color: var(--red); }
+    /* 🧭 Focus Loop: next-step line on Today, guide page, first-run walkthrough (Tahsin, Dec 21, 2026) */
+    .nx-line { display: flex; align-items: stretch; gap: 0; margin-bottom: 10px; background: var(--navy); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+    .nx-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; background: none; border: none; color: #fff; font-family: inherit; text-align: left; padding: 10px 4px 10px 13px; cursor: pointer; }
+    .nx-k { flex-shrink: 0; font-size: 0.62rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-bright); }
+    .nx-t { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nx-go { flex-shrink: 0; color: var(--gold-bright); font-weight: 800; }
+    .nx-x { flex-shrink: 0; width: 38px; background: none; border: none; border-left: 1px solid rgba(255, 255, 255, 0.1); color: #8f9db7; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+    .nx-main:active, .nx-x:active { background: rgba(212, 166, 72, 0.14); }
+    .fd-guide { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 4px; padding: 10px 12px; border-radius: 14px; background: none; border: 1px dashed rgba(212, 166, 72, 0.35); color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+    .fd-guide:active { background: rgba(212, 166, 72, 0.12); }
+    .fd-guide .fd-ico { font-size: 1.1rem; }
+    .fd-guide b { display: block; font-size: 0.84rem; color: #fff; }
+    .fd-guide small { display: block; font-size: 0.7rem; color: var(--gold-bright); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fd-guide > span:nth-child(2) { flex: 1; min-width: 0; }
+    .fl-hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; border-radius: 18px; padding: 18px 16px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .fl-kicker { font-size: 0.64rem; letter-spacing: 1.8px; font-weight: 800; color: var(--gold-bright); }
+    .fl-title { font-size: 1.2rem; font-weight: 800; margin-top: 4px; }
+    .fl-sub { font-size: 0.82rem; color: #b8c4d9; margin-top: 3px; }
+    .fl-prog { display: flex; gap: 8px; margin-top: 14px; }
+    .fl-prog span { flex: 1; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 8px 4px; font-size: 0.66rem; color: #9fb0cc; font-weight: 700; letter-spacing: 0.4px; }
+    .fl-prog span b { display: block; font-size: 1rem; color: #fff; letter-spacing: 0; }
+    .fl-prog span.ok b { color: var(--gold-bright); }
+    .fl-next { display: block; width: 100%; margin-top: 12px; background: var(--gold); color: #fff; border: none; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 800; text-align: left; cursor: pointer; }
+    .fl-next small { display: block; font-size: 0.62rem; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.85; }
+    .fl-next.calm { background: rgba(255, 255, 255, 0.06); color: #dfe5f0; font-weight: 700; cursor: default; }
+    .fl-sec { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 12px 6px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .fl-sec-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .fl-sec-h b { display: block; font-size: 0.98rem; color: var(--navy); }
+    .fl-sec-h small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .fl-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.86rem; border: 1px solid #e3cf9e; }
+    .fl-when { font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin: 10px 2px 4px; }
+    .fl-when span { color: var(--muted); font-weight: 700; text-transform: none; letter-spacing: 0; }
+    .fl-step { display: flex; align-items: flex-start; gap: 10px; padding: 10px 2px; border-top: 1px solid #f0ead9; }
+    .fl-sec-h + .fl-step, .fl-when + .fl-step { border-top: none; }
+    .fl-tick { flex-shrink: 0; width: 30px; height: 30px; margin-top: 1px; border-radius: 50%; border: 1.5px solid #d9c9a0; background: #fff; color: var(--gold); font-family: inherit; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    .fl-step.done .fl-tick { background: var(--green); border-color: var(--green); color: #fff; }
+    .fl-body { flex: 1; min-width: 0; background: none; border: none; padding: 0; font-family: inherit; text-align: left; color: inherit; cursor: pointer; }
+    .fl-body b { display: block; font-size: 0.9rem; color: var(--navy); }
+    .fl-step.done .fl-body b { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(100, 107, 120, 0.45); }
+    .fl-d { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+    .fl-where { display: block; font-size: 0.7rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
+    .fl-where em { font-style: normal; color: var(--green); }
+    .fl-step.opt .fl-tick { border-style: dashed; }
+    .fl-open { flex-shrink: 0; align-self: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--navy); font-weight: 800; font-family: inherit; cursor: pointer; }
+    .fl-fold summary { list-style: none; cursor: pointer; font-size: 0.8rem; font-weight: 800; color: var(--green); padding: 4px 2px 10px; }
+    .fl-fold summary::-webkit-details-marker { display: none; }
+    .fl-fold .fl-step:first-of-type { border-top: none; }
+    .fl-foot { text-align: center; padding: 6px 6px 20px; }
+    .fl-quote { font-size: 0.86rem; font-style: italic; color: var(--navy); line-height: 1.5; margin: 4px 8px 14px; }
+    .fl-quote span { display: block; font-style: normal; font-size: 0.72rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
+    .fl-foot p { font-size: 0.74rem; color: var(--muted); margin: 10px 0 0; }
+    .wt-body { text-align: center; padding: 6px 22px 22px; }
+    .wt-ico { font-size: 2.2rem; margin: 4px 0 6px; }
+    .wt-k { font-size: 0.64rem; letter-spacing: 1.8px; font-weight: 800; color: var(--gold); }
+    .wt-t { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin: 6px 0 8px; line-height: 1.3; }
+    .wt-ok { font-size: 0.72rem; color: var(--green); font-weight: 800; white-space: nowrap; }
+    .wt-d { font-size: 0.86rem; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+    .wt-where { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--navy); background: var(--gold-soft); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; }
+    .wt-mini { display: flex; gap: 8px; margin: 4px 0 6px; }
+    .wt-mini span { flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px; font-size: 0.74rem; font-weight: 700; color: var(--navy); }
+    .wt-mini b { display: block; color: var(--gold); font-size: 1rem; }
+    .wt-list { text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 4px 12px; margin-bottom: 12px; }
+    .wt-list div { font-size: 0.8rem; color: var(--muted); padding: 8px 0; border-top: 1px solid #f0ead9; line-height: 1.45; }
+    .wt-list div:first-child { border-top: none; }
+    .wt-list b { display: block; color: var(--navy); font-size: 0.84rem; }
+    .wt-dots { display: flex; justify-content: center; gap: 6px; margin: 16px 0 14px; }
+    .wt-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e0d6bd; }
+    .wt-dots i.on { background: var(--gold); width: 20px; border-radius: 4px; }
+    .wt-nav { display: flex; align-items: center; gap: 10px; }
+    .wt-nav .btn { flex: 1; }
+    .wt-skip { background: none; border: none; font-family: inherit; font-size: 0.86rem; font-weight: 700; color: var(--muted); padding: 10px 14px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -3108,6 +3179,8 @@
       <!-- TAB 1: আজকের রাত -->
       <!-- আজকের রাত: ঢুকেই প্রমিস (তাহসিন, ২০ ডিসেম্বর ২০২৬)। বাকি সব নিচে, এক লাইনের ঢোকার পথ হয়ে। -->
       <section id="tab-today">
+        <!-- 🧭 Focus Loop: the one next step, by time of day (Tahsin, Dec 21, 2026) -->
+        <div id="nextStepContainer"></div>
         <!-- 🧲 Today's Pull (one line) and the Attention Map (Tahsin, Dec 21, 2026) -->
         <div id="goalLineContainer"></div>
         <div id="pullMapContainer"></div>
@@ -3218,6 +3291,12 @@
           </p>
           <button type="button" class="btn btn-navy" onclick="openReportCardModal()">📷 View and share report card</button>
         </div>
+      </section>
+
+      <!-- ☰ › 🧭 Focus Loop: the step-by-step guide -->
+      <section id="tab-guide" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
+        <div id="guideBox"></div>
       </section>
 
       <!-- Feedback › 📊 Pulls Review -->
@@ -3705,6 +3784,11 @@
     <div class="modal-panel sheet" id="pullPickPanel"></div>
   </div>
 
+  <!-- 🧭 Focus Loop walkthrough (first open after the update; replay from the guide) -->
+  <div class="modal-bg sheet-bg" id="walkModal">
+    <div class="modal-panel sheet" id="walkPanel"></div>
+  </div>
+
   <div class="modal-bg sheet-bg" id="bmModal">
     <div class="modal-panel sheet" id="bmPanel"></div>
   </div>
@@ -3747,7 +3831,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-21.5';
+    const PK_BUILD = '2026-12-21.6';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4041,6 +4125,7 @@
       migrateBehaviorState(s);
       migrateCinboxState(s);
       migrateGoalState(s);
+      migrateGuideState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -4609,6 +4694,7 @@
       entryNote = buildEntryNote();
       entryNoteDismissed = false;
       renderAll();
+      guideMaybeWalk();
     }
 
     function renderHeader() {
@@ -4686,6 +4772,7 @@
         currentSector = HOME_SECTORS.includes(homeSector) ? homeSector : 'habit';
       }
       homeSector = currentSector;
+      renderNextStep();
       renderGoalLine();
       renderSectorSwitch();
       const sec = currentSector;
@@ -4700,12 +4787,10 @@
       pkSync();
       // Self-Trust is no longer shown (Focus Manager); Behavior Modes and Inbox are on the switch above
       ['repCardContainer', 'bmStripContainer', 'ciStripContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
-      const showMore = !sortMode && sec === 'habit';
-      document.getElementById('todayMoreLabel').classList.toggle('hidden', !showMore);
-      if (showMore) renderEntryNote();
-      else document.getElementById('entryNoteContainer').innerHTML = '';
-      const ml = document.getElementById('todayMoreLabel');
-      ml.classList.toggle('hidden', !showMore || !(document.getElementById('homeReminderContainer').innerHTML.trim() || document.getElementById('entryNoteContainer').innerHTML.trim()));
+      // Lighter Today (Tahsin, Dec 21, 2026): the Blocker Words note lives in ☰ › Feedback › Blocker Words,
+      // the night reminder in ☰ › More › Night Reminder; nothing below the promises any more
+      document.getElementById('todayMoreLabel').classList.add('hidden');
+      document.getElementById('entryNoteContainer').innerHTML = '';
     }
 
     /* 🤝 প্রাণকেন্দ্র: আজকের পাতায় শুধু এক লাইন, পুরোটা নিজের পাতায় */
@@ -4863,7 +4948,14 @@
         const d = getDiffDays(p.startDate);
         return d >= 1 && d <= NIGHTS && !p.nights[d - 1].status;
       });
-      yestEl.innerHTML = sortMode ? '' : yList.slice(0, 3).map(p => {
+      yestEl.innerHTML = sortMode ? '' : yList.length > 1 ? (() => {
+        const p = yList[0], d = getDiffDays(p.startDate);
+        return `
+          <div class="yesterday-strip">
+            <span>⏳ Last night: <strong>${toBn(yList.length)} promises</strong> not marked yet</span>
+            <button type="button" class="yesterday-btn" onclick="openEditNightFor('${p.id}', ${d - 1})">Mark now</button>
+          </div>`;
+      })() : yList.slice(0, 3).map(p => {
         const d = getDiffDays(p.startDate);
         return `
           <div class="yesterday-strip">
@@ -4959,23 +5051,10 @@
       cardEl.innerHTML = html;
 
       // 🌙 দিন বন্ধ: রাতের প্রশ্ন এখন দিন বন্ধের রুটিনের ভেতরে
-      nightEl.innerHTML = sortMode ? '' : renderNightCta();
+      // Day Close moved off Today: the next-step line at the top offers it in the evening; ☰ › Focus Defense › Day Close
+      nightEl.innerHTML = '';
 
-      const p = getActivePromise();
-      remEl.innerHTML = (!sortMode && p && !p.reminderDismissedFromHome && p.reminderEnabled !== false) ? `
-        <div class="card" style="padding:13px 15px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div>
-              <div class="kicker" style="margin:0;">🔔 Night reminder</div>
-              <div style="font-size:0.8rem; color:var(--muted);">Disappears from here once you set it</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <input type="time" id="homeReminderTime" value="${esc(p.reminderTime || '21:30')}" style="width:auto; margin:0; padding:6px 8px; font-size:0.84rem;" onchange="updateReminderTime(this.value)" />
-              <button type="button" class="btn btn-navy btn-sm" style="width:auto;" onclick="openCalendarReminder(true)">Set in Google Calendar</button>
-            </div>
-          </div>
-        </div>
-      ` : '';
+      remEl.innerHTML = '';
     }
 
     function saveNightReflect(val) {
@@ -8888,7 +8967,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'solve', e: '🧩', t: 'What It Solves', s: 'Which problems this app is for' }
     ];
     const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL);
-    const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
+    const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox', 'guide'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
     const HOME_SECTORS = ['habit', 'modes', 'inbox'];
     const PLAN_SECTORS = ['task', 'recurring', 'learn'];
     let homeSector = 'habit', planSector = 'task', pkFromDrawer = false;
@@ -8904,7 +8983,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Trick: while something is open, history holds one “trap” entry; back consumes it and we step back once. */
     let pkNavStack = ['today'];
     const PK_ROOT_TABS = ['today', 'strength', 'problems', 'settings', 'more'];
-    const PK_TAB_LABEL = { today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
+    const PK_TAB_LABEL = { guide: 'Focus Loop', today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
     function pkTabLabel(tab) {
       if (PK_TAB_LABEL[tab]) return PK_TAB_LABEL[tab];
       if (tab === 'faculty') { const f = FACULTIES.find(x => x.k === currentFaculty); return f ? f.t : 'Faculties'; }
@@ -9485,6 +9564,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       pkFromDrawer = true;
       try {
         if (code === 'today') { homeSector = 'habit'; switchSector('habit'); }
+        else if (code === 'guide') switchTab('guide');
         else if (code.startsWith('fac:')) {
           const k = code.slice(4);
           if (k === 'habit') switchTab('today');
@@ -9524,6 +9604,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <button type="button" class="fd-today" onclick="fdGo('today')">
           <svg class="fd-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="18" /><circle class="fg" cx="23" cy="23" r="18" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" /><text x="23" y="23">${c.total ? toBn(pct) + '%' : '—'}</text></svg>
           <span class="fd-today-t"><b>Today · ${toBn(c.done)}/${toBn(c.total)}</b><small>${line}</small></span>
+        </button>
+        <button type="button" class="fd-guide" onclick="fdGo('guide')">
+          <span class="fd-ico">🧭</span>
+          <span><b>Focus Loop · How to use</b><small>${(() => { const n = guideNext(); const su = guideCount('setup'); return n ? 'Next: ' + esc(n.s.t) : su.done < su.total ? `Setup ${toBn(su.done)}/${toBn(su.total)}` : 'Setup done · daily and weekly steps'; })()}</small></span>
+          <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
         </button>
         <div class="fd-label">Faculties</div>
         ${FACULTIES.map(f => {
@@ -9624,6 +9709,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (currentTab === 'problems') renderProblemsPage();
       if (currentTab === 'core') renderCorePage();
       if (currentTab === 'pullrev') renderPullReview();
+      if (currentTab === 'guide') renderGuidePage();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
@@ -9632,6 +9718,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       updateNavDots();
       if (isOpen('facDrawer')) renderFacDrawer();
       if (isOpen('nightModal')) renderNight();
+      if (isOpen('walkModal')) renderWalk();
     }
 
     /* =====================================================================
@@ -12485,7 +12572,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             </div>` : ''}
         </div>`;
     }
-    function pullMapToggle() { pullMapOpen = !pullMapOpen; renderPullMap(); }
+    function pullMapToggle() {
+      pullMapOpen = !pullMapOpen;
+      if (pullMapOpen) { guideSetTick('d_map', true); renderNextStep(); }
+      renderPullMap();
+    }
     function pullMapSet(w) { pullMapWin = w === 'week' ? 'week' : 'day'; renderPullMap(); }
     function openGoalsSection() {
       if (currentTab !== 'strength') switchTab('strength');
@@ -12622,7 +12713,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const loopsToday = state.inbox.filter(x => x.iso === today).length;
       const loopsWeek = W.loops;
       const unHtml = `
-        <div class="pu-box">
+        <div class="pu-box" id="unPullSec">
           <div class="pu-head">
             <div><div class="pu-k">UNINVITED PULLS</div><div class="pu-s">What takes your attention without being chosen. Tap ＋1 each time it pulls you.</div></div>
           </div>
@@ -13454,6 +13545,322 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       }
       if (state.setupCompleted) renderAll();
     });
+
+    /* =====================================================================
+       🧭 Focus Loop: the step-by-step guide (Tahsin, Dec 21, 2026)
+       The app had grown complex, so one framework says what to do first and what next:
+       Setup once (3 steps) · Every day (morning, during the day, night) · Every week.
+       Each step says what to do and opens that exact place. A step counts as done when the data shows it
+       (e.g. Today's Pull picked, day closed) or when it is ticked by hand.
+       Ticks: setup ticks stay; daily ticks reset each day; weekly ticks reset each week (week starts Saturday).
+       state.guide = { setup:{id:iso}, day:{iso,ids[]}, week:{start,ids[]}, walked, walkedISO, hide:{iso,keys[]} }
+       ===================================================================== */
+    function migrateGuideState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      if (!isObj(s.guide)) s.guide = {};
+      const g = s.guide;
+      if (!isObj(g.setup)) g.setup = {};
+      Object.keys(g.setup).forEach(k => { if (typeof g.setup[k] !== 'string') delete g.setup[k]; });
+      if (!isObj(g.day)) g.day = { iso: '', ids: [] };
+      if (typeof g.day.iso !== 'string') g.day.iso = '';
+      if (!Array.isArray(g.day.ids)) g.day.ids = [];
+      if (!isObj(g.week)) g.week = { start: '', ids: [] };
+      if (typeof g.week.start !== 'string') g.week.start = '';
+      if (!Array.isArray(g.week.ids)) g.week.ids = [];
+      g.walked = !!g.walked;
+      if (typeof g.walkedISO !== 'string') g.walkedISO = '';
+      if (!isObj(g.hide)) g.hide = { iso: '', keys: [] };
+      if (typeof g.hide.iso !== 'string') g.hide.iso = '';
+      if (!Array.isArray(g.hide.keys)) g.hide.keys = [];
+    }
+
+    // Is a promise or Behavior Mode tied to the #1 Pull?
+    function guideTopFed() {
+      const top = activeGoals()[0];
+      if (!top) return false;
+      return state.promises.some(p => !p.archived && p.goalId === top.id) || (state.behaviors || []).some(b => !b.archived && b.goalId === top.id);
+    }
+    function guideHits(iso) { return uninvitedPulls().some(g => (g.hits[iso] || 0) > 0) || state.inbox.some(x => x.iso === iso); }
+
+    const GUIDE = [
+      { id: 's_rank', ph: 'setup', t: 'Rank your Pulls', d: 'Write the 3 to 5 things that deserve your attention (e.g. Deen, AMC, Family, My book) and put the most important at #1.', where: 'Identity › Pulls',
+        auto: () => activeGoals().length > 0 },
+      { id: 's_un', ph: 'setup', t: 'Name your uninvited Pulls', d: 'Name what takes your attention without being chosen: Phone, Scrolling, News. Naming them is how you start to notice them.', where: 'Identity › Uninvited Pulls',
+        auto: () => uninvitedPulls().length > 0 },
+      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises or Behavior Modes to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
+        auto: guideTopFed },
+
+      { id: 'd_pick', ph: 'day', when: 'Morning', t: 'Pick Today’s Pull', d: 'Choose the one Pull that gets your best attention today. If you pick none, #1 leads.', where: 'Today › Today’s Pull',
+        auto: () => (state.pullDay || {}).iso === getLocalTodayISO() },
+      { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See your 1 to 3 promises and when you will do each. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
+        auto: () => getHabitTodayCounts().done > 0 },
+      { id: 'd_slip', ph: 'day', when: 'During the day', opt: true, t: 'Attention slipped? Log it', d: 'When something pulls you away, tap ＋1 on it, or park the thought with ⚡. No judging, only counting.', where: '⚡ button',
+        auto: () => guideHits(getLocalTodayISO()) },
+      { id: 'd_idea', ph: 'day', when: 'During the day', opt: true, t: 'New idea? Put it in the Inbox', d: 'Ideas go to the Inbox, not into your day. You decide on them in the weekly review.', where: 'Today › Inbox',
+        auto: () => state.cinbox.some(x => x.created === getLocalTodayISO()) },
+      { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the problem down once and work it in one place, instead of carrying it in your head.', where: 'Problems',
+        auto: () => false },
+      { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, name your progress, then rest.', where: '☰ › Day Close',
+        auto: () => !!(state.shutdown && state.shutdown.log && state.shutdown.log[getLocalTodayISO()]) },
+      { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, against your ranking. ▲ more than its rank, ▼ less.', where: 'Today › Attention Map',
+        auto: () => false },
+
+      { id: 'w_rev', ph: 'week', t: 'Review and re-rank your Pulls', d: 'Compare where attention went with your ranking. Move a Pull up or down, or keep the ranking.', where: '☰ › Feedback › Pulls Review',
+        auto: () => (state.pullReview.lastISO || '') >= goalWeekStart(getLocalTodayISO()) },
+      { id: 'w_inbox', ph: 'week', t: 'Empty the Inbox', d: 'Turn the ideas worth keeping into promises or tasks; set the rest aside.', where: 'Today › Inbox',
+        auto: () => { const c = ciCounts(); return !(c.new || c.pending); } }
+    ];
+    function guideStep(id) { return GUIDE.find(s => s.id === id) || null; }
+    function guideRoll() {
+      const g = state.guide, today = getLocalTodayISO(), wk = goalWeekStart(today);
+      if (g.day.iso !== today) g.day = { iso: today, ids: [] };
+      if (g.week.start !== wk) g.week = { start: wk, ids: [] };
+      return g;
+    }
+    function guideTicked(s) {
+      const g = guideRoll();
+      if (s.ph === 'setup') return !!g.setup[s.id];
+      if (s.ph === 'day') return g.day.ids.includes(s.id);
+      return g.week.ids.includes(s.id);
+    }
+    function guideAuto(s) { try { return !!s.auto(); } catch (e) { return false; } }
+    function guideDone(s) { return guideTicked(s) || guideAuto(s); }
+    function guideSetTick(id, on) {
+      const s = guideStep(id);
+      if (!s) return;
+      const g = guideRoll();
+      if (s.ph === 'setup') { if (on) g.setup[id] = getLocalTodayISO(); else delete g.setup[id]; }
+      else {
+        const list = s.ph === 'day' ? g.day.ids : g.week.ids;
+        const at = list.indexOf(id);
+        if (on && at < 0) list.push(id);
+        if (!on && at >= 0) list.splice(at, 1);
+      }
+      saveState();
+    }
+    function guideTick(id) {
+      const s = guideStep(id);
+      if (!s) return;
+      if (!guideTicked(s) && guideAuto(s)) { showToast('Already done: the app saw it in your data.'); return; }
+      guideSetTick(id, !guideTicked(s));
+      buzz([8]);
+      renderAll();
+    }
+    function guideCount(ph) {
+      const list = GUIDE.filter(s => s.ph === ph && !s.opt);
+      return { done: list.filter(guideDone).length, total: list.length };
+    }
+
+    // Open the exact place in the app for a step
+    function guideScrollTo(id, delay) {
+      setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, delay || 80);
+    }
+    function guideGo(id) {
+      if (isOpen('walkModal')) closeModal('walkModal');
+      const top = activeGoals()[0];
+      switch (id) {
+        case 's_rank': openGoalsSection(); break;
+        case 's_un': if (currentTab !== 'strength') switchTab('strength'); guideScrollTo('unPullSec', 120); break;
+        case 's_feed': if (top) openGoal(top.id); else openGoalsSection(); break;
+        case 'd_pick': if (activeGoals().length) openPullPick(); else openGoalsSection(); break;
+        case 'd_prom': switchSector('habit'); guideScrollTo('todayCardContainer', 120); break;
+        case 'd_slip': openCapture(); break;
+        case 'd_idea': case 'w_inbox': switchSector('inbox'); break;
+        case 'd_stuck': switchTab('problems'); break;
+        case 'd_close': openNight(); break;
+        case 'd_map':
+          pullMapOpen = true;
+          guideSetTick('d_map', true);
+          switchSector('habit');
+          guideScrollTo('pullMapContainer', 120);
+          break;
+        case 'w_rev': switchTab('pullrev'); break;
+      }
+    }
+
+    /* ---------- The one next step, by time of day and state (Today, top line) ---------- */
+    function guideNext() {
+      const now = new Date(), h = now.getHours(), today = getLocalTodayISO();
+      const hide = state.guide.hide.iso === today ? state.guide.hide.keys : [];
+      const pick = (key, k, s) => hide.includes(key) ? null : { key, k, s };
+      const setup = GUIDE.filter(s => s.ph === 'setup');
+      const nextSetup = setup.find(s => !guideDone(s));
+      if (nextSetup) {
+        const r = pick('setup', `Setup ${toBn(setup.indexOf(nextSetup) + 1)}/${toBn(setup.length)}`, nextSetup);
+        if (r) return r;
+      }
+      const st = id => guideStep(id);
+      if (h >= 4 && h < 15 && activeGoals().length && !guideDone(st('d_pick'))) {
+        const r = pick('d_pick', h < 12 ? 'Morning' : 'Today', st('d_pick'));
+        if (r) return r;
+      }
+      if (h >= 19 || h < 4) {
+        if (!guideDone(st('d_close'))) { const r = pick('d_close', 'Tonight', st('d_close')); if (r) return r; }
+        else if (state.goals.some(g => !g.archived) && !guideDone(st('d_map'))) { const r = pick('d_map', 'Tonight', st('d_map')); if (r) return r; }
+      }
+      // Weekly: from Thursday to the week's end (Friday), or when the last review is more than a week old
+      const wd = now.getDay();
+      const last = state.pullReview.lastISO || '';
+      const stale = last && last < addDaysISO(today, -7);
+      if (activeGoals().length > 1 && (wd === 4 || wd === 5 || stale) && !guideDone(st('w_rev'))) {
+        const r = pick('w_rev', 'This week', st('w_rev'));
+        if (r) return r;
+      }
+      return null;
+    }
+    function renderNextStep() {
+      const el = document.getElementById('nextStepContainer');
+      if (!el) return;
+      const n = !sortMode ? guideNext() : null;
+      if (!n) { el.innerHTML = ''; return; }
+      el.innerHTML = `
+        <div class="nx-line">
+          <button type="button" class="nx-main" onclick="guideGo('${n.s.id}')">
+            <span class="nx-k">${n.k}</span>
+            <span class="nx-t">${esc(n.s.t)}</span>
+            <span class="nx-go">›</span>
+          </button>
+          <button type="button" class="nx-x" onclick="guideHideNext('${n.key}')" aria-label="Hide for today">✕</button>
+        </div>`;
+    }
+    function guideHideNext(key) {
+      const today = getLocalTodayISO();
+      if (state.guide.hide.iso !== today) state.guide.hide = { iso: today, keys: [] };
+      if (!state.guide.hide.keys.includes(key)) state.guide.hide.keys.push(key);
+      saveState();
+      renderNextStep();
+      showToast('Hidden for today. The full guide is in ☰ › Focus Loop.');
+    }
+
+    /* ---------- Guide page (☰ › Focus Loop) ---------- */
+    function guideStepHtml(s, n) {
+      const done = guideDone(s), auto = !guideTicked(s) && guideAuto(s);
+      return `
+        <div class="fl-step ${done ? 'done' : ''} ${s.opt ? 'opt' : ''}">
+          <button type="button" class="fl-tick" onclick="guideTick('${s.id}')" aria-label="${done ? 'Done' : 'Mark done'}">${done ? '✓' : (n ? toBn(n) : '')}</button>
+          <button type="button" class="fl-body" onclick="guideGo('${s.id}')">
+            <b>${esc(s.t)}</b>
+            <span class="fl-d">${esc(s.d)}</span>
+            <span class="fl-where">${esc(s.where)}${auto ? ' · <em>done, seen in your data</em>' : ''}</span>
+          </button>
+          <button type="button" class="fl-open" onclick="guideGo('${s.id}')" aria-label="Open">›</button>
+        </div>`;
+    }
+    function renderGuidePage() {
+      const box = document.getElementById('guideBox');
+      if (!box) return;
+      guideRoll();
+      const su = guideCount('setup'), dy = guideCount('day'), wk = guideCount('week');
+      const nx = guideNext();
+      const ofPh = ph => GUIDE.filter(s => s.ph === ph);
+      const dayGroup = when => {
+        const list = ofPh('day').filter(s => s.when === when);
+        return `<div class="fl-when">${when === 'Morning' ? '☀️' : when === 'Night' ? '🌙' : '⏱'} ${when}${when === 'During the day' ? ' <span>as needed</span>' : ''}</div>${list.map(s => guideStepHtml(s)).join('')}`;
+      };
+      box.innerHTML = `
+        <div class="fl-hero">
+          <div class="fl-kicker">🧭 THE FOCUS LOOP</div>
+          <div class="fl-title">How to use Focus Manager</div>
+          <div class="fl-sub">Set up once. Run the loop every day. Review every week.</div>
+          <div class="fl-prog">
+            <span class="${su.done === su.total ? 'ok' : ''}"><b>${toBn(su.done)}/${toBn(su.total)}</b>Setup</span>
+            <span class="${dy.done === dy.total ? 'ok' : ''}"><b>${toBn(dy.done)}/${toBn(dy.total)}</b>Today</span>
+            <span class="${wk.done === wk.total ? 'ok' : ''}"><b>${toBn(wk.done)}/${toBn(wk.total)}</b>This week</span>
+          </div>
+          ${nx ? `<button type="button" class="fl-next" onclick="guideGo('${nx.s.id}')"><small>Next step</small>${esc(nx.s.t)} ›</button>` : `<div class="fl-next calm"><small>Next step</small>Nothing due right now. Keep going.</div>`}
+        </div>
+
+        <div class="fl-sec">
+          <div class="fl-sec-h"><span class="fl-num">1</span><div><b>Setup</b><small>Once · about 10 minutes</small></div></div>
+          ${su.done === su.total
+            ? `<details class="fl-fold"><summary>✓ All ${toBn(su.total)} done · show steps</summary>${ofPh('setup').map((s, i) => guideStepHtml(s, i + 1)).join('')}</details>`
+            : ofPh('setup').map((s, i) => guideStepHtml(s, i + 1)).join('')}
+        </div>
+
+        <div class="fl-sec">
+          <div class="fl-sec-h"><span class="fl-num">2</span><div><b>Every day</b><small>Ticks reset each morning</small></div></div>
+          ${dayGroup('Morning')}
+          ${dayGroup('During the day')}
+          ${dayGroup('Night')}
+        </div>
+
+        <div class="fl-sec">
+          <div class="fl-sec-h"><span class="fl-num">3</span><div><b>Every week</b><small>Thursday or Friday · ticks reset each Saturday</small></div></div>
+          ${ofPh('week').map(s => guideStepHtml(s)).join('')}
+        </div>
+
+        <div class="fl-foot">
+          <div class="fl-quote">“${esc(PK_QUOTE.text)}”<span>${esc(PK_QUOTE.by)}</span></div>
+          <button type="button" class="btn btn-outline" onclick="openWalk()">▶ Replay the walkthrough</button>
+          <p>A step turns ✓ by itself when the app sees it done. You can also tick it by hand.</p>
+        </div>`;
+    }
+
+    /* ---------- First-run walkthrough (shown once, reopenable from the guide) ---------- */
+    let walkAt = 0;
+    function openWalk() {
+      walkAt = 0;
+      state.guide.walked = true;
+      if (!state.guide.walkedISO) state.guide.walkedISO = getLocalTodayISO();
+      saveState();
+      document.getElementById('walkModal').classList.add('open');
+      renderWalk();
+    }
+    function walkMove(d) { walkAt = Math.max(0, Math.min(4, walkAt + d)); renderWalk(); }
+    function walkClose() { closeModal('walkModal'); renderAll(); }
+    function renderWalk() {
+      const panel = document.getElementById('walkPanel');
+      if (!panel) return;
+      const setup = GUIDE.filter(s => s.ph === 'setup');
+      const dots = `<div class="wt-dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === walkAt ? 'on' : ''}"></i>`).join('')}</div>`;
+      let body = '';
+      if (walkAt === 0) {
+        body = `
+          <div class="wt-ico">🧭</div>
+          <div class="wt-k">THE FOCUS LOOP</div>
+          <div class="wt-t">Three steps once, a short loop every day</div>
+          <div class="wt-d">Focus Manager has many parts, but you only need a few each day. This shows you what to do first, and what next.</div>
+          <div class="wt-mini">
+            <span><b>1</b>Setup once</span><span><b>2</b>Every day</span><span><b>3</b>Every week</span>
+          </div>`;
+      } else if (walkAt <= 3) {
+        const s = setup[walkAt - 1], done = guideDone(s);
+        body = `
+          <div class="wt-k">SETUP · STEP ${toBn(walkAt)} OF ${toBn(setup.length)}</div>
+          <div class="wt-t">${esc(s.t)}${done ? ' <span class="wt-ok">✓ done</span>' : ''}</div>
+          <div class="wt-d">${esc(s.d)}</div>
+          <div class="wt-where">📍 ${esc(s.where)}</div>
+          <button type="button" class="btn ${done ? 'btn-outline' : 'btn-gold'}" onclick="guideGo('${s.id}')">${done ? 'Open it again' : 'Do it now'}</button>`;
+      } else {
+        body = `
+          <div class="wt-k">THEN, EVERY DAY</div>
+          <div class="wt-t">Morning, during the day, night</div>
+          <div class="wt-list">
+            <div><b>☀️ Morning</b>Pick Today’s Pull · look at your promises</div>
+            <div><b>⏱ During the day</b>＋1 when attention slips · ideas to Inbox · stuck → Problems</div>
+            <div><b>🌙 Night</b>Close the day · look at the Attention Map</div>
+            <div><b>📊 Every week</b>Review and re-rank your Pulls · empty the Inbox</div>
+          </div>
+          <div class="wt-d">The line at the top of Today always shows your next step. The full guide is in ☰ › Focus Loop.</div>`;
+      }
+      panel.innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="walkClose()" aria-label="Close">✕</button>
+        </div>
+        <div class="sheet-body wt-body">
+          ${body}
+          ${dots}
+          <div class="wt-nav">
+            ${walkAt === 0 ? `<button type="button" class="wt-skip" onclick="walkClose()">Skip</button>` : `<button type="button" class="wt-skip" onclick="walkMove(-1)">‹ Back</button>`}
+            ${walkAt < 4 ? `<button type="button" class="btn btn-navy" onclick="walkMove(1)">${walkAt === 0 ? 'Start' : 'Next'} ›</button>` : `<button type="button" class="btn btn-navy" onclick="walkClose()">Got it</button>`}
+          </div>
+        </div>`;
+    }
+    function guideMaybeWalk() {
+      if (state.guide.walked || !state.setupCompleted) return;
+      setTimeout(() => { if (!state.guide.walked && !pkTopModal()) openWalk(); }, 2700);
+    }
 
     pkWatchModals();
     if (history.state && history.state.pkTrap) { try { history.replaceState(null, ''); } catch (e) { /* — */ } }
