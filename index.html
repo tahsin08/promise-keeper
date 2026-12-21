@@ -3,14 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Promise Keeper</title>
+  <title>Focus Manager</title>
   <meta name="theme-color" content="#0f1d36" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fonts load without blocking the first paint (a slow font server used to hold the whole screen blank) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <style>
+    /* ---------- Loading screen: Tahsin's quote (Dec 21, 2026) ---------- */
+    #pkSplash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(120% 80% at 50% 0%, #1a2f55 0%, #0f1d36 55%, #0a1427 100%); color: #f4efe2; padding: 32px 30px;
+      transition: opacity .6s ease, visibility .6s ease; }
+    #pkSplash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .pks-in { max-width: 460px; width: 100%; text-align: center; animation: pksIn .9s ease both; }
+    .pks-mark { width: 44px; height: 44px; margin: 0 auto 22px; display: block; opacity: .95; }
+    .pks-kicker { font: 700 11px/1 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: 4px; color: #d4a648; margin-bottom: 34px; }
+    .pks-q { margin: 0; font-family: Georgia, 'Times New Roman', 'Noto Serif', serif; font-size: 1.42rem; line-height: 1.55; font-style: italic; font-weight: 400; color: #fbf7ec; letter-spacing: .1px; }
+    .pks-q::before { content: '\201C'; display: block; font-style: normal; font-size: 3.2rem; line-height: .6; color: #d4a648; opacity: .85; margin-bottom: 14px; }
+    .pks-rule { width: 38px; height: 1px; background: #d4a648; opacity: .7; margin: 26px auto 14px; }
+    .pks-by { font: 600 13px/1.2 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: 2.4px; text-transform: uppercase; color: #d4a648; }
+    .pks-bar { position: absolute; left: 50%; bottom: calc(44px + env(safe-area-inset-bottom, 0px)); width: 72px; height: 2px; margin-left: -36px; border-radius: 2px; background: rgba(212,166,72,.18); overflow: hidden; }
+    .pks-bar span { position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: #d4a648; border-radius: 2px; animation: pksBar 1.4s ease-in-out infinite; }
+    @keyframes pksIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes pksBar { from { left: -40%; } to { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .pks-in, .pks-bar span { animation: none; } }
+  </style>
   <style>
     :root {
       --navy: #0f1d36;
@@ -2640,7 +2661,8 @@
     .hero-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .hero-left .brand-lockup { min-width: 0; gap: 8px; }
     .hero-left .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
-    .hero-left .hero-brand-main { font-size: 0.98rem; letter-spacing: 0.6px; white-space: nowrap; }
+    .hero-left .hero-brand-main { font-size: clamp(0.76rem, 3.3vw, 0.98rem); letter-spacing: 0.2px; white-space: nowrap; }
+    .hero-left .brand-lockup > div { min-width: 0; overflow: hidden; }
     .hero-left .hero-brand-sub { font-size: 0.58rem; letter-spacing: 1px; white-space: nowrap; }
     @media (max-width: 360px) { .hero-left .brand-mark { display: none; } }
     .hdr-menu { flex-shrink: 0; width: 42px; height: 42px; border-radius: 13px; border: 1px solid rgba(212, 166, 72, 0.45); background: rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; padding: 0; position: relative; }
@@ -2874,15 +2896,61 @@
   </style>
 </head>
 <body>
+  <!-- Loading screen: shows from the very first paint, fades out once the app is ready (at least ~2.5 s) -->
+  <div id="pkSplash" role="img" aria-label="Focus Manager is loading">
+    <div class="pks-in">
+      <svg class="pks-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="pksGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3c65f" /><stop offset="100%" stop-color="#b8892c" /></linearGradient></defs>
+        <path d="M24.5 6.2 A14 14 0 1 1 13 7.2" fill="none" stroke="url(#pksGold)" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M22 4 L29 2.5 L24 13 Z" fill="url(#pksGold)" />
+        <circle cx="20" cy="21" r="3.6" fill="url(#pksGold)" />
+      </svg>
+      <div class="pks-kicker">FOCUS MANAGER</div>
+      <blockquote class="pks-q" id="pksQuote"></blockquote>
+      <div class="pks-rule"></div>
+      <div class="pks-by" id="pksBy"></div>
+    </div>
+    <div class="pks-bar"><span></span></div>
+  </div>
+  <script>
+    /* ===== The loading-screen quote: change it here, in this one place ===== */
+    const PK_QUOTE = {
+      text: 'You do not own your attention by guarding it, but by ordering everything that pulls it.',
+      by: 'Tahsin Kamal'
+    };
+    document.getElementById('pksQuote').textContent = PK_QUOTE.text;
+    document.getElementById('pksBy').textContent = PK_QUOTE.by;
+    /* Splash timing. window.pkHideSplash() is called when the app is ready. Safety nets: an error, or 3 s after
+       the page has finished parsing, also hides it, so the quote can never cover a working app. */
+    (function () {
+      var t0 = Date.now(), done = false, min = 2500;
+      try {
+        var seen = +sessionStorage.getItem('pk_splash_at');
+        if (seen && t0 - seen < 120000) min = 900; // a quick reload (e.g. self-update) keeps it short
+        sessionStorage.setItem('pk_splash_at', String(t0));
+      } catch (e) { /* — */ }
+      function hide(now) {
+        if (done) return;
+        var el = document.getElementById('pkSplash');
+        if (!el) { done = true; return; }
+        var wait = now ? 0 : Math.max(0, min - (Date.now() - t0));
+        done = true;
+        setTimeout(function () { el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700); }, wait);
+      }
+      window.pkHideSplash = function () { hide(false); };
+      window.addEventListener('error', function () { hide(false); });
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { hide(false); }, 3000); });
+    })();
+  </script>
   <canvas id="confettiCanvas"></canvas>
   <div class="toast" id="toastEl"></div>
 
   <!-- ================= PAGE 1: SETUP PAGE ================= -->
   <div id="setupScreen" class="hidden">
     <header class="hero-header" style="text-align:center;">
-      <div class="hero-kicker">PROMISE KEEPER</div>
+      <div class="hero-kicker">FOCUS MANAGER</div>
       <h1 class="hero-title">Promises to Myself</h1>
-      <div class="hero-sub">SELF-TRUST BUILD</div>
+      <div class="hero-sub">ATTENTION MASTERY</div>
     </header>
 
     <div class="container">
@@ -2923,14 +2991,13 @@
             <circle cx="20" cy="21" r="4" fill="url(#bmGold)" />
           </svg>
           <div>
-            <h1 class="hero-brand-main">PROMISE KEEPER</h1>
-            <div class="hero-brand-sub">SELF-TRUST BUILD</div>
+            <h1 class="hero-brand-main">FOCUS MANAGER</h1>
+            <div class="hero-brand-sub">ATTENTION MASTERY</div>
           </div>
         </div>
         </div>
         <div class="hero-badges">
           <div class="streak-pill" id="headerStreak">🗓 Check-in 0 days</div>
-          <div class="pts-pill" id="headerPoints">🤝 Self-Trust 0%</div>
           <div class="today-pill" id="headerToday">Today 0/0 ✓</div>
         </div>
       </div>
@@ -2959,11 +3026,8 @@
         <div id="entryNoteContainer"></div>
       </section>
 
-      <!-- আজকের রাত › 🤝 প্রাণকেন্দ্র (নিজের পাতা) -->
-      <section id="tab-core" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
-        <div id="coreBox"></div>
-      </section>
+      <!-- Self-Trust page removed from the UI (Tahsin, Dec 21, 2026: the app is now Focus Manager). Its data stays in
+           state and backups; old links to 'core' land on Today because the section no longer exists. -->
 
       <!-- TAB: 🪪 পরিচয় (শুধু পরিচয় আর 🧩 সমস্যা) -->
       <section id="tab-strength" class="hidden">
@@ -3048,7 +3112,7 @@
           <div class="kicker">🏆 To show your teacher or mentor</div>
           <h3 class="card-title">40-night report card</h3>
           <p style="font-size:0.82rem; color:var(--muted); margin-top:-4px;">
-            A report card with points, ✓ streaks, Self-Trust and your main blocker.
+            A report card with points, ✓ streaks and your main blocker.
           </p>
           <button type="button" class="btn btn-navy" onclick="openReportCardModal()">📷 View and share report card</button>
         </div>
@@ -3182,7 +3246,6 @@
         <div class="card" style="font-size:0.83rem;">
             <div class="kicker">💡 How Points Work</div>
             <p style="margin-top:0;">Each ✓ = 100 points. Points never go down; the maximum is 4000 in 40 nights.</p>
-            <p><strong>Self-Trust</strong> is how many of all the promises you made to yourself you have kept, counted over your lifetime. Your reputation with yourself. A ✗ lowers it a little; making the task smaller raises it again.</p>
         </div>
       </section>
 
@@ -3513,7 +3576,7 @@
     <div class="modal-panel">
       <h3 style="margin:0 0 8px; color:var(--red);">Reset all data?</h3>
       <p style="font-size:0.86rem; color:var(--text); margin:0 0 14px;">
-        This erases all your promises, tasks, nightly marks, points and Self-Trust history, and starts again from the setup page. Make a backup copy first.
+        This erases all your promises, tasks, nightly marks, points and history, and starts again from the setup page. Make a backup copy first.
       </p>
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('resetAllModal')">Cancel</button>
@@ -3569,7 +3632,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-21.3';
+    const PK_BUILD = '2026-12-21.4';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4436,7 +4499,6 @@
     function renderHeader() {
       const rep = getReputation();
       document.getElementById('headerStreak').textContent = `🗓 Check-in ${toBn(getCheckinStreak())} days`;
-      document.getElementById('headerPoints').textContent = `🤝 Self-Trust ${rep.total ? toBn(rep.pct) + '%' : '—'}`;
       const c = getHabitTodayCounts();
       const todayEl = document.getElementById('headerToday');
       todayEl.textContent = `Today ${toBn(c.done)}/${toBn(c.active)} marked`;
@@ -4521,7 +4583,7 @@
         if (sec === 'modes') renderModesTab(); else renderCinboxTab();
       }
       pkSync();
-      // Self-Trust moved to the Feedback faculty; Behavior Modes and Inbox are on the switch above
+      // Self-Trust is no longer shown (Focus Manager); Behavior Modes and Inbox are on the switch above
       ['repCardContainer', 'bmStripContainer', 'ciStripContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
       const showMore = !sortMode && sec === 'habit';
       document.getElementById('todayMoreLabel').classList.toggle('hidden', !showMore);
@@ -4992,7 +5054,7 @@
         renderAll();
         launchConfetti();
         const rep = getReputation();
-        showToast(`“Today I kept my word.” One more proof · Self-Trust ${toBn(rep.pct)}%${voteNote(p.identityId)}${carried && !p.identityId ? ' · Tomorrow’s promise stays the same' : ''}`);
+        showToast(`“Today I kept my word.” One more proof${voteNote(p.identityId)}${carried && !p.identityId ? ' · Tomorrow’s promise stays the same' : ''}`);
         afterKept(p);
       } else {
         expandedKey = 'p:' + id;
@@ -7211,7 +7273,7 @@
     /* ================= 🧩 প্রমিস কিপার কী সমাধান করে ================= */
     const SOLVE = [
       ['A promise made in excitement does not last to the next day.', 'One self makes the promise, another keeps it. The app shrinks a decision made in a moment of excitement and sets it in a system that runs without motivation.'],
-      ['No trust in your own word. “Can I really do it?”', 'A daily ✓ or ✗ measures and grows your <strong>Self-Trust</strong>: your reputation with yourself. Trust returns through proof, not advice.'],
+      ['No trust in your own word. “Can I really do it?”', 'A daily ✓ or ✗ shows how often you keep your word to yourself. Trust returns through proof, not advice.'],
       ['Breaking a promise, blaming yourself, then giving up.', '✗ is not a verdict, just an event. It looks at what was missing and makes the promise smaller. It does not throw it away.'],
       ['Making the same decision fresh every day; the mind gets tired.', 'Effort is the price of open decisions. What can be decided in advance is closed in a promise and slowly made automatic. The mind gets lighter, the heart stays free.'],
       ['Not sure what to do first.', 'In 🧭 daily decisions, your own questions and mental models pick the most important tasks of the day and send them straight to Tasks.'],
@@ -7956,13 +8018,13 @@
       const totalPts = getPoints(p);
       const keptN = keptCount(p);
       const rep = getReputation();
-      const userName = (state.userName || '').trim() || 'Promise Keeper';
+      const userName = (state.userName || '').trim() || 'Focus Manager';
       const stage = getStage(p);
 
       ctx.fillStyle = '#f9f6ee'; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#0f1d36'; ctx.fillRect(0, 0, W, 190);
       ctx.fillStyle = '#d4a648'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('PROMISE KEEPER · SELF-TRUST BUILD', W / 2, 56);
+      ctx.fillText('FOCUS MANAGER', W / 2, 56);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px sans-serif';
       ctx.fillText('40-night progress report', W / 2, 114);
       ctx.fillStyle = '#cfd7e6'; ctx.font = '22px sans-serif';
@@ -8000,7 +8062,7 @@
 
       ctx.fillStyle = '#e7f6ee'; roundRect(ctx, 84, 640, W - 168, 72, 14); ctx.fill();
       ctx.fillStyle = '#1d7a4c'; ctx.font = 'bold 23px sans-serif';
-      ctx.fillText(`Self-Trust: ${rep.total ? toBn(rep.pct) + '%' : '—'}`, W / 2, 684);
+      ctx.fillText(`Check-in streak: ${toBn(getCheckinStreak())} days`, W / 2, 684);
 
       ctx.fillStyle = '#463f30'; ctx.font = 'italic 22px sans-serif';
       ctx.fillText('“You do what you say.”', W / 2, 795);
@@ -8014,7 +8076,7 @@
         const dataUrl = document.getElementById('reportCanvas').toDataURL('image/png');
         const a = document.createElement('a');
         a.href = dataUrl;
-        a.download = 'promise-keeper-report.png';
+        a.download = 'focus-manager-report.png';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -8031,13 +8093,12 @@
       const rep = getReputation();
       const uName = (state.userName || '').trim() || 'Me';
       const msg =
-`📌 Promise Keeper · 40-night report
+`📌 Focus Manager · 40-night report
 Name: ${uName}
 Promise: ${p.title} (Level ${toBn(p.level)} · ${getStage(p).name})
 Total points: ${toBn(getPoints(p))} / ${toBn(MAX_PTS)}
 Kept my word: ${toBn(keptCount(p))} / 40 nights
 Best streak: ${toBn(getBestStreak(p))} / 28
-Self-Trust: ${rep.total ? toBn(rep.pct) + '%' : '—'}
 Check-in streak: ${toBn(getCheckinStreak())} days
 Main blocker: ${topB ? `${topB.word} (${toBn(topB.count)} times)` : 'None'}
 Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.count)} times)` : 'None'}
@@ -8129,7 +8190,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${STAGES.map((st, i) => `<span class="rep-chip">${st.icon} ${st.name} ${toBn(stageCounts[i])}</span>`).join('')}
         </div>
         <div class="prev-promise-box" style="margin-bottom:10px;">
-          <div class="prev-line"><strong>🤝 Self-Trust:</strong> ${rep.total ? `${toBn(rep.pct)}% (${toBn(rep.kept)}/${toBn(rep.total)})` : 'Not counted yet'}</div>
           <div class="prev-line"><strong>🗓 Check-in streak:</strong> ${toBn(getCheckinStreak())} days</div>
           <div class="prev-line"><strong>🏆 28 in a row:</strong> ${toBn(live.filter(everGraduated).length)} promises</div>
         </div>
@@ -8475,7 +8535,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const startDStr = `${dObj.getFullYear()}${String(dObj.getMonth() + 1).padStart(2, '0')}${String(dObj.getDate()).padStart(2, '0')}`;
       const endDStr = `${endDateObj.getFullYear()}${String(endDateObj.getMonth() + 1).padStart(2, '0')}${String(endDateObj.getDate()).padStart(2, '0')}`;
       const endPad = `${String(endHour).padStart(2, '0')}${String(endMin).padStart(2, '0')}00`;
-      const text = encodeURIComponent('Promise Keeper: 1 minute, mark every promise');
+      const text = encodeURIComponent('Focus Manager: 1 minute, mark every promise');
       const details = encodeURIComponent('Every night, 1 minute:\n✓ or ✗ on every promise\nIf missed, what was missing?\nTomorrow’s promise: one · clear · in your control · small · can get a ✓\n\n"Did I keep the promise I made to myself?"');
       const recur = encodeURIComponent('RRULE:FREQ=DAILY');
       const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${startDStr}T${startPad}/${endDStr}T${endPad}&recur=${recur}&details=${details}`;
@@ -8693,7 +8753,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { k: 'close', e: '🧭', t: 'Progress & Shutdown', s: 'What progress means today, and when to shut down' }
       ] },
       { k: 'feedback', e: '🪞', t: 'Feedback', s: 'See your own work clearly', items: [
-        { k: 'core', e: '🤝', t: 'Self-Trust', s: 'How often you keep your word, in %' },
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
         { k: 'nights', e: '📅', t: '40 Nights', s: 'Nights 1 to 40, milestones and report card' },
@@ -9341,7 +9400,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <path d="M22 4 L29 2.5 L24 13 Z" fill="#d4a648" />
             <circle cx="20" cy="21" r="4" fill="#d4a648" />
           </svg>
-          <div class="fd-brand"><b>PROMISE KEEPER</b><small>Faculties</small></div>
+          <div class="fd-brand"><b>FOCUS MANAGER</b><small>Faculties</small></div>
           <button type="button" class="fd-close" onclick="closeFacDrawer()" aria-label="Close">✕</button>
         </div>
         <button type="button" class="fd-today" onclick="fdGo('today')">
@@ -12860,6 +12919,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     } else {
       initSetupScreen();
     }
+    if (window.pkHideSplash) window.pkHideSplash();
   </script>
 </body>
 </html>
