@@ -3345,6 +3345,65 @@
     /* Dark mode: the navy screens keep their own colours */
     html.fm-dark .f2-deep, html.fm-dark .pm-bud.over { filter: invert(1) hue-rotate(180deg); }
     html.fm-dark .modal-bg.f2-deep-bg { background: #f4eadb; }
+    /* 🚪 Decision upgrades (Dec 22, 2026) */
+    .door-j { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: 10px; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(212, 166, 72, 0.45); background: rgba(255, 255, 255, 0.06); color: #e9eef7; font-family: inherit; font-size: 0.76rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .door-j b { color: var(--gold-bright); white-space: nowrap; }
+    .f3-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .f3-chips button { font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 7px 11px; border-radius: 999px; cursor: pointer; background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .f3-chips button.on { background: var(--navy); border-color: var(--navy); color: var(--gold-bright); }
+    .f3-date { width: auto !important; flex: 1 1 130px; min-width: 120px; margin: 0 !important; padding: 6px 10px !important; font-size: 0.8rem !important; }
+    .f3-ans button { flex: 1 1 auto; }
+    .f3-how-t { display: block; width: 100%; text-align: left; background: none; border: none; padding: 6px 0; font-family: inherit; font-size: 0.82rem; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .f3-how { background: var(--gold-soft); border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; line-height: 1.5; color: var(--text); }
+    .f3-how div + div { margin-top: 5px; }
+    .f3-how b { color: var(--navy); }
+    .f3-name { font-weight: 800; color: var(--navy); font-size: 0.96rem; margin: 0 2px 10px; overflow-wrap: anywhere; }
+    .f3-none { color: var(--muted); font-weight: 600; font-style: italic; }
+    .f3-kv { display: flex; gap: 10px; font-size: 0.82rem; padding: 6px 2px; border-bottom: 1px solid var(--border); }
+    .f3-kv span { flex: 0 0 92px; color: var(--muted); }
+    .f3-kv b { flex: 1; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+    .f3-card { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 13px; padding: 10px 10px 4px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .f3-ck { font-size: 0.84rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .f3-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+    .f3-card .f3-row:first-of-type { border-top: none; }
+    .f3-m { flex: 1; min-width: 0; }
+    .f3-m b { font-size: 0.84rem; color: var(--text); overflow-wrap: anywhere; }
+    .f3-m small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .f3-m small.late { color: var(--red); font-weight: 700; }
+    .f3-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+    .f3-bs { display: flex; gap: 4px; flex-shrink: 0; }
+    .f3-b { font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 7px 9px; border-radius: 9px; cursor: pointer; border: 1px solid var(--navy); background: var(--navy); color: #fff; white-space: nowrap; }
+    .f3-b.o { background: #fff; color: var(--navy); border-color: var(--border); }
+    .f3-more { display: block; width: 100%; background: none; border: none; padding: 8px 0; font-family: inherit; font-size: 0.76rem; font-weight: 800; color: var(--gold); text-align: left; cursor: pointer; }
+    .f3-chk { border-left: 3px solid var(--gold); }
+    .f3-chk.rv { border-left-color: var(--green); }
+    .f3-page .f3-rule { font-size: 0.84rem; line-height: 1.5; color: var(--text); margin: 4px 0 10px; }
+    .f3-log { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .f3-log .f3-b { flex: 1 1 140px; padding: 10px; }
+    .f3-empty { font-size: 0.8rem; color: var(--muted); line-height: 1.5; padding: 6px 0; }
+    .f3-sum { font-size: 0.8rem; color: var(--text); line-height: 1.5; margin: 2px 0 6px; }
+    .f3-nodate { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.72rem; color: var(--muted); margin: -2px 0 8px; }
+    .f3-nodate button { font-family: inherit; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; }
+    .f3-nodate button.a { color: var(--muted); }
+    .f3-rv { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid var(--border); }
+    .f3-rv-t { flex: 1; min-width: 0; font-size: 0.82rem; overflow-wrap: anywhere; }
+    .f3-rv-t small { display: block; font-size: 0.7rem; color: var(--muted); }
+    .f3-ok { flex-shrink: 0; width: 34px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer; color: var(--muted); }
+    .f3-ok.y.on { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .f3-ok.n.on { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+    .f3-cal { font-size: 0.78rem; }
+    .f3-cal-h, .f3-cal-r { display: grid; grid-template-columns: 1.2fr 1.4fr 0.7fr; gap: 8px; align-items: center; padding: 5px 0; }
+    .f3-cal-h { color: var(--muted); font-size: 0.7rem; font-weight: 700; }
+    .f3-cal-r { border-top: 1px solid var(--border); }
+    .f3-cal-r span:nth-child(2) { position: relative; height: 18px; background: var(--gold-soft); border-radius: 6px; overflow: hidden; }
+    .f3-cal-r span:nth-child(2) i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); }
+    .f3-cal-r span:nth-child(2) b { position: relative; padding-left: 6px; font-size: 0.72rem; line-height: 18px; color: var(--navy); }
+    .f3-cal-r span:last-child, .f3-cal-h span:last-child { text-align: right; }
+    .f3-row.done .f3-m small + small { margin-top: 1px; }
+    .f3-tag { flex-shrink: 0; font-size: 0.66rem; font-weight: 800; color: var(--navy); background: var(--gold-soft); border: 1px solid #e3d3a8; border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+    .f3-loops { display: block; font-style: normal; font-size: 0.72rem; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .f3-rr { display: block; font-size: 0.68rem; color: var(--muted); }
+    html.fm-dark .f3-b:not(.o), html.fm-dark .f3-chips button.on { filter: invert(1) hue-rotate(180deg); }
   </style>
 </head>
 <body>
@@ -3752,6 +3811,12 @@
         <div id="storyBox"></div>
       </section>
 
+      <!-- ☰ › Feedback › 🚪 Decision Journal (Tahsin, Dec 22, 2026) -->
+      <section id="tab-decj" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
+        <div id="decjBox"></div>
+      </section>
+
     </main>
 
     <!-- ＋ Quick capture, on every page -->
@@ -4153,6 +4218,10 @@
   <div class="modal-bg f2-if-bg" id="fm2IfModal">
     <div class="modal-panel f2-if-panel" id="fm2IfPanel"></div>
   </div>
+  <!-- 🚪 Decided / Later / What actually happened? -->
+  <div class="modal-bg sheet-bg" id="fm3Modal">
+    <div class="modal-panel sheet" id="fm3Panel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4164,7 +4233,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-22.2';
+    const PK_BUILD = '2026-12-22.3';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4461,6 +4530,7 @@
       migrateGuideState(s);
       migrateFmState(s);
       migrateFm2State(s);
+      migrateFm3State(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -7365,6 +7435,7 @@
             </div>
             <div class="week-bars door-week">${days.map((d, i) => `<div><i class="${revs[i] ? '' : 'z'}" style="height:${revs[i] ? Math.max(6, revs[i] / mx * 26) : 3}px"></i><span class="${d === today ? 't' : ''}">${BN_DAYS[parseISO(d).getDay()]}</span></div>`).join('')}</div>
             <div class="door-foot">Last 7 days ↩ ${toBn(revs.reduce((a, b) => a + b, 0))} fast · 🚪 ${toBn(irr7)} paused${streak > 1 ? ` · 🔥 ${toBn(streak)}-day streak` : ''}</div>
+            ${fm3PracticeLine()}
           </div>`;
       }
       pinned.filter(m => m.id !== 'door').forEach(m => {
@@ -7399,7 +7470,7 @@
     let rp = null;
     function openRep(mid, kind) {
       if (!mmGet(mid)) return;
-      rp = { m: mid, k: mid === 'door' ? (kind || 'rev') : '', note: '' };
+      rp = { m: mid, k: mid === 'door' ? (kind || 'rev') : '', note: '', goalId: '', by: addDaysISO(getLocalTodayISO(), 1), exp: '', conf: 0, jr: false };
       document.getElementById('repModal').classList.add('open');
       renderRep();
       setTimeout(() => { const el = document.getElementById('repNote'); if (el) el.focus(); }, 220);
@@ -7427,10 +7498,11 @@
           <label class="field-label">What decision? <span class="field-sub">(optional, one line)</span></label>
           <input type="text" id="repNote" value="${esc(rp.note)}" oninput="rp.note=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();saveRep();}" placeholder="${ph}" style="margin-bottom:0;" />
         </div>
+        ${isDoor ? fm3RepExtra() : ''}
         ${list.length ? `
           <div class="ed-sec">
             <div class="ed-sec-title">Today so far · ${toBn(list.length)}</div>
-            ${list.map(r => `<div class="rep-row"><span class="rr-k">${r.k === 'rev' ? '↩' : r.k === 'irr' ? '🚪' : m.e}</span><span class="rr-t">${r.note ? esc(r.note) : '<span style="color:var(--muted);">—</span>'}</span><span class="rr-time">${repTime(r.at)}</span><button type="button" class="rr-x" onclick="archiveRep('${r.id}')" aria-label="Remove">✕</button></div>`).join('')}
+            ${list.map(r => `<div class="rep-row"><span class="rr-k">${r.k === 'rev' ? '↩' : r.k === 'irr' ? '🚪' : m.e}</span><span class="rr-t">${r.note ? esc(r.note) : '<span style="color:var(--muted);">—</span>'}${r.k === 'irr' ? `<small class="f3-rr">${r.st === 'done' ? '✓ Decided' : fm3ByText(r)}</small>` : ''}</span><span class="rr-time">${repTime(r.at)}</span><button type="button" class="rr-x" onclick="archiveRep('${r.id}')" aria-label="Remove">✕</button></div>`).join('')}
           </div>` : ''}`;
       document.getElementById('repPanel').innerHTML = sheetHead('🧠 Decision practice', title, isDoor ? 'Jeff Bezos’s “one-way and two-way doors”' : '', "closeModal('repModal')") + `
         <div class="sheet-body">${body}</div>
@@ -7443,10 +7515,12 @@
     function saveRep() {
       if (!rp) return;
       const today = getLocalTodayISO();
-      state.reps.push({ id: newId('r_'), m: rp.m, k: rp.k, d: today, at: Date.now(), note: (rp.note || '').trim(), archived: false });
+      const nr = { id: newId('r_'), m: rp.m, k: rp.k, d: today, at: Date.now(), note: (rp.note || '').trim(), archived: false };
+      if (rp.m === 'door') fm3RepFields(nr, rp);
+      state.reps.push(nr);
       saveState();
       const n = repsOf(rp.m, today).filter(r => r.k === rp.k).length;
-      const msg = rp.k === 'rev' ? `↩ +1 · ${toBn(n)} fast decisions today` : rp.k === 'irr' ? `🚪 +1 · ${toBn(n)} paused decisions today` : `+1 · applied ${toBn(n)} times today`;
+      const msg = rp.k === 'rev' ? `↩ +1 · ${toBn(n)} fast decisions today` : rp.k === 'irr' ? `🚪 +1 · back on Today ${nr.by === addDaysISO(today, 1) ? 'tomorrow' : 'on ' + formatDateBn(nr.by)}` : `+1 · applied ${toBn(n)} times today`;
       closeModal('repModal');
       rp = null;
       renderAll();
@@ -9296,6 +9370,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'feedback', e: '🪞', t: 'Feedback', s: 'See your own work clearly', items: [
         { k: 'weekrep', e: '🗓', t: 'Weekly Report', s: 'Every Saturday: the week on one page' },
         { k: 'story', e: '📖', t: 'Attention Story', s: 'Each month on one page, saveable as a picture' },
+        { k: 'decj', e: '🚪', t: 'Decision Journal', s: 'Paused decisions, 30 and 90-day checks, fast-decision review' },
         { k: 'pullrev', e: '📊', t: 'Pulls Review', s: 'Weekly: which Pulls got more or less than their rank' },
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
@@ -12886,7 +12961,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const rowsHtml = A.rows.map(r => `
         <div class="pm-row ${(fm2Budget(r.g, A.days) || {}).over ? 'over' : ''}">
           <span class="pm-rank" style="background:${pullColor(r.g)}">${toBn(r.rank)}</span>
-          <span class="pm-name">${esc(r.g.title)}</span>${fm2BudTag(r.g, A.days)}
+          <span class="pm-name">${esc(r.g.title)}</span>${fm3MapTag(r.g)}${fm2BudTag(r.g, A.days)}
           <span class="pm-track"><i style="width:${pullShare(r.n, Math.max(1, ...A.rows.map(x => x.n), A.uninv))}%; background:${pullColor(r.g)}"></i></span>
           <span class="pm-n">${toBn(r.n)}</span>
           <span class="pm-sig ${r.delta > 0 ? 'up' : r.delta < 0 ? 'dn' : ''}">${r.delta > 0 ? '▲' : r.delta < 0 ? '▼' : A.chosen ? '•' : ''}</span>
@@ -12910,7 +12985,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>
           <button type="button" class="pm-sum" onclick="pullMapToggle()">
             ${pullBarHtml(A)}
-            <span class="pm-verdict">${pullVerdict(A)}${tpRow && A.total ? ` <em>· ${toBn(focusPct)}% on Today’s Pull</em>` : ''}${fm2OverList(A).length ? `<em class="pm-over">⚠ Over budget: ${esc(fm2OverList(A).join(' · '))}</em>` : ''}</span>
+            <span class="pm-verdict">${pullVerdict(A)}${tpRow && A.total ? ` <em>· ${toBn(focusPct)}% on Today’s Pull</em>` : ''}${fm2OverList(A).length ? `<em class="pm-over">⚠ Over budget: ${esc(fm2OverList(A).join(' · '))}</em>` : ''}${fm3MapLine()}</span>
           </button>
           ${pullMapOpen ? `
             <div class="pm-rows">
@@ -15691,6 +15766,537 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const m = new Date().getMinutes();
       if (m === 0 || m === 15) renderAll();
     }, 60 * 1000);
+
+    /* =====================================================================
+       🚪 Decision upgrades (Tahsin, Dec 22, 2026). The “Reversible?” door is his own idea.
+       1 Decide-by date: a paused 🚪 decision comes back on Today on its date until it is decided
+       2 Decision Journal: expectation + confidence, then “What actually happened?” at 30 and 90 days (calibration)
+       3 Weekly review of ↩ fast decisions (✓ fine / ✗ not fine), in the Weekly Report and the Journal
+       4 Link a decision to a Pull: open 🚪 decisions show as open loops on the Attention Map
+       5 One tap 🚪 → 🚀 Leap Decision, with the link kept both ways
+       Nothing old is removed. New data, all through migrateFm3State (on door reps in state.reps):
+         all:  goalId
+         ↩ rev: ok 'y'|'n'|'' (weekly review), okAt
+         🚪 irr: st 'open'|'done', by ISO|'' (decide by), moved (times moved), doneOn ISO, choice, exp, conf 0|50..100,
+                 chk {d30, d90}: null | {a:'y'|'p'|'n'|'skip', note, at}, leapId (task id)
+         task.fromRep: the 🚪 decision a Leap Decision came from
+         fm.decCkHide ISO (check-back card hidden for the day) · fm.decRevHide ISO week start (fast review card hidden)
+       ===================================================================== */
+    const FM3_CONF = [50, 60, 70, 80, 90, 100];
+    const FM3_ANS = { y: 'As I expected', p: 'Partly', n: 'Not as expected', skip: 'Skipped' };
+    function migrateFm3State(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      const iso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+      const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+      (s.reps || []).forEach(r => {
+        if (r.m !== 'door') return;
+        r.goalId = typeof r.goalId === 'string' ? r.goalId : '';
+        if (r.k === 'rev') {
+          if (!['y', 'n', ''].includes(r.ok)) r.ok = '';
+          if (typeof r.okAt !== 'number') r.okAt = 0;
+        }
+        if (r.k === 'irr') {
+          if (!['open', 'done'].includes(r.st)) r.st = 'open';
+          r.by = iso(r.by);
+          r.doneOn = iso(r.doneOn);
+          if (r.st === 'done' && !r.doneOn) r.doneOn = r.d;
+          r.moved = Math.max(0, parseInt(r.moved, 10) || 0);
+          r.choice = str(r.choice, 300);
+          r.exp = str(r.exp, 300);
+          let c = parseInt(r.conf, 10) || 0;
+          r.conf = c >= 50 && c <= 100 ? Math.round(c / 10) * 10 : 0;
+          if (!isObj(r.chk)) r.chk = {};
+          ['d30', 'd90'].forEach(k => {
+            const x = r.chk[k];
+            r.chk[k] = isObj(x) && FM3_ANS[x.a] ? { a: x.a, note: str(x.note, 300), at: typeof x.at === 'number' ? x.at : 0 } : null;
+          });
+          r.leapId = typeof r.leapId === 'string' ? r.leapId : '';
+        }
+      });
+      (s.tasks || []).forEach(t => { if (t.fromRep !== undefined && typeof t.fromRep !== 'string') t.fromRep = ''; });
+      if (!isObj(s.fm)) s.fm = {};
+      ['decCkHide', 'decRevHide'].forEach(k => { if (typeof s.fm[k] !== 'string') s.fm[k] = ''; });
+    }
+
+    /* ---------- reading the decisions ---------- */
+    function fm3Doors() { return state.reps.filter(r => !r.archived && r.m === 'door'); }
+    function fm3Open() {
+      return fm3Doors().filter(r => r.k === 'irr' && r.st !== 'done')
+        .sort((a, b) => (a.by || '9999') < (b.by || '9999') ? -1 : (a.by || '9999') > (b.by || '9999') ? 1 : a.at - b.at);
+    }
+    function fm3Due() { const t = getLocalTodayISO(); return fm3Open().filter(r => r.by && r.by <= t); }
+    function fm3Pull(r) { const g = r && r.goalId && findGoal(r.goalId); return g && !isUninvited(g) ? g : null; }
+    function fm3Title(r, n) { return r.note ? esc(fmCut(r.note, n || 60)) : '<span class="f3-none">A decision with no name</span>'; }
+    function fm3ByText(r) {
+      if (!r.by) return 'No decide-by date';
+      const left = daysBetween(getLocalTodayISO(), r.by);
+      if (left > 1) return `Decide by ${formatDateBn(r.by)}`;
+      if (left === 1) return 'Decide by tomorrow';
+      if (left === 0) return 'Decide today';
+      return `${toBn(-left)} ${left === -1 ? 'day' : 'days'} past its date`;
+    }
+    // Which check-back is due: the 90-day one wins when both are due
+    function fm3CheckDue(r) {
+      if (r.k !== 'irr' || r.st !== 'done' || !r.exp || !r.doneOn) return '';
+      const age = daysBetween(r.doneOn, getLocalTodayISO());
+      if (age >= 90 && !r.chk.d90) return 'd90';
+      if (age >= 30 && !r.chk.d30 && !r.chk.d90) return 'd30';
+      return '';
+    }
+    function fm3Checks() { return fm3Doors().filter(r => fm3CheckDue(r)); }
+    function fm3Answer(r) { return (r.chk && (r.chk.d90 && r.chk.d90.a !== 'skip' ? r.chk.d90 : r.chk.d30 && r.chk.d30.a !== 'skip' ? r.chk.d30 : null)) || null; }
+    function fm3WeekRevs(start) {
+      const end = addDaysISO(start, 6);
+      return fm3Doors().filter(r => r.k === 'rev' && r.d >= start && r.d <= end).sort((a, b) => a.at - b.at);
+    }
+    function fm3OpenFor(g) { return fm3Open().filter(r => r.goalId === g.id).length; }
+    // Calibration: how often an expectation came true at each level of confidence
+    function fm3Calib() {
+      const done = fm3Doors().filter(r => r.k === 'irr' && r.st === 'done' && r.conf && fm3Answer(r));
+      const val = r => ({ y: 1, p: 0.5, n: 0 })[fm3Answer(r).a];
+      const groups = [[50, 60], [70, 80], [90, 100]].map(([lo, hi]) => {
+        const xs = done.filter(r => r.conf >= lo && r.conf <= hi);
+        return { lo, hi, n: xs.length, sure: xs.length ? Math.round(xs.reduce((a, r) => a + r.conf, 0) / xs.length) : 0, hit: xs.length ? Math.round(xs.reduce((a, r) => a + val(r), 0) * 100 / xs.length) : 0 };
+      });
+      const n = done.length;
+      const sure = n ? Math.round(done.reduce((a, r) => a + r.conf, 0) / n) : 0;
+      const hit = n ? Math.round(done.reduce((a, r) => a + val(r), 0) * 100 / n) : 0;
+      let verdict = '';
+      if (n >= 3) {
+        if (sure - hit > 15) verdict = `You were ${toBn(sure)}% sure on average, and ${toBn(hit)}% came true. You tend to be overconfident: give 🚪 decisions more time and run a Pre-mortem.`;
+        else if (hit - sure > 15) verdict = `You were ${toBn(sure)}% sure on average, and ${toBn(hit)}% came true. You are better than you think: you can trust your judgment a little more.`;
+        else verdict = `You were ${toBn(sure)}% sure on average, and ${toBn(hit)}% came true. Your confidence matches reality well.`;
+      }
+      return { groups, n, sure, hit, verdict };
+    }
+
+    /* ---------- the sheet: decide, move the date, or answer “what happened?” ---------- */
+    let f3 = null;
+    function fm3Find(id) { return state.reps.find(r => r.id === id && r.m === 'door') || null; }
+    function fm3OpenSheet(mode, id) {
+      const r = fm3Find(id);
+      if (!r) return;
+      const ck = mode === 'check' ? fm3CheckDue(r) || 'd30' : '';
+      f3 = { mode, id, ck, choice: r.choice || '', exp: r.exp || '', conf: r.conf || 0, goalId: r.goalId || '', by: r.by && r.by > getLocalTodayISO() ? r.by : addDaysISO(getLocalTodayISO(), 1), a: '', note: '' };
+      document.getElementById('fm3Modal').classList.add('open');
+      fm3Render();
+    }
+    function fm3ConfChips() {
+      return `<div class="f3-chips">${FM3_CONF.map(c => `<button type="button" class="${f3.conf === c ? 'on' : ''}" onclick="f3.conf=${f3.conf === c ? 0 : c}; fm3Render();">${toBn(c)}%</button>`).join('')}</div>`;
+    }
+    function fm3DateChips(cur, setFn) {
+      const t = getLocalTodayISO();
+      const opts = [[1, 'Tomorrow'], [3, 'In 3 days'], [7, 'In a week']];
+      return `<div class="f3-chips">${opts.map(([n, l]) => { const d = addDaysISO(t, n); return `<button type="button" class="${cur === d ? 'on' : ''}" onclick="${setFn}('${d}')">${l}</button>`; }).join('')}
+        <input type="date" class="f3-date" value="${cur || ''}" min="${t}" onchange="${setFn}(this.value)" aria-label="Pick a date" /></div>`;
+    }
+    function fm3SetBy(d) { if (/^\d{4}-\d{2}-\d{2}$/.test(d || '')) { f3.by = d; fm3Render(); } }
+    function fm3Render() {
+      const panel = document.getElementById('fm3Panel');
+      const r = f3 && fm3Find(f3.id);
+      if (!panel || !r) { closeModal('fm3Modal'); return; }
+      let kicker = '🚪 Not reversible', title = '', why = '', body = '', foot = '';
+      const name = `<div class="f3-name">${fm3Title(r, 120)}</div>`;
+      if (f3.mode === 'decide') {
+        title = 'I decided';
+        why = 'Write what you chose and what you expect. In 30 and 90 days the app asks what actually happened.';
+        body = `${name}
+          <div class="ed-sec">
+            <label class="field-label">What did you decide? <span class="field-sub">(optional, one line)</span></label>
+            <input type="text" value="${esc(f3.choice)}" oninput="f3.choice=this.value" placeholder="e.g. Took the offer, starting in March" style="margin-bottom:0;" />
+          </div>
+          <div class="ed-sec">
+            <div class="ed-sec-title">📓 Decision Journal <span class="field-sub">(optional)</span></div>
+            <label class="field-label">What do you expect to happen?</label>
+            <input type="text" value="${esc(f3.exp)}" oninput="f3.exp=this.value" placeholder="e.g. More time for AMC within 2 months" />
+            <label class="field-label">How sure are you?</label>
+            ${fm3ConfChips()}
+          </div>
+          <div class="ed-sec">${goalPickerHtml('f3Goal', f3.goalId, 'f3.goalId=this.value')}</div>`;
+        foot = `<button type="button" class="btn btn-outline" onclick="closeModal('fm3Modal')">Cancel</button><button type="button" class="btn btn-gold" onclick="fm3SaveDecide()">Decided ✓</button>`;
+      } else if (f3.mode === 'later') {
+        title = 'Still thinking';
+        why = 'Pausing is fine. Pick the day it comes back to Today, so the pause never turns into avoiding.';
+        body = `${name}
+          <div class="ed-sec"><label class="field-label">Come back on</label>${fm3DateChips(f3.by, 'fm3SetBy')}</div>
+          ${r.moved >= 2 ? `<div class="ed-tip">This one has moved ${toBn(r.moved)} times. Run 🩺 Pre-mortem and 🔭 Second-order, or make it a 🚀 Leap Decision so it gets a proper session.</div>` : ''}`;
+        foot = `<button type="button" class="btn btn-outline" onclick="closeModal('fm3Modal')">Cancel</button><button type="button" class="btn btn-gold" onclick="fm3SaveLater()">Save date</button>`;
+      } else {
+        const days = f3.ck === 'd90' ? 90 : 30;
+        kicker = `📓 ${toBn(days)}-day check`;
+        title = 'What actually happened?';
+        why = `You decided this on ${formatDateBn(r.doneOn)}. Looking back is how judgment gets better.`;
+        body = `${name}
+          ${r.choice ? `<div class="f3-kv"><span>You chose</span><b>${esc(r.choice)}</b></div>` : ''}
+          <div class="f3-kv"><span>You expected</span><b>${esc(r.exp)}</b></div>
+          ${r.conf ? `<div class="f3-kv"><span>You were</span><b>${toBn(r.conf)}% sure</b></div>` : ''}
+          ${f3.ck === 'd90' && r.chk.d30 && r.chk.d30.a !== 'skip' ? `<div class="f3-kv"><span>At 30 days</span><b>${FM3_ANS[r.chk.d30.a]}${r.chk.d30.note ? ' · ' + esc(r.chk.d30.note) : ''}</b></div>` : ''}
+          <div class="ed-sec">
+            <label class="field-label">Did it turn out as you expected?</label>
+            <div class="f3-chips f3-ans">${['y', 'p', 'n'].map(a => `<button type="button" class="${f3.a === a ? 'on' : ''}" onclick="f3.a='${a}'; fm3Render();">${a === 'y' ? '✓ ' : a === 'p' ? '◐ ' : '✗ '}${FM3_ANS[a]}</button>`).join('')}</div>
+            <label class="field-label">What happened? <span class="field-sub">(optional)</span></label>
+            <input type="text" value="${esc(f3.note)}" oninput="f3.note=this.value" placeholder="One line" style="margin-bottom:0;" />
+          </div>`;
+        foot = `<button type="button" class="btn btn-outline" onclick="fm3SaveCheck('skip')">Skip this check</button><button type="button" class="btn btn-gold" onclick="fm3SaveCheck()">Save ✓</button>`;
+      }
+      panel.innerHTML = sheetHead(kicker, title, why, "closeModal('fm3Modal')") + `<div class="sheet-body">${body}</div><div class="sheet-foot">${foot}</div>`;
+    }
+    function fm3SaveDecide() {
+      const r = f3 && fm3Find(f3.id);
+      if (!r) return;
+      r.st = 'done';
+      r.doneOn = getLocalTodayISO();
+      r.choice = (f3.choice || '').trim().slice(0, 300);
+      r.exp = (f3.exp || '').trim().slice(0, 300);
+      r.conf = f3.conf || 0;
+      r.goalId = validGoalId(f3.goalId);
+      saveState();
+      closeModal('fm3Modal');
+      f3 = null;
+      renderAll();
+      showToast(r.exp ? '🚪 Decided ✓ · In 30 days I will ask what happened.' : '🚪 Decided ✓ · One open decision closed.');
+    }
+    function fm3SaveLater() {
+      const r = f3 && fm3Find(f3.id);
+      if (!r || !f3.by) return;
+      r.by = f3.by;
+      r.moved = (r.moved || 0) + 1;
+      saveState();
+      closeModal('fm3Modal');
+      f3 = null;
+      renderAll();
+      showToast(`🚪 It comes back on ${formatDateBn(r.by)}.`);
+    }
+    function fm3SaveCheck(skip) {
+      const r = f3 && fm3Find(f3.id);
+      if (!r) return;
+      const a = skip ? 'skip' : f3.a;
+      if (!a) { showToast('Pick one: as expected, partly, or not.'); return; }
+      r.chk[f3.ck] = { a, note: (f3.note || '').trim().slice(0, 300), at: Date.now() };
+      if (f3.ck === 'd90' && !r.chk.d30) r.chk.d30 = { a: 'skip', note: '', at: Date.now() };
+      saveState();
+      closeModal('fm3Modal');
+      f3 = null;
+      renderAll();
+      showToast(skip ? 'Check skipped.' : '📓 Saved. It counts in your calibration.');
+    }
+    function fm3SetBy0(id, d) {
+      const r = fm3Find(id);
+      if (!r) return;
+      r.by = d;
+      saveState();
+      renderAll();
+    }
+    function fm3Reopen(id) {
+      const r = fm3Find(id);
+      if (!r) return;
+      r.st = 'open';
+      r.by = addDaysISO(getLocalTodayISO(), 1);
+      saveState();
+      renderAll();
+      showToast('🚪 Open again · back on Today tomorrow.');
+    }
+    function fm3Archive(id) {
+      const r = fm3Find(id);
+      if (!r || !confirm('Move this decision to the archive? It stays in your data.')) return;
+      r.archived = true;
+      saveState();
+      renderAll();
+      showToast('Moved to the archive.');
+    }
+    // ↩ weekly review: was the fast decision fine?
+    function fm3Ok(id, v) {
+      const r = fm3Find(id);
+      if (!r) return;
+      r.ok = r.ok === v ? '' : v;
+      r.okAt = Date.now();
+      saveState();
+      renderAll();
+    }
+
+    /* ---------- 5. one tap 🚪 → 🚀 Leap Decision ---------- */
+    let fm3LeapFrom = null;
+    function fm3ToLeap(id) {
+      const r = fm3Find(id);
+      if (!r) return;
+      const lt = r.leapId && findTask(r.leapId);
+      if (lt && !lt.archived) { openDecModal(lt.id); return; }
+      openDecModal(null, null, { title: r.note || '', models: ['door', 'premortem', 'second', 'regret'] });
+      fm3LeapFrom = id;
+      if (!de) return;
+      de.goalId = validGoalId(r.goalId) || de.goalId;
+      if (r.exp && !de.why) de.why = 'I expect: ' + r.exp;
+      if (!de.questions.length) de.questions = ['What exactly am I deciding, and by when?', 'What is the worst case, and can I live with it?', 'What will I regret in 10 years?'];
+      renderDecEditor(true);
+    }
+    function fm3LeapBtn(r) {
+      const lt = r.leapId && findTask(r.leapId);
+      return lt && !lt.archived
+        ? `<button type="button" class="f3-b o" onclick="fm3ToLeap('${r.id}')">🚀 Open</button>`
+        : `<button type="button" class="f3-b o" onclick="fm3ToLeap('${r.id}')" title="Make it a Leap Decision">→ 🚀</button>`;
+    }
+
+    /* ---------- rows used on Today, the Journal and the Weekly Report ---------- */
+    function fm3Dot(r) { const g = fm3Pull(r); return g ? `<span class="f3-dot" style="background:${pullColor(g)}" title="${esc(g.title)}"></span>` : ''; }
+    function fm3OpenRow(r) {
+      const late = r.by && r.by < getLocalTodayISO();
+      return `
+        <div class="f3-row">
+          <div class="f3-m">${fm3Dot(r)}<b>${fm3Title(r)}</b><small class="${late ? 'late' : ''}">${fm3ByText(r)}${fm3Pull(r) ? ' · ' + esc(fmCut(fm3Pull(r).title, 22)) : ''}${r.leapId && findTask(r.leapId) ? ' · 🚀 Leap Decision' : ''}</small></div>
+          <div class="f3-bs">
+            <button type="button" class="f3-b" onclick="fm3OpenSheet('decide', '${r.id}')">Decided</button>
+            <button type="button" class="f3-b o" onclick="fm3OpenSheet('later', '${r.id}')">Later</button>
+            ${fm3LeapBtn(r)}
+          </div>
+        </div>`;
+    }
+    function fm3RevRow(r) {
+      return `
+        <div class="f3-rv">
+          ${fm3Dot(r)}<span class="f3-rv-t">${r.note ? esc(fmCut(r.note, 50)) : '<span class="f3-none">Fast decision</span>'}<small>${BN_DAYS[parseISO(r.d).getDay()]} ${formatDateBn(r.d)}</small></span>
+          <button type="button" class="f3-ok y ${r.ok === 'y' ? 'on' : ''}" onclick="fm3Ok('${r.id}', 'y')" aria-label="It was fine">✓</button>
+          <button type="button" class="f3-ok n ${r.ok === 'n' ? 'on' : ''}" onclick="fm3Ok('${r.id}', 'n')" aria-label="It was not fine">✗</button>
+        </div>`;
+    }
+    function fm3RevLine(list) {
+      const rev = list.filter(r => r.ok), fine = list.filter(r => r.ok === 'y').length;
+      if (!list.length) return 'No fast decisions logged in this week.';
+      if (!rev.length) return `${toBn(list.length)} fast ${list.length === 1 ? 'decision' : 'decisions'}. Mark each: was it fine?`;
+      return `<b>${toBn(fine)} of ${toBn(rev.length)}</b> reviewed fast decisions were fine${rev.length < list.length ? ` · ${toBn(list.length - rev.length)} not reviewed yet` : ''}.${rev.length >= 3 ? (fine * 100 / rev.length >= 75 ? ' Deciding fast works for you.' : ' Some fast calls went wrong: check if they were really reversible.') : ''}`;
+    }
+
+    /* ---------- Today: due decisions, check-backs, Saturday fast review ---------- */
+    function fm3TodayCards() {
+      const today = getLocalTodayISO();
+      let h = '';
+      const due = fm3Due();
+      if (due.length) {
+        h += `
+          <div class="f3-card due">
+            <div class="f3-ck">🚪 ${toBn(due.length)} paused ${due.length === 1 ? 'decision is' : 'decisions are'} back today</div>
+            ${due.slice(0, 3).map(fm3OpenRow).join('')}
+            ${due.length > 3 ? `<button type="button" class="f3-more" onclick="switchTab('decj')">+${toBn(due.length - 3)} more in the Decision Journal ›</button>` : ''}
+          </div>`;
+      }
+      if (state.fm.simple) return h;
+      const ck = fm3Checks();
+      if (ck.length && state.fm.decCkHide !== today) {
+        const r = ck[0], days = fm3CheckDue(r) === 'd90' ? 90 : 30;
+        h += `
+          <div class="fm-card f3-chk">
+            <button type="button" class="fm-card-m" onclick="fm3OpenSheet('check', '${r.id}')"><b>📓 ${toBn(days)} days ago you decided. What actually happened?</b><small>${r.note ? esc(fmCut(r.note, 40)) : esc(fmCut(r.exp, 40))}${ck.length > 1 ? ` · +${toBn(ck.length - 1)} more` : ''}</small></button>
+            <button type="button" class="fm-card-b" onclick="fm3OpenSheet('check', '${r.id}')">Answer</button>
+            <button type="button" class="fm-x" onclick="state.fm.decCkHide=getLocalTodayISO(); saveState(); renderAll();" aria-label="Hide for today">✕</button>
+          </div>`;
+      }
+      if (parseISO(today).getDay() === 6) {
+        const wk = goalWeekStart(today), last = addDaysISO(wk, -7);
+        const todo = fm3WeekRevs(last).filter(r => !r.ok);
+        if (todo.length && state.fm.decRevHide !== wk) h += `
+          <div class="fm-card f3-chk rv">
+            <button type="button" class="fm-card-m" onclick="switchTab('decj')"><b>↩ Review last week’s ${toBn(todo.length)} fast ${todo.length === 1 ? 'decision' : 'decisions'}</b><small>One tap each: was it fine?</small></button>
+            <button type="button" class="fm-card-b" onclick="switchTab('decj')">Review</button>
+            <button type="button" class="fm-x" onclick="state.fm.decRevHide=goalWeekStart(getLocalTodayISO()); saveState(); renderAll();" aria-label="Hide for this week">✕</button>
+          </div>`;
+      }
+      return h;
+    }
+
+    /* ---------- ☰ Feedback › 🚪 Decision Journal page ---------- */
+    let fm3HowOpen = false;
+    function fm3RenderJournal() {
+      const box = document.getElementById('decjBox');
+      if (!box) return;
+      const today = getLocalTodayISO();
+      const open = fm3Open(), ck = fm3Checks();
+      const wk = goalWeekStart(today);
+      const thisW = fm3WeekRevs(wk), lastW = fm3WeekRevs(addDaysISO(wk, -7));
+      const decided = fm3Doors().filter(r => r.k === 'irr' && r.st === 'done').sort((a, b) => (b.doneOn > a.doneOn ? 1 : b.doneOn < a.doneOn ? -1 : b.at - a.at));
+      const C = fm3Calib();
+      const pinned = mmMetaOf('door').practice;
+      box.innerHTML = `
+        <div class="card f3-page">
+          <div class="kicker">🚪 Decision Journal</div>
+          <div class="f3-rule">Reversible: decide fast. Not reversible: pause, think slowly, and come back on the date you set.</div>
+          <div class="f3-log">
+            <button type="button" class="f3-b" onclick="openRep('door', 'rev')">↩ Log a fast decision</button>
+            <button type="button" class="f3-b o" onclick="openRep('door', 'irr')">🚪 Log a paused one</button>
+          </div>
+          ${pinned ? '' : `<div class="hint-line">The 🚪 card shows on 🚀 Leap Decisions when “Reversible?” is set to practice in the 🧠 Library.</div>`}
+          <button type="button" class="f3-how-t" onclick="fm3HowOpen=!fm3HowOpen; fm3RenderJournal();">How to use it best ${fm3HowOpen ? '▴' : '▾'}</button>
+          ${fm3HowOpen ? `
+            <div class="f3-how">
+              <div><b>Notice:</b> each time you get stuck on a decision, ask one thing first: can I change this later?</div>
+              <div><b>↩ If yes:</b> decide within 2 minutes and log +1. With these, delay is the real cost.</div>
+              <div><b>🚪 If no:</b> write one line, set a decide-by date, take a night, and run Pre-mortem and Second-order.</div>
+              <div><b>When it comes back:</b> decide, or set a new date. If it keeps moving, make it a 🚀 Leap Decision.</div>
+              <div><b>Once a week:</b> mark last week’s fast decisions ✓ or ✗, and answer the 30 and 90-day checks.</div>
+            </div>` : ''}
+
+          <div class="fm-rep-h">🚪 Paused decisions · ${toBn(open.length)}</div>
+          ${open.length ? open.map(r => fm3OpenRow(r) + (r.by ? '' : `<div class="f3-nodate">Set a day: ${[1, 3, 7].map(n => `<button type="button" onclick="fm3SetBy0('${r.id}', '${addDaysISO(today, n)}')">${n === 1 ? 'Tomorrow' : n === 3 ? 'In 3 days' : 'In a week'}</button>`).join('')}<button type="button" class="a" onclick="fm3Archive('${r.id}')">Archive</button></div>`)).join('')
+            : `<div class="f3-empty">No paused decisions. When a decision cannot be undone, tap 🚪 and give it a date.</div>`}
+
+          ${ck.length ? `
+            <div class="fm-rep-h">📓 What actually happened? · ${toBn(ck.length)}</div>
+            ${ck.map(r => `<div class="f3-row"><div class="f3-m">${fm3Dot(r)}<b>${fm3Title(r)}</b><small>${fm3CheckDue(r) === 'd90' ? '90' : '30'}-day check · decided ${formatDateBn(r.doneOn)}</small></div><div class="f3-bs"><button type="button" class="f3-b" onclick="fm3OpenSheet('check', '${r.id}')">Answer</button></div></div>`).join('')}` : ''}
+
+          <div class="fm-rep-h">↩ Fast decisions · this week so far</div>
+          <div class="f3-sum">${fm3RevLine(thisW)}</div>
+          ${thisW.map(fm3RevRow).join('')}
+          <div class="fm-rep-h">↩ Fast decisions · last week</div>
+          <div class="f3-sum">${fm3RevLine(lastW)}</div>
+          ${lastW.map(fm3RevRow).join('')}
+
+          <div class="fm-rep-h">📈 Calibration</div>
+          ${C.n ? `
+            <div class="f3-cal">
+              <div class="f3-cal-h"><span>You were</span><span>Came true</span><span>Decisions</span></div>
+              ${C.groups.filter(g => g.n).map(g => `<div class="f3-cal-r"><span>${toBn(g.lo)} to ${toBn(g.hi)}% sure</span><span><i style="width:${g.hit}%"></i><b>${toBn(g.hit)}%</b></span><span>${toBn(g.n)}</span></div>`).join('')}
+            </div>
+            <div class="f3-sum">${C.verdict || `Answered ${toBn(C.n)} so far. After 3 answers you see how your confidence matches reality.`}</div>`
+            : `<div class="f3-empty">When you decide a 🚪 decision, write what you expect and how sure you are. After the 30 and 90-day checks, this shows how often your expectations come true.</div>`}
+
+          ${decided.length ? `
+            <div class="fm-rep-h">✓ Decided · ${toBn(decided.length)}</div>
+            ${decided.slice(0, 12).map(r => { const A = fm3Answer(r); return `
+              <div class="f3-row done">
+                <div class="f3-m">${fm3Dot(r)}<b>${fm3Title(r)}</b>
+                  <small>${formatDateBn(r.doneOn)}${r.choice ? ' · ' + esc(fmCut(r.choice, 40)) : ''}</small>
+                  ${r.exp ? `<small>Expected: ${esc(fmCut(r.exp, 60))}${r.conf ? ` (${toBn(r.conf)}% sure)` : ''}${A ? ` · <b>${FM3_ANS[A.a]}</b>` : ` · checks on ${formatDateBn(addDaysISO(r.doneOn, r.chk.d30 ? 90 : 30))}`}</small>` : ''}
+                </div>
+                <div class="f3-bs"><button type="button" class="f3-b o" onclick="fm3Reopen('${r.id}')" title="Open it again">↺</button></div>
+              </div>`; }).join('')}
+            ${decided.length > 12 ? `<div class="hint-line">${toBn(decided.length - 12)} older decisions are kept in your data.</div>` : ''}` : ''}
+        </div>`;
+    }
+
+    /* ---------- wiring ---------- */
+    function fm3Wrap(name, fn) {
+      const orig = window[name];
+      if (typeof orig !== 'function' || orig.fm3Wrapped) return;
+      const w = function () { return fn.call(this, orig, arguments); };
+      w.fm3Wrapped = true;
+      if (orig.fm2Wrapped) w.fm2Wrapped = true;
+      if (orig.fmWrapped) w.fmWrapped = true;
+      window[name] = w;
+    }
+    // Today: due 🚪 decisions show even in Simple mode, because a pause must never quietly become avoiding
+    fm3Wrap('fmRenderToday', function (orig, args) {
+      const r = orig.apply(this, args);
+      const el = document.getElementById('fmTodayContainer');
+      if (el && !sortMode) {
+        const h = fm3TodayCards();
+        if (h) el.insertAdjacentHTML('afterbegin', h);
+      }
+      return r;
+    });
+    fm3Wrap('fmAfterRender', function (orig, args) {
+      const r = orig.apply(this, args);
+      if (currentTab === 'decj') fm3RenderJournal();
+      if (isOpen('fm3Modal') && f3) fm3Render();
+      return r;
+    });
+    // Weekly Report: a fast-decision section for that week
+    fm3Wrap('renderWeekRep', function (orig, args) {
+      const r = orig.apply(this, args);
+      const card = document.querySelector('#weekRepBox .fm-rep');
+      if (!card) return r;
+      const start = addDaysISO(goalWeekStart(getLocalTodayISO()), 7 * fmRepOff), end = addDaysISO(start, 6);
+      const list = fm3WeekRevs(start);
+      const paused = fm3Doors().filter(x => x.k === 'irr' && x.d >= start && x.d <= end).length;
+      const decided = fm3Doors().filter(x => x.k === 'irr' && x.st === 'done' && x.doneOn >= start && x.doneOn <= end).length;
+      const html = `
+        <div class="fm-rep-h">🚪 Decisions</div>
+        <div class="fm-rep-k">${toBn(list.length)} fast ↩ · ${toBn(paused)} paused 🚪 · ${toBn(decided)} paused ones decided${fm3Open().length ? ` · ${toBn(fm3Open().length)} still open` : ''}</div>
+        <div class="f3-sum">${fm3RevLine(list)}</div>
+        ${list.slice(0, 8).map(fm3RevRow).join('')}
+        ${list.length > 8 || fm3Open().length ? `<button type="button" class="f3-more" onclick="switchTab('decj')">Open the Decision Journal ›</button>` : ''}`;
+      const row = card.querySelector('.btn-row');
+      if (row) row.insertAdjacentHTML('beforebegin', html); else card.insertAdjacentHTML('beforeend', html);
+      return r;
+    });
+    // A Leap Decision made from a 🚪 decision keeps the link both ways
+    fm3Wrap('openDecModal', function (orig, args) { fm3LeapFrom = null; return orig.apply(this, args); });
+    fm3Wrap('saveDecEditor', function (orig, args) {
+      const from = fm3LeapFrom && de && !de.id ? fm3LeapFrom : null;
+      const before = new Set(state.tasks.map(t => t.id));
+      const r = orig.apply(this, args);
+      if (from && !de) {
+        const nt = state.tasks.find(t => !before.has(t.id) && isLeapDecision(t));
+        const rp0 = fm3Find(from);
+        if (nt && rp0) {
+          nt.fromRep = rp0.id;
+          rp0.leapId = nt.id;
+          saveState();
+          renderAll();
+        }
+        fm3LeapFrom = null;
+      }
+      return r;
+    });
+    // Attention Map: a decision made for a Pull counts as a move for that Pull (↩ on its day, 🚪 on the day it was decided)
+    fm3Wrap('pullMovesByDay', function (orig, args) {
+      const res = orig.apply(this, args);
+      const iso = args[0];
+      fm3Doors().forEach(r => {
+        const g = fm3Pull(r);
+        if (!g) return;
+        if ((r.k === 'rev' && r.d === iso) || (r.k === 'irr' && r.st === 'done' && r.doneOn === iso)) res.by[g.id] = (res.by[g.id] || 0) + 1;
+      });
+      return res;
+    });
+    /* ---------- the 🚪 log sheet: Pull, decide-by date, and the optional journal line ---------- */
+    function fm3RepSetBy(d) { if (/^\d{4}-\d{2}-\d{2}$/.test(d || '')) { rp.by = d; renderRep(); } }
+    function fm3RepExtra() {
+      let h = '';
+      const pick = goalPickerHtml('repGoal', rp.goalId, 'rp.goalId=this.value');
+      if (rp.k === 'irr') {
+        h += `
+          <div class="ed-sec">
+            <label class="field-label">Decide by <span class="field-sub">(it comes back on Today that day)</span></label>
+            ${fm3DateChips(rp.by, 'fm3RepSetBy')}
+          </div>
+          <div class="ed-sec">
+            <button type="button" class="f3-how-t" onclick="rp.jr=!rp.jr; renderRep();">📓 Decision Journal <span class="field-sub">(optional)</span> ${rp.jr ? '▴' : '▾'}</button>
+            ${rp.jr ? `
+              <label class="field-label">What do you expect to happen?</label>
+              <input type="text" value="${esc(rp.exp)}" oninput="rp.exp=this.value" placeholder="e.g. Saying yes gives me 5 more hours a week" />
+              <label class="field-label">How sure are you?</label>
+              <div class="f3-chips">${FM3_CONF.map(c => `<button type="button" class="${rp.conf === c ? 'on' : ''}" onclick="rp.conf=${rp.conf === c ? 0 : c}; renderRep();">${toBn(c)}%</button>`).join('')}</div>
+              <div class="ed-tip" style="margin-top:8px;">You can also write this when you decide. 30 and 90 days after deciding, the app asks what actually happened.</div>` : ''}
+          </div>`;
+      }
+      if (pick) h += `<div class="ed-sec">${pick}</div>`;
+      return h;
+    }
+    function fm3RepFields(nr, src) {
+      nr.goalId = validGoalId(src.goalId);
+      if (nr.k === 'rev') { nr.ok = ''; nr.okAt = 0; }
+      if (nr.k === 'irr') {
+        Object.assign(nr, { st: 'open', by: src.by || addDaysISO(getLocalTodayISO(), 1), moved: 0, doneOn: '', choice: '',
+          exp: (src.exp || '').trim().slice(0, 300), conf: src.conf || 0, chk: { d30: null, d90: null }, leapId: '' });
+      }
+    }
+
+    function fm3MapTag(g) {
+      const n = fm3OpenFor(g);
+      return n ? `<span class="f3-tag" title="Open decisions">🚪${toBn(n)}</span>` : '';
+    }
+    function fm3MapLine() {
+      const open = fm3Open().filter(fm3Pull);
+      if (!open.length) return '';
+      const gs = [...new Set(open.map(r => fm3Pull(r).title))];
+      return `<em class="f3-loops">🚪 Open loop: ${toBn(open.length)} ${open.length === 1 ? 'decision' : 'decisions'} waiting for ${gs.length === 1 ? esc(fmCut(gs[0], 22)) : 'your Pulls'}</em>`;
+    }
+    function fm3PracticeLine() {
+      const open = fm3Open(), due = fm3Due(), ck = fm3Checks();
+      const next = open.find(r => r.by);
+      return `
+        <button type="button" class="door-j" onclick="switchTab('decj')">
+          <span>📓 ${open.length ? `${toBn(open.length)} paused${due.length ? ` · ${toBn(due.length)} back today` : next ? ` · next ${next.by === addDaysISO(getLocalTodayISO(), 1) ? 'tomorrow' : formatDateBn(next.by)}` : ''}` : 'Decision Journal'}${ck.length ? ` · ${toBn(ck.length)} to look back on` : ''}</span><b>Journal ›</b>
+        </button>`;
+    }
 
     state = loadState();
 
