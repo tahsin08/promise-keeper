@@ -1918,6 +1918,83 @@
     .lib-origin { font-size: 0.75rem; color: #5a5140; margin-top: 5px; line-height: 1.45; font-style: italic; }
     .lib-body { padding: 0 11px 11px 57px; }
 
+    /* 🧠 My Mental Models (Dec 24, 2026) */
+    .mm-new-btn { margin-bottom: 12px; }
+    textarea.mm-ta { min-height: 74px; }
+    .mm-grp { font-size: 0.75rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; margin: 14px 2px 6px; text-transform: uppercase; }
+    .mm-card { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; font-family: inherit; cursor: pointer; min-height: 48px; }
+    .mm-st { width: 38px; height: 38px; border-radius: 12px; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+    .mm-cm { flex: 1; min-width: 0; }
+    .mm-cm b { display: block; font-size: 0.93rem; color: var(--navy); }
+    .mm-cm small { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .mm-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .mm-chips i { font-style: normal; font-size: 0.75rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #f4efe2; color: #6a604b; }
+    .mm-chips i.g { background: var(--gold-soft); color: #6b5418; border: 1px solid #e2cd97; }
+    .mm-go { color: var(--gold); font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+    .mm-unsorted { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; background: #f2f6fb; border: 1px solid #c9d8ea; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; font-family: inherit; cursor: pointer; min-height: 48px; }
+    .mm-unsorted > span:first-child { font-size: 1.2rem; }
+    .mm-unsorted b { display: block; font-size: 0.88rem; color: var(--navy); }
+    .mm-unsorted small { display: block; font-size: 0.76rem; color: var(--muted); }
+    .mm-path { background: #fff; border: 1px dashed #d9c38f; border-radius: 16px; padding: 14px; }
+    .mm-path-t { font-weight: 800; color: var(--navy); font-size: 0.93rem; margin-bottom: 8px; }
+    .mm-path-r { display: flex; gap: 10px; font-size: 0.8rem; color: #3c3629; line-height: 1.45; padding: 7px 0; border-top: 1px solid #efe7d3; }
+    .mm-path-r:first-of-type { border-top: none; }
+    .mm-path-r > span { font-size: 1.1rem; width: 24px; text-align: center; flex-shrink: 0; }
+    .mm-path-r b { display: block; color: var(--navy); font-size: 0.86rem; }
+    .mm-ladder { display: flex; align-items: flex-start; margin: 2px 0 14px; }
+    .mm-step { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; flex-shrink: 0; }
+    .mm-step span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--muted); }
+    .mm-step small { font-size: 0.75rem; font-weight: 800; color: var(--muted); text-align: center; }
+    .mm-step.done span { background: var(--green-bg); border-color: #a9d7bd; color: var(--green); font-weight: 800; }
+    .mm-step.now span { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 3px rgba(184,137,44,0.15); }
+    .mm-step.now small { color: var(--navy); }
+    .mm-ln { flex: 1; height: 2px; background: var(--border); margin-top: 17px; min-width: 6px; }
+    .mm-now { border-color: #d9c38f; }
+    .mm-now-k { font-size: 0.75rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .mm-meter { margin: 8px 0; }
+    .mm-meter-l { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .mm-meter-l b { color: var(--navy); }
+    .mm-bar { height: 8px; border-radius: 99px; background: #f1ead9; overflow: hidden; }
+    .mm-bar i { display: block; height: 100%; background: var(--gold); border-radius: 99px; }
+    .mm-cv-core { font-size: 0.95rem; color: var(--navy); font-weight: 700; line-height: 1.5; white-space: pre-wrap; }
+    .mm-cv-q { font-size: 0.84rem; color: #3c3629; margin-top: 6px; line-height: 1.45; }
+    .mm-cv-r { margin-top: 8px; font-size: 0.82rem; color: #3c3629; line-height: 1.45; white-space: pre-wrap; }
+    .mm-cv-r small { display: block; font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+    .mm-cv-diff { color: #5a5140; font-style: italic; }
+    .mm-sec-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .mm-link { background: none; border: none; color: var(--gold); font-weight: 800; font-family: inherit; font-size: 0.82rem; cursor: pointer; padding: 10px 6px; min-height: 44px; }
+    .mm-hist { margin-top: 10px; }
+    .mm-hist-r { padding: 8px 0; border-top: 1px solid #efe7d3; font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; }
+    .mm-hist-r:first-child { border-top: none; }
+    .mm-hist-r small { color: var(--muted); font-weight: 800; font-size: 0.75rem; }
+    .mm-ins { background: #fffdf7; border: 1px solid #efe7d3; border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; }
+    .mm-ins-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+    .mm-ins-more { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; min-width: 44px; min-height: 36px; font-family: inherit; }
+    .mm-ins-t { font-size: 0.86rem; color: var(--text); line-height: 1.5; white-space: pre-wrap; margin-top: 2px; }
+    .mm-ins-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mm-ins-acts button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px 10px; min-height: 40px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .mm-rename { display: flex; gap: 8px; margin-bottom: 12px; }
+    .mm-rename input { margin: 0; }
+    .mm-rename .btn { width: auto; flex-shrink: 0; }
+    .mm-used-btn { margin-bottom: 8px; }
+    .mm-use { background: #fffaf0; border: 1px solid #ecdcb4; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .mm-held { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .mm-held button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 10px 4px; min-height: 44px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .mm-held button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .mm-uses { margin: 4px 0 8px; }
+    .mm-use-r { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-top: 1px solid #efe7d3; font-size: 0.82rem; }
+    .mm-use-r:first-child { border-top: none; }
+    .mm-use-r > div { flex: 1; min-width: 0; }
+    .mm-use-r b { display: block; color: var(--text); font-weight: 700; }
+    .mm-use-r small { display: block; color: var(--muted); font-size: 0.76rem; line-height: 1.4; margin-top: 2px; }
+    .mm-use-h { width: 22px; text-align: center; font-weight: 800; color: var(--muted); flex-shrink: 0; }
+    .mm-use-h.y { color: var(--green); } .mm-use-h.n { color: var(--red); } .mm-use-h.p { color: var(--gold); }
+    .mm-use-d { font-size: 0.75rem; color: var(--muted); flex-shrink: 0; }
+    .mm-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 4px 0 8px; }
+    .bmn-mm { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .bmn-mm span { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .bmn-mm button { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px 10px; min-height: 40px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: var(--navy); cursor: pointer; }
+
     /* 🌉 জ্ঞান থেকে জীবনে */
     .dest-grid { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
     .dest-card { display: flex; align-items: center; gap: 11px; text-align: left; width: 100%; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; font-family: inherit; cursor: pointer; }
@@ -4381,6 +4458,10 @@
   <div class="modal-bg sheet-bg" id="loopSendModal">
     <div class="modal-panel sheet" id="loopSendPanel"></div>
   </div>
+  <!-- 🧠 Add an insight to one of your own models (Dec 24, 2026) -->
+  <div class="modal-bg sheet-bg" id="mmToModal">
+    <div class="modal-panel sheet" id="mmToPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4392,7 +4473,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-23.1';
+    const PK_BUILD = '2026-12-24.1';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4691,6 +4772,7 @@
       migrateFm2State(s);
       migrateFm3State(s);
       migrateUxState(s);
+      migrateModelState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -6516,11 +6598,20 @@
       'How important will this feel a year from now?'
     ];
 
-    function mmAll(withArchived) {
-      return MM_LIB.concat(state.mmCustom.filter(m => withArchived || !m.archived)
-        .map(m => ({ id: m.id, e: '🧩', n: m.name, en: 'Custom', q: m.q, own: true, archived: !!m.archived })));
+    // Own models (Tahsin, Dec 24, 2026): the built-in models are archived (state.mmLibArch), never deleted.
+    // mmEvery: every model, archived too, for looking things up (old logs keep their names).
+    // mmAll(): the lenses on offer now: his own models that have a question (shaped or further) and any built-in he restored.
+    function mmEvery() {
+      const arch = (state && state.mmLibArch) || {};
+      return MM_LIB.map(m => Object.assign({}, m, { builtin: true, archived: !!arch[m.id] }))
+        .concat(state.mmCustom.map(m => ({ id: m.id, e: MM_STAGE[mmStageOf(m)].e, n: m.name, en: 'Your model · ' + MM_STAGE[mmStageOf(m)].n, q: m.q, own: true, archived: !!m.archived, stage: mmStageOf(m) })));
     }
-    function mmGet(id) { return mmAll(true).find(m => m.id === id) || null; }
+    function mmAll(withArchived) {
+      if (withArchived) return mmEvery();
+      return mmEvery().filter(m => !m.archived && m.id !== 'door' && (m.builtin || (m.stage !== 'collect' && (m.q || '').trim())));
+    }
+    function mmGet(id) { return mmEvery().find(m => m.id === id) || null; }
+    function mmActive(id) { return mmAll().some(m => m.id === id); }
     function mmMetaOf(id) { return state.mmMeta[id] || { practice: false, topic: '' }; }
     function mmMetaEdit(id) {
       if (!state.mmMeta[id]) state.mmMeta[id] = { practice: false, topic: '' };
@@ -6820,7 +6911,7 @@
         if (L) L.lens.forEach(x => { lens[x.id] = x.a || ''; });
         dz = {
           id, answers: t.questions.map(q => qa[q] || ''),
-          lens, extra: L ? L.lens.map(x => x.id).filter(m => !t.models.includes(m) && mmGet(m)) : [],
+          lens, extra: L ? L.lens.map(x => x.id).filter(m => !t.models.includes(m) && mmActive(m)) : [],
           outputs: L ? L.outputs.map(o => { const tk = o.taskId ? findTask(o.taskId) : null; return { text: tk ? tk.title : o.text, taskId: tk ? tk.id : '', done: !!o.done }; }) : [],
           note: L ? L.note : ''
         };
@@ -6833,7 +6924,7 @@
       renderDecSession(true);
     }
 
-    function dzLensIds(t) { return [...t.models, ...dz.extra].filter((m, i, a) => mmGet(m) && a.indexOf(m) === i); }
+    function dzLensIds(t) { return [...t.models, ...dz.extra].filter((m, i, a) => mmActive(m) && a.indexOf(m) === i); }
 
     function decCarryList(t) {
       const today = getLocalTodayISO();
@@ -7151,7 +7242,7 @@
       de.tpl = k;
       const keepTitle = de.srcTopics.length && de.title ? de.title : null;
       if (k === 'blank') Object.assign(de, { title: '', why: '', days: [...ALL_DAYS], questions: [], models: [], outCount: 1, autoTask: true });
-      else Object.assign(de, { title: x.title, why: x.why, days: [...x.days], questions: [...x.qs], models: [...x.mm], outCount: x.out, autoTask: x.auto });
+      else Object.assign(de, { title: x.title, why: x.why, days: [...x.days], questions: [...x.qs], models: x.mm.filter(mmActive), outCount: x.out, autoTask: x.auto });
       if (keepTitle && k === 'blank') de.title = keepTitle;
       if (!silent) renderDecEditor();
     }
@@ -7162,7 +7253,7 @@
       const keep = oldBody && !resetScroll ? oldBody.scrollTop : 0;
       const isNew = !de.id;
       const all = mmAll();
-      const sel = de.models.map(mmGet).filter(Boolean);
+      const sel = de.models.filter(mmActive).map(mmGet).filter(Boolean);
       const sugg = DEC_Q_SUGG.filter(q => !de.questions.includes(q));
       const allDays = de.days.length === 7;
 
@@ -7221,19 +7312,11 @@
 
         <div class="ed-sec">
           <div class="ed-sec-title">🧠 Mental models</div>
-          <div class="ed-sec-sub">Which lenses will you decide through? 2-3 are enough.</div>
-          <div class="mm-row">
+          <div class="ed-sec-sub">Your own models, used as lenses. 2-3 are enough.</div>
+          ${all.length ? `<div class="mm-row">
             ${all.map(m => `<button type="button" class="mm-chip ${de.models.includes(m.id) ? 'on' : ''}" onclick="deToggleMM('${m.id}')">${m.e} ${esc(m.n)}</button>`).join('')}
-            <button type="button" class="mm-chip add" onclick="de.mmForm=!de.mmForm; renderDecEditor();">${de.mmForm ? '▴ Close' : '+ Your own model'}</button>
-          </div>
-          ${de.mmForm ? `
-            <div class="mm-form">
-              <label class="field-label">Model name</label>
-              <input type="text" value="${esc(de.mmName)}" oninput="de.mmName=this.value" placeholder="e.g. Tadarruj (step by step)" />
-              <label class="field-label">What question does this model ask?</label>
-              <input type="text" value="${esc(de.mmQ)}" oninput="de.mmQ=this.value" placeholder="e.g. What is the smallest next step?" />
-              <button type="button" class="btn btn-navy btn-sm" onclick="deAddCustomMM()">Add model</button>
-            </div>` : ''}
+          </div>` : ''}
+          <div class="hint-line" style="margin:${all.length ? '8px' : '0'} 0 0;">${all.length ? 'A model shows up here once you have shaped it in your own words, with the question it asks.' : 'No models of your own yet. Build one in ☰ › Problem Solving › Mental Models: collect your insights, then shape it in your own words. Once shaped, it shows up here as a lens.'}</div>
           ${sel.length ? `
             <div class="sel-lens">
               ${sel.map(m => `<div class="sel-lens-row"><span>${m.e}</span><div><b>${esc(m.n)}</b> · ${esc(m.q)}</div></div>`).join('')}
@@ -7565,16 +7648,18 @@
 
     function renderPracticeCard() {
       const today = getLocalTodayISO();
-      const pinned = mmAll().filter(m => mmMetaOf(m.id).practice);
+      const doorOn = !!mmMetaOf('door').practice;
+      const pinned = mmAll().filter(m => m.builtin && mmMetaOf(m.id).practice);
+      const testing = mmOwnLive().filter(m => mmStageOf(m) === 'test');
       const ideas = state.ideas.filter(x => x.status === 'open').length;
-      if (!pinned.length && !ideas) return '';
+      if (!doorOn && !pinned.length && !testing.length && !ideas) return '';
       let h = `
         <div class="prac-card">
           <div class="prac-head">
             <div><div class="prac-kicker">🧠 Decision practice · Today</div><div class="prac-sub">Knowing a model is not enough; using it daily builds skill.</div></div>
-            <button type="button" class="prac-lib" onclick="openMMLibrary()">Library →</button>
+            <button type="button" class="prac-lib" onclick="openMMLibrary()">My models →</button>
           </div>`;
-      if (pinned.some(m => m.id === 'door')) {
+      if (doorOn) {
         const tr = repsOf('door', today);
         const rev = tr.filter(r => r.k === 'rev').length;
         const irr = tr.filter(r => r.k === 'irr').length;
@@ -7598,6 +7683,15 @@
             ${fm3PracticeLine()}
           </div>`;
       }
+      testing.forEach(m => {
+        h += `
+          <div class="prac-row">
+            <span style="font-size:1.15rem;">🧪</span>
+            <div class="pr-main"><div class="pr-name">${esc(m.name)}</div><div class="pr-q">${esc(m.q || m.core || 'Your model, being tested in life')}</div></div>
+            <div class="pr-n">${toBn(mmUseDays(m.id).length)}</div>
+            <button type="button" class="pr-plus" onclick="openMyModel('${m.id}', 'use')">Used it</button>
+          </div>`;
+      });
       pinned.filter(m => m.id !== 'door').forEach(m => {
         h += `
           <div class="prac-row">
@@ -7696,166 +7790,736 @@
       renderAll();
     }
 
-    /* ================= 🧠 মেন্টাল মডেল লাইব্রেরি ================= */
-    let ml = null;
-    function openMMLibrary() {
-      ml = { open: null, ed: null, form: false, f: { name: '', q: '', topic: '', practice: true } };
-      document.getElementById('mmLibModal').classList.add('open');
-      renderMMLib(true);
-    }
     function topicOptions(sel) {
       const ts = state.learn.topics.filter(t => t.status !== 'archived' || t.id === sel);
       return `<option value="">— Not linked to any learning —</option>` +
         ts.map(t => `<option value="${t.id}" ${t.id === sel ? 'selected' : ''}>📚 ${esc(t.name)}</option>`).join('');
     }
-    function renderMMLib(resetScroll) {
+
+    /* ================= 🧠 My Mental Models (Tahsin, Dec 24, 2026) =================
+       His words, in short: knowledge you read from an established model is knowledge; a model you build
+       from your own insights, in your own words, is yours. One day's insight is not a model yet.
+       So: insights are collected under a model he names; when it is rich enough he shapes it in his own
+       words; then tests it in life; then it is his (he can teach it simply).
+       The built-in models are archived (state.mmLibArch), never deleted, and can be restored.
+       Data: state.mmCustom[] (stage, hunch, core, q, when, limits, ex, like, likeDiff, teach, hist[], created, stageAt{}),
+             state.mmIns[] ({id, m, text, d, at, src, srcId, archived}; m '' = not in a model yet),
+             uses are state.reps with r.m = model id (r.note = where, r.held 'y'|'p'|'n', r.learn).
+       Readiness is a gentle sign, never a lock (except: testing needs the wording, mastery needs "Teach it"). */
+    const MM_STAGE = {
+      collect: { i: 0, e: '🌱', n: 'Collecting', s: 'Gather your insights under it. No rush.' },
+      shape: { i: 1, e: '✍️', n: 'Shaping', s: 'Say it in your own words, with the question it makes you ask.' },
+      test: { i: 2, e: '🧪', n: 'Testing', s: 'Use it in real life and see whether it holds.' },
+      own: { i: 3, e: '🏛', n: 'Mastered', s: 'It is yours. You can teach it simply.' }
+    };
+    const MM_ORDER = ['collect', 'shape', 'test', 'own'];
+    const MM_READY = { ins: 5, days: 3 };
+    const MM_MASTER_DAYS = 5;
+    const MM_SRC = { loop: '⚡', note: '📝', topic: '📚', idea: '💡', test: '🧪', own: '✍️', old: '🕰' };
+    const MM_SRC_N = { loop: 'Open loop', note: 'Reflection note', topic: 'Learning', idea: 'Idea notebook', test: 'From testing it', own: 'Written here', old: 'Sent to a model earlier' };
+    const MM_TEXT_MAX = 4000;
+
+    function migrateModelState(s) {
+      const today = getLocalTodayISO();
+      if (!Array.isArray(s.mmCustom)) s.mmCustom = [];
+      s.mmCustom.forEach(m => {
+        if (!MM_STAGE[m.stage]) m.stage = (m.q || '').trim() ? 'shape' : 'collect';
+        ['hunch', 'core', 'when', 'limits', 'ex', 'like', 'likeDiff', 'teach'].forEach(k => { if (typeof m[k] !== 'string') m[k] = ''; });
+        if (!Array.isArray(m.hist)) m.hist = [];
+        m.hist = m.hist.filter(h => h && typeof h === 'object' && typeof h.core === 'string');
+        if (!m.created) m.created = (s.mmMeta && s.mmMeta[m.id] && s.mmMeta[m.id].at) || today;
+        if (!m.stageAt || typeof m.stageAt !== 'object' || Array.isArray(m.stageAt)) m.stageAt = {};
+      });
+      if (!Array.isArray(s.mmIns)) s.mmIns = [];
+      s.mmIns = s.mmIns.filter(n => n && typeof n === 'object' && typeof n.text === 'string');
+      s.mmIns.forEach(n => {
+        if (!n.id) n.id = newId('mi_');
+        if (typeof n.m !== 'string') n.m = '';
+        if (typeof n.d !== 'string' || !n.d) n.d = today;
+        if (!n.at) n.at = Date.now();
+        if (!MM_SRC[n.src]) n.src = 'own';
+        if (typeof n.srcId !== 'string') n.srcId = '';
+        n.archived = !!n.archived;
+      });
+      if (!s.mmLibArch || typeof s.mmLibArch !== 'object' || Array.isArray(s.mmLibArch)) s.mmLibArch = {};
+      (s.reps || []).forEach(r => {
+        if (r.held !== undefined && !['y', 'p', 'n', ''].includes(r.held)) r.held = '';
+        if (r.learn !== undefined && typeof r.learn !== 'string') r.learn = '';
+      });
+      if (s.mmV !== 2) {
+        // His ask: the models we added are taken out of use. Archived, so nothing is lost; "Reversible?" stays as the Decision Journal's tool.
+        MM_LIB.forEach(m => { if (m.id !== 'door' && !s.mmLibArch[m.id]) s.mmLibArch[m.id] = today; });
+        // Thoughts sent to "Mental model" before kept no model id. They wait in "Not in a model yet",
+        // unless a model of his carries the same words (the old flow named the new model after the thought).
+        (s.inbox || []).forEach(x => {
+          if (!x || x.status !== 'routed' || x.dest !== 'model' || x.mm || typeof x.text !== 'string' || !x.text.trim()) return;
+          if (s.mmIns.some(n => n.srcId === x.id)) return;
+          const t = x.text.trim();
+          const same = s.mmCustom.find(m => m.name && (m.name.trim() === t || t.startsWith(m.name.trim())));
+          s.mmIns.push({ id: newId('mi_'), m: same ? same.id : '', text: x.text, d: x.closedISO || x.iso || today, at: x.at || Date.now(), src: 'old', srcId: x.id, archived: false });
+        });
+        s.mmV = 2;
+      }
+    }
+
+    function mmStageOf(m) { return m && MM_STAGE[m.stage] ? m.stage : 'collect'; }
+    function mmOwnLive() { return state.mmCustom.filter(m => !m.archived); }
+    function mmFind(id) { return state.mmCustom.find(m => m.id === id) || null; }
+    function mmInsOf(id, archived) {
+      return (state.mmIns || []).filter(n => n.m === id && (archived ? n.archived : !n.archived)).sort((a, b) => (b.at || 0) - (a.at || 0));
+    }
+    function mmInsDays(id) { return [...new Set(mmInsOf(id).map(n => n.d))]; }
+    function mmUnsorted() { return (state.mmIns || []).filter(n => !n.m && !n.archived).sort((a, b) => (b.at || 0) - (a.at || 0)); }
+    function mmUseList(id) { return state.reps.filter(r => !r.archived && r.m === id).sort((a, b) => (b.at || 0) - (a.at || 0)); }
+    function mmUseDays(id) {
+      const days = new Set(state.reps.filter(r => !r.archived && r.m === id).map(r => r.d));
+      state.tasks.forEach(t => {
+        if (t.kind !== 'recurring') return;
+        Object.keys(t.log || {}).forEach(iso => { (t.log[iso].lens || []).forEach(x => { if (x.id === id && (x.a || '').trim()) days.add(iso); }); });
+      });
+      return [...days];
+    }
+    function mmReadyToShape(m) { return mmInsOf(m.id).length >= MM_READY.ins && mmInsDays(m.id).length >= MM_READY.days; }
+    function mmLastAt(m) { const l = mmInsOf(m.id)[0]; return Math.max(l ? l.at || 0 : 0, m.createdAt || 0, Date.parse(m.created || '') || 0); }
+    function mmCut(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+    function mmNewModel(name, topic) {
+      const today = getLocalTodayISO();
+      const m = { id: newId('mm_'), name: name.trim().slice(0, 140), q: '', archived: false, stage: 'collect', hunch: '', core: '', when: '', limits: '', ex: '', like: '', likeDiff: '', teach: '', hist: [], created: today, createdAt: Date.now(), stageAt: { collect: today } };
+      state.mmCustom.push(m);
+      if (topic && findLearnTopic(topic)) Object.assign(mmMetaEdit(m.id), { topic, at: today });
+      return m;
+    }
+    function mmAfterChange() {
+      saveState();
+      renderAll();
+      if (isOpen('mmLibModal')) renderMM();
+      if (isOpen('captureModal')) renderCapture();
+      if (isOpen('bmNotesModal')) renderBmNotes();
+    }
+
+    /* ---------- the sheet: list · one model · not in a model yet ---------- */
+    let mv = null;
+    function openMMLibrary() {
+      mv = { view: 'list', id: '', newOpen: false, newName: '' };
+      document.getElementById('mmLibModal').classList.add('open');
+      renderMM(true);
+    }
+    function openMyModel(id, focus) {
+      if (!mmFind(id)) { openMMLibrary(); return; }
+      mv = { view: 'list', id: '', newOpen: false, newName: '' };
+      document.getElementById('mmLibModal').classList.add('open');
+      mmOpen(id, focus);
+    }
+    function mmOpen(id, focus) {
+      mv = { view: 'model', id, newIns: '', menu: '', edit: '', editText: '', moving: '', renaming: false, nameDraft: '', wd: null,
+        useOpen: focus === 'use', use: { where: '', held: '', learn: '' }, back: mv && mv.view === 'sort' ? 'sort' : 'list' };
+      renderMM(true);
+      if (focus === 'use') setTimeout(() => { const e = document.getElementById('mmUseWhere'); if (e) e.focus(); }, 240);
+    }
+    function mmBack() { mv = { view: 'list', id: '', newOpen: false, newName: '' }; renderMM(true); }
+    function renderMM(reset) {
       const panel = document.getElementById('mmLibPanel');
-      const oldBody = panel.querySelector('.sheet-body');
-      const keep = oldBody && !resetScroll ? oldBody.scrollTop : 0;
-      const order = m => (mmMetaOf(m.id).practice ? 0 : m.own ? 1 : 2);
-      const list = mmAll().map((m, i) => [m, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map(x => x[0]);
-      const archived = state.mmCustom.filter(m => m.archived);
-      const card = m => {
-        const meta = mmMetaOf(m.id);
-        const tp = meta.topic ? findLearnTopic(meta.topic) : null;
-        const open = ml.open === m.id;
-        return `
-          <div class="lib-card ${meta.practice ? 'pinned' : ''}">
-            <div class="lib-top" onclick="mlToggle('${m.id}')">
-              <div class="lens-ico">${m.e}</div>
-              <div style="flex:1; min-width:0;">
-                <div class="lens-name">${esc(m.n)}<span class="lens-en">${esc(m.en)}</span></div>
-                <div class="lens-q">${esc(m.q || '—')}</div>
-                ${m.src ? `<div class="lib-origin">${esc(m.src)}</div>` : ''}
-                <div class="lib-meta">
-                  ${meta.practice ? '<span class="prac">✓ In daily practice</span>' : ''}
-                  ${tp ? `<span class="src">📚 ${esc(tp.name)}</span>` : ''}
-                  <span>Applied ${toBn(mmUses(m.id))} times</span>
-                </div>
-              </div>
-              <div class="lens-pen">${open ? '▴' : '✎'}</div>
-            </div>
-            ${open ? `
-              <div class="lib-body">
-                ${m.own ? `
-                  <label class="field-label">Name</label>
-                  <input type="text" value="${esc(ml.ed.name)}" oninput="ml.ed.name=this.value" />
-                  <label class="field-label">What question does this model ask?</label>
-                  <textarea class="dz-ans" oninput="ml.ed.q=this.value; autoGrow(this)">${esc(ml.ed.q)}</textarea>` : ''}
-                <label class="field-label">Which learning did it come from?</label>
-                <select onchange="ml.ed.topic=this.value">${topicOptions(ml.ed.topic)}</select>
-                <label class="check-row" style="margin:0 0 10px;"><input type="checkbox" ${ml.ed.practice ? 'checked' : ''} onchange="ml.ed.practice=this.checked" /><span><strong>Keep in daily practice</strong><br/><span style="color:var(--muted); font-size:0.76rem;">Count it daily with +1 in the 🧭 Decisions tab</span></span></label>
-                <div class="btn-row">
-                  ${m.own ? `<button type="button" class="btn btn-outline btn-sm" onclick="mlArchive('${m.id}')">🗄 Archive</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="mlToggle('${m.id}')">Close</button>`}
-                  <button type="button" class="btn btn-gold btn-sm" onclick="mlSave('${m.id}')">Save</button>
-                </div>
-              </div>` : ''}
+      if (!panel || !mv) return;
+      if (mv.view === 'model' && !mmFind(mv.id)) mv = { view: 'list', id: '', newOpen: false, newName: '' };
+      keepScroll(panel, () => {
+        panel.innerHTML = mv.view === 'model' ? mmModelHtml() : mv.view === 'sort' ? mmSortHtml() : mmListHtml();
+      }, reset);
+    }
+    function renderMMLib(reset) { renderMM(reset); }
+
+    function mmCardHtml(m) {
+      const st = MM_STAGE[mmStageOf(m)];
+      const ins = mmInsOf(m.id);
+      const days = mmInsDays(m.id).length;
+      const uses = mmUseDays(m.id).length;
+      const line = m.core || m.hunch || (ins[0] && ins[0].text) || (m.q ? '❓ ' + m.q : 'No insights yet');
+      const chips = [`<i>${toBn(ins.length)} insight${ins.length === 1 ? '' : 's'}${ins.length ? ` · ${toBn(days)} day${days === 1 ? '' : 's'}` : ''}</i>`];
+      if (mmStageOf(m) === 'collect' && mmReadyToShape(m)) chips.push('<i class="g">May be ready to shape</i>');
+      if (uses) chips.push(`<i>Used on ${toBn(uses)} day${uses === 1 ? '' : 's'}</i>`);
+      return `
+        <button type="button" class="mm-card" onclick="mmOpen('${m.id}')">
+          <span class="mm-st" title="${st.n}">${st.e}</span>
+          <span class="mm-cm"><b>${esc(m.name)}</b><small>${esc(mmCut(line, 120))}</small><span class="mm-chips">${chips.join('')}</span></span>
+          <span class="mm-go">›</span>
+        </button>`;
+    }
+    function mmListHtml() {
+      const live = mmOwnLive().slice().sort((a, b) => mmLastAt(b) - mmLastAt(a));
+      const unsorted = mmUnsorted();
+      const archOwn = state.mmCustom.filter(m => m.archived);
+      const arch = state.mmLibArch || {};
+      const libOff = MM_LIB.filter(m => m.id !== 'door' && arch[m.id]);
+      const libOn = MM_LIB.filter(m => m.id !== 'door' && !arch[m.id]);
+      let body = '';
+      if (unsorted.length) body += `
+        <button type="button" class="mm-unsorted" onclick="mv={view:'sort'}; renderMM(true);">
+          <span>📥</span><span><b>${toBn(unsorted.length)} insight${unsorted.length === 1 ? '' : 's'} not in a model yet</b><small>Give each one a model</small></span><span class="mm-go">›</span>
+        </button>`;
+      body += mv.newOpen ? `
+        <div class="ed-sec">
+          <div class="ed-sec-title">🌱 Start a new model</div>
+          <div class="ed-sec-sub">A working name is enough. It will grow from your insights, and you can rename it any time.</div>
+          <input type="text" id="mmNewName" value="${esc(mv.newName)}" oninput="mv.newName=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); mmStartNew();}" placeholder="e.g. Carrying vs holding" maxlength="140" />
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="mv.newOpen=false; renderMM();">Cancel</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="mmStartNew()">Start ✓</button>
+          </div>
+        </div>` : `<button type="button" class="btn btn-outline btn-sm mm-new-btn" onclick="mmOpenNew()">＋ Start a new model</button>`;
+      if (live.length) {
+        MM_ORDER.slice().reverse().forEach(k => {
+          const g = live.filter(m => mmStageOf(m) === k);
+          if (!g.length) return;
+          body += `<div class="mm-grp">${MM_STAGE[k].e} ${MM_STAGE[k].n} · ${toBn(g.length)}</div>` + g.map(mmCardHtml).join('');
+        });
+      } else {
+        body += `
+          <div class="mm-path">
+            <div class="mm-path-t">How a model becomes yours</div>
+            <div class="mm-path-r"><span>🌱</span><div><b>Collect</b>Send insights into a model you name: from ⚡ Open loops, 📝 reflection notes, 📚 Learning or 💡 ideas. Or write them here.</div></div>
+            <div class="mm-path-r"><span>✍️</span><div><b>Shape</b>When it feels rich enough, say it in your own words, with the question it makes you ask.</div></div>
+            <div class="mm-path-r"><span>🧪</span><div><b>Test</b>Use it in real life and note whether it held. Each lesson becomes a new insight.</div></div>
+            <div class="mm-path-r"><span>🏛</span><div><b>Master</b>When you can teach it simply, it is yours.</div></div>
           </div>`;
-      };
-      const body = `
-        <div class="ed-tip">From learning to models, from models to decisions. Put the ones you want to apply daily in “daily practice”; they are counted in the 🧭 Decisions tab. Tap a model to edit it.</div>
-        ${ml.form ? `
-          <div class="ed-sec">
-            <div class="ed-sec-title">+ Your own model</div>
-            <label class="field-label">Model name</label>
-            <input type="text" id="mlNewName" value="${esc(ml.f.name)}" oninput="ml.f.name=this.value" placeholder="e.g. Speed vs slowness" />
-            <label class="field-label">What question does this model ask?</label>
-            <input type="text" value="${esc(ml.f.q)}" oninput="ml.f.q=this.value" placeholder="e.g. Can this be fixed right now?" />
-            <label class="field-label">Which learning did it come from? <span class="field-sub">(optional)</span></label>
-            <select onchange="ml.f.topic=this.value">${topicOptions(ml.f.topic)}</select>
-            <label class="check-row" style="margin:0 0 10px;"><input type="checkbox" ${ml.f.practice ? 'checked' : ''} onchange="ml.f.practice=this.checked" /><span><strong>Keep in daily practice</strong></span></label>
-            <div class="btn-row">
-              <button type="button" class="btn btn-outline btn-sm" onclick="ml.form=false; renderMMLib();">Cancel</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="mlAddNew()">Add ✓</button>
-            </div>
-          </div>` : `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="mlOpenForm()">+ Add your own model</button>`}
-        ${list.map(card).join('')}
-        ${archived.length ? `
-          <details class="settings-collapse" style="margin-top:6px;">
-            <summary>🗄 Archive (${toBn(archived.length)})</summary>
-            <div class="collapse-body">${archived.map(m => `
+      }
+      if (libOn.length) body += `<div class="mm-grp">Built-in lenses you brought back · ${toBn(libOn.length)}</div>` + libOn.map(m => `
+        <div class="promise-list-item">
+          <div style="min-width:0;"><div class="pl-title">${m.e} ${esc(m.n)}</div><div class="pl-meta">${esc(m.q)}</div></div>
+          <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="mmLibArchive('${m.id}')">🗄 Archive</button>
+        </div>`).join('');
+      if (archOwn.length || libOff.length) body += `
+        <details class="settings-collapse" style="margin-top:10px;">
+          <summary>🗄 Archive (${toBn(archOwn.length + libOff.length)})</summary>
+          <div class="collapse-body">
+            ${archOwn.map(m => `
               <div class="promise-list-item">
-                <div style="min-width:0;"><div class="pl-title">🧩 ${esc(m.name)}</div><div class="pl-meta">${esc(m.q || '')}</div></div>
+                <div style="min-width:0;"><div class="pl-title">${MM_STAGE[mmStageOf(m)].e} ${esc(m.name)}</div><div class="pl-meta">${toBn(mmInsOf(m.id).length)} insights · kept as they were</div></div>
                 <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="mlRestore('${m.id}')">Restore</button>
-              </div>`).join('')}</div>
-          </details>` : ''}`;
-      panel.innerHTML = sheetHead('🧠 Mental Models', 'Lenses for thinking', 'Where each one came from and how often you applied it, all in one place.', "closeModal('mmLibModal')") + `
+              </div>`).join('')}
+            ${libOff.length ? `<div class="hint-line" style="margin:8px 0 6px;">Built-in models from before. They are out of use, and any decision that used one keeps it, so restoring brings it back.</div>` : ''}
+            ${libOff.map(m => `
+              <div class="promise-list-item">
+                <div style="min-width:0;"><div class="pl-title">${m.e} ${esc(m.n)} <span class="lens-en">${esc(m.en)}</span></div><div class="pl-meta">${esc(m.q)}</div></div>
+                <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="mmLibRestore('${m.id}')">Restore</button>
+              </div>`).join('')}
+          </div>
+        </details>`;
+      return sheetHead('🧠 Mental Models', 'Models you build yourself', 'What you read is knowledge. A model is yours when your own insights shape it, in your own words.', "closeModal('mmLibModal')") + `
         <div class="sheet-body">${body}</div>
         <div class="sheet-foot" style="grid-template-columns:1fr;">
           <button type="button" class="btn btn-outline" onclick="closeModal('mmLibModal')">Close</button>
         </div>`;
-      const nb = panel.querySelector('.sheet-body');
-      nb.scrollTop = keep;
-      nb.querySelectorAll('textarea.dz-ans').forEach(autoGrow);
     }
-    function mlOpenForm() {
-      ml.form = true;
-      renderMMLib();
-      setTimeout(() => { const e = document.getElementById('mlNewName'); if (e) e.focus(); }, 60);
+    function mmOpenNew() {
+      mv.newOpen = true; mv.newName = '';
+      renderMM();
+      setTimeout(() => { const e = document.getElementById('mmNewName'); if (e) e.focus(); }, 60);
     }
-    function mlToggle(id) {
-      if (ml.open === id) { ml.open = null; ml.ed = null; }
-      else {
-        const m = mmGet(id);
-        const meta = mmMetaOf(id);
-        ml.open = id;
-        ml.ed = { name: m.n, q: m.q || '', topic: meta.topic || '', practice: !!meta.practice };
-      }
-      renderMMLib();
-    }
-    function mlSave(id) {
-      const m = mmGet(id);
-      if (!m || !ml.ed) return;
-      if (m.own) {
-        const c = state.mmCustom.find(x => x.id === id);
-        const name = ml.ed.name.trim();
-        if (!name) { showToast('Give the model a name.'); return; }
-        c.name = name;
-        c.q = ml.ed.q.trim();
-      }
-      const meta = mmMetaEdit(id);
-      if (meta.topic !== ml.ed.topic) meta.at = getLocalTodayISO();
-      meta.topic = ml.ed.topic;
-      meta.practice = ml.ed.practice;
+    function mmStartNew() {
+      const name = String(mv.newName || '').trim();
+      if (!name) { showToast('Give it a working name.'); return; }
+      const m = mmNewModel(name);
       saveState();
-      ml.open = null;
-      ml.ed = null;
-      renderMMLib();
-      renderAll();
+      showToast('🌱 Started. Now collect your insights under it.');
+      mmOpen(m.id);
+      setTimeout(() => { const e = document.getElementById('mmNewIns'); if (e) e.focus(); }, 240);
+    }
+
+    function mmLadderHtml(m) {
+      const cur = MM_STAGE[mmStageOf(m)].i;
+      return `<div class="mm-ladder">${MM_ORDER.map((k, i) => `<div class="mm-step ${i < cur ? 'done' : i === cur ? 'now' : ''}"><span>${i < cur ? '✓' : MM_STAGE[k].e}</span><small>${MM_STAGE[k].n}</small></div>`).join('<i class="mm-ln"></i>')}</div>`;
+    }
+    function mmMeter(label, n, of) {
+      const p = Math.min(100, Math.round(n * 100 / of));
+      return `<div class="mm-meter"><div class="mm-meter-l"><span>${label}</span><b>${n >= of ? `${toBn(n)} ✓` : `${toBn(n)} of ${toBn(of)}`}</b></div><div class="mm-bar"><i style="width:${p}%"></i></div></div>`;
+    }
+    function mmTa(k, m, ph, rows) {
+      return `<textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mmField('${k}', this)" placeholder="${esc(ph)}"${rows ? ` rows="${rows}"` : ''}>${esc(m[k])}</textarea>`;
+    }
+    function mmWordingForm(src, onIn) {
+      // src is the model (Shaping, saves as you type) or the draft mv.wd (Testing/Mastered, saves with a version)
+      const f = (k, label, sub, ph) => `
+        <label class="field-label">${label}${sub ? ` <span class="field-sub">${sub}</span>` : ''}</label>
+        <textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="${onIn}('${k}', this)" placeholder="${esc(ph)}">${esc(src[k])}</textarea>`;
+      return f('core', 'In my own words', '(needed)', 'What do your insights add up to? One or two sentences, the way you would say it.') +
+        f('q', 'The question it makes me ask', '(needed)', 'The question you will ask yourself when you use it.') +
+        f('when', 'When it works', '(optional)', 'The kind of moment or decision where it helps.') +
+        f('limits', 'Where it stops working', '(optional)', 'Its limits, so it does not become a hammer that sees nails everywhere.') +
+        f('ex', 'An example from my own life', '(optional)', 'A real moment where you saw it.') +
+        f('like', 'Looks like a known model?', '(optional)', 'e.g. a model you read about') +
+        (String(src.like || '').trim() ? f('likeDiff', 'How mine is different', '', 'What your own understanding adds, or where it parts ways.') : '');
+    }
+    function mmCardView(m) {
+      const row = (label, v) => v && v.trim() ? `<div class="mm-cv-r"><small>${label}</small><div>${esc(v)}</div></div>` : '';
+      return `
+        <div class="mm-cv">
+          <div class="mm-cv-core">${esc(m.core || '—')}</div>
+          ${m.q ? `<div class="mm-cv-q">❓ ${esc(m.q)}</div>` : ''}
+          ${row('When it works', m.when)}${row('Where it stops working', m.limits)}${row('From my life', m.ex)}
+          ${m.like && m.like.trim() ? `<div class="mm-cv-r"><small>Looks like</small><div>${esc(m.like)}${m.likeDiff && m.likeDiff.trim() ? `<br/><span class="mm-cv-diff">Mine differs: ${esc(m.likeDiff)}</span>` : ''}</div></div>` : ''}
+        </div>`;
+    }
+    function mmUseHtml(m) {
+      const uses = mmUseList(m.id);
+      const u = mv.use;
+      const form = mv.useOpen ? `
+        <div class="mm-use">
+          <label class="field-label">Where did you use it?</label>
+          <input type="text" id="mmUseWhere" value="${esc(u.where)}" oninput="mv.use.where=this.value" placeholder="A decision, a talk, a moment" maxlength="300" />
+          <label class="field-label">Did it hold?</label>
+          <div class="mm-held">
+            ${[['y', '✓ Held'], ['p', '◐ Partly'], ['n', '✗ Did not hold']].map(([k, l]) => `<button type="button" class="${u.held === k ? 'on' : ''}" onclick="mv.use.held='${k}'; renderMM();">${l}</button>`).join('')}
+          </div>
+          <label class="field-label">What did you learn? <span class="field-sub">(optional · it is added as a new insight)</span></label>
+          <textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mv.use.learn=this.value; autoGrow(this)" placeholder="What life showed you about this model">${esc(u.learn)}</textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="mv.useOpen=false; renderMM();">Cancel</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="mmLogUse()">Log it ✓</button>
+          </div>
+        </div>` : `<button type="button" class="btn btn-gold btn-sm mm-used-btn" onclick="mv.useOpen=true; mv.use={where:'',held:'',learn:''}; renderMM(); setTimeout(()=>{const e=document.getElementById('mmUseWhere'); if(e) e.focus();},60);">＋ I used it</button>`;
+      const H = { y: '✓', p: '◐', n: '✗' };
+      return form + (uses.length ? `
+        <div class="mm-uses">
+          ${uses.slice(0, 8).map(r => `
+            <div class="mm-use-r">
+              <span class="mm-use-h ${r.held || ''}">${H[r.held] || '•'}</span>
+              <div><b>${r.note ? esc(r.note) : 'Used it'}</b>${r.learn ? `<small>${esc(mmCut(r.learn, 160))}</small>` : ''}</div>
+              <span class="mm-use-d">${formatDateBn(r.d)}</span>
+            </div>`).join('')}
+          ${uses.length > 8 ? `<div class="hint-line" style="margin:4px 0 0;">${toBn(uses.length - 8)} more uses</div>` : ''}
+        </div>` : '');
+    }
+    function mmStageCardHtml(m) {
+      const k = mmStageOf(m);
+      const ins = mmInsOf(m.id);
+      const days = mmInsDays(m.id).length;
+      const head = `<div class="mm-now-k">Now · ${MM_STAGE[k].e} ${MM_STAGE[k].n}</div>`;
+      if (k === 'collect') {
+        const ready = mmReadyToShape(m);
+        return `
+          <div class="ed-sec mm-now">${head}
+            <div class="ed-sec-sub">Each insight you add is a piece of your own understanding. One day’s insight is not a model yet; let them gather.</div>
+            <label class="field-label">What are you starting to see? <span class="field-sub">(optional, a first hunch)</span></label>
+            ${mmTa('hunch', m, 'A rough first sense of what this model is about')}
+            ${mmMeter('Insights', ins.length, MM_READY.ins)}
+            ${mmMeter('Different days', days, MM_READY.days)}
+            <div class="hint-line">${ready ? 'It has gathered a lot. When it feels rich enough to you, start shaping it.' : `A good sign it is ready: ${toBn(MM_READY.ins)} insights from ${toBn(MM_READY.days)} different days. You decide when.`}</div>
+            <button type="button" class="btn ${ready ? 'btn-gold' : 'btn-outline'} btn-sm" onclick="mmStage('shape')">Start shaping it ›</button>
+          </div>`;
+      }
+      if (k === 'shape') return `
+        <div class="ed-sec mm-now">${head}
+          <div class="ed-sec-sub">Read your insights below, then say what they add up to. It may look like a model you have read about; what makes it yours is your own understanding. It saves as you type.</div>
+          ${mmWordingForm(m, 'mmField')}
+          <button type="button" class="btn btn-gold btn-sm" onclick="mmStage('test')">Start testing it in life ›</button>
+          <div class="hint-line" style="margin:8px 0 0;">Testing starts once the first two are written. From then on it also shows as a lens in 🚀 Leap Decisions.</div>
+        </div>`;
+      const ud = mmUseDays(m.id).length;
+      if (k === 'test') return `
+        <div class="ed-sec mm-now">${head}
+          <div class="ed-sec-sub">A model becomes yours when life tests it. Each time you use it, note where and whether it held. Answers through it in 🚀 Leap Decisions count too.</div>
+          ${mmUseHtml(m)}
+          ${mmMeter('Used on different days', ud, MM_MASTER_DAYS)}
+          <label class="field-label">Teach it <span class="field-sub">(explain it to a student in three simple sentences)</span></label>
+          ${mmTa('teach', m, 'If you can say it simply, you understand it.')}
+          <div class="hint-line">When it has held on several days and you can teach it simply, it is yours.</div>
+          <button type="button" class="btn ${ud >= MM_MASTER_DAYS && (m.teach || '').trim() ? 'btn-gold' : 'btn-outline'} btn-sm" onclick="mmStage('own')">🏛 Mark it as mastered</button>
+        </div>`;
+      return `
+        <div class="ed-sec mm-now">${head}
+          <div class="ed-sec-sub">It is yours. It still grows: new insights and uses keep refining it.</div>
+          <label class="field-label">How I teach it</label>
+          ${mmTa('teach', m, 'Explain it to a student in three simple sentences')}
+          ${mmUseHtml(m)}
+        </div>`;
+    }
+    function mmModelHtml() {
+      const m = mmFind(mv.id);
+      const k = mmStageOf(m);
+      const ins = mmInsOf(m.id);
+      const insArch = mmInsOf(m.id, true);
+      const days = mmInsDays(m.id).length;
+      let body = mmLadderHtml(m);
+      body += mv.renaming ? `
+        <div class="mm-rename">
+          <input type="text" id="mmNameIn" value="${esc(mv.nameDraft)}" oninput="mv.nameDraft=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); mmRename();}" maxlength="140" />
+          <button type="button" class="btn btn-navy btn-sm" onclick="mmRename()">Save</button>
+        </div>` : '';
+      body += mmStageCardHtml(m);
+      if (k === 'test' || k === 'own') {
+        body += `
+          <div class="ed-sec">
+            <div class="mm-sec-h"><div class="ed-sec-title">Your model, in your words</div>${mv.wd ? '' : `<button type="button" class="mm-link" onclick="mmWordEdit()">✎ Edit</button>`}</div>
+            ${mv.wd ? `
+              <div class="ed-sec-sub">When you change the wording, the earlier one is kept, so you can see how your understanding grew.</div>
+              ${mmWordingForm(mv.wd, 'mmWdField')}
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="mv.wd=null; renderMM();">Cancel</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="mmWordSave()">Save</button>
+              </div>` : mmCardView(m)}
+            ${m.hist.length > 1 ? `
+              <details class="settings-collapse mm-hist">
+                <summary>How your understanding changed · ${toBn(m.hist.length)} versions</summary>
+                <div class="collapse-body">${m.hist.slice().reverse().map((h, i) => `
+                  <div class="mm-hist-r"><small>${formatDateBn(h.d)}${i === 0 ? ' · now' : ''}</small><div>${esc(h.core)}</div>${h.q ? `<div class="mm-cv-q">❓ ${esc(h.q)}</div>` : ''}</div>`).join('')}</div>
+              </details>` : ''}
+          </div>`;
+      }
+      body += `
+        <div class="ed-sec">
+          <div class="ed-sec-title">💡 Insights · ${toBn(ins.length)}${ins.length ? ` <span class="field-sub">from ${toBn(days)} day${days === 1 ? '' : 's'}</span>` : ''}</div>
+          <div class="ed-sec-sub">Your own understanding, piece by piece. Send them from ⚡ Open loops, 📝 notes, 📚 Learning or 💡 ideas, or write one here.</div>
+          <textarea id="mmNewIns" class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mv.newIns=this.value; autoGrow(this)" placeholder="Write a new insight for this model">${esc(mv.newIns)}</textarea>
+          <button type="button" class="btn btn-navy btn-sm" style="margin-bottom:10px;" onclick="mmAddIns()">Add insight</button>
+          ${ins.map(n => {
+            const menu = mv.menu === n.id;
+            const editing = mv.edit === n.id;
+            return `
+              <div class="mm-ins">
+                <div class="mm-ins-h"><span title="${esc(MM_SRC_N[n.src] || '')}">${MM_SRC[n.src] || '✍️'} ${formatDateBn(n.d)}${n.src && n.src !== 'own' ? ` · ${esc(MM_SRC_N[n.src])}` : ''}</span>${editing ? '' : `<button type="button" class="mm-ins-more" onclick="mmInsMenu('${n.id}')" aria-label="More">${menu ? '✕' : '⋯'}</button>`}</div>
+                ${editing ? `
+                  <textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mv.editText=this.value; autoGrow(this)">${esc(mv.editText)}</textarea>
+                  <div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="mv.edit=''; renderMM();">Cancel</button><button type="button" class="btn btn-gold btn-sm" onclick="mmInsSave('${n.id}')">Save</button></div>`
+                : `<div class="mm-ins-t">${esc(n.text)}</div>`}
+                ${menu && !editing ? `
+                  <div class="mm-ins-acts">
+                    <button type="button" onclick="mv.edit='${n.id}'; mv.editText=(state.mmIns.find(z=>z.id==='${n.id}')||{}).text||''; mv.menu=''; renderMM();">✎ Edit</button>
+                    <button type="button" onclick="mmInsMoveOpen('${n.id}')">⇄ Move to another model</button>
+                    <button type="button" onclick="mmInsArchive('${n.id}')">🗄 Archive</button>
+                  </div>` : ''}
+              </div>`;
+          }).join('')}
+          ${insArch.length ? `
+            <details class="settings-collapse" style="margin-top:6px;">
+              <summary>🗄 Archived insights (${toBn(insArch.length)})</summary>
+              <div class="collapse-body">${insArch.map(n => `
+                <div class="promise-list-item">
+                  <div style="min-width:0;"><div class="pl-meta">${esc(mmCut(n.text, 140))}</div></div>
+                  <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="mmInsRestore('${n.id}')">Restore</button>
+                </div>`).join('')}</div>
+            </details>` : ''}
+        </div>
+        <div class="mm-foot-links">
+          ${mv.renaming ? '' : `<button type="button" class="mm-link" onclick="mv.renaming=true; mv.nameDraft=(mmFind(mv.id)||{}).name||''; renderMM(); setTimeout(()=>{const e=document.getElementById('mmNameIn'); if(e) e.focus();},60);">✎ Rename</button>`}
+          ${k !== 'collect' ? `<button type="button" class="mm-link" onclick="mmStageBack()">↺ Back to ${MM_STAGE[MM_ORDER[MM_STAGE[k].i - 1]].n}</button>` : ''}
+          <button type="button" class="mm-link" onclick="mlArchive('${m.id}')">🗄 Archive this model</button>
+        </div>`;
+      return sheetHead(`🧠 Your model · ${MM_STAGE[k].e} ${MM_STAGE[k].n}`, esc(m.name), MM_STAGE[k].s, "closeModal('mmLibModal')") + `
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="${mv.back === 'sort' && mmUnsorted().length ? "mv={view:'sort'}; renderMM(true);" : 'mmBack()'}">‹ Models</button>
+          <button type="button" class="btn btn-gold" onclick="closeModal('mmLibModal')">Done</button>
+        </div>`;
+    }
+    function mmSortHtml() {
+      const list = mmUnsorted();
+      const body = list.length ? `
+        <div class="ed-tip">These insights were sent to “Mental model” before models were your own, so they have no model yet. Give each one a model, or archive it.</div>
+        ${list.map(n => `
+          <div class="mm-ins">
+            <div class="mm-ins-h"><span>${MM_SRC[n.src] || '✍️'} ${formatDateBn(n.d)}</span></div>
+            <div class="mm-ins-t">${esc(n.text)}</div>
+            <div class="mm-ins-acts">
+              <button type="button" onclick="openMmTo({ insId: '${n.id}' })">🧠 Add to a model ›</button>
+              <button type="button" onclick="mmInsArchive('${n.id}')">🗄 Archive</button>
+            </div>
+          </div>`).join('')}` : `<div class="cap-empty">All your insights have a model.</div>`;
+      return sheetHead('🧠 Mental Models', 'Not in a model yet', 'One place for insights that still need a model.', "closeModal('mmLibModal')") + `
+        <div class="sheet-body">${body}</div>
+        <div class="sheet-foot" style="grid-template-columns:1fr;">
+          <button type="button" class="btn btn-outline" onclick="mmBack()">‹ Models</button>
+        </div>`;
+    }
+
+    /* ---------- changes ---------- */
+    let mmSaveT = null;
+    function mmField(k, el) {
+      const m = mmFind(mv && mv.id);
+      if (!m) return;
+      m[k] = String(el.value || '').slice(0, MM_TEXT_MAX);
+      if (k === 'q' && m.stage !== 'collect') m.q = m.q.replace(/\n+/g, ' ');
+      autoGrow(el);
+      clearTimeout(mmSaveT);
+      mmSaveT = setTimeout(saveState, 500);
+      if (k === 'like') {
+        // "How mine is different" appears once a known model is named
+        const has = !!m.like.trim();
+        const shown = !!document.querySelector('#mmLibPanel textarea[oninput*="likeDiff"]');
+        if (has !== shown) { saveState(); renderMM(); const e = document.querySelector('#mmLibPanel textarea[oninput*="\'like\'"]'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } }
+      }
+    }
+    function mmWdField(k, el) {
+      if (!mv || !mv.wd) return;
+      mv.wd[k] = String(el.value || '').slice(0, MM_TEXT_MAX);
+      autoGrow(el);
+      if (k === 'like') {
+        const has = !!mv.wd.like.trim();
+        const shown = !!document.querySelector('#mmLibPanel textarea[oninput*="likeDiff"]');
+        if (has !== shown) { renderMM(); const e = document.querySelector('#mmLibPanel textarea[oninput*="\'like\'"]'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } }
+      }
+    }
+    function mmWordEdit() {
+      const m = mmFind(mv.id);
+      if (!m) return;
+      mv.wd = { core: m.core, q: m.q, when: m.when, limits: m.limits, ex: m.ex, like: m.like, likeDiff: m.likeDiff };
+      renderMM();
+    }
+    function mmWordSave() {
+      const m = mmFind(mv.id);
+      if (!m || !mv.wd) return;
+      const w = mv.wd;
+      if (!w.core.trim() || !w.q.trim()) { showToast('Keep both: your own words and the question it asks.'); return; }
+      const changed = w.core.trim() !== m.core.trim() || w.q.trim() !== m.q.trim();
+      Object.keys(w).forEach(k => { m[k] = String(w[k] || '').trim(); });
+      m.q = m.q.replace(/\n+/g, ' ');
+      if (changed) m.hist.push({ d: getLocalTodayISO(), core: m.core, q: m.q });
+      mv.wd = null;
+      mmAfterChange();
+      showToast(changed ? '✓ Saved. The earlier wording is kept.' : '✓ Saved');
+    }
+    function mmStage(to) {
+      const m = mmFind(mv.id);
+      if (!m) return;
+      const today = getLocalTodayISO();
+      if (to === 'shape' && !mmInsOf(m.id).length) { showToast('Add an insight first. A model grows from them.'); return; }
+      if (to === 'test' && (!m.core.trim() || !m.q.trim())) { showToast('First write it in your own words, and the question it asks.'); return; }
+      if (to === 'own' && !m.teach.trim()) { showToast('First write how you would teach it, in three simple sentences.'); const e = document.querySelector('#mmLibPanel textarea[oninput*="teach"]'); if (e) e.focus(); return; }
+      if (to === 'test') {
+        m.core = m.core.trim(); m.q = m.q.trim().replace(/\n+/g, ' ');
+        const last = m.hist[m.hist.length - 1];
+        if (!last || last.core !== m.core || last.q !== m.q) m.hist.push({ d: today, core: m.core, q: m.q });
+      }
+      m.stage = to;
+      m.stageAt[to] = today;
+      mmAfterChange();
+      const body = document.querySelector('#mmLibPanel .sheet-body');
+      if (body) body.scrollTop = 0;
+      buzz([10, 40, 10]);
+      showToast({ shape: '✍️ Now say it in your own words.', test: '🧪 Now use it in real life, and note whether it holds.', own: '🏛 Mastered. It is yours.' }[to]);
+    }
+    function mmStageBack() {
+      const m = mmFind(mv.id);
+      if (!m) return;
+      const i = MM_STAGE[mmStageOf(m)].i;
+      if (!i) return;
+      m.stage = MM_ORDER[i - 1];
+      mmAfterChange();
+      showToast(`↺ Back to ${MM_STAGE[m.stage].n}. Nothing was removed.`);
+    }
+    function mmRename() {
+      const m = mmFind(mv.id);
+      const name = String(mv.nameDraft || '').trim();
+      if (!m) return;
+      if (!name) { showToast('Give it a name.'); return; }
+      m.name = name.slice(0, 140);
+      mv.renaming = false;
+      mmAfterChange();
+      showToast('✓ Renamed');
+    }
+    function mmAddIns() {
+      const m = mmFind(mv.id);
+      const text = String(mv.newIns || '').trim();
+      if (!m) return;
+      if (!text) { showToast('Write the insight first.'); return; }
+      state.mmIns.push({ id: newId('mi_'), m: m.id, text: text.slice(0, MM_TEXT_MAX), d: getLocalTodayISO(), at: Date.now(), src: 'own', srcId: '', archived: false });
+      mv.newIns = '';
+      const wasReady = mmStageOf(m) === 'collect' && mmReadyToShape(m);
+      mmAfterChange();
+      showToast(!wasReady && mmStageOf(m) === 'collect' && mmReadyToShape(m) ? '💡 Added. It may be ready to shape now; you decide.' : '💡 Insight added');
+    }
+    function mmInsMenu(id) { mv.menu = mv.menu === id ? '' : id; renderMM(); }
+    function mmInsSave(id) {
+      const n = state.mmIns.find(z => z.id === id);
+      const t = String(mv.editText || '').trim();
+      if (!n) return;
+      if (!t) { showToast('An insight needs some words. To remove it, archive it.'); return; }
+      n.text = t.slice(0, MM_TEXT_MAX);
+      mv.edit = '';
+      mmAfterChange();
       showToast('✓ Saved');
+    }
+    function mmInsMoveOpen(id) { mv.menu = ''; openMmTo({ insId: id }); }
+    function mmInsArchive(id) {
+      const n = state.mmIns.find(z => z.id === id);
+      if (!n) return;
+      n.archived = true;
+      if (mv) mv.menu = '';
+      mmAfterChange();
+      lsShowUndo('🗄 Insight archived', () => { n.archived = false; mmAfterChange(); });
+    }
+    function mmInsRestore(id) {
+      const n = state.mmIns.find(z => z.id === id);
+      if (!n) return;
+      n.archived = false;
+      mmAfterChange();
+      showToast('Restored.');
+    }
+    function mmLogUse() {
+      const m = mmFind(mv.id);
+      if (!m) return;
+      const u = mv.use;
+      const where = String(u.where || '').trim();
+      const learn = String(u.learn || '').trim();
+      if (!where && !u.held && !learn) { showToast('Note where you used it, or whether it held.'); return; }
+      const today = getLocalTodayISO();
+      const r = { id: newId('r_'), m: m.id, k: '', d: today, at: Date.now(), note: where.slice(0, 300), held: u.held || '', learn: learn.slice(0, MM_TEXT_MAX), archived: false };
+      state.reps.push(r);
+      if (learn) state.mmIns.push({ id: newId('mi_'), m: m.id, text: learn.slice(0, MM_TEXT_MAX), d: today, at: Date.now(), src: 'test', srcId: r.id, archived: false });
+      mv.useOpen = false;
+      mv.use = { where: '', held: '', learn: '' };
+      mmAfterChange();
+      buzz([12]);
+      const n = mmUseDays(m.id).length;
+      showToast(`🧪 Logged · used on ${toBn(n)} day${n === 1 ? '' : 's'}${learn ? ' · lesson added as an insight' : ''}`);
     }
     function mlArchive(id) {
       const c = state.mmCustom.find(x => x.id === id);
       if (!c) return;
       c.archived = true;
       mmMetaEdit(id).practice = false;
-      saveState();
-      ml.open = null;
-      renderMMLib();
-      renderAll();
-      showToast('Archived, not deleted.');
+      mv = { view: 'list', id: '', newOpen: false, newName: '' };
+      mmAfterChange();
+      showToast('Archived, not deleted. Its insights stay with it.');
     }
     function mlRestore(id) {
       const c = state.mmCustom.find(x => x.id === id);
       if (!c) return;
       c.archived = false;
-      saveState();
-      renderMMLib();
-      renderAll();
+      mmAfterChange();
       showToast('Restored.');
     }
-    function mlAddNew() {
-      const name = ml.f.name.trim();
-      if (!name) { showToast('Give the model a name.'); return; }
-      const m = { id: newId('mm_'), name, q: ml.f.q.trim(), archived: false };
-      state.mmCustom.push(m);
-      Object.assign(mmMetaEdit(m.id), { topic: ml.f.topic || '', practice: !!ml.f.practice, at: getLocalTodayISO() });
-      saveState();
-      ml.form = false;
-      ml.f = { name: '', q: '', topic: '', practice: true };
-      renderMMLib();
-      renderAll();
-      showToast(m.id && mmMetaOf(m.id).practice ? 'Model added, in daily practice.' : 'Model added to the library.');
+    function mmLibRestore(id) {
+      if (!state.mmLibArch) return;
+      delete state.mmLibArch[id];
+      mmAfterChange();
+      showToast('Restored as a lens for decisions.');
+    }
+    function mmLibArchive(id) {
+      if (!state.mmLibArch) state.mmLibArch = {};
+      state.mmLibArch[id] = getLocalTodayISO();
+      mmMetaEdit(id).practice = false;
+      mmAfterChange();
+      showToast('Archived, not deleted.');
+    }
+
+    /* ---------- 🧠 Add to a model: one picker for every place an insight comes from ---------- */
+    let mt = null;
+    function openMmTo(o) {
+      o = o || {};
+      const n = o.insId ? state.mmIns.find(z => z.id === o.insId) : null;
+      if (o.insId && !n) return;
+      mt = Object.assign({ text: n ? n.text : String(o.text || ''), q: '', newOpen: false, name: '', src: 'own', srcId: '', topic: '' }, o);
+      if (!mmOwnLive().filter(m => !n || m.id !== n.m).length) mt.newOpen = true;
+      document.getElementById('mmToModal').classList.add('open');
+      renderMmTo(true);
+    }
+    function renderMmTo(reset) {
+      const panel = document.getElementById('mmToPanel');
+      if (!panel || !mt) return;
+      const n = mt.insId ? state.mmIns.find(z => z.id === mt.insId) : null;
+      const all = mmOwnLive().filter(m => !n || m.id !== n.m).sort((a, b) => mmLastAt(b) - mmLastAt(a));
+      const q = mt.q.trim().toLowerCase();
+      const list = all.filter(m => !q || m.name.toLowerCase().includes(q) || (m.core || '').toLowerCase().includes(q));
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead('🧠 Add to a model', n && n.m ? 'Move it to which model?' : 'Which model does this insight feed?', 'Collect insights under one model. When it is rich enough, you shape it in your own words.', 'mmToCancel()') + `
+          <div class="sheet-body">
+            <label class="field-label">The insight <span class="field-sub">(you can edit it)</span></label>
+            <textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mt.text=this.value; autoGrow(this)">${esc(mt.text)}</textarea>
+            ${all.length ? `
+              <div class="ls-g">Your models</div>
+              ${all.length > 6 ? `<input type="text" id="mtQ" value="${esc(mt.q)}" placeholder="Find a model" oninput="mt.q=this.value; mmToListOnly()" style="margin:6px 0 0;" />` : ''}
+              <div class="dest-grid ls-grid" id="mtList" style="margin-top:6px;">${mmToRows(list)}</div>` : ''}
+            ${mt.newOpen ? `
+              <div class="ed-sec" style="margin-top:4px;">
+                <div class="ed-sec-title">🌱 Start a new model with this insight</div>
+                <div class="ed-sec-sub">A working name is enough. You can rename it any time.</div>
+                <input type="text" id="mtName" value="${esc(mt.name)}" oninput="mt.name=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); mmToAdd('new');}" placeholder="e.g. Carrying vs holding" maxlength="140" />
+                <button type="button" class="btn btn-gold btn-sm" onclick="mmToAdd('new')">Start the model ✓</button>
+              </div>` : `
+              <button type="button" class="dest-card ls-row" onclick="mt.newOpen=true; renderMmTo(); setTimeout(()=>{const e=document.getElementById('mtName'); if(e) e.focus();},60);">
+                <span class="dest-ico">🌱</span><span><b>Start a new model with it</b><small>When this insight is the seed of a new way of seeing</small></span><span class="ls-go">›</span>
+              </button>`}
+          </div>
+          <div class="sheet-foot" style="grid-template-columns:1fr;">
+            <button type="button" class="btn btn-outline" onclick="mmToCancel()">${mt.onCancel ? '‹ Back' : 'Cancel'}</button>
+          </div>`;
+      }, reset);
+    }
+    function mmToRows(list) {
+      if (!list.length) return `<div class="lp-none">No model by that name. Start a new one below.</div>`;
+      return list.map(m => {
+        const st = MM_STAGE[mmStageOf(m)];
+        const c = mmInsOf(m.id).length;
+        return `<button type="button" class="dest-card ls-row" onclick="mmToAdd('${m.id}')"><span class="dest-ico">${st.e}</span><span><b>${esc(m.name)}</b><small>${toBn(c)} insight${c === 1 ? '' : 's'} · ${st.n}</small></span><span class="ls-go">＋</span></button>`;
+      }).join('');
+    }
+    function mmToListOnly() {
+      const n = mt && mt.insId ? state.mmIns.find(z => z.id === mt.insId) : null;
+      const q = mt.q.trim().toLowerCase();
+      const list = mmOwnLive().filter(m => (!n || m.id !== n.m) && (!q || m.name.toLowerCase().includes(q) || (m.core || '').toLowerCase().includes(q))).sort((a, b) => mmLastAt(b) - mmLastAt(a));
+      const box = document.getElementById('mtList');
+      if (box) box.innerHTML = mmToRows(list);
+    }
+    function mmToCancel() {
+      const back = mt && mt.onCancel;
+      closeModal('mmToModal');
+      mt = null;
+      if (back) back();
+    }
+    function mmToAdd(target) {
+      if (!mt) return;
+      const text = String(mt.text || '').trim().slice(0, MM_TEXT_MAX);
+      if (!text) { showToast('Write the insight first.'); return; }
+      let m, made = false;
+      if (target === 'new') {
+        const name = String(mt.name || '').trim();
+        if (!name) { showToast('Give the new model a working name.'); const e = document.getElementById('mtName'); if (e) e.focus(); return; }
+        m = mmNewModel(name, mt.topic);
+        made = true;
+      } else {
+        m = mmFind(target);
+        if (!m || m.archived) return;
+        if (mt.topic && findLearnTopic(mt.topic) && !mmMetaOf(m.id).topic) Object.assign(mmMetaEdit(m.id), { topic: mt.topic, at: getLocalTodayISO() });
+      }
+      const wasReady = mmStageOf(m) === 'collect' && mmReadyToShape(m);
+      let undo;
+      if (mt.insId) {
+        const n = state.mmIns.find(z => z.id === mt.insId);
+        if (!n) return;
+        const prev = { m: n.m, text: n.text };
+        n.m = m.id; n.text = text;
+        undo = () => { n.m = prev.m; n.text = prev.text; if (made) m.archived = true; };
+      } else {
+        const n = { id: newId('mi_'), m: m.id, text, d: getLocalTodayISO(), at: Date.now(), src: MM_SRC[mt.src] ? mt.src : 'own', srcId: mt.srcId || '', archived: false };
+        state.mmIns.push(n);
+        undo = () => { n.archived = true; if (made) m.archived = true; };
+      }
+      const o = mt;
+      if (o.onDone) o.onDone(m.id);
+      closeModal('mmToModal');
+      mt = null;
+      buzz([10, 40, 10]);
+      mmAfterChange();
+      const nowReady = !wasReady && mmStageOf(m) === 'collect' && mmReadyToShape(m);
+      const nm = m.name.length > 28 ? m.name.slice(0, 27) + '…' : m.name;
+      lsShowUndo(made ? `🌱 New model “${nm}” started` : nowReady ? `🧠 Added to “${nm}” · it may be ready to shape` : `🧠 Added to “${nm}”`, () => {
+        undo();
+        if (o.onUndo) o.onUndo();
+        mmAfterChange();
+        showToast('↺ Undone');
+      });
+    }
+    // 📝 a reflection note can feed a model too (the note itself stays where it is)
+    function bmNoteToModel(iso) {
+      const b = findBehavior(bmNotesId);
+      const e = b && b.log[iso];
+      const text = e ? String(e.note || '').trim() : '';
+      if (!text) { showToast('Write the note first.'); return; }
+      openMmTo({ text, src: 'note', srcId: b.id + '|' + iso });
+    }
+    function bmNoteModelName(bid, iso) {
+      const n = (state.mmIns || []).find(z => z.src === 'note' && z.srcId === bid + '|' + iso && !z.archived && z.m);
+      const m = n ? mmFind(n.m) : null;
+      return m && !m.archived ? m.name : '';
     }
 
     /* ================= 🌉 জ্ঞান থেকে জীবনে: এক জায়গা থেকে ঠিক ঘরে =================
@@ -7865,7 +8529,7 @@
       { k: 'promise', e: '🎯', n: 'Promise', s: 'Do it daily without thinking; make it automatic' },
       { k: 'decision', e: '🧭', n: 'Daily decision', s: 'Needs deciding daily. A new decision, or a new question for an existing one' },
       { k: 'task', e: '📌', n: 'One-time task', s: 'Done once and finished' },
-      { k: 'model', e: '🧠', n: 'Mental model', s: 'Not a task, a new way of thinking. A lens for decisions; can be practiced daily' },
+      { k: 'model', e: '🧠', n: 'Mental model', s: 'An insight that feeds one of your own models' },
       { k: 'later', e: '💡', n: 'Decide later', s: 'Keep it in the notebook; sort it with a calm mind' },
       { k: 'cinbox', e: '📥', n: 'Commitment Inbox', s: 'Think it over, then decide if it becomes a promise' }
     ];
@@ -7909,29 +8573,14 @@
             <div class="hint-line" style="margin:0;">This text becomes that decision’s guiding question. Write it as a question.</div>`
           : `<div class="hint-line" style="margin:0;">Next, the decision plan opens: questions, models, and how many tasks come out daily.</div>`}
         </div>`;
-      if (br.dest === 'model') extra = `
-        <div class="ed-sec">
-          <div class="seg-mini">
-            <button type="button" class="${br.mmMode === 'new' ? 'on' : ''}" onclick="brSet('mmMode', 'new')">New model</button>
-            <button type="button" class="${br.mmMode === 'link' ? 'on' : ''}" onclick="brSet('mmMode', 'link')">Link to existing model</button>
-          </div>
-          ${br.mmMode === 'new' ? `
-            <label class="field-label">What question does this model ask?</label>
-            <input type="text" value="${esc(br.mmQ)}" oninput="br.mmQ=this.value" placeholder="e.g. Can this decision be reversed later?" />
-            <label class="check-row" style="margin:0;"><input type="checkbox" ${br.mmPractice ? 'checked' : ''} onchange="br.mmPractice=this.checked" /><span><strong>Keep in daily practice</strong><br/><span style="color:var(--muted); font-size:0.76rem;">Count each use with +1 in the 🧭 Decisions tab</span></span></label>`
-          : `
-            <label class="field-label">Which model?</label>
-            <select onchange="br.mmLink=this.value" style="margin-bottom:6px;"><option value="">— Choose —</option>${mmAll().map(m => `<option value="${m.id}" ${br.mmLink === m.id ? 'selected' : ''}>${m.e} ${esc(m.n)}</option>`).join('')}</select>
-            <div class="hint-line" style="margin:0;">The library will show which learning this model came from.</div>`}
-        </div>`;
+      if (br.dest === 'model') extra = `<div class="ed-tip">🧠 One insight is not a model yet. Next, pick which of your own models this insight feeds, or start a new one with it.</div>`;
       if (br.dest === 'cinbox') extra = `<div class="ed-tip">📥 Not a promise yet. It waits in the Commitment Inbox; think it over, then commit or discard.</div>`;
       if (br.dest === 'later') extra = `<div class="ed-tip">💡 It stays in the idea notebook. Later, send it to the right place from the 🎯 Promises or 🧭 Decisions tab.</div>`;
-      const textLabel = br.dest === 'model' && br.mmMode === 'new' ? 'Model name' : br.dest === 'decision' && br.decMode === 'add' ? 'New question' : 'What will you bring into your life?';
+      const textLabel = br.dest === 'model' ? 'Your insight' : br.dest === 'decision' && br.decMode === 'add' ? 'New question' : 'What will you bring into your life?';
       const body = `
         <div class="ed-sec">
-          ${br.dest === 'model' && br.mmMode === 'link' ? '' : `
           <label class="field-label">${textLabel}</label>
-          <textarea class="dz-ans" oninput="br.text=this.value; autoGrow(this)" placeholder="e.g. I will make reversible decisions fast">${esc(br.text)}</textarea>`}
+          <textarea class="dz-ans" oninput="br.text=this.value; autoGrow(this)" placeholder="e.g. I will make reversible decisions fast">${esc(br.text)}</textarea>
           <label class="field-label">From which learning?</label>
           <select onchange="br.topic=this.value" style="margin-bottom:0;">${topicOptions(br.topic)}</select>
         </div>
@@ -7946,7 +8595,7 @@
         promise: 'Open promise plan →',
         decision: br.decMode === 'add' ? 'Add question ✓' : 'Open decision plan →',
         task: 'Add to tasks ✓',
-        model: br.mmMode === 'link' ? 'Link ✓' : 'Add model ✓',
+        model: 'Choose a model →',
         later: 'Keep in notebook ✓'
       }[br.dest] || 'Choose a place first';
       panel.innerHTML = (br.inboxId
@@ -7968,7 +8617,7 @@
       const tid = br.topic && findLearnTopic(br.topic) ? br.topic : '';
       const tp = tid ? findLearnTopic(tid) : null;
       const today = getLocalTodayISO();
-      if (!(br.dest === 'model' && br.mmMode === 'link') && !text) { showToast('Write it in one line.'); return; }
+      if (!text) { showToast('Write it in one line.'); return; }
       const ideaId = br.ideaId;
       const inboxId = br.inboxId;
       const dest = br.dest;
@@ -8014,19 +8663,20 @@
         return;
       }
       if (br.dest === 'model') {
-        if (br.mmMode === 'link') {
-          const m = mmGet(br.mmLink);
-          if (!m) { showToast('Choose a model.'); return; }
-          if (tid) Object.assign(mmMetaEdit(m.id), { topic: tid, at: today });
-          markIdea();
-          done(`🧠 “${m.n}” is now a model from ${tp ? `“${tp.name}”` : 'this learning'}.`);
-          return;
-        }
-        const m = { id: newId('mm_'), name: text, q: (br.mmQ || '').trim(), archived: false };
-        state.mmCustom.push(m);
-        Object.assign(mmMetaEdit(m.id), { topic: tid, practice: !!br.mmPractice, at: today });
-        markIdea();
-        done(br.mmPractice ? '🧠 Model added, in daily practice. Count it in the 🧭 Decisions tab.' : '🧠 Model added to the library. You can pick it as a lens in decisions.');
+        // The insight goes into one of his own models (Dec 24, 2026); the idea or loop closes only once it is added.
+        closeModal('bridgeModal');
+        br = null;
+        openMmTo({
+          text, src: inboxId ? 'loop' : ideaId ? 'idea' : 'topic', srcId: inboxId || ideaId || tid, topic: tid,
+          onDone: mid => {
+            if (ideaId) { const x = state.ideas.find(i => i.id === ideaId); if (x) x.status = 'converted'; }
+            if (inboxId) closeInboxItem(inboxId, 'routed', { dest: 'model', mm: mid });
+          },
+          onUndo: () => {
+            if (ideaId) { const x = state.ideas.find(i => i.id === ideaId); if (x) x.status = 'open'; }
+            if (inboxId) { const y = state.inbox.find(i => i.id === inboxId); if (y) Object.assign(y, { status: 'open', closedISO: '', link: null, dest: '', mm: '' }); }
+          }
+        });
         return;
       }
       if (br.dest === 'cinbox') {
@@ -9518,7 +10168,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       ] },
       { k: 'solve', e: '🧩', t: 'Problem Solving', s: 'Problems and thinking lenses', items: [
         { go: 'problems', e: '🧩', t: 'Problem Workspace', s: 'One problem, many paths, one place' },
-        { fn: 'openMMLibrary()', e: '🧠', t: 'Mental Models', s: 'Thinking lenses, and how often you used each' }
+        { fn: 'openMMLibrary()', e: '🧠', t: 'Mental Models', s: 'Build your own, from your insights' }
       ] },
       { k: 'focus', e: '🛡', t: 'Focus Defense', s: 'A clear mind, and real rest at day’s end', items: [
         { fn: 'openCheck()', e: '◉', t: 'One Tap Check', s: 'What is pulling you right now?' },
@@ -10683,7 +11333,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'cinbox', e: '📥', n: 'Commitment Inbox', s: 'Not sure yet if you will commit. Think it over, then decide.' },
       { k: 'problem', e: '🧩', n: 'Problem', s: 'Something to solve. It gets its own workspace.' },
       { k: 'later', e: '💡', n: 'Idea notebook', s: 'An idea worth keeping. Sort it later with a calm mind.' },
-      { k: 'model', e: '🧠', n: 'Mental model', s: 'Not a task: a new way of thinking you want to use.' },
+      { k: 'model', e: '🧠', n: 'Mental model', s: 'An insight that feeds one of your own models.' },
       { g: 'Close it' },
       { k: 'link', e: '🔗', n: 'Add to something you already have', s: 'It belongs to an existing promise, problem, task or learning.' },
       { k: 'external', e: '📤', n: '', s: 'Keep it outside this app, in your notes there.' },
@@ -10773,7 +11423,17 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       // These open their own plan; the loop closes when you save there (as before).
       if (k === 'promise') { handOff(); openAddPromiseModal({ Problem: '', Solution: text }); pendingInboxId = id; return; }
       if (k === 'decision') { handOff(); openDecModal(null, null, { title, inboxId: id }); return; }
-      if (k === 'model') { handOff(); openBridge({ text: title, inboxId: id }); br.dest = 'model'; renderBridge(true); return; }
+      if (k === 'model') {
+        if (text !== x.text) x.text = text;
+        handOff();
+        openMmTo({
+          text, src: 'loop', srcId: id,
+          onDone: mid => closeInboxItem(id, 'routed', { dest: 'model', mm: mid }),
+          onUndo: () => { const y = state.inbox.find(i => i.id === id); if (y) Object.assign(y, { status: 'open', closedISO: '', link: null, dest: '', mm: '' }); },
+          onCancel: () => { if (state.inbox.some(i => i.id === id && i.status === 'open')) openLoopSend(id); }
+        });
+        return;
+      }
       let undo = null, label = '';
       if (k === 'task') {
         const date = /^\d{4}-\d{2}-\d{2}$/.test(arg || '') ? arg : today;
@@ -11267,6 +11927,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function inboxCloseLabel(x) {
       if (x.status === 'linked') return `🔗 ${esc((x.link && x.link.title) || 'Linked')}`;
+      if (x.status === 'routed' && x.dest === 'model' && x.mm) { const m = state.mmCustom.find(z => z.id === x.mm); if (m) return `🧠 ${esc(m.name)}`; }
       if (x.status === 'routed') return ROUTE_NAME[x.dest] || '🌉 Routed';
       if (x.status === 'external') return `📤 ${esc(state.shutdown.external)}`;
       return '✓ Let go';
@@ -11391,7 +12052,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function reopenInboxItem(id) {
       const x = state.inbox.find(i => i.id === id);
       if (!x) return;
-      Object.assign(x, { status: 'open', closedISO: '', link: null, dest: '' });
+      if (x.dest === 'model') (state.mmIns || []).forEach(n => { if (n.src === 'loop' && n.srcId === id && !n.archived) n.archived = true; });
+      Object.assign(x, { status: 'open', closedISO: '', link: null, dest: '', mm: '' });
       saveState();
       renderAll();
       showToast('Reopened.');
@@ -13057,6 +13719,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               <div class="bmn-row">
                 <div class="bmn-head"><b>${formatDateBn(iso)}</b><span>${st}${e.r ? ` · Awareness ${toBn(e.r)}/5` : ''}</span></div>
                 <textarea class="bmn-text grow" maxlength="${BM_NOTE_MAX}" oninput="bmNotesEdit('${iso}', this)" onchange="bmNotesEdit('${iso}', this, true)">${esc(e.note)}</textarea>
+                <div class="bmn-mm">${(() => { const nm = bmNoteModelName(b.id, iso); return nm ? `<span>🧠 In “${esc(nm.length > 30 ? nm.slice(0, 29) + '…' : nm)}”</span>` : ''; })()}<button type="button" onclick="bmNoteToModel('${iso}')">🧠 ${bmNoteModelName(b.id, iso) ? 'Add to another' : 'Add to a model'}</button></div>
               </div>`;
           }).join('') : `<div class="cap-empty">No reflection notes yet. After you mark ${M.yes}, write one under the behavior.</div>`}
         </div>
@@ -15115,6 +15778,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       state.cinbox.forEach(x => add('Ideas', '📥', x.title, [x.notes, x.status === 'discarded' ? 'set aside' : x.status === 'committed' ? 'committed' : 'Inbox'].filter(Boolean).join(' · '), `openCiReview('${x.id}')`, x.status === 'discarded'));
       state.ideas.forEach(x => add('Ideas', '💡', x.text.split('\n')[0], x.status === 'open' ? 'Idea' : x.status, `openIdeasModal()`, x.status !== 'open'));
       state.inbox.forEach(x => add('Open loops', '⚡', x.text.split('\n')[0], x.status === 'open' ? 'Open loop' : 'closed', `openCapture()`, x.status !== 'open'));
+      (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
+      (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
       state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
       return out;
