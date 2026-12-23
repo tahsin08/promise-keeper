@@ -3611,6 +3611,30 @@
     .ux-ar-b { flex-shrink: 0; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--navy); font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
     @media (max-width: 400px) { .hero-left .hero-brand-sub { letter-spacing: 0.4px; white-space: normal; line-height: 1.15; margin-top: 2px; } .hero-badges .streak-pill, .hero-badges .today-pill { padding-left: 8px; padding-right: 8px; } }
     .ux-ar-empty { padding: 18px 14px; border: 1px dashed var(--border); border-radius: 14px; color: var(--muted); font-size: 0.86rem; text-align: center; }
+    /* ✦ Smart assistant (Dec 24, 2026) */
+    .as-card { border-left: 3px solid var(--gold); }
+    .as-card .fm-card-m small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .as-card .fm-card-b { max-width: 42%; white-space: normal; line-height: 1.2; min-height: 40px; }
+    .as-list { display: flex; flex-direction: column; gap: 10px; }
+    .as-it { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; }
+    .as-it-h { display: flex; gap: 10px; align-items: flex-start; }
+    .as-it-e { font-size: 1.15rem; line-height: 1.3; flex-shrink: 0; }
+    .as-it-t { font-weight: 800; color: var(--navy); font-size: 0.9rem; line-height: 1.35; }
+    .as-it-w { color: var(--muted); font-size: 0.8rem; margin-top: 3px; line-height: 1.45; }
+    .as-it-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .as-it-a .fm-card-b { min-height: 48px; padding: 0 16px; font-size: 0.82rem; }
+    .as-no { min-height: 48px; padding: 0 14px; background: none; border: 1px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 0.8rem; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .as-never { min-height: 48px; margin-left: auto; padding: 0 4px; background: none; border: none; font-family: inherit; font-size: 0.78rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+    .as-empty { padding: 18px 14px; text-align: center; color: var(--muted); font-size: 0.86rem; border: 1px dashed var(--border); border-radius: 14px; }
+    .as-tag { display: inline-flex; align-self: flex-start; margin-top: 5px; min-height: 30px; align-items: center; padding: 0 10px; border: 1px dashed var(--gold); border-radius: 999px; background: #fbf4e4; color: #6e5214; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .as-sort { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 52px; margin: 0 0 10px; padding: 9px 12px; border: 1.5px solid var(--gold); border-radius: 13px; background: #fbf4e4; font-family: inherit; text-align: left; color: var(--navy); font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+    .as-sort span { font-weight: 600; font-size: 0.76rem; color: var(--muted); }
+    .as-sug { border: 1.5px solid var(--gold); background: #fbf4e4; border-radius: 14px; padding: 10px 12px; margin: 12px 0; }
+    .as-sug-k { font-size: 0.76rem; font-weight: 800; letter-spacing: 1px; color: #6e5214; }
+    .as-sug-r { margin: 4px 0 8px; }
+    .as-sug-r b { display: block; color: var(--navy); font-size: 0.92rem; }
+    .as-sug-r small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.4; margin-top: 2px; }
+    .as-tri { font-size: 0.78rem; font-weight: 800; color: #6e5214; margin: 0 0 8px; }
   </style>
 </head>
 <body>
@@ -4462,6 +4486,10 @@
   <div class="modal-bg sheet-bg" id="mmToModal">
     <div class="modal-panel sheet" id="mmToPanel"></div>
   </div>
+  <!-- ✦ Smart assistant (Dec 24, 2026) -->
+  <div class="modal-bg sheet-bg" id="asModal">
+    <div class="modal-panel sheet" id="asPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4473,7 +4501,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-24.1';
+    const PK_BUILD = '2026-12-24.2';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4773,6 +4801,7 @@
       migrateFm3State(s);
       migrateUxState(s);
       migrateModelState(s);
+      migrateAsstState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -17425,6 +17454,489 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* =====================================================================
+       ✦ Smart assistant (Tahsin, Dec 24, 2026): a helper that lives only on this phone.
+       No AI server and no network: it reads this app's own data and proposes the next helpful step
+       at the right moment. Every suggestion says why it shows, has one tap to do it, ✕ "Not now",
+       and "Don't suggest this". No notifications, no sounds, no streaks, no pressure.
+       Ethical design: it only offers; you decide. "Not now" hides a suggestion until tomorrow, and
+       three "Not now" in a row rest that kind for a week, so it learns to be quiet.
+       Today: one card (the most useful suggestion); tap it to see all of them and why.
+       ⚡ Open loops: each parked thought shows where it probably goes (from its words, in English and
+       Bengali, and from where you sent similar thoughts before); "Sort with me" walks through them one by one.
+       Settings › Smart assistant: on/off and each kind on/off.
+       state.asst = { on, off:{kind:true}, hide:{key:iso}, st:{kind:{acc, no, rest}} } (all through migrateAsstState)
+       ===================================================================== */
+    const AS_KINDS = [
+      { k: 'loops', e: '⚡', n: 'Sort open loops', s: 'When thoughts wait in ⚡, offers to sort them with you, one by one.' },
+      { k: 'route', e: '✦', n: 'Where a thought goes', s: 'In ⚡, shows the likely place for each parked thought.' },
+      { k: 'focus', e: '⏱', n: 'Focus time', s: 'Learns your best focus hours from the Hour Log and offers a focus block then.' },
+      { k: 'ifthen', e: '↪', n: 'If-Then plans', s: 'When an uninvited Pull keeps pulling you, offers to make a plan for it.' },
+      { k: 'budget', e: '⏳', n: 'Pull budgets', s: 'When a Pull goes over its daily budget, offers a focus block on Today’s Pull.' },
+      { k: 'rank', e: '🧲', n: 'Rank check', s: 'Mid-week, when your #1 Pull is getting much less attention than another.' },
+      { k: 'stale', e: '📥', n: 'Waiting ideas', s: 'When ideas have waited over a week in the Commitment Inbox.' }
+    ];
+    function migrateAsstState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      if (!isObj(s.asst)) s.asst = {};
+      const a = s.asst;
+      a.on = a.on !== false;
+      if (!isObj(a.off)) a.off = {};
+      Object.keys(a.off).forEach(k => { if (a.off[k] !== true) delete a.off[k]; });
+      if (!isObj(a.hide)) a.hide = {};
+      const old = addDaysISO(getLocalTodayISO(), -3);
+      Object.keys(a.hide).forEach(k => { if (typeof a.hide[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(a.hide[k]) || a.hide[k] < old) delete a.hide[k]; });
+      if (!isObj(a.st)) a.st = {};
+      Object.keys(a.st).forEach(k => {
+        const v = a.st[k];
+        if (!isObj(v)) { delete a.st[k]; return; }
+        v.acc = Math.max(0, parseInt(v.acc, 10) || 0);
+        v.no = Math.max(0, parseInt(v.no, 10) || 0);
+        if (typeof v.rest !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.rest)) v.rest = '';
+      });
+    }
+    function asSt(k) { const a = state.asst; return a.st[k] || (a.st[k] = { acc: 0, no: 0, rest: '' }); }
+    function asResting(k) { const r = (state.asst.st[k] || {}).rest; return r && r > getLocalTodayISO() ? r : ''; }
+    function asOn(k) { const a = state && state.asst; return !!a && a.on && !a.off[k] && !asResting(k); }
+    function asKind(k) { return AS_KINDS.find(x => x.k === k) || { k, e: '✦', n: k }; }
+    function asAgo(iso) {
+      const today = getLocalTodayISO();
+      if (iso >= today) return 'today';
+      if (iso === addDaysISO(today, -1)) return 'yesterday';
+      const n = Math.round((parseISO(today) - parseISO(iso)) / 86400000);
+      return `${toBn(n)} days ago`;
+    }
+
+    /* ---------- where a parked thought probably goes ---------- */
+    const AS_STOP = new Set(('the a an to of and or in on for is it its my me i this that with be at about from need have has had was were will would can could not do does did so but just what then than there here they them you your we our are am been get got make more some any all very really also into out up down off over one two thing things today tomorrow ' +
+      'আমি আমার আমাকে এই ও এবং কি কী না যে তা করে করা হবে থেকে জন্য একটা একটি নিয়ে আর তো কে এটা সেটা তার সে আছে নেই হয় হচ্ছে দিয়ে মধ্যে সাথে সঙ্গে কিছু সব আজ কাল').split(' '));
+    // Words that suggest a place. Bengali needs no word boundary (JavaScript's \b only knows Latin letters).
+    const AS_RULES = [
+      { k: 'task', w: 2, why: 'sounds like a one-time job', re: /^(call|buy|send|pay|email|e-mail|mail|book|fix|submit|finish|reply|text|message|ask|tell|remind|order|print|clean|cancel|renew|return|pick up|meet|check|upload|download|install|update|write to|prepare|bring|get)\b/ },
+      { k: 'task', w: 1.2, why: 'sounds like a one-time job on a set day', re: /\b(today|tomorrow|tonight|this (morning|evening|week)|by (mon|tue|wed|thu|fri|sat|sun)\w*|deadline|due|before \d)/ },
+      { k: 'task', w: 1.6, why: 'sounds like a one-time job', re: /(কল|ফোন) (দি|কর)|কিন(তে|ব|া)|পাঠা(তে|ব|ও|নো)|জমা দি|মেইল|ঠিক কর(তে|ব)|দিতে হবে|করতে হবে|আনতে হবে|নিতে হবে|কিনে আন|আগামীকাল|আজকের মধ্যে|কালকে/ },
+      { k: 'promise', w: 2.2, why: 'sounds like something to do every day', re: /\b(every ?day|daily|each (morning|night|day|evening)|every (morning|night|evening|week)|habit|routine|regularly|from now on|stop (doing|using)|quit)\b/ },
+      { k: 'promise', w: 2.2, why: 'sounds like something to do every day', re: /প্রতিদিন|প্রতি দিন|রোজ|অভ্যাস|নিয়মিত|প্রতি রাতে|প্রতি সকালে|এখন থেকে|ছেড়ে দেব/ },
+      { k: 'cinbox', w: 1.6, why: 'sounds like something to think over before you commit', re: /\b(maybe|might|should i|whether|thinking (of|about)|want to (start|try|join|learn)|would like to|someday|one day|consider|or not)\b/ },
+      { k: 'cinbox', w: 1.6, why: 'sounds like something to think over before you commit', re: /হয়তো|ভাবছি|করব কি না|করব কিনা|শুরু করব|একদিন|করা যায় কি|নাকি/ },
+      { k: 'problem', w: 2, why: 'sounds like something to solve', re: /\b(why|how (do|can|to|should)|can'?t|cannot|couldn'?t|stuck|problem|issue|struggl\w*|keep (failing|forgetting|missing)|not working|always late|fail\w*|worried|afraid)\b|\?\s*$/ },
+      { k: 'problem', w: 2, why: 'sounds like something to solve', re: /কেন|কীভাবে|কিভাবে|কি ভাবে|পারছি না|পারি না|সমস্যা|আটকে|হচ্ছে না|ঝামেলা|দুশ্চিন্তা|ভয় লাগ/ },
+      { k: 'later', w: 2, why: 'sounds like an idea to keep', re: /\b(idea|what if|could (make|build|write)|concept|title for|name for|a post (on|about)|video (on|about))\b/ },
+      { k: 'later', w: 2, why: 'sounds like an idea to keep', re: /আইডিয়া|আইডিয়া|আইডিয়া|ধারণা|পোস্ট লিখ|ভিডিও বানা/ },
+      { k: 'model', w: 2, why: 'sounds like an insight', re: /\b(insight|realized|realised|lesson|principle|rule of|pattern|the truth is|i learned|i learnt|law of|it turns out)\b/ },
+      { k: 'model', w: 2, why: 'sounds like an insight', re: /উপলব্ধি|শিক্ষা|নীতি|বুঝলাম|সূত্র|শিখলাম|আসল কথা/ }
+    ];
+    // The whole words around a match (a Bengali rule can match part of a word)
+    function asWhole(str, i, len) {
+      let a = i, b = i + len;
+      const L = /[\p{L}\p{M}]/u;
+      while (a > 0 && L.test(str[a - 1])) a--;
+      while (b < str.length && L.test(str[b])) b++;
+      return str.slice(a, b);
+    }
+    function asTokens(t) {
+      return Array.from(new Set(String(t || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}']+/u).filter(w => w.length >= 3 && !AS_STOP.has(w))));
+    }
+    let asLearnC = null;
+    // What he did before: for each word, where thoughts that held it went
+    function asLearned() {
+      const closed = state.inbox.filter(x => x.status !== 'open');
+      const sig = closed.length + ':' + (closed.length ? closed[closed.length - 1].id + closed[closed.length - 1].status : '');
+      if (asLearnC && asLearnC.sig === sig) return asLearnC;
+      const c = {}, n = {};
+      closed.forEach(x => {
+        const d = x.status === 'routed' ? x.dest : x.status === 'released' ? 'release' : x.status === 'external' ? 'external' : '';
+        if (!d || !LOOP_DEST.some(z => z.k === d)) return;
+        n[d] = (n[d] || 0) + 1;
+        asTokens(x.text).forEach(w => { const r = c[w] = c[w] || {}; r[d] = (r[d] || 0) + 1; });
+      });
+      asLearnC = { sig, c, n };
+      return asLearnC;
+    }
+    function asDestName(k) {
+      if (k === 'external') return `📤 ${state.shutdown.external || 'Notion'}`;
+      const d = LOOP_DEST.find(z => z.k === k);
+      return d ? `${d.e} ${d.n}` : k;
+    }
+    // Returns {k, why, arg?, title?} or null when no place stands out
+    function asGuess(text) {
+      const t = String(text || '').trim();
+      if (!t) return null;
+      const low = t.toLowerCase();
+      const score = {}, why = {};
+      const add = (k, w, y) => { score[k] = (score[k] || 0) + w; if (y && (!why[k] || w >= why[k].w)) why[k] = { w, y }; };
+      AS_RULES.forEach(r => {
+        const m = low.match(r.re);
+        if (m) { const w = asWhole(low, m.index, m[0].length).trim().replace(/\?$/, ''); add(r.k, r.w, w ? `it says “${w}”, so it ${r.why}` : `it is a question, so it ${r.why}`); }
+      });
+      // a daily choice: a "should I / whether" question that also says every day
+      if (score.cinbox && score.promise) { add('decision', score.cinbox + score.promise - 1, 'a choice you make again each day'); }
+      const L = asLearned(), toks = asTokens(t);
+      const lw = {};
+      toks.forEach(w => {
+        const r = L.c[w];
+        if (!r) return;
+        const tot = Object.values(r).reduce((a, b) => a + b, 0);
+        if (tot < 2) return;
+        Object.keys(r).forEach(d => {
+          const v = (r[d] / tot) * Math.min(1.5, tot / 2);
+          score[d] = (score[d] || 0) + v;
+          if (!lw[d] || v > lw[d].v) lw[d] = { v, w, n: r[d] };
+        });
+      });
+      Object.keys(lw).forEach(d => { if (lw[d].v >= 0.9 && (!why[d] || lw[d].v > why[d].w)) why[d] = { w: lw[d].v, y: `you sent ${toBn(lw[d].n)} thoughts with “${lw[d].w}” here before` }; });
+      // something you already have, with the same words
+      let link = null;
+      if (toks.length) {
+        linkCandidates().forEach(c => {
+          const tt = asTokens(c.title);
+          if (!tt.length) return;
+          const ov = tt.filter(w => toks.includes(w));
+          const ok = ov.length >= 2 || (ov.length >= 1 && ov.some(w => w.length >= 5) && ov.length / tt.length >= 0.6);
+          if (!ok) return;
+          const v = 2 + ov.length * 0.5;
+          if (!link || v > link.v) link = { v, c };
+        });
+      }
+      if (link) { score.link = link.v; why.link = { w: link.v, y: `it shares words with “${fmCut(link.c.title, 34)}”, which you already have` }; }
+      const ranked = Object.keys(score).filter(k => LOOP_DEST.some(z => z.k === k)).sort((a, b) => score[b] - score[a]);
+      if (!ranked.length) return null;
+      const top = ranked[0], s1 = score[top], s2 = ranked[1] ? score[ranked[1]] : 0;
+      if (s1 < 1.5 || s1 - s2 < 0.5) return null;
+      const y = why[top] ? why[top].y : '';
+      const out = { k: top, why: y ? y.charAt(0).toUpperCase() + y.slice(1) + '.' : '' };
+      if (top === 'link') { out.arg = `${link.c.t}|${link.c.id}`; out.title = link.c.title; out.e = link.c.e; }
+      return out;
+    }
+
+    /* ---------- the suggestions ---------- */
+    // Hour-of-day when chosen Pulls most often got the hour (Hour Log + focus sessions, last 4 weeks)
+    function asBestHours() {
+      const today = getLocalTodayISO(), per = {};
+      const mark = (H, iso) => { const p = per[H] = per[H] || new Set(); p.add(iso); };
+      for (let i = 1; i <= 28; i++) {
+        const iso = addDaysISO(today, -i), d = state.fm.hours[iso];
+        if (d) Object.keys(d).forEach(h => { const e = d[h], g = e.k === 'g' && findGoal(e.id); if (g && !isUninvited(g)) mark(parseInt(h, 10), iso); });
+      }
+      const from = addDaysISO(today, -28);
+      state.fm.focus.log.forEach(x => { if (x.iso >= from && x.iso < today && x.start) mark(new Date(x.start).getHours(), x.iso); });
+      return Object.keys(per).map(h => ({ H: parseInt(h, 10), days: per[h].size })).filter(p => p.days >= 3).sort((a, b) => b.days - a.days || a.H - b.H).slice(0, 2);
+    }
+    function asAll() {
+      const out = [];
+      if (!state || !state.asst || !state.asst.on || !state.setupCompleted) return out;
+      const today = getLocalTodayISO(), now = new Date(), H = now.getHours(), M = now.getMinutes();
+      const tp = pullToday();
+      const running = !!state.fm.focus.run;
+      // 1 · open loops waiting
+      if (asOn('loops')) {
+        const open = openInbox().slice().sort((a, b) => (a.at || 0) - (b.at || 0));
+        const old = open.filter(x => x.iso < today);
+        if (open.length && (old.length || open.length >= 3)) {
+          const g = {};
+          if (asOn('route')) open.forEach(x => { const r = asGuess(x.text); if (r && r.k !== 'link') g[r.k] = (g[r.k] || 0) + 1; });
+          const gk = Object.keys(g).filter(k => g[k] >= 2).sort((a, b) => g[b] - g[a])[0];
+          const n = open.length;
+          out.push({
+            key: 'loops', k: 'loops', pri: old.length ? 22 : 34,
+            t: `${toBn(n)} open ${n === 1 ? 'loop is' : 'loops are'} waiting`,
+            why: (old.length ? `The oldest was parked ${asAgo(open[0].iso)}.` : 'Parked today.') + (gk ? ` ${g[gk] === n ? 'All' : toBn(g[gk])} look like ${asDestName(gk)}.` : '') + ' I can go through them with you, one at a time.',
+            label: 'Sort with me', run: () => asTriStart()
+          });
+        }
+      }
+      // 2 · an uninvited Pull that keeps pulling, with no plan
+      if (asOn('ifthen')) {
+        const days = Array.from({ length: 7 }, (_, i) => addDaysISO(today, -i));
+        const c = uninvitedPulls().filter(g => !(g.ifThen || '').trim()).map(g => ({ g, n: days.reduce((a, d) => a + (g.hits[d] || 0), 0) })).filter(r => r.n >= 3).sort((a, b) => b.n - a.n)[0];
+        if (c) out.push({
+          key: 'ifthen:' + c.g.id, k: 'ifthen', pri: 30,
+          t: `“${fmCut(c.g.title, 24)}” pulled you ${toBn(c.n)} times this week`,
+          why: 'A plan made in a calm moment makes the next pull easier to meet. For example: “If I reach for the phone, then I stand up and drink water.”',
+          label: 'Make a plan', run: () => openGoal(c.g.id)
+        });
+      }
+      // 3 · over a daily budget
+      if (asOn('budget') && tp && !running) {
+        const over = state.goals.filter(g => !g.archived && g.budget > 0 && g.id !== tp.g.id).map(g => ({ g, b: fm2Budget(g, [today]) })).filter(r => r.b && r.b.over)[0];
+        if (over) out.push({
+          key: 'budget:' + over.g.id, k: 'budget', pri: 18,
+          t: `“${fmCut(over.g.title, 24)}” is over today’s budget`,
+          why: `${fm2BudTxt(over.b)} so far today. Today’s Pull is “${fmCut(tp.g.title, 30)}”. A short focus block brings attention back to it.`,
+          label: 'Focus on Today’s Pull', run: () => openFocus(tp.g.id)
+        });
+      }
+      // 4 · focus time, learned from the Hour Log
+      if (asOn('focus') && tp && !running && !(typeof fm2DriftNow === 'function' && fm2DriftNow())) {
+        const best = asBestHours();
+        const hit = best.find(b => b.H === H || (b.H === (H + 1) % 24 && M >= 40));
+        const nowLogged = (state.fm.hours[today] || {})[String(H)];
+        const doneHere = state.fm.focus.log.some(x => x.iso === today && x.start && new Date(x.start).getHours() === (hit ? hit.H : -1));
+        if (hit && !doneHere && !(nowLogged && nowLogged.k === 'g')) out.push({
+          key: 'focus:' + hit.H, k: 'focus', pri: 24,
+          t: hit.H === H ? 'This is one of your best focus hours' : `One of your best focus hours starts soon · ${fmHourLabel(hit.H)}`,
+          why: `On ${toBn(hit.days)} of the last 28 days, ${fmHourLabel(hit.H)} went to a chosen Pull. Today’s Pull: “${fmCut(tp.g.title, 30)}”.`,
+          label: 'Start 25 min', run: () => openFocus(tp.g.id)
+        });
+        else if (!best.length && H >= 15 && H < 21 && !state.fm.focus.log.some(x => x.iso === today) && !Object.values(state.fm.hours[today] || {}).some(e => e.k === 'g' && e.id === tp.g.id)) out.push({
+          key: 'focus:day', k: 'focus', pri: 50,
+          t: 'No focus block yet today',
+          why: `“${fmCut(tp.g.title, 30)}” is Today’s Pull. 25 quiet minutes is enough to move it. Log a few days in the Hour Log and I’ll learn your best hours.`,
+          label: 'Start 25 min', run: () => openFocus(tp.g.id)
+        });
+      }
+      // 5 · the #1 Pull is behind this week
+      if (asOn('rank') && typeof fmReport === 'function') {
+        const start = goalWeekStart(today), gone = Math.round((parseISO(today) - parseISO(start)) / 86400000);
+        if (gone >= 3) {
+          const R = fmReport(0), first = R.rows[0];
+          const top = R.rows.slice().sort((a, b) => b.n - a.n)[0];
+          if (first && top && top.g.id !== first.g.id && R.total >= 6 && top.n >= 2 * Math.max(1, first.n)) out.push({
+            key: 'rank:' + start, k: 'rank', pri: 40,
+            t: 'Your #1 Pull is behind this week',
+            why: `“${fmCut(top.g.title, 26)}” got ${toBn(top.n)} moves, your #1 “${fmCut(first.g.title, 26)}” got ${toBn(first.n)}. Give #1 a focus block, or re-rank if your priorities changed.`,
+            label: 'Focus on #1', run: () => openFocus(first.g.id)
+          });
+        }
+      }
+      // 6 · ideas waiting in the Commitment Inbox
+      if (asOn('stale')) {
+        const wk = addDaysISO(today, -7);
+        const w = state.cinbox.filter(x => (x.status === 'new' || x.status === 'pending') && x.created <= wk).sort((a, b) => (a.created < b.created ? -1 : 1));
+        if (w.length) out.push({
+          key: 'stale', k: 'stale', pri: 55,
+          t: `${toBn(w.length)} ${w.length === 1 ? 'idea has' : 'ideas have'} waited over a week`,
+          why: `The oldest is “${fmCut(w[0].title, 40)}”, added ${formatDateBn(w[0].created)}. Commit, keep for later or let go: any answer closes the loop.`,
+          label: 'Decide now', run: () => openCiReview(w[0].id)
+        });
+      }
+      return out.filter(s => state.asst.hide[s.key] !== today).sort((a, b) => a.pri - b.pri);
+    }
+    let asCache = [];
+    function asCard() {
+      asCache = asAll();
+      const s = asCache[0];
+      if (!s) return '';
+      const more = asCache.length - 1;
+      return `
+        <div class="fm-card as-card">
+          <button type="button" class="fm-card-m" onclick="asOpen()"><b>✦ ${esc(s.t)}</b><small>${more ? `${toBn(more)} more ${more === 1 ? 'suggestion' : 'suggestions'} · ` : ''}${esc(s.why)}</small></button>
+          <button type="button" class="fm-card-b" onclick="asDo('${s.key}')">${esc(s.label)}</button>
+          <button type="button" class="fm-x" onclick="asNotNow('${s.key}')" aria-label="Not now">✕</button>
+        </div>`;
+    }
+    function asFind(key) { return asCache.find(s => s.key === key) || asAll().find(s => s.key === key) || null; }
+    function asDo(key) {
+      const s = asFind(key);
+      if (!s) { renderAll(); return; }
+      const st = asSt(s.k);
+      st.acc++; st.no = 0;
+      state.asst.hide[s.key] = getLocalTodayISO();
+      saveState();
+      if (isOpen('asModal')) closeModal('asModal');
+      try { s.run(); } catch (e) { showToast('Could not open that.'); }
+      if (currentTab === 'today') fmRenderToday();
+    }
+    function asNotNow(key) {
+      const s = asFind(key);
+      const today = getLocalTodayISO();
+      state.asst.hide[key] = today;
+      let msg = 'Okay, not today.';
+      if (s) {
+        const st = asSt(s.k);
+        st.no++;
+        if (st.no >= 3) { st.no = 0; st.rest = addDaysISO(today, 7); msg = `Okay. I’ll rest “${asKind(s.k).n}” for a week.`; }
+      }
+      saveState();
+      showToast(msg);
+      renderAll();
+      if (isOpen('asModal')) asRender();
+    }
+    function asNever(k) {
+      state.asst.off[k] = true;
+      saveState();
+      showToast('Turned off. You can turn it back on in Settings › Smart assistant.');
+      renderAll();
+      if (isOpen('asModal')) asRender();
+    }
+    function asOpen() {
+      document.getElementById('asModal').classList.add('open');
+      asRender();
+    }
+    function asRender() {
+      const panel = document.getElementById('asPanel');
+      if (!panel) return;
+      asCache = asAll();
+      const list = asCache.map(s => `
+        <div class="as-it">
+          <div class="as-it-h"><span class="as-it-e">${asKind(s.k).e}</span><div><div class="as-it-t">${esc(s.t)}</div><div class="as-it-w">${esc(s.why)}</div></div></div>
+          <div class="as-it-a">
+            <button type="button" class="fm-card-b" onclick="asDo('${s.key}')">${esc(s.label)}</button>
+            <button type="button" class="as-no" onclick="asNotNow('${s.key}')">Not now</button>
+            <button type="button" class="as-never" onclick="asNever('${s.k}')">Don’t suggest this</button>
+          </div>
+        </div>`).join('');
+      panel.innerHTML = sheetHead('✦ Smart assistant', 'What I noticed', 'Only from what is on this phone. Nothing is sent anywhere, and you decide every step.', "closeModal('asModal')") + `
+        <div class="sheet-body">
+          ${list ? `<div class="as-list">${list}</div>` : `<div class="as-empty">Nothing to suggest right now. I’ll speak up when something could help.</div>`}
+          <div class="hint-line" style="margin:12px 0 0;">“Not now” hides a suggestion until tomorrow. Three “Not now” in a row rest that kind for a week.</div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('asModal'); switchTab('settings'); setTimeout(() => { const e = document.getElementById('asSet'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);">Settings</button>
+          <button type="button" class="btn btn-gold" onclick="closeModal('asModal')">Done</button>
+        </div>`;
+    }
+
+    /* ---------- "Sort with me": parked thoughts one at a time ---------- */
+    let asTri = null;
+    function asTriStart() {
+      const ids = openInbox().slice().sort((a, b) => (a.at || 0) - (b.at || 0)).map(x => x.id);
+      if (!ids.length) { showToast('Your mind is clear. Nothing is parked.'); return; }
+      asTri = { ids, skip: [], done: 0, cur: '' };
+      if (isOpen('captureModal')) closeModal('captureModal');
+      asTriNext();
+    }
+    function asTriLeft() { return asTri ? asTri.ids.filter(id => !asTri.skip.includes(id) && state.inbox.some(x => x.id === id && x.status === 'open')) : []; }
+    function asTriNext() {
+      if (!asTri) return;
+      const left = asTriLeft();
+      if (!left.length) {
+        const d = asTri.done;
+        asTri = null;
+        showToast(d ? `✓ ${toBn(d)} ${d === 1 ? 'thought has' : 'thoughts have'} a place now.` : 'Done. The rest stay parked.');
+        renderAll();
+        return;
+      }
+      asTri.cur = left[0];
+      openLoopSend(left[0]);
+    }
+    function asTriSkip() {
+      if (!asTri || !ls) return;
+      const id = ls.id;
+      asTri.skip.push(id);
+      const x = state.inbox.find(i => i.id === id), t = String(ls.text || '').trim();
+      if (x && t && t !== x.text) { x.text = t; saveState(); }
+      ls = null;
+      closeModal('loopSendModal');
+      setTimeout(asTriNext, 200);
+    }
+    function asTriStop() { asTri = null; }
+
+    /* ---------- wiring ---------- */
+    function asWrap(name, fn) {
+      const orig = window[name];
+      if (typeof orig !== 'function' || orig.asWrapped) return;
+      const w = function () { return fn.call(this, orig, arguments); };
+      ['asWrapped', 'uxWrapped', 'fm3Wrapped', 'fm2Wrapped', 'fmWrapped'].forEach(k => { if (k === 'asWrapped' || orig[k]) w[k] = true; });
+      window[name] = w;
+    }
+    // Today: one card, ranked with the other situational cards
+    asWrap('fmRenderToday', function (orig, args) {
+      const r = orig.apply(this, args);
+      const el = document.getElementById('fmTodayContainer');
+      if (el && !sortMode && !state.fm.simple) {
+        const h = asCard();
+        if (h) el.insertAdjacentHTML('beforeend', h);
+      }
+      return r;
+    });
+    // ⚡ sheet: the likely place under each parked thought, and "Sort with me"
+    asWrap('renderCapture', function (orig, args) {
+      const r = orig.apply(this, args);
+      if (!state.asst || !state.asst.on) return r;
+      const panel = document.getElementById('capturePanel');
+      if (!panel) return r;
+      if (asOn('route')) panel.querySelectorAll('.cap-item[data-ib]').forEach(row => {
+        const x = state.inbox.find(i => i.id === row.dataset.ib);
+        const g = x && asGuess(x.text);
+        const main = row.querySelector('.cap-main');
+        if (!g || !main) return;
+        main.insertAdjacentHTML('beforeend', `<button type="button" class="as-tag" onclick="openLoopSend('${x.id}')">✦ ${g.k === 'link' ? `Add to “${esc(fmCut(g.title, 22))}”` : esc(asDestName(g.k))}?</button>`);
+      });
+      const open = openInbox().length;
+      const title = panel.querySelector('.cap-list-title:not(.cap-sent-title)');
+      if (title && open >= 2) title.insertAdjacentHTML('afterend', `<button type="button" class="as-sort" onclick="asTriStart()">✦ Sort with me <span>one at a time, with a suggested place for each</span></button>`);
+      return r;
+    });
+    // Send sheet: the suggested place on top, and the steps of "Sort with me"
+    asWrap('renderLoopSend', function (orig, args) {
+      const r = orig.apply(this, args);
+      const panel = document.getElementById('loopSendPanel');
+      if (!panel || !ls) return r;
+      if (asTri && asTri.cur !== ls.id) asTri = null;
+      const body = panel.querySelector('.sheet-body');
+      const grid = panel.querySelector('.dest-grid');
+      if (asTri && body) {
+        const left = asTriLeft().length, total = asTri.done + left;
+        body.insertAdjacentHTML('afterbegin', `<div class="as-tri">✦ Sorting with you · ${toBn(asTri.done + 1)} of ${toBn(total)}</div>`);
+        const foot = panel.querySelector('.sheet-foot');
+        if (foot) {
+          foot.insertAdjacentHTML('afterbegin', `<button type="button" class="btn btn-outline" onclick="asTriStop(); lsKeep();">Stop</button>`);
+          const keep = Array.from(foot.querySelectorAll('button')).find(b => (b.getAttribute('onclick') || '') === 'lsKeep()');
+          if (keep) { keep.setAttribute('onclick', 'asTriSkip()'); keep.textContent = left > 1 ? 'Skip ›' : 'Keep it parked'; }
+        }
+      }
+      if (grid && asOn('route')) {
+        const g = asGuess(ls.text);
+        if (g) {
+          const today = getLocalTodayISO();
+          let btns;
+          if (g.k === 'task') btns = `<button type="button" class="on" onclick="lsSend('task', '${today}')">Task for today</button><button type="button" onclick="lsSend('task', '${addDaysISO(today, 1)}')">Tomorrow</button>`;
+          else if (g.k === 'link') btns = `<button type="button" class="on" onclick="lsSend('link', '${g.arg}')">Add to it</button>`;
+          else btns = `<button type="button" class="on" onclick="lsSend('${g.k}')">Send there</button>`;
+          const name = g.k === 'link' ? `${g.e || '🔗'} Add to “${esc(fmCut(g.title, 40))}”` : esc(asDestName(g.k));
+          grid.insertAdjacentHTML('beforebegin', `
+            <div class="as-sug">
+              <div class="as-sug-k">✦ SUGGESTED</div>
+              <div class="as-sug-r"><b>${name}</b><small>${esc(g.why)}</small></div>
+              <div class="ls-chips">${btns}</div>
+            </div>`);
+        }
+      }
+      return r;
+    });
+    asWrap('lsSend', function (orig, args) {
+      const id = ls && ls.id;
+      const r = orig.apply(this, args);
+      if (asTri && id && asTri.cur === id) {
+        const x = state.inbox.find(i => i.id === id);
+        const handed = ['promise', 'decision', 'model'].includes(args[0]);
+        if (x && x.status !== 'open') asTri.done++;
+        if (handed) {
+          const left = asTriLeft().filter(z => z !== id).length;
+          asTri = null;
+          if (left) setTimeout(() => showToast(`Finish it there. ${toBn(left)} more stay parked: “Sort with me” picks them up.`), 400);
+        } else if (!isOpen('loopSendModal')) setTimeout(asTriNext, 350);
+      }
+      return r;
+    });
+    asWrap('fmRenderSettings', function (orig, args) {
+      const r = orig.apply(this, args);
+      const el = document.getElementById('fmSettingsBox');
+      if (!el || !state.asst) return r;
+      const a = state.asst;
+      const rows = a.on ? AS_KINDS.map(k => {
+        const rest = asResting(k.k);
+        return fmToggleRow('asK_' + k.k, `${k.e} ${k.n}`, esc(k.s) + (rest && !a.off[k.k] ? ` <b>Resting until ${formatDateBn(rest)}.</b>` : ''), !a.off[k.k] && !rest, `asSetKind.bind(null, '${k.k}')`);
+      }).join('') : '';
+      el.insertAdjacentHTML('beforeend', `
+        <div class="card" id="asSet">
+          <div class="kicker">✦ Smart assistant</div>
+          ${fmToggleRow('asOnT', 'Smart assistant', 'Suggests a helpful next step on Today and in ⚡ Open loops. It runs only on this phone; nothing is sent anywhere.', a.on, 'asSetOn')}
+          ${rows}
+          ${a.on ? `<div class="hint-line" style="margin:6px 0 0;">“Not now” hides a suggestion until tomorrow. Three “Not now” in a row rest that kind for a week. It never sends notifications.</div>` : ''}
+        </div>`);
+      return r;
+    });
+    function asSetOn(on) { state.asst.on = !!on; saveState(); renderAll(); if (currentTab === 'settings') renderSettingsTab(); showToast(on ? '✦ Smart assistant is on.' : 'Smart assistant is off.'); }
+    function asSetKind(k, on) {
+      const a = state.asst;
+      if (on) { delete a.off[k]; asSt(k).rest = ''; asSt(k).no = 0; } else a.off[k] = true;
+      saveState();
+      renderAll();
+      if (currentTab === 'settings') renderSettingsTab();
+    }
+
+    /* =====================================================================
        ✦ UI/UX redesign (Tahsin, Dec 22, 2026), by his 12 principles and five screen questions
        (clarity, priority, effort, predictability, control). Nothing is removed: things move, fold or get re-styled.
        1 Today hero: Today's Pull + the next step in one prominent card; everything else quieter
@@ -17541,7 +18053,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     let uxSitOpen = false;
     const UX_SIT = [
       ['.f3-card.due', 1], ['.f2-drift', 2], ['.fm-hs', 3], ['.f3-chk:not(.rv)', 4], ['.f3-chk.rv', 5],
-      ['.f2-stc', 7], ['.fm-card.rep', 6], ['.fm-card.bk', 8]
+      ['.f2-stc', 7], ['.fm-card.rep', 6], ['.fm-card.bk', 8], ['.as-card', 3.5]
     ];
     function uxSitRank(el) {
       for (const [sel, n] of UX_SIT) if (el.matches(sel)) return n;
