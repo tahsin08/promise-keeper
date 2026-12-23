@@ -3635,6 +3635,27 @@
     .as-sug-r b { display: block; color: var(--navy); font-size: 0.92rem; }
     .as-sug-r small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.4; margin-top: 2px; }
     .as-tri { font-size: 0.78rem; font-weight: 800; color: #6e5214; margin: 0 0 8px; }
+    /* ↺ Fresh starts (Dec 24, 2026) */
+    .fs-nudge { margin-top: 8px; font-size: 0.8rem; color: #5a2a2a; }
+    .fs-edit { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: #fcfaf4; font-family: inherit; text-align: left; cursor: pointer; color: var(--text); }
+    .fs-edit > span { font-size: 1.1rem; color: var(--gold); font-weight: 800; }
+    .fs-edit b { display: block; color: var(--navy); font-size: 0.9rem; }
+    .fs-edit small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .fs-kind { background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 15px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.5; }
+    .fs-kind b { color: var(--gold); }
+    .fs-list { margin: 0; padding: 0; list-style: none; }
+    .fs-list li { position: relative; padding: 0 0 8px 22px; font-size: 0.86rem; line-height: 1.45; }
+    .fs-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 800; }
+    .fs-list li.keep::before { content: '🔒'; font-size: 0.8rem; }
+    .fs-list li.tip::before { content: '›'; color: var(--gold); font-size: 1.1rem; line-height: 1.1; }
+    .fs-rm { margin-top: 6px; padding: 12px; border: 1px dashed var(--border); border-radius: 14px; }
+    .fs-rm-t { font-weight: 800; color: var(--navy); font-size: 0.88rem; margin-bottom: 2px; }
+    .fs-rm p { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
+    .fs-row .ux-ar-m small.on { color: var(--green); font-weight: 700; }
+    .fs-all { width: 100%; margin: 4px 0 6px; }
+    .fs-log .ux-ar { background: #fcfaf4; }
+    .fs-log .ux-ar.undone { opacity: 0.6; }
+    .fs-quiet { flex-shrink: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -4064,6 +4085,11 @@
         <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
         <div id="uxArchBox"></div>
       </section>
+      <!-- ☰ › More › ↺ Fresh starts (Tahsin, Dec 24, 2026) -->
+      <section id="tab-fresh" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
+        <div id="fsBox"></div>
+      </section>
       <section id="tab-decj" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="decjBox"></div>
@@ -4490,6 +4516,10 @@
   <div class="modal-bg sheet-bg" id="asModal">
     <div class="modal-panel sheet" id="asPanel"></div>
   </div>
+  <!-- ↺ Fresh start: what a reset changes, then one tap (Dec 24, 2026) -->
+  <div class="modal-bg sheet-bg" id="fsModal">
+    <div class="modal-panel sheet" id="fsPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4501,7 +4531,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-24.2';
+    const PK_BUILD = '2026-12-24.3';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4802,6 +4832,7 @@
       migrateUxState(s);
       migrateModelState(s);
       migrateAsstState(s);
+      migrateResetState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -5010,7 +5041,9 @@
 
     /* ================= ভরসা: কথার দাম ও চেক-ইন ================= */
     // একটা নির্দিষ্ট তারিখে প্রমিসের দাগ (বর্তমান যাত্রা বা ইতিহাস থেকে); null = সেদিন সক্রিয় ছিল না
-    function statusOnDate(p, iso) {
+    // ↺ A fresh start (Reset) makes days before it not count in scores; statusOnDateRaw still sees them
+    function statusOnDate(p, iso) { return fsCounts(p, iso) ? statusOnDateRaw(p, iso) : null; }
+    function statusOnDateRaw(p, iso) {
       const idx = daysBetween(p.startDate, iso);
       if (idx >= 0 && idx < p.nights.length) return p.nights[idx].status || '';
       for (let i = p.history.length - 1; i >= 0; i--) {
@@ -5025,11 +5058,19 @@
     function getReputation() {
       let kept = 0, total = 0;
       state.promises.forEach(p => {
-        const all = p.nights.map(n => n.status).concat(...p.history.map(h => (h.nights || []).map(n => n.s)));
-        all.forEach(s => {
+        // ↺ only marks on or after a fresh start count
+        const cut = fsCutOf(p);
+        const tally = (s, iso) => {
+          if (cut && !(iso && iso >= cut)) return;
           if (s === 'kept') { kept++; total++; }
           else if (s === 'broken') total++;
-        });
+        };
+        p.nights.forEach((n, i) => tally(n.status, cut ? addDaysISO(p.startDate, i) : ''));
+        p.history.forEach(h => (h.nights || []).forEach((n, i) => {
+          const iso = cut && h.startDate ? addDaysISO(h.startDate, i) : '';
+          if (cut && iso && h.endedOn && iso > h.endedOn) return;
+          tally(n.s, iso);
+        }));
       });
       return { kept, total, pct: total ? Math.round(kept / total * 100) : 0 };
     }
@@ -5654,6 +5695,7 @@
           <strong>✗✗ ${esc(p.title)}: two ✗ in a row. Time to make it smaller.</strong><br/>
           You have not failed; the task is too big for now. Halve it, or try another way.
           <div style="margin-top:8px;"><button type="button" class="btn btn-sm btn-gold" style="width:auto;" onclick="openShrinkModal('${p.id}')">✂️ Shrink it now</button></div>
+          <div class="fs-nudge">Does this promise not fit your life? <button type="button" class="mini-link" onclick="fsOpen('p', '${p.id}')">↺ Start it fresh</button></div>
         </div>
       `).join('');
 
@@ -7561,6 +7603,7 @@
             ${inp('solution', 'e.g. Keep the phone away before sleep')}
           </div>
         </details>
+        ${!p.archived ? fsEditBtn('p', p.id) : ''}
         ${livePromises().length > 1 && !p.archived ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archivePromiseFromEdit()">🗄 Archive this promise (history is kept)</button>` : ''}
       `;
       document.getElementById('promiseEditPanel').innerHTML = `
@@ -9674,7 +9717,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
                 <div class="order-num">${toBn(i + 1)}</div>
                 <div class="item-left">
                   <div class="item-title">${stage.icon} ${esc(p.title)}</div>
-                  <div class="item-meta">${stage.name} · Level ${toBn(p.level)}${p.history.length ? ` · ${toBn(p.history.length)} rounds done` : ''}</div>
+                  <div class="item-meta">${stage.name} · Level ${toBn(p.level)}${p.history.filter(h => !h.reset).length ? ` · ${toBn(p.history.filter(h => !h.reset).length)} rounds done` : ''}</div>
                 </div>
                 <div class="rank-pts"><b>${toBn(getPoints(p))}</b><span>/${toBn(MAX_PTS)}</span></div>
               </div>
@@ -10226,6 +10269,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { fn: 'openSearch()', e: '🔍', t: 'Search', s: 'Find any promise, task, problem or idea' },
       { k: 'backup', e: '💾', t: 'Backup & Restore', s: 'Keep your data safe' },
       { k: 'archived', e: '🗄', t: 'Recently archived', s: 'Bring anything back in one tap' },
+      { k: 'fresh', e: '↺', t: 'Fresh starts', s: 'Reset a promise, a Pull or everything, and begin again' },
       { k: 'rules', e: '📖', t: 'Six Rules', s: 'The whole system in six lines' },
       { k: 'points', e: '💡', t: 'How Points Work', s: 'How the count works' },
       { k: 'solve', e: '🧩', t: 'What It Solves', s: 'Which problems this app is for' }
@@ -11124,7 +11168,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let v = 0;
       state.promises.forEach(p => {
         if (p.identityId !== idn.id) return;
-        if (statusOnDate(p, iso) === 'kept') v += resistedOnDate(p, iso) ? 2 : 1;
+        if (statusOnDateRaw(p, iso) === 'kept') v += resistedOnDate(p, iso) ? 2 : 1;
       });
       state.tasks.forEach(t => {
         if (t.kind === 'recurring') { if (t.identityId === idn.id && t.doneLog[iso]) v++; }
@@ -13974,8 +14018,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pullMovesByDay(iso) {
       const by = {};
       let none = 0;
-      const add = gid => { const g = gid && findGoal(gid); if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++; };
-      state.promises.forEach(p => { if (statusOnDate(p, iso) === 'kept') add(p.goalId); });
+      if (!fsDayCounts(iso)) return { by, none };
+      // ↺ a Pull that was started fresh does not count its moves from before that day
+      const add = gid => { const g = gid && findGoal(gid); if (g && !fsCounts(g, iso)) return; if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++; };
+      state.promises.forEach(p => { if (statusOnDateRaw(p, iso) === 'kept') add(p.goalId); });
       state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y') add(b.goalId); });
       state.tasks.forEach(t => {
         if (t.kind === 'task') { if (t.doneOn === iso) add(t.goalId); }
@@ -13992,7 +14038,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function uninvitedOn(iso) {
       const by = {};
       let total = 0;
-      state.goals.forEach(g => { if (isUninvited(g) && g.hits[iso]) { by[g.id] = g.hits[iso]; total += g.hits[iso]; } });
+      if (!fsDayCounts(iso)) return { by, loops: 0, total: 0 };
+      state.goals.forEach(g => { if (isUninvited(g) && g.hits[iso] && fsCounts(g, iso)) { by[g.id] = g.hits[iso]; total += g.hits[iso]; } });
       const loops = state.inbox.filter(x => x.iso === iso).length;
       const hours = fmUninvitedInto(iso, by);
       return { by, loops, total: total + loops + hours };
@@ -14035,7 +14082,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const days = [];
       for (let off = 6; off >= 0; off--) {
         const iso = addDaysISO(today, -off);
-        days.push(iso < g.created ? null : isUninvited(g) ? (g.hits[iso] || 0) : goalMovesOn(g, iso));
+        days.push(iso < g.created || !fsCounts(g, iso) ? null : isUninvited(g) ? (g.hits[iso] || 0) : goalMovesOn(g, iso));
       }
       return { days, total: days.reduce((a, v) => a + (v || 0), 0) };
     }
@@ -14410,6 +14457,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <label class="field-label" for="glfBud">Daily limit <span class="field-sub">(optional · over it shows red on the Attention Map)</span></label>
             <select id="glfBud" onchange="ge.budget=+this.value" style="margin-bottom:0;">${fm2BudOptions(FM2_BUD_X, ge.budget || 0, 'x')}</select>
           </div>
+          ${!isNew ? fsEditBtn('g', g.id) : ''}
           ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive (its count is kept)</button>` : ''}`;
         keepScroll(panel, () => {
           panel.innerHTML = sheetHead('🧲 UNINVITED PULL', isNew ? 'Name an uninvited Pull' : esc(g.title), 'Something that takes your attention without being chosen. Naming it is the first step to ordering it.', "closeModal('goalModal')") + `
@@ -14479,6 +14527,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${probs.length ? `<div class="gl-ed-group">🧩 Problems</div>${probs.map(x => row('x', x.id, `🧩 ${esc(x.name)}`, x.goalId)).join('')}` : ''}
           ${proms.length || behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
         </div>
+        ${!isNew ? fsEditBtn('g', g.id) : ''}
         ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this Pull (links are kept)</button>` : ''}`;
       keepScroll(panel, () => {
         panel.innerHTML = sheetHead('🧲 PULLS', isNew ? 'New Pull' : 'Edit Pull', PULL_QUOTE_SHORT, "closeModal('goalModal')") + `
@@ -15268,7 +15317,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const e = d[h];
         if (e.k !== 'u') return;
         const g = findGoal(e.id);
-        if (!g || !isUninvited(g) || g.archived) return;
+        if (!g || !isUninvited(g) || g.archived || !fsCounts(g, iso)) return;
         by[g.id] = (by[g.id] || 0) + 1;
         n++;
       });
@@ -15609,7 +15658,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function fmFocusWeek() {
       const start = goalWeekStart(getLocalTodayISO());
       const by = {};
-      state.fm.focus.log.forEach(x => { if (x.iso >= start) by[x.gid] = (by[x.gid] || 0) + x.min; });
+      state.fm.focus.log.forEach(x => { if (x.iso >= start && fsPullOk(x.gid, x.iso)) by[x.gid] = (by[x.gid] || 0) + x.min; });
       return by;
     }
     function renderFocus() {
@@ -15846,6 +15895,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const by = {}, hrs = {}, fmin = {}, un = {};
       let none = 0, loops = 0, kept = 0, marked = 0, checks = 0, logged = 0;
       days.forEach(iso => {
+        if (!fsDayCounts(iso)) return;
         const m = pullMovesByDay(iso);
         Object.keys(m.by).forEach(k => { by[k] = (by[k] || 0) + m.by[k]; });
         none += m.none;
@@ -15853,8 +15903,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         Object.keys(u.by).forEach(k => { un[k] = (un[k] || 0) + u.by[k]; });
         loops += u.loops;
         const d = state.fm.hours[iso] || {};
-        Object.keys(d).forEach(h => { logged++; if (d[h].k === 'g') hrs[d[h].id] = (hrs[d[h].id] || 0) + 1; });
-        state.fm.focus.log.forEach(x => { if (x.iso === iso) fmin[x.gid] = (fmin[x.gid] || 0) + x.min; });
+        Object.keys(d).forEach(h => { logged++; if (d[h].k === 'g' && fsPullOk(d[h].id, iso)) hrs[d[h].id] = (hrs[d[h].id] || 0) + 1; });
+        state.fm.focus.log.forEach(x => { if (x.iso === iso && fsPullOk(x.gid, iso)) fmin[x.gid] = (fmin[x.gid] || 0) + x.min; });
         checks += fmChecks(iso).length;
         state.promises.forEach(p => { const st = statusOnDate(p, iso); if (st === 'kept') { kept++; marked++; } else if (st === 'broken') marked++; });
       });
@@ -16373,7 +16423,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const per = {};
       let days = 0;
       for (let i = 1; i <= 28; i++) {
-        const d = state.fm.hours[addDaysISO(today, -i)];
+        const dIso = addDaysISO(today, -i);
+        if (!fsDayCounts(dIso)) continue;
+        const d = state.fm.hours[dIso];
         if (!d) continue;
         const ks = Object.keys(d);
         if (ks.length < 3) continue;
@@ -16384,7 +16436,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           p.n++;
           if (e.k === 'u') {
             const g = findGoal(e.id);
-            if (g && isUninvited(g)) { p.u++; p.by[g.id] = (p.by[g.id] || 0) + 1; }
+            if (g && isUninvited(g) && fsCounts(g, dIso)) { p.u++; p.by[g.id] = (p.by[g.id] || 0) + 1; }
           }
         });
       }
@@ -16637,6 +16689,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const by = {}, hrs = {}, fmin = {}, un = {}, perDay = {};
       let none = 0, loops = 0, kept = 0, marked = 0, logged = 0, ifDid = 0, ifAll = 0, checks = 0;
       days.forEach(iso => {
+        if (!fsDayCounts(iso)) { perDay[iso] = 0; return; }
         const mv = pullMovesByDay(iso);
         let dn = 0;
         Object.keys(mv.by).forEach(k => { by[k] = (by[k] || 0) + mv.by[k]; dn += mv.by[k]; });
@@ -16646,8 +16699,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         Object.keys(u.by).forEach(k => { un[k] = (un[k] || 0) + u.by[k]; });
         loops += u.loops;
         const d = state.fm.hours[iso] || {};
-        Object.keys(d).forEach(h => { logged++; if (d[h].k === 'g') hrs[d[h].id] = (hrs[d[h].id] || 0) + 1; });
-        state.fm.focus.log.forEach(x => { if (x.iso === iso) fmin[x.gid] = (fmin[x.gid] || 0) + x.min; });
+        Object.keys(d).forEach(h => { logged++; if (d[h].k === 'g' && fsPullOk(d[h].id, iso)) hrs[d[h].id] = (hrs[d[h].id] || 0) + 1; });
+        state.fm.focus.log.forEach(x => { if (x.iso === iso && fsPullOk(x.gid, iso)) fmin[x.gid] = (fmin[x.gid] || 0) + x.min; });
         (state.fm.ifLog[iso] || []).forEach(x => { ifAll++; if (x.r === 'did') ifDid++; });
         checks += fmChecks(iso).length;
         state.promises.forEach(p => { const st = statusOnDate(p, iso); if (st === 'kept') { kept++; marked++; } else if (st === 'broken') marked++; });
@@ -18199,7 +18252,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="ux-seg" role="group" aria-label="Text size">${UX_TEXT.map((x, i) => `<button type="button" class="${state.ux.text === i ? 'on' : ''}" style="font-size:${x.p / 100 * 0.82}rem" onclick="uxSetText(${i})">${x.t}</button>`).join('')}</div>
         </div>
         ${fmToggleRow('uxAllT', 'Show all features', state.ux.showAll ? 'Every part of the app is showing.' : n ? `${toBn(n)} advanced ${n === 1 ? 'part appears' : 'parts appear'} as you use the app. Turn on to see everything now.` : 'Everything has already unlocked through use.', state.ux.showAll, 'uxSetShowAll')}
-        <button type="button" class="ux-set-arch" onclick="switchTab('archived')"><span>🗄</span><b>Recently archived</b><small>${toBn(uxArchItems().length)} · restore in one tap</small><i>›</i></button>`;
+        <button type="button" class="ux-set-arch" onclick="switchTab('archived')"><span>🗄</span><b>Recently archived</b><small>${toBn(uxArchItems().length)} · restore in one tap</small><i>›</i></button>
+        <button type="button" class="ux-set-arch" onclick="switchTab('fresh')"><span>↺</span><b>Fresh starts</b><small>Reset a promise, a Pull or everything</small><i>›</i></button>`;
     }
 
     /* ---------- wiring ---------- */
@@ -18263,6 +18317,285 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return main.map(btn).join('') + (rest.length ? (open ? rest.map(btn).join('') : '') +
         `<button type="button" class="fd-item fd-more-t" onclick="uxFdMore['${f.k}']=!uxFdMore['${f.k}']; renderFacDrawer();"><span>${open ? '▴' : '⋯'}</span>${open ? 'Fewer' : `${toBn(rest.length)} more in ${f.t}`}</button>` : '');
     }
+
+    /* =====================================================================
+       ↺ Fresh starts (Reset) · Tahsin, Dec 24, 2026
+       Why: a promise that never fit his life, or a Pull whose past should not weigh on today, kept pulling
+       the kept %, reports and feedback down, and that demotivates. A reset lets him decide again from today.
+       Rule: nothing is deleted. A reset only says "count from this day". Days before it stay saved
+       (promise history, Hour Log, counts) and can be counted again from ☰ › More › Fresh starts.
+         promise reset: the current 40 nights go into history (h.reset), a new 40 nights starts today
+           (today's mark, if any, comes along), and only marks from today count in kept %, check-ins and reports.
+         remove a promise: archived and not counted anywhere (restore brings it and its count back).
+         Pull reset: its moves, hours, focus minutes and "pulled me" counts count from today.
+         everything: every promise restarts today, and every score counts from today (state.freshFrom).
+       What a reset does not touch: identity votes and "held firm" counts (things you did stay done).
+       state.resets[] {id, iso, at, kind:'p'|'g'|'rm'|'all', ids[], title, undone:''}
+       Derived from it (kept on the items for speed): promise.countFrom, goal.countFrom, promise.uncounted, state.freshFrom
+       ===================================================================== */
+    function migrateResetState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      if (!Array.isArray(s.resets)) s.resets = [];
+      s.resets = s.resets.filter(r => isObj(r) && /^\d{4}-\d{2}-\d{2}$/.test(r.iso || '') && ['p', 'g', 'rm', 'all'].includes(r.kind));
+      s.resets.forEach(r => {
+        if (!r.id) r.id = newId('rs_');
+        if (!Array.isArray(r.ids)) r.ids = [];
+        r.ids = r.ids.filter(x => typeof x === 'string');
+        if (typeof r.title !== 'string') r.title = '';
+        if (typeof r.undone !== 'string') r.undone = '';
+        if (typeof r.at !== 'number') r.at = 0;
+      });
+      fsRecalc(s);
+    }
+    // Every item's "count from" date comes from the resets that are still on
+    function fsRecalc(s) {
+      s = s || state;
+      const on = (s.resets || []).filter(r => !r.undone);
+      const from = {}, rm = new Set();
+      let all = '';
+      on.forEach(r => {
+        if (r.kind === 'all') { if (r.iso > all) all = r.iso; return; }
+        if (r.kind === 'rm') { r.ids.forEach(id => rm.add(id)); return; }
+        r.ids.forEach(id => { if (!from[id] || r.iso > from[id]) from[id] = r.iso; });
+      });
+      s.freshFrom = all;
+      (s.promises || []).forEach(p => { p.countFrom = from[p.id] || ''; p.uncounted = rm.has(p.id); });
+      (s.goals || []).forEach(g => { g.countFrom = from[g.id] || ''; });
+    }
+    function fsCutOf(x) {
+      if (x && x.uncounted) return '9999-12-31';
+      const a = (x && x.countFrom) || '', b = (state && state.freshFrom) || '';
+      return a > b ? a : b;
+    }
+    function fsCounts(x, iso) { const c = fsCutOf(x); return !c || (!!iso && iso >= c); }
+    function fsDayCounts(iso) { const f = state && state.freshFrom; return !f || iso >= f; }
+    function fsPullOk(id, iso) { const g = findGoal(id); return !g || fsCounts(g, iso); }
+
+    // Start a new 40 nights today; the old nights go into history. Returns false when there is nothing to restart.
+    function fsRestartPromise(p, today) {
+      const d = getDiffDays(p.startDate);
+      if (d <= 0) return false;
+      const inCycle = d <= NIGHTS - 1;
+      // today's ✓ comes along into the fresh start; a ✗ from today stays behind in history
+      const carry = inCycle && p.nights[d] && p.nights[d].status === 'kept' ? p.nights[d] : null;
+      const inc = getIncomingPromise(p, Math.min(d, NIGHTS - 1));
+      const old = p.nights.map((n, i) => (carry && i === d ? blankNight(i) : n));
+      const kept = old.filter(n => n.status === 'kept').length;
+      let best = 0, cur = 0;
+      old.forEach(n => { if (n.status === 'kept') { cur++; if (cur > best) best = cur; } else cur = 0; });
+      const miss = { prompt: 0, ability: 0, motivation: 0 };
+      old.forEach(n => { if (MISSING_KEYS.includes(n.missing)) miss[n.missing]++; });
+      p.history.push({
+        prob: p.problemId || '', level: p.level, startDate: p.startDate, endedOn: addDaysISO(today, -1),
+        kept, points: kept * 100, bestStreak: best, missing: miss, rules: p.rules, reset: today,
+        nights: old.map(n => ({ s: n.status, m: n.missing, b: n.blocker, w: n.nextWhat, r: !!n.resisted }))
+      });
+      p.startDate = today;
+      p.nights = Array.from({ length: NIGHTS }, (_, i) => blankNight(i));
+      if (carry) { p.nights[0] = Object.assign({}, carry, { night: 1 }); }
+      if (inc.when || inc.where || inc.what) { p.setup.firstWhen = inc.when; p.setup.firstWhere = inc.where; p.setup.firstWhat = inc.what; }
+      p.celebratedMilestones = [];
+      p.gradCelebrated = false;
+      p.lastShrinkISO = '';
+      return true;
+    }
+    function fsItem(t, id) { return t === 'p' ? findPromise(id) : t === 'g' ? findGoal(id) : null; }
+    function fsName(t, id) { const x = fsItem(t, id); return x ? x.title : ''; }
+    // Does a reset change anything right now?
+    function fsHasPast(t, x) {
+      const today = getLocalTodayISO();
+      if (!x) return false;
+      if (fsCutOf(x) >= today) return false;
+      if (t === 'p') return getDiffDays(x.startDate) > 0 || x.history.length > 0;
+      return x.created < today;
+    }
+
+    let fsCtx = null;
+    function fsEditBtn(t, id) {
+      const x = fsItem(t, id);
+      if (!x) return '';
+      const today = getLocalTodayISO();
+      const since = x.countFrom && x.countFrom <= today ? `Counting from ${formatDateBn(x.countFrom)}.` : '';
+      const sub = t === 'p' ? 'Did it not fit your life? Begin again from today.' : 'Let its past stop weighing on today.';
+      return `<button type="button" class="fs-edit" onclick="fsOpen('${t}', '${id}')"><span>↺</span><span><b>Fresh start</b><small>${since ? since + ' ' : ''}${sub}</small></span></button>`;
+    }
+    function fsOpen(t, id) {
+      if (t === 'p' && isOpen('promiseEditModal') && typeof peDirty === 'function' && peDirty()) { showToast('Tap “Save” first, then start it fresh.'); return; }
+      if (t !== 'all' && !fsItem(t, id)) return;
+      fsCtx = { t, id: id || '' };
+      fsRenderSheet();
+      document.getElementById('fsModal').classList.add('open');
+    }
+    function fsRenderSheet() {
+      const panel = document.getElementById('fsPanel');
+      if (!panel || !fsCtx) return;
+      const { t, id } = fsCtx;
+      const today = getLocalTodayISO();
+      let title, kind, items, extra = '';
+      const keepLi = txt => `<li class="keep">${txt}</li>`;
+      if (t === 'p') {
+        const p = findPromise(id);
+        const restart = getDiffDays(p.startDate) > 0;
+        title = esc(p.title);
+        kind = 'A promise that did not fit your life is not a failure. It is <b>information</b>. Choose again, with what you know now.';
+        items = (restart ? `<li>A new 40 nights starts today. Streak, points and blocker words begin again.</li>` : '') +
+          `<li>Your kept %, check-ins, reports and feedback count this promise only from today.</li>` +
+          keepLi('The old nights stay saved in this promise’s history. Nothing is deleted.') +
+          `<li class="tip">Want it smaller or different? Change it with ✎ Edit afterwards.</li>`;
+        if (livePromises().length > 1 && !p.archived) extra = `
+          <div class="fs-rm">
+            <div class="fs-rm-t">Should this promise not exist at all?</div>
+            <p>Remove it: it is archived and none of its marks count anywhere. Restore it any time from Fresh starts or Recently archived.</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fsDo('rm')">🗄 Remove this promise</button>
+          </div>`;
+      } else if (t === 'g') {
+        const g = findGoal(id);
+        title = esc(g.title);
+        kind = 'What happened before told you something. It does not have to <b>decide today</b>.';
+        items = (isUninvited(g)
+          ? `<li>Its “pulled me” counts, hours and limit count from today on the Attention Map, reports and Drift Forecast.</li>`
+          : `<li>Its moves, logged hours and focus minutes count from today on the Attention Map, Pulls Review and reports.</li>`) +
+          keepLi('Your Hour Log and everything you did stay saved. Nothing is deleted.');
+      } else {
+        title = 'Everything';
+        kind = 'A fresh start for the whole app. You <b>decide again</b> from today, and the past stops pulling the numbers down.';
+        items = `<li>Every active promise starts a new 40 nights today.</li>` +
+          `<li>Kept %, check-ins, the Attention Map, Pull counts, Weekly Report and Attention Story count from today.</li>` +
+          keepLi('Every past mark, hour and note stays saved. Identity votes for what you did stay too.');
+      }
+      panel.innerHTML = sheetHead('↺ FRESH START', title, 'Start again from today. You can undo this any time.', "closeModal('fsModal')") + `
+        <div class="sheet-body">
+          <div class="fs-kind">${kind}</div>
+          <div class="ed-sec">
+            <div class="ed-sec-title">What changes</div>
+            <ul class="fs-list">${items}<li class="tip">Changed your mind? ☰ › More › Fresh starts › “Count the past again”.</li></ul>
+          </div>
+          ${extra}
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('fsModal')">Cancel</button>
+          <button type="button" class="btn btn-gold" onclick="fsDo()">↺ Start fresh today</button>
+        </div>`;
+    }
+    function fsDo(mode) {
+      if (!fsCtx) return;
+      const { t, id } = fsCtx;
+      const kind = mode === 'rm' ? 'rm' : t;
+      const today = getLocalTodayISO();
+      let snap = null;
+      try { snap = JSON.stringify(state); } catch (e) { snap = null; }
+      const r = { id: newId('rs_'), iso: today, at: Date.now(), kind, ids: [], title: '', undone: '' };
+      let msg = '';
+      if (kind === 'p') {
+        const p = findPromise(id);
+        if (!p) return;
+        fsRestartPromise(p, today);
+        r.ids = [p.id]; r.title = p.title;
+        msg = `↺ “${fmCut(p.title, 28)}” starts fresh today`;
+      } else if (kind === 'rm') {
+        const p = findPromise(id);
+        if (!p || livePromises().length <= 1) { showToast('You need at least 1 active promise.'); return; }
+        p.archived = true;
+        p.ritualId = '';
+        if (state.activePromiseId === p.id) state.activePromiseId = livePromises()[0].id;
+        r.ids = [p.id]; r.title = p.title;
+        msg = '🗄 Removed. Its marks no longer count. Nothing is deleted.';
+      } else if (kind === 'g') {
+        const g = findGoal(id);
+        if (!g) return;
+        r.ids = [g.id]; r.title = g.title;
+        msg = `↺ “${fmCut(g.title, 28)}” counts from today`;
+      } else {
+        livePromises().forEach(p => { if (fsRestartPromise(p, today)) r.ids.push(p.id); });
+        r.title = 'Everything';
+        msg = '↺ A fresh start for everything, from today';
+      }
+      state.resets.push(r);
+      fsRecalc();
+      expandedKey = null;
+      normalizeOrderOf(state);
+      saveState();
+      closeModal('fsModal');
+      if (kind === 'rm' || kind === 'all') { ['promiseEditModal', 'goalModal'].forEach(m => { if (isOpen(m)) closeModal(m); }); pe = null; }
+      else if (kind === 'p' && isOpen('promiseEditModal')) openPromiseEdit(id);
+      else if (kind === 'g' && isOpen('goalModal') && ge && ge.id === id) renderGoalEditor();
+      fsCtx = null;
+      renderAll();
+      if (snap) fmShowUndo(msg, snap); else showToast(msg);
+    }
+    // "Count the past again": switches one reset off (its data was never removed)
+    function fsUndo(rid) {
+      const r = (state.resets || []).find(x => x.id === rid);
+      if (!r || r.undone) return;
+      r.undone = getLocalTodayISO();
+      if (r.kind === 'rm') {
+        const p = findPromise(r.ids[0]);
+        if (p && p.archived) { p.archived = false; normalizeOrderOf(state); }
+      }
+      fsRecalc();
+      saveState();
+      renderAll();
+      showToast(r.kind === 'rm' ? '↺ Promise restored, its marks count again' : '↺ The past counts again');
+    }
+    // Restoring a removed promise from Recently archived also brings its count back
+    (function () {
+      const orig = window.restorePromise;
+      if (typeof orig !== 'function') return;
+      window.restorePromise = function (id) {
+        (state.resets || []).forEach(r => { if (r.kind === 'rm' && !r.undone && r.ids.includes(id)) r.undone = getLocalTodayISO(); });
+        fsRecalc();
+        return orig.apply(this, arguments);
+      };
+    })();
+
+    function fsRenderPage() {
+      const box = document.getElementById('fsBox');
+      if (!box) return;
+      const today = getLocalTodayISO();
+      const row = (t, x, e, type) => {
+        const from = x.countFrom || (state.freshFrom && state.freshFrom <= today ? state.freshFrom : '');
+        const can = fsHasPast(t, x);
+        return `
+          <div class="ux-ar fs-row">
+            <span class="ux-ar-e">${e}</span>
+            <span class="ux-ar-m"><b>${esc(fmCut(x.title, 70))}</b><small class="${from ? 'on' : ''}">${type}${from ? ` · counting from ${formatDateBn(from)}` : ''}</small></span>
+            ${can ? `<button type="button" class="ux-ar-b" onclick="fsOpen('${t}', '${x.id}')">↺ Reset</button>` : `<span class="fs-quiet" style="display:flex; align-items:center; border-style:dashed; cursor:default;">${from === today ? 'Fresh today' : 'Nothing yet'}</span>`}
+          </div>`;
+      };
+      const proms = livePromises();
+      const pulls = activeGoals(), un = uninvitedPulls();
+      const log = (state.resets || []).slice().sort((a, b) => b.at - a.at);
+      const label = r => r.kind === 'p' ? 'Promise' : r.kind === 'g' ? (isUninvited(findGoal(r.ids[0])) ? 'Uninvited Pull' : 'Pull') : r.kind === 'rm' ? 'Removed promise' : `Everything${r.ids.length ? ` · ${toBn(r.ids.length)} ${r.ids.length === 1 ? 'promise' : 'promises'} restarted` : ''}`;
+      const logRow = r => {
+        const nm = r.kind === 'all' ? 'Everything' : (fsName(r.kind === 'g' ? 'g' : 'p', r.ids[0]) || r.title || 'Untitled');
+        return `
+          <div class="ux-ar ${r.undone ? 'undone' : ''}">
+            <span class="ux-ar-e">${r.kind === 'rm' ? '🗄' : '↺'}</span>
+            <span class="ux-ar-m"><b>${esc(fmCut(nm, 70))}</b><small>${label(r)} · ${formatDateBn(r.iso)}${r.undone ? (r.kind === 'rm' ? ` · restored ${formatDateBn(r.undone)}` : ` · past counted again ${formatDateBn(r.undone)}`) : ''}</small></span>
+            ${r.undone ? '' : `<button type="button" class="fs-quiet" onclick="fsUndo('${r.id}')">${r.kind === 'rm' ? 'Restore' : 'Count the past again'}</button>`}
+          </div>`;
+      };
+      box.innerHTML = `
+        <div class="more-intro">
+          <div class="kicker">↺ Fresh starts</div>
+          <h2 class="card-title" style="margin-bottom:2px;">Begin again, without losing anything</h2>
+          <p>When a promise did not fit your life, or a Pull’s past should not weigh on today, start it fresh. From that day only new marks count in your kept %, streaks, reports and feedback. The past stays saved, and you can count it again any time.</p>
+        </div>
+        ${proms.length ? `<div class="ux-ar-h">Promises</div><div class="ux-ar-list">${proms.map(p => row('p', p, getStage(p).icon, `Started ${formatDateBn(p.startDate)}`)).join('')}</div>` : ''}
+        ${pulls.length ? `<div class="ux-ar-h">Pulls</div><div class="ux-ar-list">${pulls.map(g => row('g', g, '🧲', `Pull #${toBn(pullRank(g))}`)).join('')}</div>` : ''}
+        ${un.length ? `<div class="ux-ar-h">Uninvited Pulls</div><div class="ux-ar-list">${un.map(g => row('g', g, '🧲', 'Uninvited')).join('')}</div>` : ''}
+        <div class="ux-ar-h">Everything at once</div>
+        <button type="button" class="btn btn-outline fs-all" onclick="fsOpen('all')">↺ Start everything fresh from today</button>
+        ${state.freshFrom ? `<div class="hint-line" style="margin:0 2px 8px;">Everything is counting from ${formatDateBn(state.freshFrom)}.</div>` : ''}
+        ${log.length ? `<div class="ux-ar-h">Your fresh starts</div><div class="ux-ar-list fs-log">${log.map(logRow).join('')}</div>` : ''}`;
+    }
+    (function () {
+      const orig = window.fmAfterRender;
+      if (typeof orig !== 'function') return;
+      const w = function () { const r = orig.apply(this, arguments); if (currentTab === 'fresh') fsRenderPage(); return r; };
+      Object.keys(orig).forEach(k => { w[k] = orig[k]; });
+      window.fmAfterRender = w;
+    })();
 
     state = loadState();
 
