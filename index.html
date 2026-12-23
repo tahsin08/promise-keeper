@@ -1989,6 +1989,28 @@
     .cap-text { flex: 1; min-width: 0; line-height: 1.5; white-space: pre-wrap; color: var(--text); }
     .cap-time { font-size: 0.75rem; color: var(--muted); white-space: nowrap; margin-top: 3px; }
     .cap-more { font-size: 0.75rem; color: var(--muted); text-align: center; padding: 4px; }
+    .cap-holdable { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: transform 0.15s ease, box-shadow 0.15s ease; align-items: center; }
+    .cap-holdable.holding { transform: scale(0.98); box-shadow: 0 0 0 3px rgba(184, 137, 44, 0.25); }
+    .cap-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .cap-main .cap-time { margin-top: 0; }
+    .cap-send { font-family: inherit; flex-shrink: 0; min-height: 48px; min-width: 64px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--gold); background: #fffaf0; color: var(--navy); font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .cap-sent-title { margin-top: 14px; color: var(--green); }
+    .cap-sent { display: flex; gap: 8px; align-items: center; font-size: 0.8rem; padding: 6px 0; border-top: 1px dashed var(--border); }
+    .cap-sent .cs-t { flex: 1; min-width: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cap-sent .cs-w { font-size: 0.75rem; font-weight: 800; color: var(--green); max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cap-sent button { font-family: inherit; flex-shrink: 0; min-height: 48px; padding: 0 10px; border: 1px solid var(--border); background: #fff; border-radius: 10px; cursor: pointer; color: var(--navy); font-size: 0.75rem; font-weight: 700; }
+    .ls-g { font-size: 0.75rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; margin: 8px 2px 0; text-transform: uppercase; }
+    .ls-grid { margin-top: 4px; }
+    .ls-row { min-height: 56px; }
+    .ls-row .ls-go { margin-left: auto; flex-shrink: 0; color: var(--gold); font-weight: 800; font-size: 1rem; padding-left: 6px; }
+    .ls-more { background: #fffaf0; border: 1px solid #ece3cc; border-radius: 12px; padding: 10px; margin-top: -2px; }
+    .ls-more input[type="text"] { margin-bottom: 6px; }
+    .ls-more-l { font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .ls-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ls-chips button { font-family: inherit; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--navy); font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+    .ls-chips button.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .ls-chips input[type="date"] { width: auto; flex: 1; min-width: 140px; min-height: 48px; margin: 0; }
+    .ls-more .link-opt { min-height: 48px; }
     .cap-empty { font-size: 0.84rem; color: var(--muted); text-align: center; padding: 18px 10px; line-height: 1.6; }
 
     /* হিরো: পরিচয়, গাইরোস্কোপ, চিপ */
@@ -2601,8 +2623,14 @@
     .bm-rate { display: flex; gap: 6px; margin-bottom: 8px; }
     .bm-rate button { font-family: inherit; flex: 1; height: 34px; border-radius: 9px; cursor: pointer; font-weight: 800; font-size: 0.82rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #cfd7e6; }
     .bm-rate button.on { background: rgba(212, 166, 72, 0.22); border-color: var(--gold-bright); color: var(--gold-bright); }
-    .bm-item input.bm-note { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.14); color: #fff; font-size: 0.84rem; margin-bottom: 0; padding: 9px 11px; }
-    .bm-item input.bm-note::placeholder { color: #8796b0; }
+    .bm-item input.bm-note, .bm-item textarea.bm-note { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.14); color: #fff; font-size: 0.84rem; margin-bottom: 0; padding: 9px 11px; }
+    .bm-item input.bm-note::placeholder, .bm-item textarea.bm-note::placeholder { color: #8796b0; }
+    .bm-item textarea.bm-note { display: block; width: 100%; box-sizing: border-box; min-height: 64px; resize: none; overflow: hidden; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; field-sizing: content; -webkit-user-select: text; user-select: text; font-family: inherit; border-radius: 10px; border-style: solid; border-width: 1px; }
+    .bm-notes-btn { font-family: inherit; display: inline-flex; align-items: center; min-height: 48px; margin-top: 6px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(212, 166, 72, 0.35); background: none; color: var(--gold-bright); font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .bmn-row { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .bmn-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .bmn-head b { color: var(--navy); }
+    textarea.bmn-text { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; resize: none; overflow: hidden; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.86rem; font-family: inherit; }
     .bm-week { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; }
     .bm-dots { display: flex; gap: 5px; }
     .bm-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: inline-block; }
@@ -3361,7 +3389,9 @@
     .f3-none { color: var(--muted); font-weight: 600; font-style: italic; }
     .f3-kv { display: flex; gap: 10px; font-size: 0.82rem; padding: 6px 2px; border-bottom: 1px solid var(--border); }
     .f3-kv span { flex: 0 0 92px; color: var(--muted); }
-    .f3-kv b { flex: 1; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+    .f3-kv b { flex: 1; min-width: 0; color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
+    textarea.nt-add-ta { flex: 1; min-width: 0; min-height: 48px; margin-bottom: 0; resize: none; overflow: hidden; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    textarea.f3-ta { display: block; width: 100%; box-sizing: border-box; min-height: 48px; resize: none; overflow: hidden; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
     .f3-card { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 13px; padding: 10px 10px 4px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
     .f3-ck { font-size: 0.84rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .f3-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
@@ -4344,6 +4374,13 @@
   <div class="modal-bg sheet-bg" id="fm3Modal">
     <div class="modal-panel sheet" id="fm3Panel"></div>
   </div>
+  <!-- 📝 Behavior reflection notes · ⚡ Send an open loop (Dec 23, 2026) -->
+  <div class="modal-bg sheet-bg" id="bmNotesModal">
+    <div class="modal-panel sheet" id="bmNotesPanel"></div>
+  </div>
+  <div class="modal-bg sheet-bg" id="loopSendModal">
+    <div class="modal-panel sheet" id="loopSendPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4355,7 +4392,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-22.4';
+    const PK_BUILD = '2026-12-23.1';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -7633,6 +7670,7 @@
           <button type="button" class="btn btn-outline" onclick="closeModal('repModal')">Close</button>
           <button type="button" class="btn btn-gold" onclick="saveRep()">Log +1 ✓</button>
         </div>`;
+      document.querySelectorAll('#repPanel textarea.grow').forEach(autoGrow);
     }
     function rpKind(k) { rp.k = k; renderRep(); }
     function saveRep() {
@@ -10305,7 +10343,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { name: 'Keeper of My Word', emoji: '🛡️', meaning: 'I do what I say.', question: 'Which promise is most important to keep today?' }
     ];
     const LIMIT_Q2 = 'Is this just one step beyond yesterday, so I can keep it even on a tired day?';
-    const ROUTE_NAME = { promise: '🎯 To promise', decision: '🧭 To decision', task: '📌 To task', model: '🧠 To model', later: '💡 To notebook', cinbox: '📥 To Commitment Inbox' };
+    const ROUTE_NAME = { promise: '🎯 To promise', decision: '🧭 To decision', task: '📌 To task', model: '🧠 To model', later: '💡 To notebook', cinbox: '📥 To Commitment Inbox', problem: '🧩 To problem' };
 
     function migrateLoopState(s) {
       const today = getLocalTodayISO();
@@ -10575,18 +10613,30 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function renderCapture() {
       const today = getLocalTodayISO();
       const list = openInbox().slice().reverse();
+      const sent = state.inbox.filter(x => x.status !== 'open' && x.closedISO === today).slice().reverse();
       document.getElementById('capturePanel').innerHTML =
-        sheetHead('⚡ Open Loops', 'Put down what is on your mind', 'No need to sort or think now. Tonight each one gets a place.', "closeModal('captureModal')") + `
+        sheetHead('⚡ Open Loops', 'Put down what is on your mind', 'No need to sort now. When you are ready, hold a thought (or tap Send) and pick its place. Day Close asks again tonight.', "closeModal('captureModal')") + `
         <div class="sheet-body">
           <textarea id="capInput" class="cap-input grow" placeholder="A task, a worry, an insight, something to tell someone…" oninput="capDraft=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); saveCapture();}">${esc(capDraft)}</textarea>
           <div class="cap-hint">One thing at a time. Press “Park it” to save, then the next.</div>
           ${pullCaptureChips()}
           ${list.length ? `
-            <div class="cap-list-title">Parked · gets a place tonight · ${toBn(list.length)}</div>
-            ${list.slice(0, 12).map(x => `
-              <div class="cap-item"><span class="cap-dot"></span><span class="cap-text">${esc(x.text)}</span><span class="cap-time">${x.iso === today ? repTime(x.at) : formatDateBn(x.iso)}</span></div>`).join('')}
-            ${list.length > 12 ? `<div class="cap-more">+${toBn(list.length - 12)} more…</div>` : ''}`
+            <div class="cap-list-title">Parked · ${toBn(list.length)} · hold one, or tap Send, to give it a place</div>
+            ${list.map(x => `
+              <div class="cap-item cap-holdable" data-ib="${x.id}">
+                <span class="cap-dot"></span>
+                <span class="cap-main"><span class="cap-text">${esc(x.text)}</span><span class="cap-time">${x.iso === today ? repTime(x.at) : formatDateBn(x.iso)}</span></span>
+                <button type="button" class="cap-send" onclick="openLoopSend('${x.id}')" aria-label="Send to a place">Send ›</button>
+              </div>`).join('')}`
           : `<div class="cap-empty">Your mind is clear. When something starts circling, park it here.</div>`}
+          ${sent.length ? `
+            <div class="cap-list-title cap-sent-title">Sent today · ${toBn(sent.length)}</div>
+            ${sent.map(x => `
+              <div class="cap-sent">
+                <span class="cs-t">${esc(x.text)}</span>
+                <span class="cs-w">${inboxCloseLabel(x)}</span>
+                <button type="button" onclick="capReopen('${x.id}')" aria-label="Bring back to Parked">↺ Back</button>
+              </div>`).join('')}` : ''}
         </div>
         <div class="sheet-foot">
           <button type="button" class="btn btn-outline" onclick="closeModal('captureModal')">Done</button>
@@ -10594,6 +10644,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </div>`;
       const ta = document.getElementById('capInput');
       if (ta) autoGrow(ta);
+    }
+    function capReopen(id) {
+      reopenInboxItem(id);
+      if (isOpen('captureModal')) renderCapture();
+      showToast('Back in Parked.');
     }
     function saveCapture() {
       const el = document.getElementById('capInput');
@@ -10610,6 +10665,223 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       showToast('Out of your head ✓ It gets a place tonight.');
       if (currentTab === 'today' && currentSector === 'habit') renderTodayTab();
     }
+
+    /* =====================================================================
+       ⚡ → a place: send an open loop from the ⚡ sheet (Tahsin, 23 Dec 2026)
+       Before: a parked thought could only get a place inside 🌙 Day Close (step 2: Link, Route,
+       Notion, Let go), and the ⚡ sheet said "gets a place tonight" with no button, so users missed it.
+       Now: hold a parked thought, or tap Send ›, and pick a place. Each place says in a few words what
+       it is for. After sending, "Sent today" shows where it went, with ↺ Back and a 5-second Undo.
+       The original is never deleted: the loop keeps its text with status 'routed'/'linked'/… as before.
+       ===================================================================== */
+    const LOOP_DEST = [
+      { g: 'Do something about it' },
+      { k: 'task', e: '📌', n: 'Task', s: 'Do it once, then it is finished. You pick the day.' },
+      { k: 'promise', e: '🎯', n: 'Promise', s: 'Do it every day until it becomes automatic.' },
+      { k: 'decision', e: '🧭', n: 'Daily decision', s: 'Something you need to choose again each day.' },
+      { g: 'Think it over first' },
+      { k: 'cinbox', e: '📥', n: 'Commitment Inbox', s: 'Not sure yet if you will commit. Think it over, then decide.' },
+      { k: 'problem', e: '🧩', n: 'Problem', s: 'Something to solve. It gets its own workspace.' },
+      { k: 'later', e: '💡', n: 'Idea notebook', s: 'An idea worth keeping. Sort it later with a calm mind.' },
+      { k: 'model', e: '🧠', n: 'Mental model', s: 'Not a task: a new way of thinking you want to use.' },
+      { g: 'Close it' },
+      { k: 'link', e: '🔗', n: 'Add to something you already have', s: 'It belongs to an existing promise, problem, task or learning.' },
+      { k: 'external', e: '📤', n: '', s: 'Keep it outside this app, in your notes there.' },
+      { k: 'release', e: '✓', n: 'Let it go', s: 'Nothing to do. Writing it down was enough.' }
+    ];
+    let ls = null;
+    function openLoopSend(id) {
+      const x = state.inbox.find(i => i.id === id);
+      if (!x || x.status !== 'open') return;
+      ls = { id, text: x.text, open: '', date: addDaysISO(getLocalTodayISO(), 0), q: '' };
+      document.getElementById('loopSendModal').classList.add('open');
+      renderLoopSend(true);
+    }
+    function lsToggle(k) { ls.open = ls.open === k ? '' : k; ls.q = ''; renderLoopSend(); }
+    function renderLoopSend(reset) {
+      const panel = document.getElementById('loopSendPanel');
+      if (!panel || !ls) return;
+      const ext = state.shutdown.external || 'Notion';
+      const today = getLocalTodayISO();
+      const row = d => {
+        if (d.g) return `<div class="ls-g">${d.g}</div>`;
+        const name = d.k === 'external' ? `Send to ${esc(ext)}` : d.n;
+        let more = '';
+        if (ls.open === d.k && d.k === 'task') more = `
+          <div class="ls-more">
+            <div class="ls-more-l">When will you do it?</div>
+            <div class="ls-chips">
+              <button type="button" onclick="lsSend('task', '${today}')">Today</button>
+              <button type="button" onclick="lsSend('task', '${addDaysISO(today, 1)}')">Tomorrow</button>
+              <input type="date" aria-label="Pick a day" value="${esc(ls.date)}" min="${today}" onchange="ls.date=this.value" />
+              <button type="button" class="on" onclick="lsSend('task', ls.date)">Add on this day</button>
+            </div>
+          </div>`;
+        if (ls.open === d.k && d.k === 'link') more = `
+          <div class="ls-more">
+            <input type="text" id="lsQ" value="${esc(ls.q)}" placeholder="Search your promises, problems, tasks, learning…" oninput="ls.q=this.value; document.getElementById('lsLinkList').innerHTML=lsLinkList()" />
+            <div class="link-list" id="lsLinkList">${lsLinkList()}</div>
+          </div>`;
+        return `
+          <button type="button" class="dest-card ls-row ${ls.open === d.k ? 'on' : ''}" onclick="${d.k === 'task' || d.k === 'link' ? `lsToggle('${d.k}')` : `lsSend('${d.k}')`}">
+            <span class="dest-ico">${d.e}</span><span><b>${name}</b><small>${d.s}</small></span><span class="ls-go">${d.k === 'task' || d.k === 'link' ? (ls.open === d.k ? '▴' : '▾') : '›'}</span>
+          </button>${more}`;
+      };
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead('⚡ Give it a place', 'Where should this go?', 'Pick the place that fits. Not sure? Keep it parked; Day Close asks again tonight.', "closeModal('loopSendModal')") + `
+          <div class="sheet-body">
+            <label class="field-label">Your thought <span class="field-sub">(you can edit it before sending)</span></label>
+            <textarea id="lsText" class="dz-ans grow" oninput="ls.text=this.value; autoGrow(this)">${esc(ls.text)}</textarea>
+            <div class="dest-grid ls-grid">${LOOP_DEST.map(row).join('')}</div>
+          </div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="lsKeep()">Keep it parked</button>
+          </div>`;
+      }, reset);
+    }
+    function lsLinkList() {
+      const q = (ls && ls.q || '').trim().toLowerCase();
+      const all = linkCandidates().filter(c => !q || c.title.toLowerCase().includes(q));
+      if (!all.length) return `<div class="lp-none">${q ? 'No match. Maybe it is new: pick a place above.' : 'Nothing to add it to yet. Pick a place above.'}</div>`;
+      let g = '', html = '';
+      all.slice(0, 40).forEach(c => {
+        if (c.g !== g) { g = c.g; html += `<div class="link-g">${g}</div>`; }
+        html += `<button type="button" class="link-opt" onclick="lsSend('link', '${c.t}|${c.id}')"><span>${c.e}</span><span class="lt">${esc(c.title)}</span></button>`;
+      });
+      return html;
+    }
+    function lsKeep() {
+      const x = ls && state.inbox.find(i => i.id === ls.id);
+      const t = ls ? String(ls.text || '').trim() : '';
+      if (x && t && t !== x.text) { x.text = t; saveState(); }
+      closeModal('loopSendModal');
+      ls = null;
+      if (isOpen('captureModal')) renderCapture();
+    }
+    function lsTitle(t) { const first = t.split('\n').map(l => l.trim()).find(Boolean) || t; return first.length > 140 ? first.slice(0, 139) + '…' : first; }
+    function lsSend(k, arg) {
+      if (!ls) return;
+      const x = state.inbox.find(i => i.id === ls.id);
+      if (!x || x.status !== 'open') { closeModal('loopSendModal'); return; }
+      const text = String(ls.text || '').trim();
+      if (!text) { showToast('Write the thought first.'); return; }
+      const id = x.id;
+      const title = lsTitle(text);
+      const extraNotes = title === text ? '' : text;
+      const today = getLocalTodayISO();
+      const handOff = () => { ls = null; closeModal('loopSendModal'); closeModal('captureModal'); };
+      // These open their own plan; the loop closes when you save there (as before).
+      if (k === 'promise') { handOff(); openAddPromiseModal({ Problem: '', Solution: text }); pendingInboxId = id; return; }
+      if (k === 'decision') { handOff(); openDecModal(null, null, { title, inboxId: id }); return; }
+      if (k === 'model') { handOff(); openBridge({ text: title, inboxId: id }); br.dest = 'model'; renderBridge(true); return; }
+      let undo = null, label = '';
+      if (k === 'task') {
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(arg || '') ? arg : today;
+        const t = { id: newId('t_'), kind: 'task', title, notes: extraNotes, time: '', date, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', srcTopics: [] };
+        state.tasks.unshift(t);
+        closeInboxItem(id, 'routed', { dest: 'task' });
+        undo = () => { t.archived = true; };
+        label = `📌 Sent to Tasks · ${date === today ? 'today' : date === addDaysISO(today, 1) ? 'tomorrow' : formatDateBn(date)}`;
+      } else if (k === 'cinbox') {
+        const c = ciAdd({ title, notes: extraNotes, from: 'capture' });
+        closeInboxItem(id, 'routed', { dest: 'cinbox' });
+        undo = () => { c.status = 'discarded'; c.decidedISO = today; };
+        label = '📥 Sent to Commitment Inbox';
+      } else if (k === 'problem') {
+        const old = findProblemByName(normProb(title));
+        const prev = old ? { archived: old.archived, status: old.status, paused: old.paused, note: old.note } : null;
+        const r = ensureProblem(title, extraNotes);
+        if (!r) return;
+        closeInboxItem(id, 'routed', { dest: 'problem' });
+        undo = () => { if (prev) Object.assign(r.x, prev); else r.x.archived = true; };
+        label = `🧩 Sent to Problems · ${r.x.name.length > 30 ? r.x.name.slice(0, 29) + '…' : r.x.name}`;
+      } else if (k === 'later') {
+        const i = { id: newId('i_'), text, topic: '', createdAt: today, status: 'open' };
+        state.ideas.push(i);
+        closeInboxItem(id, 'routed', { dest: 'later' });
+        undo = () => { i.status = 'archived'; };
+        label = '💡 Sent to the Idea notebook';
+      } else if (k === 'link') {
+        const [t, tid] = String(arg || '').split('|');
+        const c = linkCandidates().find(z => z.t === t && z.id === tid);
+        if (!c) return;
+        // remember what the target held, so Undo can put it back exactly
+        const tp = t === 'topic' ? findLearnTopic(tid) : null, ide = t === 'idea' ? state.ideas.find(i => i.id === tid) : null, pbx = t === 'problem' ? findProblem(tid) : null;
+        const before = { tp: tp ? tp.notes : null, ide: ide ? ide.text : null, pbx: pbx ? pbx.note : null };
+        if (text !== x.text) x.text = text;
+        linkInbox(id, t, tid);
+        undo = () => { if (tp) tp.notes = before.tp; if (ide) ide.text = before.ide; if (pbx) pbx.note = before.pbx; };
+        label = `🔗 Added to “${c.title.length > 26 ? c.title.slice(0, 25) + '…' : c.title}”`;
+      } else if (k === 'external') {
+        if (text !== x.text) x.text = text;
+        closeInboxItem(id, 'external');
+        label = `📤 Sent to ${state.shutdown.external || 'Notion'}`;
+      } else if (k === 'release') {
+        if (text !== x.text) x.text = text;
+        closeInboxItem(id, 'released');
+        label = '✓ Let go';
+      } else return;
+      saveState();
+      ls = null;
+      closeModal('loopSendModal');
+      buzz([10, 40, 10]);
+      renderAll();
+      if (isOpen('captureModal')) renderCapture();
+      lsShowUndo(label, () => {
+        if (undo) undo();
+        const y = state.inbox.find(i => i.id === id);
+        if (y) Object.assign(y, { status: 'open', closedISO: '', link: null, dest: '' });
+        saveState();
+        renderAll();
+        if (isOpen('captureModal')) renderCapture();
+        showToast('↺ Undone · back in Parked');
+      });
+    }
+    let lsUndoT = null;
+    function lsShowUndo(label, fn) {
+      const bar = document.getElementById('fmUndo');
+      if (!bar) { showToast(label); return; }
+      bar.querySelector('span').textContent = label;
+      bar.querySelector('button').onclick = () => { bar.classList.remove('show'); clearTimeout(lsUndoT); try { fn(); } catch (e) { showToast('Could not undo.'); } };
+      bar.classList.add('show');
+      clearTimeout(lsUndoT);
+      lsUndoT = setTimeout(() => bar.classList.remove('show'), 6000);
+    }
+    // Press and hold a parked thought to open the same chooser (real touch; scrolling cancels it)
+    (function () {
+      let h = null, firedAt = 0;
+      const cancel = () => { if (h) { clearTimeout(h.timer); if (h.el) h.el.classList.remove('holding'); h = null; } };
+      document.addEventListener('touchstart', e => {
+        const t = e.target;
+        const el = t && t.closest && t.closest('.cap-holdable');
+        if (!el || t.closest('button') || (e.touches && e.touches.length > 1)) return;
+        const p = e.touches[0];
+        h = { el, x: p.clientX, y: p.clientY, timer: null };
+        el.classList.add('holding');
+        h.timer = setTimeout(() => {
+          const id = h && h.el.dataset.ib;
+          cancel();
+          if (!id) return;
+          firedAt = Date.now();
+          buzz([15]);
+          openLoopSend(id);
+        }, 450);
+      }, { passive: true });
+      document.addEventListener('touchmove', e => {
+        if (!h) return;
+        const p = e.touches[0];
+        if (Math.abs(p.clientX - h.x) > 10 || Math.abs(p.clientY - h.y) > 10) cancel();
+      }, { passive: true });
+      document.addEventListener('touchend', e => { cancel(); if (Date.now() - firedAt < 600 && e.cancelable) e.preventDefault(); }, { passive: false });
+      document.addEventListener('touchcancel', cancel, { passive: true });
+      // a mouse right-click (or the browser's long-press menu) opens it too
+      document.addEventListener('contextmenu', e => {
+        const el = e.target && e.target.closest && e.target.closest('.cap-holdable');
+        if (!el) return;
+        e.preventDefault();
+        if (Date.now() - firedAt > 600) openLoopSend(el.dataset.ib);
+      });
+    })();
 
     /* ---------- 🧭 অগ্রগতির সংজ্ঞা ---------- */
     function progressLines() { return state.progressDef.lines.filter(l => !l.archived); }
@@ -10866,7 +11138,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const linkedToday = closedToday.filter(x => x.status === 'linked').length;
       let loopsHtml = `
         <div class="loop-add">
-          <input type="text" id="ntAdd" value="${esc(nt.add)}" placeholder="What is still on your mind?" oninput="nt.add=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); nightAddLoop();}" />
+          <textarea id="ntAdd" class="grow nt-add-ta" rows="1" placeholder="What is still on your mind?" oninput="nt.add=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); nightAddLoop();}">${esc(nt.add)}</textarea>
           <button type="button" class="btn btn-navy btn-sm" onclick="nightAddLoop()">+</button>
         </div>`;
       if (!inbox.length && !od.length) loopsHtml += `<div class="loops-clear">✓ Clear mind. No open loops.</div>`;
@@ -12625,6 +12897,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         ${bmDate ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', '${bmMode}')">＋ New ${BM[bmMode].name} behavior</button>`}
         ${bmCalendarHtml()}
         ${archHtml}`;
+      box.querySelectorAll('textarea.bm-note').forEach(bmGrow);
     }
 
     function bmItemHtml(b, iso) {
@@ -12644,7 +12917,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="bm-reflect">
           <div class="bm-rq">How well did I hold my awareness today? <small>(optional)</small></div>
           <div class="bm-rate">${[1, 2, 3, 4, 5].map(r => `<button type="button" class="${e.r >= r ? 'on' : ''}" onclick="bmRate('${b.id}', ${r})">${toBn(r)}</button>`).join('')}</div>
-          <input type="text" class="bm-note" maxlength="300" value="${esc(e.note)}" placeholder="One-line reflection (optional)" onchange="bmNote('${b.id}', this.value)" />
+          <textarea class="bm-note" maxlength="${BM_NOTE_MAX}" rows="2" placeholder="Write your reflection. Long is fine; it wraps like a note. (optional)" oninput="bmNoteInput('${b.id}', this)" onchange="bmNote('${b.id}', this.value)">${esc(e.note)}</textarea>
+          ${bmNotesCount(b) ? `<button type="button" class="bm-notes-btn" onclick="openBmNotes('${b.id}')">📝 All notes · ${toBn(bmNotesCount(b))}</button>` : ''}
         </div>` : '';
       return `
         <div class="bm-item pk-sortable bm-${b.mode} ${e.s === 'y' ? 'is-y' : e.s === 'n' ? 'is-n' : ''}" data-sk="b:${b.id}">
@@ -12734,12 +13008,71 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       saveState();
       renderModesTab();
     }
+    /* Reflection works like a note (Tahsin, 23 Dec 2026): it wraps, grows with the writing, keeps
+       line breaks, saves while typing, and every day's note can be read in full and edited in 📝 All notes.
+       Same field as before (log[iso].note); nothing old is lost. */
+    const BM_NOTE_MAX = 4000;
+    let bmNoteT = null;
+    function bmGrow(el) { if (el && el.offsetParent !== null) autoGrow(el); }
+    function bmNoteInput(id, el) {
+      const e = bmEntryFor(id);
+      if (!e) return;
+      e.note = String(el.value || '').slice(0, BM_NOTE_MAX);
+      bmGrow(el);
+      clearTimeout(bmNoteT);
+      bmNoteT = setTimeout(saveState, 600);
+    }
     function bmNote(id, val) {
       const e = bmEntryFor(id);
       if (!e) return;
-      e.note = String(val || '').slice(0, 300);
+      e.note = String(val || '').slice(0, BM_NOTE_MAX);
+      clearTimeout(bmNoteT);
       saveState();
       showToast('Reflection saved');
+    }
+    function bmNotesList(b) {
+      return Object.keys(b.log || {}).filter(iso => (b.log[iso].note || '').trim()).sort().reverse();
+    }
+    function bmNotesCount(b) { return bmNotesList(b).length; }
+    let bmNotesId = null;
+    function openBmNotes(id) {
+      const b = findBehavior(id);
+      if (!b) return;
+      bmNotesId = id;
+      document.getElementById('bmNotesModal').classList.add('open');
+      renderBmNotes();
+    }
+    function renderBmNotes() {
+      const b = findBehavior(bmNotesId);
+      const panel = document.getElementById('bmNotesPanel');
+      if (!b || !panel) { closeModal('bmNotesModal'); return; }
+      const list = bmNotesList(b);
+      const M = BM[b.mode];
+      panel.innerHTML = sheetHead(`📝 ${M.ico} Reflection notes`, esc(b.name), 'Every day’s reflection, newest first. Tap a note to edit it; it saves as you type.', "closeModal('bmNotesModal')") + `
+        <div class="sheet-body">
+          ${list.length ? list.map(iso => {
+            const e = b.log[iso];
+            const st = e.s === 'y' ? M.yes : e.s === 'n' ? M.no : '';
+            return `
+              <div class="bmn-row">
+                <div class="bmn-head"><b>${formatDateBn(iso)}</b><span>${st}${e.r ? ` · Awareness ${toBn(e.r)}/5` : ''}</span></div>
+                <textarea class="bmn-text grow" maxlength="${BM_NOTE_MAX}" oninput="bmNotesEdit('${iso}', this)" onchange="bmNotesEdit('${iso}', this, true)">${esc(e.note)}</textarea>
+              </div>`;
+          }).join('') : `<div class="cap-empty">No reflection notes yet. After you mark ${M.yes}, write one under the behavior.</div>`}
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-gold" onclick="closeModal('bmNotesModal')">Done</button>
+        </div>`;
+      panel.querySelectorAll('textarea.bmn-text').forEach(autoGrow);
+    }
+    function bmNotesEdit(iso, el, done) {
+      const b = findBehavior(bmNotesId);
+      if (!b || !b.log[iso]) return;
+      b.log[iso].note = String(el.value || '').slice(0, BM_NOTE_MAX);
+      autoGrow(el);
+      clearTimeout(bmNoteT);
+      if (done) { saveState(); showToast('Note saved'); if (currentTab === 'today' || currentTab === 'modes') renderModesTab(); }
+      else bmNoteT = setTimeout(saveState, 600);
     }
 
     /* ---------- বানানো আর বদলানো (বটম শিট) ---------- */
@@ -15929,13 +16262,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           if (r.st === 'done' && !r.doneOn) r.doneOn = r.d;
           r.moved = Math.max(0, parseInt(r.moved, 10) || 0);
           r.choice = str(r.choice, 300);
-          r.exp = str(r.exp, 300);
+          r.exp = str(r.exp, 2000);
           let c = parseInt(r.conf, 10) || 0;
           r.conf = c >= 50 && c <= 100 ? Math.round(c / 10) * 10 : 0;
           if (!isObj(r.chk)) r.chk = {};
           ['d30', 'd90'].forEach(k => {
             const x = r.chk[k];
-            r.chk[k] = isObj(x) && FM3_ANS[x.a] ? { a: x.a, note: str(x.note, 300), at: typeof x.at === 'number' ? x.at : 0 } : null;
+            r.chk[k] = isObj(x) && FM3_ANS[x.a] ? { a: x.a, note: str(x.note, 2000), at: typeof x.at === 'number' ? x.at : 0 } : null;
           });
           r.leapId = typeof r.leapId === 'string' ? r.leapId : '';
         }
@@ -16035,7 +16368,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="ed-sec">
             <div class="ed-sec-title">📓 Decision Journal <span class="field-sub">(optional)</span></div>
             <label class="field-label">What do you expect to happen?</label>
-            <input type="text" value="${esc(f3.exp)}" oninput="f3.exp=this.value" placeholder="e.g. More time for AMC within 2 months" />
+            <textarea class="grow f3-ta" oninput="f3.exp=this.value; autoGrow(this)" placeholder="e.g. More time for AMC within 2 months">${esc(f3.exp)}</textarea>
             <label class="field-label">How sure are you?</label>
             ${fm3ConfChips()}
           </div>
@@ -16062,11 +16395,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <label class="field-label">Did it turn out as you expected?</label>
             <div class="f3-chips f3-ans">${['y', 'p', 'n'].map(a => `<button type="button" class="${f3.a === a ? 'on' : ''}" onclick="f3.a='${a}'; fm3Render();">${a === 'y' ? '✓ ' : a === 'p' ? '◐ ' : '✗ '}${FM3_ANS[a]}</button>`).join('')}</div>
             <label class="field-label">What happened? <span class="field-sub">(optional)</span></label>
-            <input type="text" value="${esc(f3.note)}" oninput="f3.note=this.value" placeholder="One line" style="margin-bottom:0;" />
+            <textarea class="grow f3-ta" oninput="f3.note=this.value; autoGrow(this)" placeholder="Write as much as you like" style="margin-bottom:0;">${esc(f3.note)}</textarea>
           </div>`;
         foot = `<button type="button" class="btn btn-outline" onclick="fm3SaveCheck('skip')">Skip this check</button><button type="button" class="btn btn-gold" onclick="fm3SaveCheck()">Save</button>`;
       }
       panel.innerHTML = sheetHead(kicker, title, why, "closeModal('fm3Modal')") + `<div class="sheet-body">${body}</div><div class="sheet-foot">${foot}</div>`;
+      panel.querySelectorAll('textarea.grow').forEach(autoGrow);
     }
     function fm3SaveDecide() {
       const r = f3 && fm3Find(f3.id);
@@ -16074,7 +16408,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       r.st = 'done';
       r.doneOn = getLocalTodayISO();
       r.choice = (f3.choice || '').trim().slice(0, 300);
-      r.exp = (f3.exp || '').trim().slice(0, 300);
+      r.exp = (f3.exp || '').trim().slice(0, 2000);
       r.conf = f3.conf || 0;
       r.goalId = validGoalId(f3.goalId);
       saveState();
@@ -16099,7 +16433,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!r) return;
       const a = skip ? 'skip' : f3.a;
       if (!a) { showToast('Pick one: as expected, partly, or not.'); return; }
-      r.chk[f3.ck] = { a, note: (f3.note || '').trim().slice(0, 300), at: Date.now() };
+      r.chk[f3.ck] = { a, note: (f3.note || '').trim().slice(0, 2000), at: Date.now() };
       if (f3.ck === 'd90' && !r.chk.d30) r.chk.d30 = { a: 'skip', note: '', at: Date.now() };
       saveState();
       closeModal('fm3Modal');
@@ -16388,7 +16722,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <button type="button" class="f3-how-t" onclick="rp.jr=!rp.jr; renderRep();">📓 Decision Journal <span class="field-sub">(optional)</span> ${rp.jr ? '▴' : '▾'}</button>
             ${rp.jr ? `
               <label class="field-label">What do you expect to happen?</label>
-              <input type="text" value="${esc(rp.exp)}" oninput="rp.exp=this.value" placeholder="e.g. Saying yes gives me 5 more hours a week" />
+              <textarea class="grow f3-ta" oninput="rp.exp=this.value; autoGrow(this)" placeholder="e.g. Saying yes gives me 5 more hours a week">${esc(rp.exp)}</textarea>
               <label class="field-label">How sure are you?</label>
               <div class="f3-chips">${FM3_CONF.map(c => `<button type="button" class="${rp.conf === c ? 'on' : ''}" onclick="rp.conf=${rp.conf === c ? 0 : c}; renderRep();">${toBn(c)}%</button>`).join('')}</div>
               <div class="ed-tip" style="margin-top:8px;">You can also write this when you decide. 30 and 90 days after deciding, the app asks what actually happened.</div>` : ''}
@@ -16402,7 +16736,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (nr.k === 'rev') { nr.ok = ''; nr.okAt = 0; }
       if (nr.k === 'irr') {
         Object.assign(nr, { st: 'open', by: src.by || addDaysISO(getLocalTodayISO(), 1), moved: 0, doneOn: '', choice: '',
-          exp: (src.exp || '').trim().slice(0, 300), conf: src.conf || 0, chk: { d30: null, d90: null }, leapId: '' });
+          exp: (src.exp || '').trim().slice(0, 2000), conf: src.conf || 0, chk: { d30: null, d90: null }, leapId: '' });
       }
     }
 
