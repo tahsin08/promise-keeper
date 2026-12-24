@@ -2690,6 +2690,14 @@
     .bm-edit { font-family: inherit; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: none; color: #cfd7e6; cursor: pointer; font-size: 0.85rem; }
     .bm-line { font-size: 0.82rem; color: #cfd7e6; margin-top: 5px; line-height: 1.45; }
     .bm-line em { font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--gold-bright); border: 1px solid rgba(212, 166, 72, 0.35); border-radius: 6px; padding: 1px 6px; margin-right: 7px; }
+    .bm-timer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .bm-timer.run { flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid rgba(212, 166, 72, 0.45); background: rgba(212, 166, 72, 0.08); }
+    .bm-tstart, .bm-tbtns button { font-family: inherit; font-size: 0.86rem; font-weight: 800; min-height: 48px; padding: 0 16px; border-radius: 11px; cursor: pointer; border: 1px solid rgba(212, 166, 72, 0.5); background: none; color: var(--gold-bright); }
+    .bm-tdone { font-size: 0.8rem; font-weight: 700; color: #cfd7e6; }
+    .bm-tbig { font-size: 2.4rem; font-weight: 800; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+    .bm-tsub { font-size: 0.78rem; color: #9fb0cc; text-align: center; }
+    .bm-tbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
+    .bm-tbtns button.go { background: var(--gold-bright); border-color: var(--gold-bright); color: var(--navy); }
     .bm-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .bm-mk { font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 11px 6px; min-height: 44px; border-radius: 11px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #dfe5ef; }
     .bm-mk.y.on { background: var(--gold-bright); border-color: var(--gold-bright); color: var(--navy); }
@@ -4531,7 +4539,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-24.3';
+    const PK_BUILD = '2026-12-24.4';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -13502,7 +13510,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        A separate feature from promises (🎯) and decisions (🧭); nothing there changes.
        Data (new fields, empty in old data):
          behaviors[] {id, mode:'auto'|'intent', name, trigger, action, intention, cue,
-                      created, archived, archivedISO, order, log{iso:{s:'y'|'n'|'', r:0-5, note}}}
+                      created, archived, archivedISO, order, log{iso:{s:'y'|'n'|'', r:0-5, note, sec}}, tmin}
+         bmRun {id, iso, start, min} = the running intention timer, or null
        Deleting archives, never deletes; history stays and can be restored.
        ===================================================================== */
     const BM = {
@@ -13527,6 +13536,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (typeof b.created !== 'string' || !b.created) b.created = getLocalTodayISO();
         b.archived = !!b.archived;
         if (typeof b.order !== 'number') b.order = i;
+        b.tmin = [0, 1, 2, 3, 5, 10].indexOf(b.tmin) >= 0 ? b.tmin : 1; // timer length in minutes, 0 = stopwatch
         if (!b.log || typeof b.log !== 'object' || Array.isArray(b.log)) b.log = {};
         Object.keys(b.log).forEach(iso => {
           let e = b.log[iso];
@@ -13534,9 +13544,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           if (e.s !== 'y' && e.s !== 'n') e.s = '';
           e.r = Math.max(0, Math.min(5, parseInt(e.r, 10) || 0));
           if (typeof e.note !== 'string') e.note = '';
+          if (e.sec !== undefined) e.sec = Math.max(0, parseInt(e.sec, 10) || 0);
           b.log[iso] = e;
         });
       });
+      const r = s.bmRun;
+      s.bmRun = r && typeof r === 'object' && r.id && r.iso && r.start > 0 ? r : null;
     }
 
     function bmViewISO() { return bmDate || getLocalTodayISO(); }
@@ -13662,6 +13675,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <button type="button" class="bm-edit" onclick="openBmEdit('${b.id}')" aria-label="Edit">✎</button>
           </div>
           ${sub}
+          ${bmTimerHtml(b, iso)}
           <div class="bm-marks">
             <button type="button" class="bm-mk y ${e.s === 'y' ? 'on' : ''}" onclick="bmMark('${b.id}', 'y')">${M.yes}</button>
             <button type="button" class="bm-mk n ${e.s === 'n' ? 'on' : ''}" onclick="bmMark('${b.id}', 'n')">${M.no}</button>
@@ -13790,7 +13804,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             const st = e.s === 'y' ? M.yes : e.s === 'n' ? M.no : '';
             return `
               <div class="bmn-row">
-                <div class="bmn-head"><b>${formatDateBn(iso)}</b><span>${st}${e.r ? ` · Awareness ${toBn(e.r)}/5` : ''}</span></div>
+                <div class="bmn-head"><b>${formatDateBn(iso)}</b><span>${st}${e.r ? ` · Awareness ${toBn(e.r)}/5` : ''}${e.sec ? ` · ⏱ ${fmMMSS(e.sec)}` : ''}</span></div>
                 <textarea class="bmn-text grow" maxlength="${BM_NOTE_MAX}" oninput="bmNotesEdit('${iso}', this)" onchange="bmNotesEdit('${iso}', this, true)">${esc(e.note)}</textarea>
                 <div class="bmn-mm">${(() => { const nm = bmNoteModelName(b.id, iso); return nm ? `<span>🧠 In “${esc(nm.length > 30 ? nm.slice(0, 29) + '…' : nm)}”</span>` : ''; })()}<button type="button" onclick="bmNoteToModel('${iso}')">🧠 ${bmNoteModelName(b.id, iso) ? 'Add to another' : 'Add to a model'}</button></div>
               </div>`;
@@ -13811,13 +13825,117 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       else bmNoteT = setTimeout(saveState, 600);
     }
 
+    /* ---------- ⏱ Intention timer (Tahsin, 24 Dec 2026) ----------
+       Intention behaviors are done consciously, so each gets a small daily timer (default 1 min) or a stopwatch.
+       Automated ones have none. The time is added to that day's log[iso].sec. state.bmRun keeps a running one,
+       so closing the app does not lose it. It never marks Practiced by itself. */
+    const BM_SW_CAP = 3600; // a forgotten stopwatch stops itself after an hour
+    let bmTickT = null, bmWake = null, bmAudio = null;
+    function bmRunSecs(run) { return Math.max(0, Math.min(run.min ? run.min * 60 : BM_SW_CAP, Math.floor((Date.now() - run.start) / 1000))); }
+    function bmRunText(run) { const sec = bmRunSecs(run); return fmMMSS(run.min ? run.min * 60 - sec : sec); }
+    function bmTimerHtml(b, iso) {
+      if (b.mode !== 'intent') return '';
+      const sec = bmEntry(b, iso).sec || 0;
+      const run = state.bmRun;
+      if (iso !== getLocalTodayISO()) return sec ? `<div class="bm-timer"><div class="bm-tdone">⏱ ${fmMMSS(sec)} with the timer</div></div>` : '';
+      if (run && run.id === b.id) return `
+        <div class="bm-timer run" id="bmt-${b.id}">
+          <div class="bm-tbig" id="bmTimeLeft">${bmRunText(run)}</div>
+          <div class="bm-tsub">${run.min ? 'left · stay with your intention' : 'so far · stay with your intention'}</div>
+          <div class="bm-tbtns">
+            <button type="button" onclick="bmTimerDiscard()">Discard</button>
+            <button type="button" class="go" onclick="bmTimerStop()">■ Stop &amp; save</button>
+          </div>
+        </div>`;
+      return `
+        <div class="bm-timer" id="bmt-${b.id}">
+          <button type="button" class="bm-tstart" onclick="bmTimerStart('${b.id}')">⏱ ${b.tmin ? `Start ${b.tmin} min` : 'Start stopwatch'}</button>
+          ${sec ? `<span class="bm-tdone">Today ${fmMMSS(sec)}</span>` : ''}
+        </div>`;
+    }
+    /* Redraw only the timer block, so a reflection being typed keeps the keyboard. */
+    function bmTimerPaint(id) {
+      const el = document.getElementById('bmt-' + id);
+      const b = findBehavior(id);
+      if (el && b) el.outerHTML = bmTimerHtml(b, getLocalTodayISO());
+    }
+    function bmWakeOn() {
+      try { if (navigator.wakeLock && !bmWake) navigator.wakeLock.request('screen').then(l => { bmWake = l; l.addEventListener('release', () => { bmWake = null; }); if (!state.bmRun) bmWakeOff(); }).catch(() => {}); } catch (e) { /* — */ }
+    }
+    function bmWakeOff() { try { if (bmWake) bmWake.release(); } catch (e) { /* — */ } bmWake = null; }
+    function bmAudioReady() {
+      try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; if (!bmAudio) bmAudio = new A(); if (bmAudio.state === 'suspended') bmAudio.resume(); } catch (e) { /* — */ }
+    }
+    function bmChime() {
+      if (!bmAudio) return;
+      try {
+        const t = bmAudio.currentTime;
+        [660, 880].forEach((hz, i) => {
+          const o = bmAudio.createOscillator(), g = bmAudio.createGain(), at = t + i * 0.35;
+          o.type = 'sine'; o.frequency.value = hz;
+          g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.18, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 1.1);
+          o.connect(g); g.connect(bmAudio.destination); o.start(at); o.stop(at + 1.2);
+        });
+      } catch (e) { /* — */ }
+    }
+    function bmTimerStart(id) {
+      const b = findBehavior(id);
+      if (!b || b.mode !== 'intent' || b.archived) return;
+      if (state.bmRun) bmTimerStop(true);
+      state.bmRun = { id, iso: getLocalTodayISO(), start: Date.now(), min: b.tmin };
+      saveState();
+      buzz([15]);
+      bmAudioReady();
+      bmTimerPaint(id);
+      bmTimerTick();
+    }
+    function bmTimerEnd(save) {
+      const run = state.bmRun;
+      if (!run) return 0;
+      const b = findBehavior(run.id);
+      const sec = bmRunSecs(run);
+      state.bmRun = null;
+      if (save && b && sec > 0) {
+        const e = b.log[run.iso] || (b.log[run.iso] = { s: '', r: 0, note: '' });
+        e.sec = (e.sec || 0) + sec;
+      }
+      saveState();
+      clearInterval(bmTickT); bmTickT = null;
+      bmWakeOff();
+      bmTimerPaint(run.id);
+      return sec;
+    }
+    function bmTimerStop(quiet) {
+      const sec = bmTimerEnd(true);
+      if (!quiet) showToast(sec ? `⏱ ${fmMMSS(sec)} saved` : 'Nothing to save yet');
+    }
+    function bmTimerDiscard() { bmTimerEnd(false); showToast('Timer discarded'); }
+    function bmTimerTick() {
+      const run = state && state.bmRun;
+      if (!run) { clearInterval(bmTickT); bmTickT = null; return; }
+      const b = findBehavior(run.id);
+      if (!b || b.archived) { bmTimerEnd(!!b); return; }
+      if (bmRunSecs(run) >= (run.min ? run.min * 60 : BM_SW_CAP)) {
+        const sec = bmTimerEnd(true);
+        bmChime();
+        buzz([200, 120, 200]);
+        showToast(`⏱ ${fmMMSS(sec)} done · now mark how it went`);
+        return;
+      }
+      const el = document.getElementById('bmTimeLeft');
+      if (el) el.textContent = bmRunText(run);
+      bmWakeOn();
+      if (!bmTickT) bmTickT = setInterval(bmTimerTick, 500);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && typeof state !== 'undefined' && state && state.bmRun) bmTimerTick(); });
+
     /* ---------- বানানো আর বদলানো (বটম শিট) ---------- */
     function openBmEdit(id, mode, prefill) {
       const b = id ? findBehavior(id) : null;
       bmEditId = b ? b.id : null;
       bmEditMode = b ? b.mode : (mode === 'intent' ? 'intent' : 'auto');
       bmCinboxId = !b && prefill && prefill.ci ? prefill.ci : null;
-      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue, goalId: b.goalId || '' } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '', goalId: '' };
+      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue, goalId: b.goalId || '', tmin: b.tmin } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '', goalId: '', tmin: 1 };
       renderBmEdit();
       document.getElementById('bmModal').classList.add('open');
       if (!b) setTimeout(() => document.getElementById('bmfName')?.focus(), 250);
@@ -13828,6 +13946,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (bmEditMode === 'auto') { bmDraft.trigger = v('bmfA'); bmDraft.action = v('bmfB'); }
       else { bmDraft.intention = v('bmfA'); bmDraft.cue = v('bmfB'); }
       if (document.getElementById('bmfGoal')) bmDraft.goalId = v('bmfGoal');
+      if (document.getElementById('bmfTimer')) bmDraft.tmin = parseInt(v('bmfTimer'), 10);
     }
     function bmEditSwitch(m) { bmReadForm(); bmEditMode = m; renderBmEdit(); }
     function renderBmEdit() {
@@ -13854,6 +13973,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
                 f('bmfB', 'Default action <span class="field-sub">· what happens then</span>', bmDraft.action, 'e.g. I will not check my phone')
               : f('bmfA', 'Today’s intention <span class="field-sub">· what to remember daily</span>', bmDraft.intention, 'e.g. Be a little more present, even by 0.01%') +
                 f('bmfB', 'Practice cue <span class="field-sub">· when you will remember</span>', bmDraft.cue, 'e.g. Pause for a moment at the takbir')}
+            ${auto ? '' : `<label class="field-label" for="bmfTimer">Daily timer <span class="field-sub">· for the conscious practice</span></label><select id="bmfTimer">${[1, 2, 3, 5, 10, 0].map(m => `<option value="${m}" ${bmDraft.tmin === m ? 'selected' : ''}>${m ? m + ' min' : 'Stopwatch (count up)'}</option>`).join('')}</select>`}
             ${goalPickerHtml('bmfGoal', bmDraft.goalId, '')}
             <p class="hint-line" style="margin:${state.goals.length ? '10px' : '0'} 0 0;">Mark: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · plus optional reflection'}</p>
           </div>
@@ -13875,6 +13995,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       }
       b.mode = bmEditMode;
       ['name', 'trigger', 'action', 'intention', 'cue'].forEach(k => { b[k] = bmDraft[k] || ''; });
+      b.tmin = [0, 1, 2, 3, 5, 10].indexOf(bmDraft.tmin) >= 0 ? bmDraft.tmin : 1;
+      if (b.mode !== 'intent' && state.bmRun && state.bmRun.id === b.id) bmTimerEnd(true);
       b.goalId = validGoalId(bmDraft.goalId);
       bmMode = b.mode;
       const fromCi = !bmEditId && bmCinboxId;
@@ -16204,6 +16326,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function fmAfterRender() {
       fmApplyLook();
       fmFocusTick();
+      bmTimerTick();
       if (currentTab === 'hourlog') renderHourLogPage();
       if (currentTab === 'weekrep') renderWeekRep();
       if (currentTab === 'backup') renderBackupExtra();
@@ -16215,6 +16338,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const run = state.fm.focus.run;
       if (run && fmRunLeft(run) !== null && fmRunLeft(run) <= 0) fmFocusFinish(false);
       fmFocusTick();
+      bmTimerTick();
       setTimeout(fmMaybeCheck, state.guide.walked ? 400 : 4000);
     }
     let fmHiddenAt = 0;
