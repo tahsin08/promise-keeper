@@ -3800,6 +3800,109 @@
     .vz-go .vz-b > b { animation: vzIn 0.3s 0.5s both; }
     .vz-go .fm-rep-bar i, .vz-go .pm-track i, .vz-go .f2-dr-bar i, .vz-go .f3-cal-r i { transform-origin: 0 50%; animation: vzWide 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
     @media (prefers-reduced-motion: reduce) { .vz-go * { animation: none !important; } }
+    /* ---------- ◎ Your Path (Dec 24, 2026): see “◎ Your Path” in the script ---------- */
+    .jr-line { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'k r' 't r' 'b b'; column-gap: 10px; align-items: center; width: 100%; min-height: 52px; margin-top: 6px; padding: 8px 12px 9px 14px; border: none; border-top: 1px solid rgba(255, 255, 255, 0.1); background: none; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
+    .jr-line-k { grid-area: k; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; color: var(--gold-bright); }
+    .jr-line-t { grid-area: t; min-width: 0; font-size: 0.86rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .jr-line-r { grid-area: r; font-size: 0.86rem; font-weight: 800; color: #dfe6f1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .jr-line .jr-bar { grid-area: b; margin-top: 7px; background: rgba(255, 255, 255, 0.14); }
+    .jr-bar { display: block; height: 5px; border-radius: 99px; background: var(--s-ece6d6); overflow: hidden; }
+    .jr-bar.big { height: 10px; margin: 2px 0 10px; }
+    .jr-bar i { display: block; height: 100%; border-radius: 99px; background: var(--gold-bright); transition: width 0.5s ease; }
+    .jr-bar.boss i { background: var(--vz-u); }
+    .jr-bar.back i { background: var(--vz-g); }
+    .jr-hero { background: linear-gradient(160deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #fff; border: 1px solid rgba(212, 166, 72, 0.35); border-radius: 20px; padding: 18px 16px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .jr-hero-t { font-size: 1.6rem; font-weight: 800; line-height: 1.2; margin-top: 5px; }
+    .jr-hero-d { font-size: 0.9rem; color: #c6d0e2; margin-top: 3px; line-height: 1.45; }
+    .jr-hero-f { font-size: 0.8rem; color: #aebbd2; margin-top: 10px; line-height: 1.45; }
+    .jr-hero-f b { color: var(--gold-bright); }
+    .jr-svg { display: block; width: 100%; height: auto; margin: 10px 0 2px; overflow: visible; }
+    .jr-svg .t, .jr-svg .d { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .jr-svg .t { stroke: rgba(255, 255, 255, 0.16); }
+    .jr-svg .d { stroke: #d4a648; }
+    .jr-svg .ok { fill: #d4a648; }
+    .jr-svg .ck { fill: none; stroke: #0f1d36; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .jr-svg .now { fill: #172b4d; stroke: #f3c65f; stroke-width: 3; }
+    .jr-svg .to { fill: #22375c; stroke: rgba(255, 255, 255, 0.3); stroke-width: 1.5; }
+    .jr-svg .dot, .jr-svg .sum { fill: #f3c65f; }
+    .jr-svg .sum.on { filter: drop-shadow(0 0 5px #f3c65f); }
+    .jr-names { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 0.75rem; font-weight: 700; color: #aebbd2; }
+    .jr-names .now { color: var(--gold-bright); }
+    .jr-names .ok { color: #dfe6f1; }
+    .jr-c { padding: 16px; }
+    .jr-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .jr-h .kicker { margin: 0; }
+    .jr-h small { font-size: 0.78rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .jr-t { font-size: 1.12rem; font-weight: 800; color: var(--i-navy); line-height: 1.35; overflow-wrap: anywhere; }
+    .jr-p { font-size: 0.86rem; color: var(--text); line-height: 1.5; margin: 4px 0 12px; }
+    .jr-p.c, .jr-fine.c { text-align: center; }
+    .jr-qn { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 4px; color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+    .jr-qn b { font-size: 1.7rem; line-height: 1.1; color: var(--i-navy); font-variant-numeric: tabular-nums; }
+    .jr-c > .btn { width: 100%; }
+    .jr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .jr-two button { min-height: 48px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .jr-fine { font-size: 0.78rem; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+    .jr-fine.c { margin: 10px 6px 6px; }
+    .jr-pf { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; width: 100%; min-height: 48px; padding: 10px 0; border: none; border-top: 1px solid var(--l-f0ead9); background: none; font-family: inherit; text-align: left; cursor: pointer; color: var(--text); }
+    .jr-pf-i { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--l-cfc3a3); border-radius: 50%; font-size: 0.8rem; font-weight: 800; }
+    .jr-pf.ok .jr-pf-i { background: var(--s-green); border-color: var(--s-green); color: #fff; }
+    .jr-pf-m b { display: block; font-size: 0.9rem; color: var(--i-navy); line-height: 1.35; }
+    .jr-pf-m small { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .jr-pf-m .jr-bar { margin-top: 7px; }
+    .jr-pf-n { font-size: 0.84rem; font-weight: 800; color: var(--i-navy); font-variant-numeric: tabular-nums; }
+    .jr-c > .jr-pf + .btn { margin-top: 10px; }
+    .jr-plan { background: var(--gold-soft); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 0.86rem; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+    .jr-plan small { display: block; font-size: 0.75rem; font-weight: 800; color: var(--i-6e5214); }
+    .jr-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .jr-dots span { min-width: 42px; padding: 5px 6px; border-radius: 10px; text-align: center; font-size: 0.9rem; font-weight: 800; line-height: 1.15; background: var(--s-ece6d6); color: var(--text); }
+    .jr-dots small { display: block; font-size: 0.75rem; font-weight: 600; }
+    .jr-dots .a { background: var(--s-green); color: #fff; }
+    .jr-dots .b { background: var(--s-d6f0e2); color: var(--i-134d31); }
+    .jr-move { border: 1px solid var(--gold); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; background: var(--s-fbf4e4); }
+    .jr-move b { display: block; font-size: 0.88rem; color: var(--i-navy); overflow-wrap: anywhere; }
+    .jr-move small { display: block; font-size: 0.8rem; color: var(--text); line-height: 1.45; }
+    .jr-det > summary { display: flex; align-items: center; min-height: 48px; font-size: 0.84rem; font-weight: 700; color: var(--i-navy); cursor: pointer; list-style: none; }
+    .jr-det > summary::-webkit-details-marker { display: none; }
+    .jr-det > summary::after { content: '▾'; margin-left: auto; color: var(--gold); }
+    .jr-det[open] > summary::after { content: '▴'; }
+    .jr-c > .jr-det { margin: 8px 0 -8px; border-top: 1px solid var(--l-f0ead9); }
+    .jr-det.all { padding-top: 6px; padding-bottom: 6px; }
+    .jr-past { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding: 7px 0; font-size: 0.84rem; color: var(--text); }
+    .jr-past > span:first-child { color: var(--green); font-weight: 800; }
+    .jr-past b { display: block; font-weight: 700; color: var(--i-navy); overflow-wrap: anywhere; }
+    .jr-past small { font-size: 0.78rem; color: var(--muted); }
+    .jr-st { padding: 10px 0; border-top: 1px solid var(--l-f0ead9); }
+    .jr-st-h { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; color: var(--i-navy); }
+    .jr-st-h small { font-size: 0.78rem; font-weight: 700; color: var(--green); }
+    .jr-st-p { display: flex; gap: 8px; font-size: 0.82rem; line-height: 1.45; color: var(--text); padding-top: 5px; }
+    .jr-st-p span { color: var(--gold); }
+    .jr-st-p em { font-style: normal; color: var(--muted); margin-left: auto; white-space: nowrap; }
+    .jr-end { margin: 18px 8px 4px; text-align: center; font-size: 0.92rem; line-height: 1.55; font-weight: 600; color: var(--i-navy); }
+    .jr-end span { display: block; margin-top: 4px; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .jr-chip { min-height: 48px; padding: 0 2px; border: none; background: none; font-family: inherit; font-size: 0.8rem; font-weight: 800; color: var(--i-6e5214); cursor: pointer; }
+    .jr-win { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--s-f4efe2); }
+    .jr-win button { min-height: 48px; border: none; border-radius: 11px; background: none; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--text); cursor: pointer; }
+    .jr-win button.on { background: var(--s-navy); color: #fff; }
+    .jr-win button:disabled { color: var(--muted); opacity: 0.55; }
+    .jr-map { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto 2px; }
+    .jr-map .ring { fill: none; stroke: var(--vz-line); stroke-width: 1; }
+    .jr-map .un { fill: none; stroke: var(--vz-u); stroke-width: 1.5; }
+    .jr-map .one { fill: var(--gold-bright); stroke: var(--card); stroke-width: 1.5; }
+    .jr-map .halo, .jr-map .out, .jr-map .in { transform-origin: 160px 138px; }
+    .jr-lg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 0.8rem; color: var(--text); }
+    .jr-lg span { display: inline-flex; align-items: center; gap: 6px; }
+    .jr-lg i { width: 11px; height: 11px; border-radius: 50%; }
+    .jr-nmt { margin-top: 8px; font-weight: 700; }
+    .jr-rep { margin-bottom: 4px; }
+    .jr-sc .fm-sw { padding: 8px 0; margin: 0; border-bottom: 1px solid var(--l-f0ead9); }
+    .jr-sc .fm-sw > div { min-width: 0; overflow-wrap: anywhere; }
+    @keyframes jrIn { from { transform: scale(1.45) rotate(-14deg); opacity: 0; } }
+    @keyframes jrCore { from { transform: scale(1.9); opacity: 0; } }
+    @keyframes jrBreath { 50% { transform: scale(1.08); } }
+    .jr-fresh .jr-map .out { animation: jrIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .jr-fresh .jr-map .in { animation: jrCore 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .jr-map .halo { animation: jrBreath 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .jr-map *, .jr-fresh .jr-map * { animation: none !important; } .jr-bar i { transition: none; } }
     /* Dark mode: the few places where the ink depends on what is behind it */
     html.fm-dark .btn-gold { color: var(--on-gold); }
     html.fm-dark .btn.not-ready { color: var(--muted); }
@@ -3937,6 +4040,8 @@
             <div id="goalLineContainer"></div>
             <!-- 🧭 Focus Loop: the one next step, by time of day -->
             <div id="nextStepContainer"></div>
+            <!-- ◎ Your Path: this week’s quest, or a stage that is open -->
+            <div id="jrLine"></div>
           </div>
           <!-- ✦ Situational cards: decide-by, drift, unlogged hours, reports, backup (most urgent first, at most 3) -->
           <div id="fmTodayContainer"></div>
@@ -3972,6 +4077,7 @@
 
       <!-- TAB: 🪪 পরিচয় (শুধু পরিচয় আর 🧩 সমস্যা) -->
       <section id="tab-strength" class="hidden">
+        <div id="jrMapBox"></div>
         <div id="goalsBox"></div>
         <div id="identityBox"></div>
       </section>
@@ -4245,6 +4351,11 @@
       <section id="tab-fresh" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
         <div id="fsBox"></div>
+      </section>
+      <!-- ◎ Your Path (Tahsin, Dec 24, 2026): stages, weekly quest, boss battle, comeback score -->
+      <section id="tab-journey" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
+        <div id="jrBox"></div>
       </section>
       <section id="tab-decj" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
@@ -4676,6 +4787,10 @@
   <div class="modal-bg sheet-bg" id="fsModal">
     <div class="modal-panel sheet" id="fsPanel"></div>
   </div>
+  <!-- ◎ Your Path: what is scored, and choosing a boss (Dec 24, 2026) -->
+  <div class="modal-bg sheet-bg" id="jrModal">
+    <div class="modal-panel sheet" id="jrPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4687,7 +4802,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-24.5';
+    const PK_BUILD = '2026-12-24.6';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4989,6 +5104,7 @@
       migrateModelState(s);
       migrateAsstState(s);
       migrateResetState(s);
+      migrateJrState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -7759,7 +7875,7 @@
             ${inp('solution', 'e.g. Keep the phone away before sleep')}
           </div>
         </details>
-        ${!p.archived ? fsEditBtn('p', p.id) : ''}
+        ${!p.archived ? jrEditBtn('p', p.id) + fsEditBtn('p', p.id) : ''}
         ${livePromises().length > 1 && !p.archived ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archivePromiseFromEdit()">🗄 Archive this promise (history is kept)</button>` : ''}
       `;
       document.getElementById('promiseEditPanel').innerHTML = `
@@ -10431,7 +10547,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'solve', e: '🧩', t: 'What It Solves', s: 'Which problems this app is for' }
     ];
     const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL);
-    const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox', 'guide'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
+    const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox', 'guide', 'journey'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
     const HOME_SECTORS = ['habit', 'modes', 'inbox'];
     const PLAN_SECTORS = ['task', 'recurring', 'learn'];
     let homeSector = 'habit', planSector = 'task', pkFromDrawer = false;
@@ -10447,7 +10563,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Trick: while something is open, history holds one “trap” entry; back consumes it and we step back once. */
     let pkNavStack = ['today'];
     const PK_ROOT_TABS = ['today', 'strength', 'problems', 'settings', 'more'];
-    const PK_TAB_LABEL = { guide: 'Focus Loop', today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
+    const PK_TAB_LABEL = { guide: 'Focus Loop', journey: 'Your Path', today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
     function pkTabLabel(tab) {
       if (PK_TAB_LABEL[tab]) return PK_TAB_LABEL[tab];
       if (tab === 'faculty') { const f = FACULTIES.find(x => x.k === currentFaculty); return f ? f.t : 'Faculties'; }
@@ -11028,7 +11144,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       pkFromDrawer = true;
       try {
         if (code === 'today') { homeSector = 'habit'; switchSector('habit'); }
-        else if (code === 'guide') switchTab('guide');
+        else if (code === 'guide' || code === 'journey') switchTab(code);
         else if (code.startsWith('fac:')) {
           const k = code.slice(4);
           if (k === 'habit') switchTab('today');
@@ -11074,6 +11190,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <span><b>Focus Loop · How to use</b><small>${(() => { const n = guideNext(); const su = guideCount('setup'); return n ? 'Next: ' + esc(n.s.t) : su.done < su.total ? `Setup ${toBn(su.done)}/${toBn(su.total)}` : 'Setup done · daily and weekly steps'; })()}</small></span>
           <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
         </button>
+        ${jrOn() ? `<button type="button" class="fd-guide" onclick="fdGo('journey')">
+          <span class="fd-ico">◎</span>
+          <span><b>Your Path${state.jr.stage > 4 ? ' · The summit' : ` · Stage ${toBn(state.jr.stage)}, ${JR[state.jr.stage - 1].n}`}</b><small>${jrReady() ? 'The next stage is open' : 'Quest, boss battle and comebacks'}</small></span>
+          <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
+        </button>` : ''}
         <div class="fd-label">Faculties</div>
         ${FACULTIES.map(f => {
           const b = fdBadge(f.k);
@@ -14122,6 +14243,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             ${goalPickerHtml('bmfGoal', bmDraft.goalId, '')}
             <p class="hint-line" style="margin:${state.goals.length ? '10px' : '0'} 0 0;">Mark: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · plus optional reflection'}</p>
           </div>
+          ${bmEditId ? jrEditBtn('b', bmEditId) : ''}
         </div>
         <div class="sheet-foot" style="grid-template-columns:${bmEditId ? '1fr 2fr' : '1fr'};">
           ${bmEditId ? `<button type="button" class="btn btn-outline" onclick="bmArchive('${bmEditId}')">🗄 Archive</button>` : ''}
@@ -14642,7 +14764,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             const wk = goalWeek(g);
             return `
               <div class="pu-row">
-                <button type="button" class="pu-main" onclick="openGoal('${g.id}')"><b>${esc(g.title)}</b><small>${toBn(g.hits[today] || 0)}${g.budget ? `/${toBn(g.budget)}` : ''} today · ${toBn(wk.total)} in 7 days${g.ifThen ? ' · <span class="f2-tag">↪ plan set</span>' : ' · <span class="f2-tag">＋ make a plan</span>'}</small></button>
+                <button type="button" class="pu-main" onclick="openGoal('${g.id}')"><b>${esc(g.title)}</b><small>${toBn(g.hits[today] || 0)}${g.budget ? `/${toBn(g.budget)}` : ''} today · ${toBn(wk.total)} in 7 days${g.ifThen ? ' · <span class="f2-tag">↪ plan set</span>' : ' · <span class="f2-tag">＋ make a plan</span>'}${jrBossTag(g)}</small></button>
                 <button type="button" class="pu-plus" onclick="pullHit('${g.id}', 1)" aria-label="It pulled me">＋1<small>Pulled me</small></button>
               </div>`;
           }).join('')}
@@ -14747,7 +14869,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <label class="field-label" for="glfBud">Daily limit <span class="field-sub">(optional · over it shows red on the Attention Map)</span></label>
             <select id="glfBud" onchange="ge.budget=+this.value" style="margin-bottom:0;">${fm2BudOptions(FM2_BUD_X, ge.budget || 0, 'x')}</select>
           </div>
-          ${!isNew ? fsEditBtn('g', g.id) : ''}
+          ${!isNew ? jrEditBtn('g', g.id) + fsEditBtn('g', g.id) : ''}
           ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive (its count is kept)</button>` : ''}`;
         keepScroll(panel, () => {
           panel.innerHTML = sheetHead('🧲 UNINVITED PULL', isNew ? 'Name an uninvited Pull' : esc(g.title), 'Something that takes your attention without being chosen. Naming it is the first step to ordering it.', "closeModal('goalModal')") + `
@@ -14817,7 +14939,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${probs.length ? `<div class="gl-ed-group">🧩 Problems</div>${probs.map(x => row('x', x.id, `🧩 ${esc(x.name)}`, x.goalId)).join('')}` : ''}
           ${proms.length || behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
         </div>
-        ${!isNew ? fsEditBtn('g', g.id) : ''}
+        ${!isNew ? jrEditBtn('g', g.id) + fsEditBtn('g', g.id) : ''}
         ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this Pull (links are kept)</button>` : ''}`;
       keepScroll(panel, () => {
         panel.innerHTML = sheetHead('🧲 PULLS', isNew ? 'New Pull' : 'Edit Pull', PULL_QUOTE_SHORT, "closeModal('goalModal')") + `
@@ -16158,6 +16280,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
+      if (jrOn()) add('Pages', '◎', 'Your Path', 'Stages, weekly quest, boss battle, comeback score', `switchTab('journey')`);
       state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
       return out;
     }
@@ -18438,7 +18561,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function uxDecorateToday() {
       const hero = document.getElementById('uxHero');
       if (hero) {
-        const has = ['goalLineContainer', 'nextStepContainer'].some(id => { const e = document.getElementById(id); return e && e.children.length; });
+        const has = ['goalLineContainer', 'nextStepContainer', 'jrLine'].some(id => { const e = document.getElementById(id); return e && e.children.length; });
         hero.classList.toggle('hidden', !has);
       }
       const now = document.getElementById('uxBandNow');
@@ -19492,6 +19615,867 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     });
 
     pkWatchModals();
+    /* =====================================================================
+       ◎ Your Path (Tahsin, Dec 24, 2026): the whole journey as one game, toward Singularity of Focus.
+       One journey, five parts that feed each other:
+       1 Path: four stages, See → Understand → Manage → Surrender (his দেখা, বোঝা, পরিচালনা, সমর্পণ). Each has four proofs,
+         counted from real days. When all are in, he taps to step up. It never moves him down. First run: placed from history.
+       2 Weekly quest: one, sized on his own last weeks. Swap or skip any time; a quest is never needed for a stage.
+       3 Boss battle: the uninvited Pull that pulls most. Only a held If-Then plan makes it weaker (up to 3 a day count).
+         Logging “Pulled me” never makes it stronger and never costs anything.
+       4 Comeback score: how fast he returns after a slip. The best 5 of the last 10 comebacks, shown from 5 on, so one slow
+         return is not held against him, and slipping more never earns more. Respects Fresh starts.
+       5 Living map (Identity): each dot is one move of the last 14 days; the more goes to the top Pull, the more it gathers to one point.
+       Left out on purpose: coins, leaderboards, points for opening the app, punishment for a lost streak.
+       Worship is never scored: salah, Quran, dhikr and similar are found by name (English and Bengali), whatever is tied to such a Pull
+       follows it, and “What is scored” lets him switch any item. Those items keep working everywhere else as before.
+       Path proofs are things he did, so a Fresh start does not take them away (like identity votes).
+       state.jr = { on, placed:iso, placedDays, stage 1..5 (5 = summit), log[{to, iso}], revs[weekStart], frozen, weeks{start:{top,n,total,lead,half}},
+         quests{start:{k, id, t, target, base, seen[], skip, done:iso, cel}}, fights{gid:{since, at, need}}, boss, rest, wins[{gid, t, since, end, holds, cel}] }
+       item.jrs on promises, Pulls, behaviors, tasks: 'y' scored · 'n' not scored · '' found by name
+       ===================================================================== */
+    const JR = [
+      { n: 'See', d: 'Notice where your attention goes.' },
+      { n: 'Understand', d: 'Know what pulls you, when and why.' },
+      { n: 'Manage', d: 'Put what pulls you in order.' },
+      { n: 'Surrender', d: 'Give all of yourself to the one you are doing.' }
+    ];
+    const JR_TOP = { n: 'Singularity of Focus', d: 'Not one thing to do. All of yourself in the one you are doing.' };
+    // (runs inside migrateState, before this module's constants exist: keep it free of them)
+    function migrateJrState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+      const isISO = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+      if (!isObj(s.jr)) s.jr = {};
+      const j = s.jr;
+      j.on = j.on !== false;
+      if (!isISO(j.placed)) j.placed = '';
+      j.placedDays = Math.max(0, parseInt(j.placedDays, 10) || 0);
+      j.stage = Math.max(1, Math.min(5, parseInt(j.stage, 10) || 1));
+      j.log = Array.isArray(j.log) ? j.log.filter(x => isObj(x) && isISO(x.iso)) : [];
+      j.revs = Array.isArray(j.revs) ? j.revs.filter(isISO) : [];
+      if (!isISO(j.frozen)) j.frozen = '';
+      if (!isObj(j.weeks)) j.weeks = {};
+      Object.keys(j.weeks).forEach(k => { if (!isISO(k) || !isObj(j.weeks[k])) delete j.weeks[k]; });
+      if (!isObj(j.quests)) j.quests = {};
+      Object.keys(j.quests).forEach(k => {
+        const q = j.quests[k];
+        if (!isISO(k) || !isObj(q) || (!q.skip && (typeof q.k !== 'string' || !(q.target > 0)))) { delete j.quests[k]; return; }
+        if (!Array.isArray(q.seen)) q.seen = [];
+        if (typeof q.id !== 'string') q.id = '';
+        if (typeof q.t !== 'string') q.t = '';
+        if (!isISO(q.done)) q.done = '';
+        q.skip = !!q.skip;
+        q.cel = !!q.cel;
+      });
+      if (!isObj(j.fights)) j.fights = {};
+      Object.keys(j.fights).forEach(k => { const f = j.fights[k]; if (!isObj(f) || !isISO(f.since) || !(f.need > 0)) delete j.fights[k]; else if (typeof f.at !== 'number') f.at = 0; });
+      if (typeof j.boss !== 'string') j.boss = '';
+      j.rest = !!j.rest;
+      j.wins = Array.isArray(j.wins) ? j.wins.filter(w => isObj(w) && isISO(w.end)) : [];
+      ['promises', 'goals', 'behaviors', 'tasks'].forEach(k => (s[k] || []).forEach(x => { if (x.jrs !== 'y' && x.jrs !== 'n') x.jrs = ''; }));
+    }
+    function jrOn() { return !!(state && state.jr && state.jr.on); }
+
+    /* ---------- worship is never scored ---------- */
+    const JR_W_EN = /\b(salah|salat|salaat|solat|namaz|namaaz|prayers?|pray|praying|fajr|fajar|dhuhr|duhr|zuhr|zohr|johr|asr|maghrib|magrib|isha|esha|tahajjud|tahajjut|witr|jumu?'?ah|jummah?|tarawee?h|tarabih|qur['’]?an|quran|koran|surah|sura|tilawat|tilawah|tafsee?r|tafsir|hifz|dhikr|zikr|zikir|jikir|azkar|adhkar|tasbih|tasbeeh|istighfar|istigfar|durood|darud|salawat|dua|duas|du['’]a|doa|sunnah|nafl|nafal|siyam|sawm|roza|ramadan|ibadah|ibadat|worship|deen|iman|taqwa|khushu|masjid|mosque|jama['’]?ah|jamaat|sadaqah|sadaka|zakat|allah|hajj|umrah)\b/i;
+    const JR_W_TIME = /\b(after|before|until|till|since|between|around)\s+(the\s+|my\s+)?(fajr|fajar|dhuhr|duhr|zuhr|zohr|johr|asr|maghrib|magrib|isha|esha|prayers?|salah|salat|namaz)(\s+(and\s+)?(fajr|dhuhr|zuhr|asr|maghrib|isha|prayers?|salah|salat|namaz))*\b/gi;
+    const jrNfc = a => a.map(x => x.normalize('NFC'));
+    const JR_W_BN = jrNfc(['নামাজ', 'নামায', 'সালাত', 'সলাত', 'স্বলাত', 'ছালাত', 'তাহাজ্জুদ', 'কুরআন', 'কোরআন', 'কুরান', 'কোরান', 'তিলাওয়াত', 'তেলাওয়াত', 'তেলাওত', 'জিকির', 'যিকির', 'জিকর', 'যিকর', 'দোয়া', 'দুআ', 'দোআ', 'ইস্তিগফার', 'ইস্তেগফার', 'দরুদ', 'দরূদ', 'রোজা', 'রোযা', 'সিয়াম', 'সাওম', 'ইবাদত', 'এবাদত', 'তাসবিহ', 'তাসবীহ', 'খুশু', 'মসজিদ', 'আল্লাহ', 'সদকা', 'সদাকা', 'সাদাকা', 'যাকাত', 'জাকাত', 'আজকার', 'আযকার', 'সূরা', 'তাফসির', 'তাফসীর', 'তারাবি', 'তারাবী', 'দ্বীন']);
+    const JR_W_BNX = new Set(jrNfc(['ফজর', 'যোহর', 'জোহর', 'যুহর', 'আসর', 'আছর', 'মাগরিব', 'ইশা', 'এশা', 'বিতর', 'বেতর', 'জুমা', 'জুমআ', 'জুম্মা', 'জামাত', 'জামাআত', 'জামায়াত', 'সুরা', 'দীন', 'ঈমান', 'তাকওয়া']).flatMap(w => [w, w + 'র', w + 'ের', w + 'ে', w + 'য়'.normalize('NFC'), w + 'ি']));
+    const JR_W_BNT = new RegExp('(ফজর|যোহর|জোহর|যুহর|আসর|আছর|মাগরিব|ইশা|এশা|নামাজ|নামায|সালাত)(ের|র)?\\s+((নামাজ|নামায|সালাত)ের\\s+)?(পরপরই|পরপর|পরেই|পরই|পরে|পর|আগেই|আগে)(?=[^\\p{L}\\p{M}]|$)'.normalize('NFC'), 'gu');
+    const jrWMemo = {};
+    function jrWorship(text) {
+      const k = String(text || '');
+      if (k in jrWMemo) return jrWMemo[k];
+      // “Write after Fajr” is a time of day, not worship
+      const t = k.normalize('NFC').replace(JR_W_TIME, ' ').replace(JR_W_BNT, ' ');
+      const hit = JR_W_EN.test(t) || t.split(/[^\p{L}\p{M}]+/u).some(w => w && (JR_W_BNX.has(w) || JR_W_BN.some(s => w.startsWith(s))));
+      return (jrWMemo[k] = hit);
+    }
+    function jrName(x) { return x.title || x.name || ''; }
+    function jrScored(x) {
+      if (!x) return false;
+      if (x.jrs === 'y') return true;
+      if (x.jrs === 'n' || jrWorship(jrName(x))) return false;
+      if (x.goalId) { const g = findGoal(x.goalId); if (g && g !== x && !jrScored(g)) return false; }
+      return true;
+    }
+    function jrTop() { return activeGoals().find(jrScored) || null; }
+
+    /* ---------- reading the days ---------- */
+    // Every night of a promise, history included: fn(iso, status, blocker, missing)
+    function jrNights(p, fn) {
+      const today = getLocalTodayISO();
+      p.history.forEach(h => {
+        if (!h.startDate) return;
+        (h.nights || []).forEach((n, i) => { const iso = addDaysISO(h.startDate, i); if (iso <= today && iso < p.startDate && (!h.endedOn || iso <= h.endedOn)) fn(iso, n.s || '', n.b || '', n.m || ''); });
+      });
+      p.nights.forEach((n, i) => { if (n.status || n.blocker) { const iso = addDaysISO(p.startDate, i); if (iso <= today) fn(iso, n.status, n.blocker, n.missing); } });
+    }
+    // One day's moves, worship left out. raw = every day counts, also from before a fresh start
+    function jrMoves(iso, raw) {
+      const by = {}, un = {};
+      let none = 0, loops = 0;
+      if (!raw && !fsDayCounts(iso)) return { by, none, un, loops };
+      const add = gid => {
+        const g = gid && findGoal(gid);
+        if (g && (!jrScored(g) || (!raw && !fsCounts(g, iso)))) return;
+        if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++;
+      };
+      state.promises.forEach(p => { if (jrScored(p) && statusOnDateRaw(p, iso) === 'kept') add(p.goalId); });
+      state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y' && jrScored(b)) add(b.goalId); });
+      state.tasks.forEach(t => { if ((t.kind === 'task' ? t.doneOn === iso : (t.doneLog && t.doneLog[iso]) || (t.log && t.log[iso])) && jrScored(t)) add(t.goalId); });
+      state.problems.forEach(x => { if (((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) && jrScored(x)) add(x.goalId); });
+      fmMovesInto(iso, add);
+      state.goals.forEach(g => { if (isUninvited(g) && g.hits[iso] && jrScored(g) && (raw || fsCounts(g, iso))) un[g.id] = (un[g.id] || 0) + g.hits[iso]; });
+      const d = state.fm.hours[iso];
+      if (d) Object.keys(d).forEach(h => { const e = d[h], g = e.k === 'u' && findGoal(e.id); if (g && isUninvited(g) && jrScored(g) && (raw || fsCounts(g, iso))) un[g.id] = (un[g.id] || 0) + 1; });
+      loops = state.inbox.filter(x => x.iso === iso).length;
+      return { by, none, un, loops };
+    }
+    function jrSum(days, raw) {
+      const T = { by: {}, none: 0, un: {}, loops: 0 };
+      days.forEach(iso => {
+        const m = jrMoves(iso, raw);
+        Object.keys(m.by).forEach(k => { T.by[k] = (T.by[k] || 0) + m.by[k]; });
+        Object.keys(m.un).forEach(k => { T.un[k] = (T.un[k] || 0) + m.un[k]; });
+        T.none += m.none; T.loops += m.loops;
+      });
+      const sum = o => Object.values(o).reduce((a, v) => a + v, 0);
+      T.chosen = sum(T.by); T.uninv = sum(T.un) + T.loops;
+      T.total = T.chosen + T.none + T.uninv;
+      return T;
+    }
+    function jrDays(end, n) { return Array.from({ length: n }, (_, i) => addDaysISO(end, i - n + 1)); }
+    // How a week went, judged by the ranking of that week (from the re-rank log when there is one)
+    function jrWeekOf(start) {
+      const days = fmWeekISOs(start), end = days[6];
+      const T = jrSum(days.filter(d => d <= getLocalTodayISO()), true);
+      const ok = g => g && !isUninvited(g) && jrScored(g) && g.created <= end;
+      const L = state.pullReview.log.filter(x => x.iso <= end).pop();
+      const g = (L && L.order.map(findGoal).find(ok)) || activeGoals().find(ok) || null;
+      const n = g ? T.by[g.id] || 0 : 0;
+      return { top: g ? g.id : '', n, total: T.total, lead: n > 0 && T.chosen >= 5 && n >= Math.max(...Object.values(T.by)), half: T.total >= 5 && n * 2 >= T.total };
+    }
+    function jrFullWeeks(k) {
+      const last = addDaysISO(goalWeekStart(getLocalTodayISO()), -7);
+      const w = Object.keys(state.jr.weeks).filter(s => s < last && state.jr.weeks[s][k]).length;
+      return w + (jrWeekOf(last)[k] ? 1 : 0);
+    }
+    function jrHoldDays(gid, from, at) {
+      const out = {};
+      Object.keys(state.fm.ifLog).forEach(iso => {
+        if (from && iso < from) return;
+        const by = {};
+        state.fm.ifLog[iso].forEach(x => { if (x.r === 'did' && (!gid || x.gid === gid) && (!at || (x.at || 0) >= at) && jrScored(findGoal(x.gid))) by[x.gid] = (by[x.gid] || 0) + 1; });
+        const n = Object.values(by).reduce((a, v) => a + Math.min(3, v), 0);
+        if (n) out[iso] = n;
+      });
+      return out;
+    }
+    function jrHolds(gid, from, at) { return Object.values(jrHoldDays(gid, from, at)).reduce((a, v) => a + v, 0); }
+
+    /* ---------- 1. the path: proofs from real days ---------- */
+    function jrFacts() {
+      const seen = new Set(), pulls = new Set(), focus = new Set();
+      let cause = 0, run14 = false, grad = 0;
+      state.promises.filter(jrScored).forEach(p => {
+        const kept = [];
+        jrNights(p, (iso, s, b, m) => { if (s) seen.add(iso); if (s === 'kept') kept.push(iso); if (String(b).trim() || m) cause++; });
+        const ks = new Set(kept);
+        kept.forEach(iso => { if (!ks.has(addDaysISO(iso, -1))) { let n = 1; while (ks.has(addDaysISO(iso, n))) n++; if (n >= 14) run14 = true; } });
+        if (p.automatic || everGraduated(p)) grad++;
+      });
+      state.behaviors.filter(jrScored).forEach(b => Object.keys(b.log).forEach(iso => { if (b.log[iso].s) seen.add(iso); }));
+      state.goals.filter(g => isUninvited(g) && jrScored(g)).forEach(g => Object.keys(g.hits).forEach(iso => { seen.add(iso); pulls.add(iso); }));
+      state.inbox.forEach(x => { if (x.iso) { seen.add(x.iso); pulls.add(x.iso); } });
+      Object.keys(state.fm.hours).forEach(iso => {
+        seen.add(iso);
+        const v = Object.values(state.fm.hours[iso]);
+        if (v.some(e => e.k === 'u')) pulls.add(iso);
+        if (v.some(e => e.k === 'g' && jrScored(findGoal(e.id)))) focus.add(iso);
+      });
+      Object.keys(state.fm.checks).forEach(iso => { if (state.fm.checks[iso].length) seen.add(iso); });
+      Object.keys((state.shutdown || {}).log || {}).forEach(iso => seen.add(iso));
+      state.fm.focus.log.forEach(x => { if (jrScored(findGoal(x.gid))) { seen.add(x.iso); if (x.min >= 25) focus.add(x.iso); } });
+      state.problems.filter(jrScored).forEach(x => { cause += (x.reflections || []).length; });
+      return { seen: seen.size, pulls: pulls.size, focus: focus.size, cause, run14, grad };
+    }
+    // Four proofs a stage. have/need are shown as they are; go opens the place where the proof is made
+    function jrProofs(st, F) {
+      F = F || jrFacts();
+      const un = state.goals.filter(g => isUninvited(g));
+      const mk = (t, d, have, need, go) => ({ t, d, have: Math.min(have, need), need, ok: have >= need, go });
+      if (st === 1) return [
+        mk('Rank two Pulls', 'What deserves your attention, most important first.', activeGoals().length, 2, 'openGoalsSection()'),
+        mk('Name one uninvited Pull', 'Something that takes your attention without being chosen.', un.length, 1, `openGoal(null, 'uninvited')`),
+        mk('Look at your day on 7 days', 'A mark, a logged hour, a One Tap Check, a ＋1 or a Day Close all count.', F.seen, 7, `switchTab('today')`)
+      ];
+      if (st === 2) return [
+        mk('Catch a pull on 7 days', '＋1, an hour logged on an uninvited Pull, or a thought parked in ⚡.', F.pulls, 7, 'openCapture()'),
+        mk('Name the cause 5 times', 'A blocker word or missing part after a ✗, or a reflection on a problem.', F.cause, 5, `switchTab('words')`),
+        mk('Make one If-Then plan', 'Decide before it pulls you what you will do.', un.filter(g => g.ifThen).length, 1, 'jrPlanGo()'),
+        mk('Review your Pulls in 2 weeks', 'Compare where attention went with your ranking.', state.jr.revs.length, 2, `switchTab('pullrev')`)
+      ];
+      if (st === 3) {
+        const C = jrComebacks(), quick = C.all.filter(c => c.days <= 2).length;
+        return [
+          mk('Hold your plan 10 times', 'It pulled, and your If-Then plan won. Up to 3 a day count.', jrHolds(), 10, `jrGo('jrBoss')`),
+          mk('Lead 3 weeks with your top Pull', 'Full weeks in which it got the most moves of your ranked Pulls.', jrFullWeeks('lead'), 3, `switchTab('weekrep')`),
+          mk('Focus on 12 days', 'A 25-minute focus block, or an hour logged on a Pull.', F.focus, 12, 'openFocus()'),
+          mk('Come back within 2 days, 3 times', F.run14 && quick < 3 ? 'Already proven: you kept one promise 14 days in a row.' : 'Or keep one promise 14 days in a row.', F.run14 ? 3 : quick, 3, `jrGo('jrBack')`)
+        ];
+      }
+      return [
+        mk('Give one Pull half of a week, 4 times', 'Full weeks in which your top Pull got at least half of all your moves.', jrFullWeeks('half'), 4, `switchTab('weekrep')`),
+        mk('Finish 15 deep blocks', '45 minutes or more on one Pull, with the focus timer.', state.fm.focus.log.filter(x => x.min >= 45 && jrScored(findGoal(x.gid))).length, 15, 'openFocus()'),
+        mk('Bring one boss into order', 'Hold your plan until an uninvited Pull no longer leads you.', state.jr.wins.length, 1, `jrGo('jrBoss')`),
+        mk('Make one promise your own', '28 ✓ in a row, or moved to the Automatic shelf.', F.grad, 1, `switchTab('nights')`)
+      ];
+    }
+    function jrReady() { return state.jr.stage <= 4 && jrProofs(state.jr.stage).every(p => p.ok); }
+    function jrStageName(n) { return n > 4 ? JR_TOP.n : JR[n - 1].n; }
+    function jrStepUp() {
+      if (!jrReady()) { renderAll(); return; }
+      const j = state.jr;
+      j.stage++;
+      j.log.push({ to: j.stage, iso: getLocalTodayISO() });
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      buzz([20, 60, 20]);
+      if (j.stage > 4) showCelebration('Your Path · The summit', JR_TOP.n, `${JR_TOP.d} You proved it with real days.`);
+      else showCelebration(`Your Path · Stage ${toBn(j.stage)}`, JR[j.stage - 1].n, `${JR[j.stage - 1].d} You proved the stage before it with real days, and nothing takes it back.`);
+    }
+    function jrPlanGo() {
+      const g = uninvitedPulls().find(x => !x.ifThen) || uninvitedPulls()[0];
+      if (g) openGoal(g.id); else openGoal(null, 'uninvited');
+    }
+
+    /* ---------- 4. comebacks ---------- */
+    function jrBackPts(d) { return d <= 1 ? 100 : d === 2 ? 80 : d === 3 ? 60 : d <= 5 ? 40 : d <= 7 ? 25 : 10; }
+    function jrBackWord(d) { return d <= 1 ? 'the next day' : `in ${toBn(d)} days`; }
+    // A slip starts at a ✗, or at an unmarked day after the promise had begun; the comeback is the next ✓
+    function jrComebacks() {
+      const today = getLocalTodayISO(), ev = {}, open = [];
+      let steady = '';
+      state.promises.filter(p => jrScored(p) && !p.uncounted).forEach(p => {
+        const cut = fsCutOf(p);
+        let from = p.startDate;
+        p.history.forEach(h => { if (h.startDate && h.startDate < from) from = h.startDate; });
+        const far = addDaysISO(today, -400);
+        if (from < far) from = far;
+        if (cut && from < cut) from = cut;
+        let slip = '', crossed = false, begun = false;
+        for (let iso = from; iso <= today; iso = addDaysISO(iso, 1)) {
+          const s = statusOnDate(p, iso);
+          if (s === null) { slip = ''; continue; }
+          if (s === 'kept') {
+            if (slip) {
+              const k = slip + '|' + iso;
+              (ev[k] = ev[k] || { slip, back: iso, days: daysBetween(slip, iso), t: [] }).t.push(p.title);
+            }
+            slip = ''; crossed = false; begun = true;
+          } else if (iso < today || s === 'broken') {
+            if (!slip && (s === 'broken' || begun)) slip = iso;
+            if (s === 'broken') { crossed = true; begun = true; }
+            if (slip && slip > steady && (crossed || iso > slip)) steady = slip;
+          }
+        }
+        const s0 = statusOnDate(p, today);
+        if (slip && slip < today && s0 === '' && !p.archived && !p.automatic && (crossed || daysBetween(slip, today) > 1)) open.push({ p, slip, days: daysBetween(slip, today) });
+      });
+      const all = Object.values(ev).sort((a, b) => (a.back < b.back ? -1 : a.back > b.back ? 1 : a.days - b.days));
+      const last = all.slice(-10);
+      const best = last.map(c => jrBackPts(c.days)).sort((a, b) => b - a).slice(0, 5);
+      const ds = last.map(c => c.days).sort((a, b) => a - b);
+      return { all, last, open: open.sort((a, b) => a.days - b.days), score: best.length >= 5 ? Math.round(best.reduce((a, v) => a + v, 0) / best.length) : null, usual: ds.length ? ds[Math.floor((ds.length - 1) / 2)] : 0, lastSlip: steady };
+    }
+
+    /* ---------- 3. the boss ---------- */
+    function jrBossRank() {
+      const days = jrDays(getLocalTodayISO(), 14);
+      const T = jrSum(days, false);
+      return uninvitedPulls().filter(jrScored).map(g => ({ g, n: T.un[g.id] || 0 })).sort((a, b) => b.n - a.n || a.g.order - b.g.order);
+    }
+    function jrFight(gid, back) {
+      const j = state.jr, today = getLocalTodayISO();
+      if (!j.fights[gid]) {
+        const r = jrBossRank().find(x => x.g.id === gid);
+        const before = j.wins.filter(w => w.gid === gid).length;
+        // sized on how often it pulls: about a week and a half of its usual pulls, between 7 and 21
+        const need = Math.max(7, Math.min(21, Math.round((r ? r.n : 0) / 2 * 1.5))) + before * 4;
+        j.fights[gid] = { since: back ? addDaysISO(today, -13) : today, at: back ? 0 : Date.now(), need };
+      }
+      j.boss = gid;
+      j.rest = false;
+      return j.fights[gid];
+    }
+    function jrBoss() {
+      const j = state.jr, g = j.boss && findGoal(j.boss), f = g && j.fights[g.id];
+      if (!g || !f || g.archived || !isUninvited(g) || !jrScored(g)) return null;
+      const holds = Math.min(f.need, jrHolds(g.id, f.since, f.at));
+      return { g, f, holds, left: Math.round(100 * (f.need - holds) / f.need) };
+    }
+    // The hour it most often pulls in: from answered plans and the Hour Log of the last 4 weeks
+    function jrBossHour(gid) {
+      const from = addDaysISO(getLocalTodayISO(), -28), c = {};
+      let n = 0;
+      const add = H => { c[H] = (c[H] || 0) + 1; n++; };
+      Object.keys(state.fm.ifLog).forEach(iso => { if (iso >= from) state.fm.ifLog[iso].forEach(x => { if (x.gid === gid && x.at) add(new Date(x.at).getHours()); }); });
+      Object.keys(state.fm.hours).forEach(iso => { if (iso >= from) Object.keys(state.fm.hours[iso]).forEach(H => { const e = state.fm.hours[iso][H]; if (e.k === 'u' && e.id === gid) add(+H); }); });
+      const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+      return top !== undefined && c[top] >= 3 && c[top] / n >= 0.3 ? +top : null;
+    }
+    // One tap: it pulled me, and my plan held. The pull is counted as a pull too, so the Attention Map stays true
+    function jrHold(gid) {
+      const g = findGoal(gid), iso = getLocalTodayISO();
+      if (!g || !g.ifThen) return;
+      const snap = JSON.stringify(state);
+      g.hits[iso] = (g.hits[iso] || 0) + 1;
+      (state.fm.ifLog[iso] = state.fm.ifLog[iso] || []).push({ at: Date.now(), gid, r: 'did' });
+      const n = state.fm.ifLog[iso].filter(x => x.gid === gid && x.r === 'did').length;
+      saveState();
+      buzz([12]);
+      renderAll();
+      const B = jrBoss();
+      if (!isOpen('celebrationModal')) showToast(n > 3 ? 'Noted. Three a day count in the battle, so this one rests on your record.' : B && B.g.id === gid ? `Your plan held. ${fmCut(g.title, 20)} is down to ${toBn(B.left)}%.` : 'Your plan held.');
+      fmShowUndo('Plan held · noted', snap);
+    }
+    function jrBossPick(gid) {
+      jrFight(gid, false);
+      saveState();
+      closeModal('jrModal');
+      renderAll();
+      showToast(`Now facing ${fmCut(findGoal(gid).title, 24)}. Earlier battles keep their place.`);
+    }
+    function jrBossTag(g) {
+      if (!jrOn() || state.fm.simple) return '';
+      const B = jrBoss();
+      return B && B.g.id === g.id ? ` · <span class="f2-tag">⚔ boss ${toBn(B.left)}%</span>` : '';
+    }
+
+    /* ---------- 2. the weekly quest ---------- */
+    const JR_CAP = { look: 6, close: 6, keep: 7, holds: 10, blocks: 10, deep: 5 };
+    const JR_FIRST = { look: 3, close: 3, keep: 3, holds: 2, blocks: 2, deep: 1, hours: 2 };
+    const JR_DAY = { look: 1, close: 1, keep: 1, holds: 2, blocks: 2, deep: 1 };
+    const JR_ORDER = {
+      1: ['look', 'hours', 'close', 'keep', 'blocks'],
+      2: ['hours', 'holds', 'close', 'look', 'keep', 'blocks'],
+      3: ['holds', 'hours', 'keep', 'blocks', 'close', 'look'],
+      4: ['deep', 'hours', 'holds', 'keep', 'close']
+    };
+    function jrQVal(k, id, start) {
+      const today = getLocalTodayISO(), days = fmWeekISOs(start).filter(d => d <= today);
+      const count = fn => days.filter(fn).length;
+      if (k === 'hours') return Math.round(days.reduce((a, d) => a + fm2SpentHours(id, d), 0) * 10) / 10;
+      if (k === 'look') return count(d => fmHoursLogged(d) >= 3);
+      if (k === 'close') return count(d => !!((state.shutdown || {}).log || {})[d]);
+      if (k === 'keep') { const p = findPromise(id); return p ? count(d => statusOnDateRaw(p, d) === 'kept') : 0; }
+      if (k === 'holds') { const H = jrHoldDays(id, start); return days.reduce((a, d) => a + (H[d] || 0), 0); }
+      return state.fm.focus.log.filter(x => x.gid === id && days.includes(x.iso) && x.min >= (k === 'deep' ? 45 : 15)).length;
+    }
+    // His usual week: the average of the last three full weeks in which this was measured at all
+    function jrQBase(k, id, start) {
+      const vals = [];
+      for (let w = 1; w <= 3; w++) {
+        const s = addDaysISO(start, -7 * w), days = fmWeekISOs(s);
+        const p = k === 'keep' ? findPromise(id) : null;
+        const any = k === 'keep' ? p && days.some(d => statusOnDateRaw(p, d))
+          : k === 'close' ? days.some(d => ((state.shutdown || {}).log || {})[d])
+          : k === 'holds' ? days.some(d => (state.fm.ifLog[d] || []).some(x => x.gid === id))
+          : days.some(d => state.fm.hours[d] || state.fm.focus.log.some(x => x.iso === d));
+        if (any) vals.push(jrQVal(k, id, s));
+      }
+      return vals.length ? vals.reduce((a, v) => a + v, 0) / vals.length : 0;
+    }
+    function jrQMake(k, id, start) {
+      const today = getLocalTodayISO(), left = 7 - daysBetween(start, today);
+      const base = jrQBase(k, id, start), cur = jrQVal(k, id, start);
+      let target;
+      if (k === 'hours') {
+        target = base ? Math.max(base + 0.5, base * 1.15) : JR_FIRST.hours;
+        target = Math.min(target, cur + Math.max(1.5, base / 7 * 1.5) * left);
+        target = Math.max(1, Math.round(target * 2) / 2);
+        if (target <= cur) target = Math.floor(cur * 2) / 2 + 1;
+      } else {
+        const p = k === 'keep' ? findPromise(id) : null;
+        const free = p && statusOnDateRaw(p, today) ? left - 1 : left;
+        const reach = cur + JR_DAY[k] * free;
+        target = Math.min(base ? Math.floor(base) + 1 : JR_FIRST[k], JR_CAP[k]);
+        if (target <= cur) target = cur + 1;
+        target = Math.min(target, reach, k === 'keep' || k === 'close' || k === 'look' ? 7 : 99);
+        if (target <= cur) return null;
+      }
+      const g = k === 'keep' ? findPromise(id) : findGoal(id);
+      return { k, id: id || '', t: g ? g.title : '', target, base: Math.round(base * 10) / 10 };
+    }
+    function jrQList(start) {
+      const top = jrTop(), B = jrBoss(), out = [];
+      const prev = state.jr.quests[addDaysISO(start, -7)];
+      JR_ORDER[Math.min(4, state.jr.stage)].forEach(k => {
+        let ids = [''];
+        if (k === 'hours' || k === 'blocks' || k === 'deep') ids = top ? [top.id] : [];
+        if (k === 'holds') ids = B && B.g.ifThen ? [B.g.id] : [];
+        if (k === 'keep') ids = livePromises().filter(p => jrScored(p) && !p.automatic && getDiffDays(p.startDate) >= 0 && getDiffDays(p.startDate) <= NIGHTS - 1)
+          .map(p => ({ p, b: jrQBase('keep', p.id, start) })).filter(r => r.b < 6.5)
+          .sort((a, b) => ((top && b.p.goalId === top.id) - (top && a.p.goalId === top.id)) || a.b - b.b).slice(0, 2).map(r => r.p.id);
+        ids.forEach(id => { const q = jrQMake(k, id, start); if (q) out.push(q); });
+      });
+      // something different from last week first
+      return out.filter(q => !prev || q.k !== prev.k || q.id !== prev.id).concat(out.filter(q => prev && q.k === prev.k && q.id === prev.id));
+    }
+    function jrQKey(q) { return q.k + ':' + q.id; }
+    function jrQNext(start, seen) {
+      const list = jrQList(start);
+      return list.find(q => !seen.includes(jrQKey(q))) || null;
+    }
+    function jrQuest() {
+      const start = goalWeekStart(getLocalTodayISO()), q = state.jr.quests[start];
+      if (!q || q.skip) return q ? { q, start, skip: true } : null;
+      return Object.assign({ q, start }, jrQText(q), { val: jrQVal(q.k, q.id, start) });
+    }
+    function jrQText(q) {
+      const n = q.k === 'hours' ? fm2Num(q.target) : toBn(q.target), nm = `“${fmCut(q.t, 30)}”`, one = q.target === 1;
+      const usual = q.base ? (u => `Your usual week: ${fm2Num(q.base)} ${u}.`) : (() => 'A first step. Your next quests grow from your own weeks.');
+      const M = {
+        hours: { t: `Give ${nm} ${n} ${one ? 'hour' : 'hours'} this week`, u: ' h', d: `${usual('h')} Counted from the Hour Log and focus blocks.`, b: '⏱ Focus', go: `openFocus('${q.id}')` },
+        blocks: { t: `Finish ${n} focus ${one ? 'block' : 'blocks'} on ${nm}`, u: '', d: `${usual('blocks')} 15 minutes or more each.`, b: '⏱ Focus', go: `openFocus('${q.id}')` },
+        deep: { t: `Finish ${n} deep ${one ? 'block' : 'blocks'} on ${nm}`, u: '', d: `${usual('deep blocks')} 45 minutes or more, nothing else open.`, b: '⏱ Focus', go: `openFocus('${q.id}')` },
+        keep: { t: `Keep ${nm} on ${n} ${one ? 'day' : 'days'} this week`, u: '', d: usual('days'), b: 'Go to Today', go: `switchTab('today')` },
+        holds: { t: `Let your plan win over ${nm} ${n} ${one ? 'time' : 'times'}`, u: '', d: `${usual('times')} Each time also weakens the boss.`, b: 'See the boss', go: `jrGo('jrBoss')` },
+        close: { t: `Close the day on ${n} ${one ? 'night' : 'nights'}`, u: '', d: `${usual('nights')} Two minutes each.`, b: '🌙 Day Close', go: 'openNight()' },
+        look: { t: `Log 3 or more hours on ${n} ${one ? 'day' : 'days'}`, u: '', d: `${usual('days')} One tap for each hour.`, b: '🕐 Log an hour', go: 'openHour()' }
+      };
+      return M[q.k] || M.look;
+    }
+    function jrQSwap() {
+      const start = goalWeekStart(getLocalTodayISO()), old = state.jr.quests[start];
+      if (!old || old.done) return;
+      let seen = old.skip ? old.seen : old.seen.concat(jrQKey(old));
+      let nx = jrQNext(start, seen);
+      if (!nx) { seen = old.skip ? [] : [jrQKey(old)]; nx = jrQNext(start, seen); }
+      if (!nx) { showToast('This is the only quest that fits your data right now.'); return; }
+      state.jr.quests[start] = Object.assign(nx, { seen, skip: false, done: '', cel: false });
+      saveState();
+      renderAll();
+      showToast('A different quest. Nothing lost.');
+    }
+    function jrQSkip() {
+      const start = goalWeekStart(getLocalTodayISO()), old = state.jr.quests[start];
+      if (!old || old.done) return;
+      const snap = JSON.stringify(state);
+      state.jr.quests[start] = Object.assign({}, old, { skip: true });
+      saveState();
+      renderAll();
+      fmShowUndo('No quest this week', snap);
+    }
+    function jrQBack() {
+      const start = goalWeekStart(getLocalTodayISO()), old = state.jr.quests[start];
+      if (!old) return;
+      old.skip = false;
+      if (!old.k) delete state.jr.quests[start];
+      saveState();
+      renderAll();
+    }
+
+    /* ---------- what changes by itself, checked after every render ---------- */
+    function jrTick() {
+      if (!jrOn() || !state.setupCompleted) return;
+      const j = state.jr, today = getLocalTodayISO(), wk = goalWeekStart(today);
+      const before = JSON.stringify(j);
+      // weeks in which the Pulls were reviewed or re-ranked
+      state.pullReview.log.map(x => x.iso).concat(state.pullReview.lastISO || []).forEach(iso => { const s = goalWeekStart(iso); if (!j.revs.includes(s)) j.revs.push(s); });
+      // weeks older than last week no longer change: keep how they went, so re-ranking later cannot rewrite them
+      const last = addDaysISO(wk, -7);
+      for (let s = j.frozen ? addDaysISO(j.frozen, 7) : addDaysISO(wk, -7 * 26); s < last; s = addDaysISO(s, 7)) {
+        const w = jrWeekOf(s);
+        if (w.total) j.weeks[s] = w;
+        j.frozen = s;
+      }
+      // first time: the start is read from the history that is already there
+      if (!j.placed) {
+        const F = jrFacts();
+        j.placed = today;
+        j.placedDays = F.seen;
+        j.stage = 1;
+        while (j.stage < 4 && jrProofs(j.stage, F).every(p => p.ok)) j.stage++;
+        j.log = [{ to: j.stage, iso: today }];
+      }
+      // the boss: the first one is chosen alone; after a win he chooses when to meet the next
+      if (!jrBoss()) {
+        j.boss = '';
+        if (!j.rest) { const r = jrBossRank()[0]; if (r) jrFight(r.g.id, !j.wins.length && !Object.keys(j.fights).length); }
+      }
+      const B = jrBoss();
+      if (B && B.holds >= B.f.need) {
+        j.wins.push({ gid: B.g.id, t: B.g.title, since: B.f.since, end: today, holds: B.f.need, cel: false });
+        delete j.fights[B.g.id];
+        j.boss = '';
+        j.rest = true;
+      }
+      // the quest
+      if (!j.quests[wk]) { const q = jrQNext(wk, []); if (q) j.quests[wk] = Object.assign(q, { seen: [], skip: false, done: '', cel: false }); }
+      const Q = jrQuest();
+      if (Q && !Q.skip) {
+        if (!Q.q.done && Q.val >= Q.q.target) Q.q.done = today;
+        else if (Q.q.done === today && !Q.q.cel && Q.val < Q.q.target) Q.q.done = '';
+      }
+      if (JSON.stringify(j) !== before) saveState();
+      // one celebration at a time, and never over something he is in the middle of
+      setTimeout(jrCelebrate, 350);
+    }
+    function jrCelebrate() {
+      if (!jrOn() || state.fm.simple || pkTopModal()) return;
+      const j = state.jr;
+      const w = j.wins.find(x => !x.cel);
+      if (w) {
+        w.cel = true;
+        saveState();
+        showCelebration('Boss battle · Won', `${w.t} is in order`, `Your plan held ${toBn(w.holds)} times. It may still pull, but it no longer leads.`);
+        return;
+      }
+      const Q = jrQuest();
+      if (Q && !Q.skip && Q.q.done && !Q.q.cel) {
+        Q.q.cel = true;
+        saveState();
+        showCelebration('Weekly quest · Done', Q.t, 'You set your attention on it, and your days show it.');
+      }
+    }
+
+    /* ---------- drawing ---------- */
+    function jrGo(id) {
+      if (currentTab !== 'journey') switchTab('journey');
+      setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 90);
+    }
+    function jrBar(v, max, cls) { return `<span class="jr-bar ${cls || ''}"><i style="width:${Math.max(0, Math.min(100, Math.round(v * 100 / max)))}%"></i></span>`; }
+    // Today: one line inside the hero, never a card of its own
+    function jrRenderLine() {
+      const el = document.getElementById('jrLine');
+      if (!el) return;
+      if (!jrOn() || state.fm.simple || sortMode) { el.innerHTML = ''; return; }
+      const line = (k, t, r, fn, bar) => `<button type="button" class="jr-line" onclick="${fn}"><span class="jr-line-k">${k}</span><span class="jr-line-t">${t}</span><span class="jr-line-r">${r}</span>${bar || ''}</button>`;
+      if (jrReady()) { el.innerHTML = line('◎ Your Path', state.jr.stage === 4 ? 'The summit is open' : `Stage ${toBn(state.jr.stage + 1)} is open: ${JR[state.jr.stage].n}`, '›', `switchTab('journey')`); return; }
+      const Q = jrQuest();
+      if (!Q || Q.skip || (Q.q.done && Q.q.done !== getLocalTodayISO())) { el.innerHTML = ''; return; }
+      el.innerHTML = line('◎ Quest', esc(Q.t), Q.q.done ? '✓ done' : `${fm2Num(Q.val)}/${fm2Num(Q.q.target)}${Q.u}`, `jrGo('jrQuest')`, Q.q.done ? '' : jrBar(Q.val, Q.q.target));
+    }
+    function jrPathSvg(st, share) {
+      const X = [40, 120, 200, 280], Y = [74, 60, 42, 22], P = 'M40 74 C70 72 92 66 120 60 S172 50 200 42 S252 30 280 22 S306 10 312 7';
+      // how much of the line is behind him: up to his stage, plus his share of the way to the next
+      const at = st > 4 ? 1 : [0, 0.29, 0.59, 0.88][st - 1] + (st < 4 ? 0.29 : 0.12) * share;
+      return `<svg class="jr-svg" viewBox="0 0 320 88" aria-hidden="true">
+        <path d="${P}" class="t" pathLength="100" /><path d="${P}" class="d" pathLength="100" stroke-dasharray="${(at * 100).toFixed(1)} 100" />
+        ${X.map((x, i) => { const n = i + 1, r = 10 - i; return n < st ? `<circle cx="${x}" cy="${Y[i]}" r="${r}" class="ok" /><path d="M${x - 3.6} ${Y[i] + 0.2} l2.6 2.8 l4.8 -5.6" class="ck" />` : `<circle cx="${x}" cy="${Y[i]}" r="${n === st ? r + 1 : r}" class="${n === st ? 'now' : 'to'}" />${n === st ? `<circle cx="${x}" cy="${Y[i]}" r="3.4" class="dot" />` : ''}`; }).join('')}
+        <circle cx="312" cy="7" r="${st > 4 ? 6 : 3.4}" class="sum ${st > 4 ? 'on' : ''}" />
+      </svg>`;
+    }
+    function jrProofRow(p) {
+      return `<button type="button" class="jr-pf ${p.ok ? 'ok' : ''}" onclick="${p.go}">
+          <span class="jr-pf-i">${p.ok ? '✓' : ''}</span>
+          <span class="jr-pf-m"><b>${p.t}</b><small>${p.d}</small>${p.ok || p.need === 1 ? '' : jrBar(p.have, p.need)}</span>
+          <span class="jr-pf-n">${p.ok ? '' : `${toBn(p.have)}/${toBn(p.need)}`}</span>
+        </button>`;
+    }
+    function jrQuestHtml() {
+      const Q = jrQuest();
+      const head = `<div class="jr-h"><span class="kicker">◎ This week’s quest</span>${Q && !Q.skip && !Q.q.done ? `<small>${(n => n <= 1 ? 'Last day' : `${toBn(n)} days left`)(7 - daysBetween(Q.start, getLocalTodayISO()))}</small>` : ''}</div>`;
+      const past = Object.keys(state.jr.quests).filter(s => (!Q || s !== Q.start) && !state.jr.quests[s].skip).sort().reverse().slice(0, 5);
+      const pastHtml = past.length ? `<details class="jr-det"><summary>Earlier quests</summary>${past.map(s => { const q = state.jr.quests[s], T = jrQText(q), v = jrQVal(q.k, q.id, s); return `<div class="jr-past"><span>${q.done ? '✓' : '·'}</span><span><b>${esc(T.t.replace(' this week', ''))}</b><small>${formatDateBn(s)} · ${fm2Num(v)} of ${fm2Num(q.target)}${T.u}</small></span></div>`; }).join('')}</details>` : '';
+      if (!Q) return `<div class="card jr-c" id="jrQuest">${head}${fmEmpty('Your first quest needs a little data', 'Name a Pull, or mark a promise, and a quest that fits your week appears here.', '', { e: '◎', b: '＋ Name a Pull', fn: 'openGoal()' })}</div>`;
+      if (Q.skip) return `<div class="card jr-c" id="jrQuest">${head}<p class="jr-p">No quest this week, and nothing is lost. A new one comes on Saturday.</p><button type="button" class="btn btn-outline btn-sm" onclick="jrQBack()">Bring the quest back</button>${pastHtml}</div>`;
+      return `<div class="card jr-c" id="jrQuest">${head}
+          <div class="jr-t">${esc(Q.t)}</div>
+          <div class="jr-qn"><b>${fm2Num(Q.val)}</b><span>of ${fm2Num(Q.q.target)}${Q.u}</span></div>
+          ${jrBar(Q.val, Q.q.target, 'big')}
+          <p class="jr-p">${Q.q.done ? '✓ Done. The rest of the week is yours.' : Q.d}</p>
+          ${Q.q.done ? '' : `<button type="button" class="btn ${Q.q.k === 'holds' ? 'btn-outline' : 'btn-gold'}" onclick="${Q.go}">${Q.b}</button>
+          <div class="jr-two"><button type="button" onclick="jrQSwap()">⇄ Another quest</button><button type="button" onclick="jrQSkip()">Skip this week</button></div>`}
+          ${pastHtml}
+        </div>`;
+    }
+    function jrBossHtml() {
+      const j = state.jr, B = jrBoss(), R = jrBossRank();
+      const won = j.wins.length ? `<details class="jr-det"><summary>Brought into order (${toBn(j.wins.length)})</summary>${j.wins.slice().reverse().map(w => `<div class="jr-past"><span>✓</span><span><b>${esc(w.t)}</b><small>${formatDateBn(w.end)} · your plan held ${toBn(w.holds)} times</small></span></div>`).join('')}</details>` : '';
+      const head = `<div class="jr-h"><span class="kicker">⚔ Boss battle</span></div>`;
+      if (!B) {
+        if (!R.length) return `<div class="card jr-c" id="jrBoss">${head}${fmEmpty('No boss yet', 'Name what takes your attention without being chosen. The strongest one becomes the boss.', 'Phone · Scrolling · News', { e: '⚔', b: '＋ Name an uninvited Pull', fn: `openGoal(null, 'uninvited')` })}${won}</div>`;
+        return `<div class="card jr-c" id="jrBoss">${head}<div class="jr-t">${j.wins.length ? 'The last boss is in order' : 'Choose your boss'}</div><p class="jr-p">Rest as long as you like. When you are ready, meet the next one.</p><button type="button" class="btn btn-gold" onclick="jrBossOpen()">Meet the next boss</button>${won}</div>`;
+      }
+      const n = (R.find(r => r.g.id === B.g.id) || {}).n || 0, H = jrBossHour(B.g.id), t = esc(fmCut(B.g.title, 40));
+      return `<div class="card jr-c" id="jrBoss">${head}
+          <div class="jr-t">${t}</div>
+          <div class="jr-qn"><b>${toBn(B.left)}%</b><span>strength left</span></div>
+          ${jrBar(B.left, 100, 'big boss')}
+          <p class="jr-p">${n ? `It pulled you ${toBn(n)}× in 14 days.` : 'No pull logged in 14 days.'}${H !== null ? ` Most often around ${fmHourLabel(H)}.` : ''} ${toBn(B.f.need - B.holds)} more ${B.f.need - B.holds === 1 ? 'hold' : 'holds'} of your plan and it is in order.</p>
+          ${B.g.ifThen ? `
+          <div class="jr-plan"><small>Your plan</small>When ${t} pulls me, I will <b>${esc(B.g.ifThen)}</b>.</div>
+          <button type="button" class="btn btn-gold" onclick="jrHold('${B.g.id}')">✓ It pulled, my plan held</button>
+          <div class="jr-two"><button type="button" onclick="pullHit('${B.g.id}', 1)">＋1 It pulled me</button><button type="button" onclick="jrBossOpen()">Another boss</button></div>`
+          : `<button type="button" class="btn btn-gold" onclick="fm2If={gid:'${B.g.id}',mode:'ask',text:''}; document.getElementById('fm2IfModal').classList.add('open'); fm2RenderIf();">↪ Make your If-Then plan</button>
+          <p class="jr-p">The plan is what weakens it. Without one, there is nothing to hold.</p>
+          <div class="jr-two"><button type="button" onclick="pullHit('${B.g.id}', 1)">＋1 It pulled me</button><button type="button" onclick="jrBossOpen()">Another boss</button></div>`}
+          <div class="jr-fine">Logging a pull never makes it stronger. Honest counting is how you win.</div>
+          ${won}
+        </div>`;
+    }
+    function jrBossOpen() {
+      const R = jrBossRank(), j = state.jr;
+      document.getElementById('jrPanel').innerHTML = sheetHead('⚔ BOSS BATTLE', 'Who do you face next?', 'Your uninvited Pulls, the strongest of the last 14 days first.', "closeModal('jrModal')") + `
+        <div class="sheet-body">
+          ${R.map(r => { const f = j.fights[r.g.id], h = f ? Math.min(f.need, jrHolds(r.g.id, f.since, f.at)) : 0; return `
+            <button type="button" class="pp-row ${j.boss === r.g.id ? 'on' : ''}" onclick="jrBossPick('${r.g.id}')"><span class="pp-name">${esc(r.g.title)}<small>${r.n ? `${toBn(r.n)}× in 14 days` : 'No pull in 14 days'}${f ? ` · ${toBn(Math.round(100 * (f.need - h) / f.need))}% left` : ''}${r.g.ifThen ? ' · ↪ plan set' : ''}</small></span><span class="pp-mark">${j.boss === r.g.id ? '◉' : '○'}</span></button>`; }).join('') || fmEmpty('No uninvited Pulls yet', 'Name one first.', 'Phone', { e: '⚔', b: '＋ Name one', fn: `closeModal('jrModal'); openGoal(null, 'uninvited')` })}
+        </div>
+        <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-outline" onclick="closeModal('jrModal')">Close</button></div>`;
+      document.getElementById('jrModal').classList.add('open');
+    }
+    function jrBackHtml() {
+      const C = jrComebacks(), today = getLocalTodayISO();
+      const head = `<div class="jr-h"><span class="kicker">↩ Comeback score</span></div>`;
+      const has = state.promises.some(p => jrScored(p) && !p.uncounted);
+      const open = C.open.slice(0, 3).map(o => `<div class="jr-move"><b>Your move: ${esc(fmCut(o.p.title, 34))}</b><small>Keep it today and you are back ${o.days <= 1 ? 'the next day. Nothing is faster.' : `in ${toBn(o.days)} days. Today is the fastest day left.`}</small></div>`).join('');
+      const go = open ? `<button type="button" class="btn btn-outline" onclick="switchTab('today')">Go to Today</button>` : '';
+      let main;
+      if (!has) main = fmEmpty('Nothing to come back to yet', 'Make a promise. If a day slips, this shows how fast you return.', '', { e: '↩', b: '＋ Make a promise', fn: 'openAddPromiseModal()' });
+      else if (!C.all.length) {
+        const n = C.lastSlip ? 0 : 1;
+        main = `<div class="jr-t">${n ? 'No slip to come back from' : 'Your first comeback is waiting'}</div><p class="jr-p">${n ? 'If a day slips, it is a move in the game and not a loss. The next ✓ is a comeback, and this shows how fast it came.' : 'The next ✓ after a slip is a comeback. The sooner it comes, the higher this score.'}</p>`;
+      } else {
+        const last = C.all[C.all.length - 1];
+        const wait = 5 - C.all.length;
+        main = `
+          ${C.score !== null ? `<div class="jr-qn"><b>${toBn(C.score)}</b><span>of 100</span></div>${jrBar(C.score, 100, 'big back')}` : `<div class="jr-t">${toBn(C.all.length)} ${C.all.length === 1 ? 'comeback' : 'comebacks'} so far</div><p class="jr-p">Your score shows after ${toBn(wait)} more.</p>`}
+          <p class="jr-p">You usually return <b>${jrBackWord(C.usual)}</b>. Last time: ${esc(fmCut(last.t[0], 26))}${last.t.length > 1 ? ` and ${toBn(last.t.length - 1)} more` : ''}, ${jrBackWord(last.days)}.</p>
+          <div class="jr-dots" role="img" aria-label="Your last ${C.last.length} comebacks in days: ${C.last.map(c => c.days).join(', ')}">${C.last.map(c => `<span class="${c.days <= 1 ? 'a' : c.days <= 3 ? 'b' : 'c'}">${toBn(c.days)}<small>${c.days === 1 ? 'day' : 'days'}</small></span>`).join('')}</div>`;
+      }
+      return `<div class="card jr-c" id="jrBack">${head}${main}${open}${go}${C.all.length ? '<div class="jr-fine">The best 5 of your last 10 comebacks count, so one slow return is not held against you. Slipping more earns nothing.</div>' : ''}</div>`;
+    }
+    function jrRenderPage() {
+      const box = document.getElementById('jrBox');
+      if (!box) return;
+      if (!jrOn()) {
+        box.innerHTML = `<div class="card jr-c"><div class="kicker">◎ Your Path</div>${fmEmpty('Your Path is off', 'The path, quests, boss battle, comeback score and map are hidden. Your progress is kept.', '', { e: '◎', b: 'Turn it on', fn: 'jrSetOn(true)' })}</div>`;
+        return;
+      }
+      const j = state.jr, st = j.stage, F = jrFacts(), P = st <= 4 ? jrProofs(st, F) : [], ok = P.filter(p => p.ok).length;
+      const S = st > 4 ? JR_TOP : JR[st - 1];
+      const share = P.length ? P.reduce((a, p) => a + p.have / p.need, 0) / P.length : 1;
+      const came = j.log.find(x => x.to === st);
+      const off = ['promises', 'goals', 'behaviors', 'tasks'].reduce((a, k) => a + state[k].filter(x => !x.archived && (k !== 'tasks' || x.kind === 'recurring') && !jrScored(x)).length, 0);
+      box.innerHTML = `
+        <div class="jr-hero">
+          <div class="fl-kicker">${st > 4 ? '◎ THE SUMMIT' : `◎ YOUR PATH · STAGE ${toBn(st)} OF 4`}</div>
+          <div class="jr-hero-t">${S.n}</div>
+          <div class="jr-hero-d">${S.d}</div>
+          ${jrPathSvg(st, share)}
+          <div class="jr-names">${JR.map((x, i) => `<span class="${i + 1 === st ? 'now' : i + 1 < st ? 'ok' : ''}">${x.n}</span>`).join('')}</div>
+          <div class="jr-hero-f">${st > 4 ? 'You arrived by proof. Stay by choosing one, each day.' : `The line leads to one point: <b>${JR_TOP.n}</b>.`}</div>
+        </div>
+        ${st <= 4 ? `<div class="card jr-c">
+          <div class="jr-h"><span class="kicker">What proves this stage</span><small>${toBn(ok)} of ${toBn(P.length)}</small></div>
+          ${P.map(jrProofRow).join('')}
+          ${ok === P.length ? `<button type="button" class="btn btn-gold" onclick="jrStepUp()">${st === 4 ? 'Step onto the summit' : `Step into stage ${toBn(st + 1)}: ${JR[st].n}`} ›</button>`
+            : `<div class="jr-fine">Each proof comes from days you lived, not from opening the app. You never move down.</div>`}
+          ${came && came.iso === j.placed && j.log.length === 1 && j.placedDays ? `<div class="jr-fine">You start here because the app read your own history: ${toBn(j.placedDays)} ${j.placedDays === 1 ? 'day' : 'days'} on which you looked at your attention.</div>` : ''}
+        </div>` : ''}
+        ${jrQuestHtml()}
+        ${jrBossHtml()}
+        ${jrBackHtml()}
+        <button type="button" class="ux-set-arch" onclick="jrMapGo()"><span>✺</span><b>Your living map</b><small>on ${state.fm.simple ? 'Pulls' : 'Identity'}</small><i>›</i></button>
+        <details class="card jr-c jr-det all"><summary>All four stages</summary>
+          ${JR.map((x, i) => `<div class="jr-st"><div class="jr-st-h"><b>${toBn(i + 1)} · ${x.n}</b><small>${i + 1 < st ? `✓ ${(l => l ? 'from ' + formatDateBn(l.iso) : 'proven')(j.log.find(y => y.to === i + 2))}` : i + 1 === st ? 'You are here' : ''}</small></div>${i + 1 === st ? '' : jrProofs(i + 1, F).map(p => `<div class="jr-st-p"><span>${p.ok || i + 1 < st ? '✓' : '○'}</span>${p.t}${i + 1 > st && p.have && !p.ok ? ` <em>${toBn(p.have)}/${toBn(p.need)}</em>` : ''}</div>`).join('')}</div>`).join('')}
+        </details>
+        <button type="button" class="ux-set-arch" onclick="jrScoreOpen()"><span>☾</span><b>What is scored</b><small>${off ? `${toBn(off)} kept out` : 'Choose for each item'}</small><i>›</i></button>
+        <div class="jr-end">“Singularity of focus is not having one thing to do. It is giving all of yourself to the one you are doing.”<span>${esc(PK_QUOTE.by)}</span></div>
+        <div class="jr-fine c">No coins, no leaderboard, nothing for opening the app. Worship is never scored. Turn this off any time in Settings › Your Path.</div>`;
+    }
+
+    /* ---------- 5. the living map (Identity) ---------- */
+    let jrMapAt = 0, jrMapFresh = true;
+    function jrMapGo() { switchTab('strength'); }
+    function jrMapSet(n) { jrMapAt = n; jrMapFresh = true; jrRenderMap(); buzz([8]); }
+    function jrMapData(n) {
+      const end = addDaysISO(getLocalTodayISO(), -14 * n), T = jrSum(jrDays(end, 14), false), g = jrTop();
+      T.top = g; T.n = g ? T.by[g.id] || 0 : 0; T.end = end;
+      T.pct = T.total ? Math.round(T.n * 100 / T.total) : null;
+      return T;
+    }
+    function jrMapSvg(T) {
+      const k = Math.max(1, Math.ceil(T.total / 170)), s = 1 - (T.total ? T.n / T.total : 0), GA = 2.399963;
+      const cx = 160, cy = 138, f = x => x.toFixed(1), d = n => (n ? Math.max(1, Math.round(n / k)) : 0);
+      const nT = d(T.n), sp = 4.3 + 1.6 * s, core = nT ? sp * Math.sqrt(nT) + 4 : 8;
+      let out = '';
+      // the top Pull: tightly packed around the one point, tighter as its share grows
+      let c = '';
+      for (let i = 0; i < nT; i++) { const r = sp * Math.sqrt(i + 0.6) + 5, a = i * GA; c += `<circle cx="${f(cx + r * Math.cos(a))}" cy="${f(cy + r * Math.sin(a))}" r="3.1" />`; }
+      const groups = activeGoals().filter(g => T.top && g.id !== T.top.id && T.by[g.id]).map(g => ({ n: d(T.by[g.id]), c: pullColor(g), z: 0 }));
+      if (T.none) groups.push({ n: d(T.none), c: 'var(--c-none)', z: 0.12 });
+      if (T.uninv) groups.push({ n: d(T.uninv), un: true, z: 0.32 });
+      const N = groups.reduce((a, g) => a + g.n, 0), r0 = Math.min(98, core + 13), r1 = Math.min(131, r0 + 12 + 74 * s);
+      const min = 0.42, spare = 2 * Math.PI - min * groups.length;
+      let a0 = -Math.PI / 2;
+      groups.forEach(g => {
+        const span = min + spare * g.n / Math.max(1, N), lo = r0 + (r1 - r0) * g.z;
+        let h = '';
+        for (let i = 0; i < g.n; i++) {
+          const a = a0 + 0.07 + (span - 0.14) * ((i * 0.618034 + 0.31) % 1), r = Math.sqrt(lo * lo + (r1 * r1 - lo * lo) * ((i + 0.5) / g.n));
+          h += `<circle cx="${f(cx + r * Math.cos(a))}" cy="${f(cy + r * Math.sin(a))}" r="${g.un ? 2.7 : 3}" />`;
+        }
+        out += `<g ${g.un ? 'class="un"' : `style="fill:${g.c}"`}>${h}</g>`;
+        a0 += span;
+      });
+      const halo = core + 10 + 14 * (1 - s);
+      return `<svg class="jr-map" viewBox="0 0 320 276" role="img" aria-label="${esc(T.top ? `${T.n} of ${T.total} moves in 14 days gathered on ${T.top.title}` : 'Attention map')}">
+        <defs><radialGradient id="jrGlow"><stop offset="0" stop-color="#d4a648" stop-opacity="${(0.25 + 0.5 * (1 - s)).toFixed(2)}" /><stop offset="1" stop-color="#d4a648" stop-opacity="0" /></radialGradient></defs>
+        <circle cx="${cx}" cy="${cy}" r="131" class="ring" /><circle cx="${cx}" cy="${cy}" r="${f(r0 - 5)}" class="ring" />
+        <circle cx="${cx}" cy="${cy}" r="${f(halo)}" fill="url(#jrGlow)" class="halo" />
+        <g class="out">${out}</g><g class="in" style="fill:${T.top ? pullColor(T.top) : 'var(--gold)'}">${c}</g>
+        <circle cx="${cx}" cy="${cy}" r="3.6" class="one" />
+      </svg>`;
+    }
+    function jrRenderMap() {
+      const el = document.getElementById('jrMapBox');
+      if (!el) return;
+      if (!jrOn() || state.fm.simple) { el.innerHTML = ''; return; }
+      const j = state.jr, top = jrTop(), first = activeGoals()[0];
+      const head = `<div class="jr-h"><span class="kicker">✺ Living map</span><button type="button" class="jr-chip" onclick="switchTab('journey')">◎ ${j.stage > 4 ? 'The summit' : `Stage ${toBn(j.stage)} · ${JR[j.stage - 1].n}`} ›</button></div>`;
+      if (!top) { el.innerHTML = `<div class="card jr-c">${head}${fmEmpty(first ? 'Your map needs one Pull that is scored' : 'Your map begins with one Pull', first ? 'Your ranked Pulls are about worship, and worship is never measured here. Name one more, like your work or your health.' : 'Name what deserves your attention most. Each move toward it gathers around one point.', 'AMC · Family · My book', { e: '✺', b: '＋ Name a Pull', fn: 'openGoal()' })}</div>`; return; }
+      const D = [0, 1, 2].map(jrMapData);
+      if (jrMapAt && !D[jrMapAt].total) jrMapAt = 0;
+      const T = D[jrMapAt], P = D[jrMapAt + 1] || jrMapData(jrMapAt + 1), nm = esc(fmCut(top.title, 24));
+      let say;
+      if (!T.total) say = '';
+      else if (T.total < 5) say = `<b>${toBn(T.n)} of ${toBn(T.total)}</b> moves on ${nm} so far. A few more days and the picture speaks.`;
+      else {
+        const was = P.total >= 5 ? P.pct : null, diff = was === null ? 0 : T.pct - was;
+        say = `<b>${toBn(T.pct)}% gathered on ${nm}</b>${was === null ? '.' : diff >= 5 ? `, up from ${toBn(was)}% two weeks before. It is drawing together.` : diff <= -5 ? `. Two weeks before it was ${toBn(was)}%. More is pulling at you now.` : `, about the same as two weeks before (${toBn(was)}%).`}`;
+      }
+      const rows = activeGoals().filter(g => T.by[g.id]).map(g => ({ t: esc(fmCut(g.title, 24)), n: T.by[g.id], c: `background:${pullColor(g)}` }));
+      if (T.none) rows.push({ t: 'Not tied to a Pull', n: T.none, c: 'background:var(--c-none)' });
+      if (T.uninv) rows.push({ t: 'Uninvited', n: T.uninv, c: 'border:2px solid var(--vz-u)' });
+      const skip = first && !jrScored(first) ? `<div class="jr-fine">“${esc(fmCut(first.title, 24))}” is your #1 and is not drawn here, because worship is never measured. The point is your next Pull.</div>` : '';
+      el.innerHTML = `<div class="card jr-c ${jrMapFresh ? 'jr-fresh' : ''}" id="jrMap">${head}
+          ${D[1].total || D[2].total ? `<div class="jr-win" role="group" aria-label="Which two weeks">${[['Now', 0], ['2 weeks ago', 1], ['4 weeks ago', 2]].map(([t, n]) => `<button type="button" class="${jrMapAt === n ? 'on' : ''}" aria-pressed="${jrMapAt === n}" ${D[n].total ? '' : 'disabled'} onclick="jrMapSet(${n})">${t}</button>`).join('')}</div>` : ''}
+          ${T.total ? `${jrMapSvg(T)}<p class="jr-p c">${say}</p><div class="jr-lg">${rows.map(r => `<span><i style="${r.c}"></i>${r.t} <b>${toBn(r.n)}</b></span>`).join('')}</div>
+          <div class="jr-fine c">Each dot is ${T.total > 170 ? `about ${toBn(Math.ceil(T.total / 170))} moves` : 'one move or one pull'} in 14 days, up to ${formatDateBn(T.end)}. The more goes to one Pull, the closer everything gathers.</div>`
+          : fmEmpty('Nothing gathered yet', 'Keep a promise tied to a Pull, log an hour or finish a focus block. Each one becomes a dot.', '', { e: '✺', b: '⏱ Start a focus block', fn: 'openFocus()' })}
+          ${skip}
+        </div>`;
+      jrMapFresh = false;
+    }
+
+    /* ---------- what is scored, and the off switch ---------- */
+    const JR_LISTS = { p: 'promises', g: 'goals', b: 'behaviors', t: 'tasks' };
+    function jrFind(t, id) { return state[JR_LISTS[t]].find(x => x.id === id) || null; }
+    function jrSetScored(t, id, on) {
+      const x = jrFind(t, id);
+      if (!x) return;
+      x.jrs = on ? 'y' : 'n';
+      const wk = goalWeekStart(getLocalTodayISO()), q = state.jr.quests[wk];
+      // a quest about something that is no longer scored makes room for another
+      if (!on && q && !q.done && !q.skip && q.id && (q.id === id || !jrScored(findPromise(q.id) || findGoal(q.id)))) delete state.jr.quests[wk];
+      saveState();
+      renderAll();
+      if (isOpen('jrModal')) jrScoreRender();
+    }
+    function jrWhy(x) {
+      if (x.jrs) return x.jrs === 'n' ? 'You kept it out' : 'You chose to score it';
+      if (jrWorship(jrName(x))) return 'Looks like worship, so it is kept out';
+      const g = x.goalId && findGoal(x.goalId);
+      return g && !jrScored(g) ? `Follows its Pull, ${fmCut(g.title, 20)}` : 'Scored';
+    }
+    function jrScoreOpen() { jrScoreRender(true); document.getElementById('jrModal').classList.add('open'); }
+    function jrScoreRender(reset) {
+      const panel = document.getElementById('jrPanel');
+      const sec = (t, title, list) => list.length ? `<div class="ux-ar-h">${title}</div>${list.map(x => fmToggleRow('jrS_' + x.id, esc(fmCut(jrName(x), 60)), esc(jrWhy(x)), jrScored(x), `jrSetScored.bind(null, '${t}', '${x.id}')`)).join('')}` : '';
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead('☾ WHAT IS SCORED', 'Worship is never scored', 'So the intention stays clean. Salah, Quran, dhikr and similar are found by name and kept out of the path, quests, boss, comebacks and map. The app can miss one, so check here. In the rest of the app they work as before.', "closeModal('jrModal')") + `
+          <div class="sheet-body jr-sc">
+            ${sec('g', 'Pulls', activeGoals())}
+            ${sec('g', 'Uninvited Pulls', uninvitedPulls())}
+            ${sec('p', 'Promises', livePromises())}
+            ${sec('b', 'Behavior Modes', state.behaviors.filter(b => !b.archived))}
+            ${sec('t', 'Recurring tasks and Leap Decisions', state.tasks.filter(t => !t.archived && t.kind === 'recurring'))}
+          </div>
+          <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-gold" onclick="closeModal('jrModal')">Done</button></div>`;
+      }, reset);
+    }
+    // The same switch inside the promise, Pull and behavior sheets
+    function jrEditBtn(t, id) {
+      const x = jrOn() && jrFind(t, id);
+      if (!x) return '';
+      const on = jrScored(x);
+      return `<button type="button" class="fs-edit" onclick="jrSetScored('${t}', '${id}', ${!on}); this.outerHTML = jrEditBtn('${t}', '${id}');"><span>${on ? '◎' : '☾'}</span><span><b>${on ? 'Counts in Your Path' : 'Kept out of Your Path'}</b><small>${on ? 'Tap to keep it out, for example if it is worship.' : `${esc(jrWhy(x))}. Tap to let it count.`}</small></span></button>`;
+    }
+    function jrSetOn(on) {
+      state.jr.on = !!on;
+      saveState();
+      renderAll();
+      if (currentTab === 'settings') renderSettingsTab();
+      showToast(on ? '◎ Your Path is on.' : 'Your Path is off. Your progress is kept.');
+    }
+
+    /* ---------- wiring ---------- */
+    function jrWrap(name, fn) {
+      const orig = window[name];
+      if (typeof orig !== 'function') return;
+      const w = function () { return fn.call(this, orig, arguments); };
+      Object.assign(w, orig);
+      window[name] = w;
+    }
+    jrWrap('fmAfterRender', function (orig, args) {
+      const r = orig.apply(this, args);
+      jrTick();
+      if (currentTab === 'today') jrRenderLine();
+      if (currentTab === 'strength') jrRenderMap();
+      if (currentTab === 'journey') jrRenderPage();
+      return r;
+    });
+    jrWrap('switchTab', function (orig, args) { if (args[0] === 'strength' && currentTab !== 'strength') { jrMapFresh = true; jrMapAt = 0; } return orig.apply(this, args); });
+    // The moment of a comeback, right after the ✓
+    jrWrap('afterKept', function (orig, args) {
+      const r = orig.apply(this, args), p = args[0], today = getLocalTodayISO();
+      if (!p || !jrOn() || !jrScored(p) || statusOnDate(p, today) !== 'kept') return r;
+      const c = jrComebacks().all.filter(x => x.back === today && x.t.includes(p.title)).pop();
+      if (c && !isOpen('celebrationModal')) showToast(c.days <= 1 ? '↩ Back the next day. Nothing is faster.' : `↩ You came back after ${toBn(c.days)} days. That is the move that counts.`);
+      return r;
+    });
+    jrWrap('renderHabitSector', function (orig, args) {
+      const r = orig.apply(this, args), box = document.querySelector('#neverMissBannerContainer .card-nmt-gentle');
+      if (box && jrOn() && !state.fm.simple && jrComebacks().open.some(o => o.days === 1)) box.insertAdjacentHTML('beforeend', '<div class="jr-nmt">↩ Keep it today and you are back in one day, the fastest comeback there is.</div>');
+      return r;
+    });
+    jrWrap('fm2IfAnswer', function (orig, args) {
+      const gid = fm2If && fm2If.gid, r = orig.apply(this, args), B = jrOn() && jrBoss();
+      if (args[0] === 'did' && B && B.g.id === gid) { const tp = pullToday(); showToast(`↪ Your plan held. ${fmCut(B.g.title, 18)} is down to ${toBn(B.left)}%.${tp ? ` Now back to ${fmCut(tp.g.title, 20)}.` : ''}`); }
+      return r;
+    });
+    jrWrap('renderWeekRep', function (orig, args) {
+      const r = orig.apply(this, args), box = document.getElementById('weekRepBox');
+      const foot = box && Array.from(box.querySelectorAll('.fm-rep > .btn-row')).pop();
+      if (!foot || !jrOn()) return r;
+      const start = addDaysISO(goalWeekStart(getLocalTodayISO()), 7 * fmRepOff), end = addDaysISO(start, 6), q = state.jr.quests[start];
+      const out = [];
+      if (q && !q.skip) { const T = jrQText(q); out.push(`Quest: ${esc(T.t.replace(' this week', ''))}. <b>${q.done ? '✓ Done' : `${fm2Num(jrQVal(q.k, q.id, start))} of ${fm2Num(q.target)}${T.u}`}</b>`); }
+      const H = jrHoldDays('', start), n = Object.keys(H).filter(d => d <= end).reduce((a, d) => a + H[d], 0);
+      if (n) out.push(`Your If-Then plans held <b>${toBn(n)}×</b>.`);
+      const C = jrComebacks().all.filter(c => c.back >= start && c.back <= end);
+      if (C.length) out.push(`${toBn(C.length)} ${C.length === 1 ? 'comeback' : 'comebacks'}, the fastest <b>${jrBackWord(Math.min(...C.map(c => c.days)))}</b>.`);
+      if (out.length) foot.insertAdjacentHTML('beforebegin', `<div class="fm-rep-h">◎ Your Path</div>${out.map(x => `<div class="fm-rep-k jr-rep">${x}</div>`).join('')}`);
+      return r;
+    });
+    jrWrap('fmRenderSettings', function (orig, args) {
+      const r = orig.apply(this, args), el = document.getElementById('fmSettingsBox');
+      if (el) el.insertAdjacentHTML('beforeend', `
+        <div class="card" id="jrSet">
+          <div class="kicker">◎ Your Path</div>
+          ${fmToggleRow('jrOnT', 'Your Path', 'The stages, weekly quest, boss battle, comeback score and living map. Turning it off hides them and keeps your progress.', state.jr.on, 'jrSetOn')}
+          ${state.jr.on ? `<button type="button" class="ux-set-arch" onclick="switchTab('journey')"><span>◎</span><b>Open Your Path</b><small>${state.jr.stage > 4 ? 'The summit' : `Stage ${toBn(state.jr.stage)}`}</small><i>›</i></button>
+          <button type="button" class="ux-set-arch" onclick="jrScoreOpen()"><span>☾</span><b>What is scored</b><small>Worship is kept out</small><i>›</i></button>` : ''}
+        </div>`);
+      return r;
+    });
+
     if (history.state && history.state.pkTrap) { try { history.replaceState(null, ''); } catch (e) { /* — */ } }
 
     if (state.setupCompleted && livePromises().length > 0) {
