@@ -3903,6 +3903,76 @@
     .jr-fresh .jr-map .in { animation: jrCore 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
     .jr-map .halo { animation: jrBreath 7s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { .jr-map *, .jr-fresh .jr-map * { animation: none !important; } .jr-bar i { transition: none; } }
+    /* ---------- ◎ Stage view (Dec 24, 2026): see “◎ Stage view” in the script. One colour per stage, the same as in the guide ---------- */
+    :root { --sv-1: #0f766e; --sv-2: #6a4fc9; --sv-3: #b8481a; --sv-4: #b5305f; --svd-1: #35c0b4; --svd-2: #ab95f3; --svd-3: #f2935f; --svd-4: #f07aa3; }
+    html.fm-dark { --sv-1: #35c0b4; --sv-2: #ab95f3; --sv-3: #f2935f; --sv-4: #f07aa3; }
+    .sv-lb { display: flex; align-items: center; justify-content: space-between; margin: 8px 4px 0; }
+    .sv-lb button { min-height: 44px; padding: 0 2px 0 14px; border: none; background: none; color: var(--gold-bright); font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; cursor: pointer; }
+    .sv-loop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sv-loop button { display: flex; flex-direction: column; align-items: center; min-height: 74px; padding: 9px 4px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: rgba(255, 255, 255, 0.05); color: #fff; font-family: inherit; cursor: pointer; }
+    .sv-loop span { font-size: 1rem; line-height: 1.2; color: var(--gold-bright); }
+    .sv-loop b { font-size: 0.86rem; line-height: 1.35; }
+    .sv-loop small { font-size: 0.75rem; line-height: 1.25; color: #aebbd2; text-align: center; }
+    .sv-loop .ok { border-color: rgba(116, 211, 160, 0.5); }
+    .sv-loop .ok span { color: #74d3a0; font-weight: 800; }
+    .sv-card { margin: 12px 0 0; padding: 4px 4px 6px; border: 1px solid var(--sv); border-radius: 16px; background: rgba(255, 255, 255, 0.05); }
+    .sv-card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; padding: 8px 8px 8px 10px; border: none; background: none; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
+    .sv-card-h small { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; color: var(--sv); }
+    .sv-card-h b { display: block; font-size: 1.12rem; line-height: 1.3; }
+    .sv-card-h em { display: block; font-style: normal; font-size: 0.8rem; line-height: 1.35; color: #c6d0e2; }
+    .sv-card-h i { flex-shrink: 0; font-style: normal; font-size: 0.78rem; font-weight: 700; line-height: 1.5; color: var(--gold-bright); white-space: nowrap; }
+    .sv-r { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 6px 8px; border: none; border-radius: 12px; background: none; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
+    .sv-r:active { background: rgba(212, 166, 72, 0.12); }
+    .sv-r-e { flex-shrink: 0; width: 26px; text-align: center; font-size: 1.05rem; }
+    .sv-r-m { flex: 1; min-width: 0; }
+    .sv-r-m b { display: block; font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+    .sv-r-m small { display: block; font-size: 0.76rem; line-height: 1.3; color: #aebbd2; }
+    .sv-box { border-radius: 14px; background: rgba(255, 255, 255, 0.04); padding: 2px 4px; }
+    .sv-box.in { margin-top: 4px; }
+    .sv-lb + .sv-box { margin-top: 0; }
+    .fd-util-t.sv-t { margin-top: 8px; min-height: 54px; }
+    .fd-util-t.sv-t > .fd-badge { margin-left: auto; }
+    .fd-util-t.sv-t > .fd-badge + i { margin-left: 0; }
+    .sv-g { padding: 12px 8px 4px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.4px; color: var(--gold-bright); }
+    .sv-o { display: flex; align-items: center; gap: 4px; }
+    .sv-o + .sv-o { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .sv-keep { flex-shrink: 0; min-width: 66px; min-height: 48px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; }
+    .sv-keep.on { background: var(--gold-bright); border-color: transparent; color: var(--navy); }
+    .fac-drawer .sv-keep { min-width: 58px; padding: 0 6px; border-color: transparent; color: #aebbd2; }
+    .fac-drawer .sv-keep.on { background: none; color: var(--gold-bright); }
+    .sv-view { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-left: 4px; font-size: 0.78rem; color: #aebbd2; }
+    .sv-view button { min-height: 48px; padding: 0 4px 0 12px; border: none; background: none; color: var(--gold-bright); font-family: inherit; font-size: 0.8rem; font-weight: 800; line-height: 1; cursor: pointer; white-space: nowrap; }
+    .sv-note { padding: 2px 8px 8px 44px; font-size: 0.76rem; line-height: 1.4; color: #aebbd2; }
+    #fmTodayContainer > .sv-in .fm-card-b { min-height: 44px; }
+    #fmTodayContainer > .sv-in .fm-card-m small { white-space: normal; overflow: visible; display: block; -webkit-line-clamp: unset; }
+    /* Today */
+    .sv-bh i { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--sv); }
+    .sv-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    #pullMapContainer.hidden + #uxReviewLinks .sv-tiles, #pullMapContainer:empty + #uxReviewLinks .sv-tiles { margin-top: 0; }
+    .sv-tiles.two { grid-template-columns: 1fr 1fr; }
+    .sv-tiles .ux-rl { border-top: 3px solid var(--sv); overflow-wrap: anywhere; }
+    .sv-tiles .ux-rl .ux-new { margin: 3px 0 2px; }
+    .sv-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 10px; }
+    .sv-chips em { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .sv-chip { min-height: 48px; padding: 0 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+    .sv-chip i { display: inline-block; min-width: 20px; margin-left: 6px; padding: 3px 6px; border-radius: 99px; background: var(--gold-bright); color: var(--navy); font-style: normal; font-size: 0.75rem; font-weight: 800; line-height: 1.1; text-align: center; }
+    .sv-two { display: flex; gap: 8px; margin-top: 10px; }
+    .sv-two button { flex: 1; min-height: 48px; padding: 0 8px; border: 1px solid var(--border); border-radius: 14px; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+    #fmTodayContainer > .sv-in { border-left: 4px solid var(--sv); box-shadow: none; }
+    /* Sheet */
+    .sv-list { border: 1px solid var(--border); border-left: 4px solid var(--sv); border-radius: 14px; overflow: hidden; }
+    .sv-tr, .sv-kr { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 56px; padding: 8px 12px; border: none; background: none; color: var(--text); font-family: inherit; text-align: left; }
+    .sv-tr { cursor: pointer; }
+    .sv-tr + .sv-tr { border-top: 1px solid var(--border); }
+    .sv-tr i { font-style: normal; font-weight: 800; color: var(--gold); }
+    .sv-kr { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .sv-kr-e { flex-shrink: 0; width: 26px; text-align: center; font-size: 1.1rem; }
+    .sv-kr-m { flex: 1; min-width: 0; }
+    .sv-kr-m b { display: block; font-size: 0.92rem; color: var(--i-navy); line-height: 1.3; }
+    .sv-kr-m small { display: block; font-size: 0.79rem; color: var(--muted); line-height: 1.35; }
+    .sv-p { margin: 12px 2px; font-size: 0.86rem; line-height: 1.5; }
+    .sv-h { margin: 16px 2px 2px; font-size: 0.9rem; font-weight: 800; color: var(--i-navy); }
+    .sv-set .ux-set-arch { margin-bottom: 0; }
     /* Dark mode: the few places where the ink depends on what is behind it */
     html.fm-dark .btn-gold { color: var(--on-gold); }
     html.fm-dark .btn.not-ready { color: var(--muted); }
@@ -4004,7 +4074,7 @@
     <header class="hero-header">
       <div class="hero-top">
         <div class="hero-left">
-        <button type="button" class="hdr-menu" id="facMenuBtn" onclick="openFacDrawer()" aria-label="Open faculties"><span></span><span></span><span></span></button>
+        <button type="button" class="hdr-menu" id="facMenuBtn" onclick="openFacDrawer()" aria-label="Open the menu"><span></span><span></span><span></span></button>
         <div class="brand-lockup">
           <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
             <defs><linearGradient id="bmGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3c65f" /><stop offset="100%" stop-color="#b8892c" /></linearGradient></defs>
@@ -4065,7 +4135,7 @@
         <div id="entryNoteContainer"></div>
         </div>
         <div class="ux-band ux-review" id="uxBandReview">
-          <div class="ux-bh">Review</div>
+          <div class="ux-bh" id="uxReviewHead">Review</div>
           <!-- 🧭 Attention Map (moved here from the top, Dec 22, 2026) -->
           <div id="pullMapContainer"></div>
           <div id="uxReviewLinks"></div>
@@ -4403,7 +4473,7 @@
 
   <!-- ☰ Faculties side panel (opens from the left) -->
   <div class="modal-bg drawer-bg" id="facDrawer">
-    <aside class="fac-drawer" id="facDrawerPanel" aria-label="Faculties"></aside>
+    <aside class="fac-drawer" id="facDrawerPanel" aria-label="Menu"></aside>
   </div>
 
   <!-- 🌙 দিন বন্ধের রুটিন (বটম শিট) — অন্য সব শিটের নিচে থাকে, যেন এখান থেকে খোলা শিট উপরে আসে -->
@@ -4791,6 +4861,10 @@
   <div class="modal-bg sheet-bg" id="jrModal">
     <div class="modal-panel sheet" id="jrPanel"></div>
   </div>
+  <!-- ◎ Stage view: what a stage shows, and which tools to keep in view (Dec 24, 2026) -->
+  <div class="modal-bg sheet-bg" id="svModal">
+    <div class="modal-panel sheet" id="svPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4802,7 +4876,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-24.6';
+    const PK_BUILD = '2026-12-25.1';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5105,6 +5179,7 @@
       migrateAsstState(s);
       migrateResetState(s);
       migrateJrState(s);
+      migrateSvState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -7659,7 +7734,7 @@
           ${all.length ? `<div class="mm-row">
             ${all.map(m => `<button type="button" class="mm-chip ${de.models.includes(m.id) ? 'on' : ''}" onclick="deToggleMM('${m.id}')">${m.e} ${esc(m.n)}</button>`).join('')}
           </div>` : ''}
-          <div class="hint-line" style="margin:${all.length ? '8px' : '0'} 0 0;">${all.length ? 'A model shows up here once you have shaped it in your own words, with the question it asks.' : 'No models of your own yet. Build one in ☰ › Problem Solving › Mental Models: collect your insights, then shape it in your own words. Once shaped, it shows up here as a lens.'}</div>
+          <div class="hint-line" style="margin:${all.length ? '8px' : '0'} 0 0;">${all.length ? 'A model shows up here once you have shaped it in your own words, with the question it asks.' : 'No models of your own yet. Build one in ☰ › Mental Models: collect your insights, then shape it in your own words. Once shaped, it shows up here as a lens.'}</div>
           ${sel.length ? `
             <div class="sel-lens">
               ${sel.map(m => `<div class="sel-lens-row"><span>${m.e}</span><div><b>${esc(m.n)}</b> · ${esc(m.q)}</div></div>`).join('')}
@@ -10538,7 +10613,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     // ছোট “More”: শুধু সেটিং আর জানার পাতা
     const MORE_UTIL = [
       { k: 'reminder', e: '🔔', t: 'Night Reminder', s: '1 minute every night' },
-      { fn: 'openSearch()', e: '🔍', t: 'Search', s: 'Find any promise, task, problem or idea' },
+      { fn: 'openSearch()', e: '🔍', t: 'Search', s: 'Find any tool, promise, task or idea' },
       { k: 'backup', e: '💾', t: 'Backup & Restore', s: 'Keep your data safe' },
       { k: 'archived', e: '🗄', t: 'Recently archived', s: 'Bring anything back in one tap' },
       { k: 'fresh', e: '↺', t: 'Fresh starts', s: 'Reset a promise, a Pull or everything, and begin again' },
@@ -11170,21 +11245,27 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const C = 2 * Math.PI * 18;
       const left = c.total - c.done;
       const line = !c.total ? 'Nothing to mark today' : left ? `${toBn(left)} left today` : 'All kept today. Well done.';
-      const cur = fdCurrent();
-      el.innerHTML = `
+      const cur = fdCurrent(), all = svView() === 'all';
+      const top = `
         <div class="fd-top">
           <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px;flex-shrink:0;">
             <path d="M24.5 6.2 A14 14 0 1 1 13 7.2" fill="none" stroke="#d4a648" stroke-width="4" stroke-linecap="round" />
             <path d="M22 4 L29 2.5 L24 13 Z" fill="#d4a648" />
             <circle cx="20" cy="21" r="4" fill="#d4a648" />
           </svg>
-          <div class="fd-brand"><b>FOCUS MANAGER</b><small>Faculties</small></div>
+          <div class="fd-brand"><b>FOCUS MANAGER</b><small>${all ? 'Every tool' : svDrawerTop()}</small></div>
           <button type="button" class="fd-close" onclick="closeFacDrawer()" aria-label="Close">✕</button>
         </div>
         <button type="button" class="fd-today" onclick="fdGo('today')">
           <svg class="fd-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="18" /><circle class="fg" cx="23" cy="23" r="18" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" /><text x="23" y="23">${c.total ? toBn(pct) + '%' : '—'}</text></svg>
           <span class="fd-today-t"><b>Today · ${toBn(c.done)}/${toBn(c.total)}</b><small>${line}</small></span>
-        </button>
+        </button>`;
+      const util = `<div class="fd-label">More</div>
+        <button type="button" class="fd-util-t" onclick="uxUtilOpen=!uxUtilOpen; renderFacDrawer();" aria-expanded="${uxUtilOpen}"><span>⋯</span><span>Search, Backup, Archive<br/><small>Reminder, rules and how it works</small></span><i>${uxUtilOpen ? '▴' : '▾'}</i></button>
+        <div class="fd-util ${uxUtilOpen ? '' : 'ux-folded'}">${MORE_UTIL.map((i, n) => `<button type="button" onclick="fdGo('util:${n}')"><span>${i.e}</span>${i.t}</button>`).join('')}</div>`;
+      // ◎ Stage view: the daily loop, this stage's tools, and the rest folded (see “Stage view” in the script)
+      if (!all) { el.innerHTML = svDrawer(top, util); return; }
+      el.innerHTML = `${top}
         <button type="button" class="fd-guide" onclick="fdGo('guide')">
           <span class="fd-ico">🧭</span>
           <span><b>Focus Loop · How to use</b><small>${(() => { const n = guideNext(); const su = guideCount('setup'); return n ? 'Next: ' + esc(n.s.t) : su.done < su.total ? `Setup ${toBn(su.done)}/${toBn(su.total)}` : 'Setup done · daily and weekly steps'; })()}</small></span>
@@ -11195,7 +11276,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <span><b>Your Path${state.jr.stage > 4 ? ' · The summit' : ` · Stage ${toBn(state.jr.stage)}, ${JR[state.jr.stage - 1].n}`}</b><small>${jrReady() ? 'The next stage is open' : 'Quest, boss battle and comebacks'}</small></span>
           <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
         </button>` : ''}
-        <div class="fd-label">Faculties</div>
+        <div class="fd-label">All tools</div>
         ${FACULTIES.map(f => {
           const b = fdBadge(f.k);
           return `
@@ -11203,7 +11284,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <div class="fd-row">
               <button type="button" class="fd-main" onclick="fdGo('fac:${f.k}')">
                 <span class="fd-ico">${f.e}</span>
-                <span class="fd-name"><b>${f.t}${f.items.some(i => uxShown(i) && state.ux.newDots.includes(uxItemId(i))) ? '<i class="ux-new">New</i>' : ''}</b><small>${f.s}</small></span>
+                <span class="fd-name"><b>${f.t}</b><small>${f.s}</small></span>
                 ${b ? `<span class="fd-badge">${toBn(b)}</span>` : ''}
               </button>
               <button type="button" class="fd-exp" onclick="fdToggle('${f.k}')" aria-label="Show parts of ${f.t}">▾</button>
@@ -11211,10 +11292,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <div class="fd-items">${uxFdItems(f)}</div>
           </div>`;
         }).join('')}
-        ${!state.ux.showAll && uxLockedCount() ? `<button type="button" class="fd-lock" onclick="uxSetShowAll(true); renderFacDrawer();">🔓 ${toBn(uxLockedCount())} more parts appear as you use the app <b>Show all</b></button>` : ''}
-        <div class="fd-label">More</div>
-        <button type="button" class="fd-util-t" onclick="uxUtilOpen=!uxUtilOpen; renderFacDrawer();" aria-expanded="${uxUtilOpen}"><span>⋯</span><span>Search, Backup, Archive<br/><small>Reminder, rules and how it works</small></span><i>${uxUtilOpen ? '▴' : '▾'}</i></button>
-        <div class="fd-util ${uxUtilOpen ? '' : 'ux-folded'}">${MORE_UTIL.map((i, n) => `<button type="button" onclick="fdGo('util:${n}')"><span>${i.e}</span>${i.t}</button>`).join('')}</div>
+        ${util}
+        <div class="sv-view"><span>Showing every tool</span><button type="button" onclick="svSet('stage'); renderFacDrawer();">Show only my stage</button></div>
         <div class="fd-foot">Small promises, kept daily.</div>`;
     }
     // Swipe the panel to the left to close it
@@ -11283,8 +11362,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="kicker">${f.e} ${f.t}</div>
           <p>${f.s}</p>
         </div>
-        <div class="more-group">${f.items.filter(uxShown).slice(0, 5).map(facRow).join('')}</div>
-        ${f.items.filter(uxShown).length > 5 ? `<div class="more-group"><div class="more-g">More</div>${f.items.filter(uxShown).slice(5).map(facRow).join('')}</div>` : ''}`;
+        <div class="more-group">${f.items.slice(0, 5).map(facRow).join('')}</div>
+        ${f.items.length > 5 ? `<div class="more-group"><div class="more-g">More</div>${f.items.slice(5).map(facRow).join('')}</div>` : ''}`;
     }
 
     function renderAll() {
@@ -16214,7 +16293,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           kind: 'task', title: first.slice(0, 160), notes: text.includes('\n') ? text.slice(text.indexOf('\n') + 1).trim() : '', time: '', date: today,
           days: [0, 1, 2, 3, 4, 5, 6], identityId: '', goalId: '' };
         state.tasks.push(nt);
-        msg = '📌 Task added for today (☰ › Planner).';
+        msg = '📌 Task added for today. It shows in ☰ until it is done.';
       } else if (k === 'problem') {
         const r = ensureProblem(first.slice(0, 80), text.includes('\n') ? text.slice(text.indexOf('\n') + 1) : '');
         if (!r) { showToast('Name the problem in a few words.'); return; }
@@ -16259,7 +16338,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="sheet-grip"></div>
           <button type="button" class="sheet-close" onclick="closeModal('fmSearchModal')" aria-label="Close">✕</button>
           <div class="sheet-kicker">🔍 SEARCH</div>
-          <input type="search" id="fmSearchInput" class="fm-s-in" value="${esc(fmSq)}" placeholder="Promises, tasks, problems, ideas…" oninput="fmSq=this.value; fmSearchResults();" autocomplete="off" />
+          <input type="search" id="fmSearchInput" class="fm-s-in" value="${esc(fmSq)}" placeholder="Tools, promises, tasks, ideas…" oninput="fmSq=this.value; fmSearchResults();" autocomplete="off" />
         </div>
         <div class="sheet-body" id="fmSearchRes"></div>`;
       fmSearchResults();
@@ -16267,6 +16346,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function fmSearchItems() {
       const out = [];
       const add = (grp, e, t, sub, fn, arch) => out.push({ grp, e, t: String(t || ''), sub: String(sub || ''), fn, arch: !!arch });
+      // every tool of the app, also those the Stage view tucks away
+      svSearchItems().forEach(x => add('Tools', x.e, x.t, x.s, `svAct('${x.id}')`));
+      add('Tools', '◎', 'Your Path', 'Stages, weekly quest, boss battle, comeback score', `switchTab('journey')`);
+      add('Tools', '🧭', 'Focus Loop', 'How to use the app, step by step', `switchTab('guide')`);
+      add('Tools', '▦', 'What the app shows', 'Simple, My stage or Everything, in Settings', `switchTab('settings')`);
       state.promises.forEach(p => add('Promises', '🎯', p.title, p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
       state.tasks.forEach(t => {
         const dec = isLeapDecision(t);
@@ -16280,7 +16364,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
-      if (jrOn()) add('Pages', '◎', 'Your Path', 'Stages, weekly quest, boss battle, comeback score', `switchTab('journey')`);
       state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
       return out;
     }
@@ -16289,7 +16372,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!box) return;
       const q = fmSq.trim().toLowerCase();
       if (q.length < 2) {
-        box.innerHTML = fmEmpty('Find anything you wrote', 'Type two letters or more. Archived items are found too.', 'book · sleep · AMC', { e: '🔍' });
+        box.innerHTML = fmEmpty('Find any tool, or anything you wrote', 'Type two letters or more. Archived items are found too.', 'timer · decision · book', { e: '🔍' });
         return;
       }
       const words = q.split(/\s+/).filter(Boolean);
@@ -16531,7 +16614,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       el.innerHTML = `
         <div class="card">
           <div class="kicker">✦ Display & focus</div>
-          ${fmToggleRow('fmSimpleT', 'Simple mode', 'Only Pulls, Today and Promises show. Everything else stays in ☰.', f.simple, 'fmSetSimple')}
+          ${svSettingsHtml()}
           ${fmToggleRow('fmDarkT', 'Dark mode', 'Easier on the eyes at night.', f.dark, 'fmSetDark')}
           ${fmToggleRow('fmCheckT', 'One Tap Check', 'When you open the app: “What is pulling you right now?” Best after each of the five prayers.', f.check.on, 'fmSetCheck')}
           ${f.check.on ? `
@@ -16554,14 +16637,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (meta) meta.setAttribute('content', '#0f1d36');
       const idn = document.querySelector('.nav-btn[data-tab="strength"] span:last-child');
       if (idn) idn.textContent = f && f.simple ? 'Pulls' : 'Identity';
-    }
-    function fmSetSimple(on) {
-      state.fm.simple = !!on;
-      if (on) { homeSector = 'habit'; currentSector = 'habit'; }
-      saveState();
-      fmApplyLook();
-      renderAll();
-      showToast(on ? 'Simple mode on: Pulls, Today and Promises. The rest is in ☰.' : 'Simple mode off: everything is back.');
     }
     function fmSetDark(on) { state.fm.dark = !!on; saveState(); fmApplyLook(); renderAll(); }
     function fmSetCheck(on) { state.fm.check.on = !!on; saveState(); renderAll(); showToast(on ? '◉ One Tap Check on' : 'One Tap Check off. Turn it on here any time.'); }
@@ -18421,45 +18496,17 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        3 At most 3 situational cards on Today (most urgent first); the rest fold into one "N more" line.
          ☰: each faculty shows up to 5 main parts, the rest under "More"; the utility list is folded
        4 Text labels beside icons whose meaning is not obvious (＋ Add, ⚡ Open loop, ＋1 Pulled me, 🚪 Paused, ↩ Fast)
-       5 Progressive disclosure: parts unlock as the app is used (and anything already in use stays visible), with a
-         one-time "New" dot; Settings › "Show all features"
+       5 Progressive disclosure: since Dec 24 the Stage view decides what shows (see “◎ Stage view”)
        6 One sheet layout: title on top, gold main button bottom right; same words for the same action
        7 ＋ and ⚡ in the bottom-right thumb zone; tap targets at least 48px
        8 Smallest text raised to 12px; Settings › Text size (Standard, Large, Larger)
        9 ☰ › More › Recently archived: everything archived, one tap to restore
        New data, all through migrateUxState:
-         ux.days (days the app was used), ux.lastDay, ux.unlocked [feature ids], ux.newDots [ids], ux.showAll,
+         ux.days (days the app was used), ux.lastDay, ux.newDots [tool ids that a new stage brought], (ux.unlocked and ux.showAll: from before the Stage view, kept and unused),
          ux.text 0|1|2 (text size), ux.archSeen {key: ISO the archive was first seen}, ux.init
        ===================================================================== */
     const UX_TEXT = [{ t: 'Standard', p: 100 }, { t: 'Large', p: 112 }, { t: 'Larger', p: 125 }];
-    // Feature id → unlock stage (days of use) and how to tell it is already in use
-    const UX_FEAT = {
-      modes: { d: 3, used: s => (s.behaviors || []).length > 0 },
-      inbox: { d: 3, used: s => (s.cinbox || []).length > 0 },
-      openNight: { d: 3, used: s => !!(s.shutdown && s.shutdown.log && Object.keys(s.shutdown.log).length) },
-      openCheck: { d: 3, used: s => !!(s.fm && s.fm.check && (s.fm.check.on || Object.keys(s.fm.checks || {}).length)) },
-      openFocus: { d: 3, used: s => !!(s.fm && s.fm.focus && (s.fm.focus.log.length || s.fm.focus.run)) },
-      hourlog: { d: 7, used: s => !!(s.fm && Object.keys(s.fm.hours || {}).length) },
-      weekrep: { d: 7, used: s => (s.goals || []).filter(g => !g.archived).length > 1 },
-      pullrev: { d: 7, used: s => !!(s.pullReview && s.pullReview.log.length) },
-      recurring: { d: 7, used: s => (s.tasks || []).some(t => isLeapDecision(t)) },
-      learn: { d: 7, used: s => !!(s.learn && (s.learn.topics || []).length) },
-      openMMLibrary: { d: 7, used: s => (s.reps || []).length > 0 || (s.mmCustom || []).length > 0 },
-      ritual: { d: 7, used: s => (s.rituals || []).length > 0 },
-      decj: { d: 7, used: s => (s.reps || []).some(r => r.k === 'irr' || r.k === 'rev') },
-      close: { d: 7, used: s => !!(s.progressDef && (s.progressDef.lines || []).length) },
-      story: { d: 14, used: s => !!(s.fm && s.fm.storySeen) },
-      atol: { d: 14, used: s => (s.promises || []).some(p => p.floor) },
-      words: { d: 14, used: s => (s.promises || []).some(p => p.nights.some(n => (n.blocker || '').trim())) },
-      nights: { d: 14, used: s => (s.promises || []).some(p => p.nights.some(n => n.status)) },
-      auto: { d: 14, used: s => (s.promises || []).some(p => p.automatic) },
-      rank: { d: 14, used: () => false },
-      thread: { d: 14, used: s => (s.inbox || []).some(x => x.link) }
-    };
     function uxItemId(i) { return i.k || i.go || i.sector || String(i.fn || '').replace(/\(.*$/, ''); }
-    function uxOpenId(id) { return !UX_FEAT[id] || state.ux.showAll || state.ux.unlocked.includes(id); }
-    function uxShown(i) { return uxOpenId(uxItemId(i)); }
-    function uxLockedCount() { return Object.keys(UX_FEAT).filter(id => !uxOpenId(id)).length; }
     function migrateUxState(s) {
       const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
       const fresh = !isObj(s.ux);
@@ -18482,21 +18529,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         u.days = Math.max(u.days, days.size);
       }
     }
-    // Count days of use and unlock what is due. Runs on every render; cheap.
+    // Count days of use. Runs on every render; cheap. (Parts are no longer locked by days: the Stage view decides what shows.)
     function uxTick() {
       const u = state.ux, today = getLocalTodayISO(), first = !u.init;
-      if (u.lastDay !== today) { u.lastDay = today; u.days++; }
       let changed = false;
-      Object.keys(UX_FEAT).forEach(id => {
-        if (u.unlocked.includes(id)) return;
-        let used = false;
-        try { used = UX_FEAT[id].used(state); } catch (e) { used = false; }
-        if (used || u.days >= UX_FEAT[id].d) {
-          u.unlocked.push(id);
-          if (u.init && !used) u.newDots.push(id);
-          changed = true;
-        }
-      });
+      if (u.lastDay !== today) { u.lastDay = today; u.days++; }
       if (!u.init) { u.init = true; changed = true; }
       // Remember when an archived item was first seen, for "Recently archived"
       uxArchItems().forEach(x => { if (!u.archSeen[x.key]) { u.archSeen[x.key] = first ? '-' : today; changed = true; } });
@@ -18507,13 +18544,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (i >= 0) { u.newDots.splice(i, 1); saveState(); }
     }
     function uxDot(id) { return state.ux.newDots.includes(id) ? '<i class="ux-new" aria-label="New">New</i>' : ''; }
-    function uxSetShowAll(on) {
-      state.ux.showAll = !!on;
-      saveState();
-      renderAll();
-      if (currentTab === 'settings') renderSettingsTab();
-      showToast(on ? 'All features are showing.' : 'Advanced parts appear as you use the app.');
-    }
     function uxSetText(n) {
       state.ux.text = n;
       saveState();
@@ -18542,8 +18572,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const cards = Array.from(el.children).filter(c => !c.classList.contains('ux-more') && !c.classList.contains('ux-more-box'));
       cards.sort((a, b) => uxSitRank(a) - uxSitRank(b));
       cards.forEach(c => el.appendChild(c));
-      if (cards.length <= 3) return;
-      const rest = cards.slice(3);
+      // Stage view shows the one most urgent card; the rest wait behind “more for today”
+      const main = cards.filter(c => !svLater(c)).slice(0, svView() === 'stage' ? 1 : 3), rest = cards.filter(c => !main.includes(c));
+      if (!rest.length) return;
       const box = document.createElement('div');
       box.className = 'ux-more-box' + (uxSitOpen ? '' : ' hidden');
       rest.forEach(c => box.appendChild(c));
@@ -18568,11 +18599,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (now) now.classList.toggle('ux-empty', !!(hero && hero.classList.contains('hidden')) && !document.getElementById('fmTodayContainer').children.length);
       const rv = document.getElementById('uxReviewLinks');
       if (rv) {
-        const links = [];
-        if (uxOpenId('openNight')) links.push(`<button type="button" class="ux-rl" onclick="openNight()"><span>🌙</span><b>Day Close</b><small>2 minutes at night</small></button>`);
-        if (uxOpenId('weekrep')) links.push(`<button type="button" class="ux-rl" onclick="switchTab('weekrep')"><span>📊</span><b>Weekly Report</b><small>The week on one page</small></button>`);
-        if (uxOpenId('hourlog')) links.push(`<button type="button" class="ux-rl" onclick="switchTab('hourlog')"><span>🕐</span><b>Hour Log</b><small>Where the hours went</small></button>`);
-        rv.innerHTML = sortMode ? '' : links.length ? `<div class="ux-rls">${links.join('')}</div>` : '';
+        const link = (fn, e, t, d) => `<button type="button" class="ux-rl" onclick="${fn}"><span>${e}</span><b>${t}</b><small>${d}</small></button>`;
+        const st = svView() === 'stage', n = svStage(), head = document.getElementById('uxReviewHead'), map = document.getElementById('pullMapContainer');
+        head.classList.toggle('sv-bh', !!n);
+        head.style.setProperty('--sv', n ? `var(--sv-${n})` : '');
+        head.innerHTML = n ? `<i></i>${state.jr.stage > 4 ? 'The summit' : `Stage ${toBn(n)} · ${svStageName()}`}` : svView() !== 'all' ? 'Tools' : 'Review';
+        // The Attention Map is a tool of stage 1: later it opens from ☰, from tonight’s step, or stays when kept
+        map.classList.toggle('hidden', st && n > 1 && !pullMapOpen && !svPinned('map'));
+        rv.innerHTML = sortMode ? '' : svView() !== 'all' ? svBand() : `<div class="ux-rls">${link('openNight()', '🌙', 'Day Close', '2 minutes at night')}${link("switchTab('weekrep')", '📊', 'Weekly Report', 'The week on one page')}${link("switchTab('hourlog')", '🕐', 'Hour Log', 'Where the hours went')}</div>`;
       }
       const band = document.getElementById('uxBandReview');
       if (band) band.classList.toggle('hidden', !!sortMode || (!document.getElementById('pullMapContainer').children.length && !(rv && rv.children.length)));
@@ -18588,17 +18622,15 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         card.style.setProperty('--uxpc', d.style.background || 'var(--gold)');
       });
     }
-    // Locked parts leave the home switch and the Planner switch (they come back when unlocked or with Show all)
+    // Parts that the Stage view tucks away leave the home switch; with one part left there is no switch
     function uxTrimSwitch(rootId) {
       const root = document.getElementById(rootId);
       if (!root) return;
-      let hidden = 0;
       root.querySelectorAll('[onclick^="switchSector("]').forEach(b => {
         const m = (b.getAttribute('onclick') || '').match(/switchSector\('(\w+)'\)/);
-        const off = m && !uxOpenId(m[1]);
+        const off = m && svHideSector(m[1]);
         b.classList.toggle('hidden', !!off);
-        if (off) hidden++;
-        else if (m && uxDot(m[1]) && !b.querySelector('.ux-new')) b.insertAdjacentHTML('beforeend', uxDot(m[1]));
+        if (!off && m && uxDot(m[1]) && !b.querySelector('.ux-new')) b.insertAdjacentHTML('beforeend', uxDot(m[1]));
       });
       const seg = root.querySelector('.seg');
       if (seg) {
@@ -18667,15 +18699,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         ${q && !list.length ? fmEmpty(`Nothing matches “${esc(fmCut(uxArchQ, 30))}”`, 'Try a shorter word.', '', { k: 'find', b: '✕ Clear the search', fn: `uxArchQ=''; uxRenderArchived()` }) : ''}`;
     }
 
-    /* ---------- Settings: text size, Show all features, Recently archived ---------- */
+    /* ---------- Settings: text size, Recently archived ---------- */
     function uxSettingsHtml() {
-      const n = uxLockedCount();
       return `
         <div class="ux-set">
           <div class="ux-set-l"><strong>Text size</strong><div>Makes all text in the app bigger.</div></div>
           <div class="ux-seg" role="group" aria-label="Text size">${UX_TEXT.map((x, i) => `<button type="button" class="${state.ux.text === i ? 'on' : ''}" style="font-size:${x.p / 100 * 0.82}rem" onclick="uxSetText(${i})">${x.t}</button>`).join('')}</div>
         </div>
-        ${fmToggleRow('uxAllT', 'Show all features', state.ux.showAll ? 'Every part of the app is showing.' : n ? `${toBn(n)} advanced ${n === 1 ? 'part appears' : 'parts appear'} as you use the app. Turn on to see everything now.` : 'Everything has already unlocked through use.', state.ux.showAll, 'uxSetShowAll')}
         <button type="button" class="ux-set-arch" onclick="switchTab('archived')"><span>🗄</span><b>Recently archived</b><small>${toBn(uxArchItems().length)} · restore in one tap</small><i>›</i></button>
         <button type="button" class="ux-set-arch" onclick="switchTab('fresh')"><span>↺</span><b>Fresh starts</b><small>Reset a promise, a Pull or everything</small><i>›</i></button>`;
     }
@@ -18695,7 +18725,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     });
     uxWrap('renderSectorSwitch', function (orig, args) {
       const r = orig.apply(this, args);
-      if (!uxOpenId(currentSector) && currentSector !== 'habit') { homeSector = 'habit'; currentSector = 'habit'; }
       uxTrimSwitch('sectorSwitchContainer');
       return r;
     });
@@ -18735,7 +18764,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     let uxUtilOpen = false;
     const uxFdMore = {};
     function uxFdItems(f) {
-      const vis = f.items.map((i, n) => ({ i, n })).filter(x => uxShown(x.i));
+      const vis = f.items.map((i, n) => ({ i, n }));
       const main = vis.slice(0, 5), rest = vis.slice(5), open = !!uxFdMore[f.k];
       const btn = x => `<button type="button" class="fd-item" onclick="fdGo('item:${f.k}:${x.n}')"><span>${x.i.e}</span>${x.i.t}${uxDot(uxItemId(x.i))}</button>`;
       return main.map(btn).join('') + (rest.length ? (open ? rest.map(btn).join('') : '') +
@@ -19093,22 +19122,22 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         auto: () => getHabitTodayCounts().done > 0 },
       { id: 'd_slip', ph: 'day', when: 'During the day', opt: true, t: 'Attention slipped? Log it', d: 'When something pulls you away, tap ＋1 on it, or park the thought with ⚡. No judging, only counting.', where: '⚡ button',
         auto: () => guideHits(getLocalTodayISO()) },
-      { id: 'd_idea', ph: 'day', when: 'During the day', opt: true, t: 'New idea? Put it in the Inbox', d: 'Ideas go to the Inbox, not into your day. You decide on them in the weekly review.', where: 'Today › Inbox',
+      { id: 'd_idea', ph: 'day', when: 'During the day', opt: true, t: 'New idea? Put it in the Inbox', d: 'Ideas go to the Inbox, not into your day. You decide on them in the weekly review.', where: '＋ Add › Inbox',
         auto: () => state.cinbox.some(x => x.created === getLocalTodayISO()) },
       { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the problem down once and work it in one place, instead of carrying it in your head.', where: 'Problems',
         auto: () => false },
-      { id: 'd_check', ph: 'day', when: 'During the day', opt: true, t: 'One Tap Check after each prayer', d: 'After each of the five prayers, open the app and tap what is pulling you right now. Then pick the Pull until the next prayer.', where: 'Opens by itself · ☰ › Focus Defense',
+      { id: 'd_check', ph: 'day', when: 'During the day', opt: true, t: 'One Tap Check after each prayer', d: 'After each of the five prayers, open the app and tap what is pulling you right now. Then pick the Pull until the next prayer.', where: 'Opens by itself · ☰ › Catch',
         auto: () => fmChecks(getLocalTodayISO()).length > 0 },
       { id: 'd_hours', ph: 'day', when: 'During the day', opt: true, t: 'Log your hours', d: 'One tap for each hour that has passed. Empty hours show at the top of Today; a phone alarm every hour helps.', where: 'Today › hours not logged',
         auto: () => fmHoursLogged(getLocalTodayISO()) > 0 && !fmUnlogged(getLocalTodayISO()).length },
-      { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, name your progress, then rest.', where: '☰ › Day Close',
+      { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, name your progress, then rest.', where: '☰ › Close, or Today',
         auto: () => !!(state.shutdown && state.shutdown.log && state.shutdown.log[getLocalTodayISO()]) },
       { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, against your ranking. ▲ more than its rank, ▼ less.', where: 'Today › Attention Map',
         auto: () => false },
 
-      { id: 'w_rev', ph: 'week', t: 'Review and re-rank your Pulls', d: 'Compare where attention went with your ranking. Move a Pull up or down, or keep the ranking.', where: '☰ › Feedback › Pulls Review',
+      { id: 'w_rev', ph: 'week', t: 'Review and re-rank your Pulls', d: 'Compare where attention went with your ranking. Move a Pull up or down, or keep the ranking.', where: '☰ › Pulls Review',
         auto: () => (state.pullReview.lastISO || '') >= goalWeekStart(getLocalTodayISO()) },
-      { id: 'w_inbox', ph: 'week', t: 'Empty the Inbox', d: 'Turn the ideas worth keeping into promises or tasks; set the rest aside.', where: 'Today › Inbox',
+      { id: 'w_inbox', ph: 'week', t: 'Empty the Inbox', d: 'Turn the ideas worth keeping into promises or tasks; set the rest aside.', where: '☰ › Inbox',
         auto: () => { const c = ciCounts(); return !(c.new || c.pending); } }
     ];
     function guideStep(id) { return GUIDE.find(s => s.id === id) || null; }
@@ -19840,12 +19869,15 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const j = state.jr;
       j.stage++;
       j.log.push({ to: j.stage, iso: getLocalTodayISO() });
+      const came = svView() === 'stage' && j.stage <= 4 ? svTools() : [];
+      state.ux.newDots = came.map(t => t.id);
+      if (j.stage > 4) state.sv.seen = j.stage;
       saveState();
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       buzz([20, 60, 20]);
       if (j.stage > 4) showCelebration('Your Path · The summit', JR_TOP.n, `${JR_TOP.d} You proved it with real days.`);
-      else showCelebration(`Your Path · Stage ${toBn(j.stage)}`, JR[j.stage - 1].n, `${JR[j.stage - 1].d} You proved the stage before it with real days, and nothing takes it back.`);
+      else showCelebration(`Your Path · Stage ${toBn(j.stage)}`, JR[j.stage - 1].n, `${JR[j.stage - 1].d} You proved the stage before it with real days, and nothing takes it back.${came.length ? ` New for you: ${came.map(t => t.t).join(', ')}.` : ''}`);
     }
     function jrPlanGo() {
       const g = uninvitedPulls().find(x => !x.ifThen) || uninvitedPulls()[0];
@@ -20469,10 +20501,354 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (el) el.insertAdjacentHTML('beforeend', `
         <div class="card" id="jrSet">
           <div class="kicker">◎ Your Path</div>
-          ${fmToggleRow('jrOnT', 'Your Path', 'The stages, weekly quest, boss battle, comeback score and living map. Turning it off hides them and keeps your progress.', state.jr.on, 'jrSetOn')}
+          ${fmToggleRow('jrOnT', 'Your Path', 'The stages, weekly quest, boss battle, comeback score and living map. Turning it off hides them and keeps your progress. “My stage” then shows the daily loop and the tools you keep.', state.jr.on, 'jrSetOn')}
           ${state.jr.on ? `<button type="button" class="ux-set-arch" onclick="switchTab('journey')"><span>◎</span><b>Open Your Path</b><small>${state.jr.stage > 4 ? 'The summit' : `Stage ${toBn(state.jr.stage)}`}</small><i>›</i></button>
           <button type="button" class="ux-set-arch" onclick="jrScoreOpen()"><span>☾</span><b>What is scored</b><small>Worship is kept out</small><i>›</i></button>` : ''}
         </div>`);
+      return r;
+    });
+
+    /* =====================================================================
+       ◎ Stage view (Tahsin, Dec 24, 2026: “There are too many features”; “Yes, build it”)
+       The app shows the daily loop and the tools of his current stage. Everything else waits one tap away in ☰.
+       The sorting is the one in his guide (Focus-Manager-guide.pdf, pages 16 and 17): change both together.
+       One setting instead of three: “What the app shows” = Simple · My stage · Everything.
+         It replaced the switches “Simple mode” (now the first choice) and “Show all features” (now the last one), and the
+         3/7/14-day unlocking: the stage decides now, so nothing is locked for anyone.
+       Rules that keep things from going missing:
+         · every one of the 27 parts is in ☰ (its stage, its rhythm, “All other tools”) and in Search
+         · a tucked-away tool with something due today shows by itself, in ☰ and on Today
+         · “Keep” holds any tool in view, in ☰ and on Today
+         · Behavior Modes stay on Today while there is a behavior to mark; a running timer keeps its own bar
+       With Your Path off there is no stage: the loop, the week and the kept tools show.
+       state.sv = { view:'stage'|'all', pins:[part ids], seen: the stage whose tools were introduced (0 = never) }; Simple stays in state.fm.simple
+       ===================================================================== */
+    // The tools of each stage, as in the guide. id = what “New” and Keep use; part = the ☰ part it opens, when that differs
+    const SV_STAGE = [
+      { q: 'Where does my attention go?', tools: [
+        { id: 'map', e: '🧭', t: 'Attention Map', s: 'Where today really went' },
+        { id: 'openCheck', e: '◉', t: 'One Tap Check', s: 'What is pulling you now?' },
+        { id: 'openNight', e: '🌙', t: 'Day Close', s: 'Two minutes at night' }] },
+      { q: 'What pulls me, when and why?', tools: [
+        { id: 'hourlog', e: '🕐', t: 'Hour Log', s: 'Drift Forecast: your risky hours' },
+        { id: 'words', e: '🏷️', t: 'Blocker Words', s: 'What stood in your way' },
+        { id: 'ifthen', e: '↪', t: 'If-Then plan', s: 'One plan for what pulls most' }] },
+      { q: 'How do I put it in order?', tools: [
+        { id: 'boss', e: '⚔', t: 'Boss battle', s: 'Hold your plan when it pulls' },
+        { id: 'openFocus', e: '⏱', t: 'Focus Timer', s: '25 minutes for your #1' },
+        { id: 'back', e: '↩', t: 'Comebacks', s: 'Return fast after a ✗' }] },
+      { q: 'Can I give all of myself to one?', tools: [
+        { id: 'deep', part: 'openFocus', e: '⏱', t: 'Deep Focus', s: '45 minutes, one Pull' },
+        { id: 'lmap', e: '✺', t: 'Living map', s: 'See your dots gather' },
+        { id: 'auto', e: '⚙️', t: 'Automatic', s: 'What now runs by itself' }] }
+    ];
+    const SV_WEEK = ['pullrev', 'inbox', 'weekrep', 'story'];
+    const SV_WEEK_S = { pullrev: 'Thursday or Friday', inbox: 'After the review: decide on ideas', weekrep: 'The week on one page', story: 'First days of the month' };
+    // Only when a need appears: the need is the line under the name (guide, page 17)
+    const SV_NEED = {
+      task: 'There is a one-time job to do',
+      problems: 'The same obstacle comes back a third time',
+      modes: 'You want to practise one behavior on purpose',
+      decj: 'A decision cannot be undone',
+      recurring: 'One choice could change your work many times over',
+      openMMLibrary: 'An insight of yours keeps returning',
+      learn: 'You are studying something and want to use it',
+      ritual: 'Several promises always happen together',
+      atol: 'Each morning you ask, “Is today an exception?”',
+      close: 'You want to choose what counts as progress',
+      settings: 'A promise needs adding, editing or archiving'
+    };
+    const SV_OLD = [['map', 1], ['hourlog', 2], ['words', 2], ['openFocus', 3], ['auto', 4]];
+    const SV_REST = ['rank', 'nights', 'thread'];
+    const SV_HERE = { habit: 'On Today', strength: 'In the bottom bar', openCapture: 'The ⚡ button' };
+
+    // (runs inside migrateState, before this module's constants exist: keep it free of them)
+    function migrateSvState(s) {
+      const fresh = !s.sv || typeof s.sv !== 'object' || Array.isArray(s.sv);
+      if (fresh) s.sv = {};
+      const v = s.sv;
+      v.view = v.view === 'all' ? 'all' : 'stage';
+      v.pins = Array.isArray(v.pins) ? v.pins.filter((x, i, a) => typeof x === 'string' && a.indexOf(x) === i) : [];
+      v.seen = Math.max(0, Math.min(5, parseInt(v.seen, 10) || 0));
+      // “New” used to mark parts unlocked by days of use; now it marks what a new stage brought
+      if (fresh) s.ux.newDots = [];
+    }
+    function svView() { return state.fm.simple ? 'simple' : state.sv.view; }
+    // The stage whose tools show (the summit keeps stage 4's tools). 0 = no stage: Your Path is off, or Simple
+    function svStage() { return jrOn() && svView() === 'stage' ? Math.min(4, state.jr.stage) : 0; }
+    function svTools() { const n = svStage(); return n ? SV_STAGE[n - 1].tools : []; }
+    function svStageName() { return state.jr.stage > 4 ? 'The summit' : JR[state.jr.stage - 1].n; }
+    function svItem(id) {
+      const i = ALL_MODULES.find(x => uxItemId(x) === id);
+      if (i) return i;
+      for (const x of SV_STAGE) { const t = x.tools.find(y => y.id === id); if (t) return t; }
+      return null;
+    }
+    function svInStage(id) { return svTools().some(t => (t.part || t.id) === id); }
+    function svPinned(id) { return state.sv.pins.includes(id); }
+    // Kept tools that are not already in view as tools of this stage
+    function svKept() { return state.sv.pins.filter(id => svItem(id) && !svInStage(id)); }
+
+    /* ---------- opening a tool, from ☰, Today or Search ---------- */
+    function svAct(id) {
+      uxSeen(id);
+      if (id === 'map') { pullMapOpen = true; guideSetTick('d_map', true); switchSector('habit'); guideScrollTo('pullMapContainer', 120); }
+      else if (id === 'ifthen') jrPlanGo();
+      else if (id === 'boss') jrGo('jrBoss');
+      else if (id === 'back') jrGo('jrBack');
+      else if (id === 'lmap') switchTab('strength');
+      else if (id === 'deep') { openFocus(); if (!state.fm.focus.run) { fmFoc.min = 45; renderFocus(); } }
+      else if (id === 'pick') guideGo('d_pick');
+      else if (id === 'drift') fm2DriftOpen();
+      else { const i = svItem(id); if (i) facAct(i); }
+    }
+    function svGo(id) {
+      closeFacDrawer(true);
+      pkFromDrawer = true;
+      try { svAct(id); } finally { pkFromDrawer = false; }
+      pkSync();
+    }
+
+    /* ---------- what is due in a tool that is out of sight ---------- */
+    function svDueN(id) {
+      const c = planCounts();
+      if (id === 'task' || id === 'recurring') return c[id];
+      if (id === 'decj') return fm3Due().length + fm3Checks().length;
+      if (id === 'problems') return liveProblems().filter(pbNeedsCheck).length;
+      if (id === 'modes') return fdCounts().bmLeft;
+      if (id === 'inbox') { const x = ciCounts(); return (x.new || 0) + (x.pending || 0); }
+      return 0;
+    }
+    // Problems has its own count in the bottom bar and Behavior Modes sit on Today; Simple hides both
+    function svDue() {
+      const ids = svView() === 'simple' ? ['task', 'recurring', 'decj', 'modes', 'problems'] : ['task', 'recurring', 'decj'];
+      return ids.map(id => ({ id, n: svDueN(id) })).filter(x => x.n);
+    }
+    // What the week or the month asks for now
+    function svWeekDue() {
+      const today = getLocalTodayISO(), wd = parseISO(today).getDay(), out = [], last = state.pullReview.lastISO || '';
+      const wk = goalWeekStart(today);
+      if (activeGoals().length > 1 && last < wk && (wd === 4 || wd === 5 || (last && last < addDaysISO(today, -7)))) out.push('pullrev');
+      if ((wd === 4 || wd === 5) && svDueN('inbox')) out.push('inbox');
+      if (wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) out.push('weekrep');
+      if (parseISO(today).getDate() <= 3 && fm2StoryCard()) out.push('story');
+      return out;
+    }
+    // Tools with something in them from the last two weeks: offered to keep when they leave the view
+    function svUsed() {
+      const from = addDaysISO(getLocalTodayISO(), -14), after = d => typeof d === 'string' && d >= from, keys = o => Object.keys(o || {}).some(after), S = state;
+      const fromAt = Date.now() - 14 * 864e5;
+      const on = {
+        hourlog: () => Object.keys(S.fm.hours).filter(after).length >= 3,
+        openFocus: () => S.fm.focus.log.some(x => after(x.iso)),
+        task: () => S.tasks.some(t => !t.archived && (t.kind === 'task' ? after(t.date) || after(t.doneOn) || after(t.startDate) : isRecTask(t) && (keys(t.doneLog) || after(t.startDate)))),
+        recurring: () => S.tasks.some(t => !t.archived && isLeapDecision(t) && (keys(t.log) || keys(t.doneLog) || after(t.startDate))),
+        learn: () => S.learn.sessions.some(x => after(x.date)),
+        openMMLibrary: () => (S.mmIns || []).some(n => !n.archived && (after(n.d) || n.at >= fromAt)),
+        decj: () => S.reps.some(r => !r.archived && (r.k === 'irr' || r.k === 'rev') && after(r.d)),
+        inbox: () => S.cinbox.some(x => after(x.created))
+      };
+      return Object.keys(on).filter(id => { try { return !svInStage(id) && on[id](); } catch (e) { return false; } });
+    }
+
+    /* ---------- the choices ---------- */
+    function svSet(v) {
+      if (v === svView()) return;
+      state.fm.simple = v === 'simple';
+      state.sv.view = v === 'all' ? 'all' : 'stage';
+      if (v !== 'all') { homeSector = 'habit'; if (HOME_SECTORS.includes(currentSector)) currentSector = 'habit'; }
+      if (v !== 'stage') state.ux.newDots = [];
+      saveState();
+      fmApplyLook();
+      renderAll();
+      if (currentTab === 'settings') renderSettingsTab();
+      showToast(v === 'all' ? 'Every tool is showing in ☰ and on Today.' : v === 'simple' ? 'Simple: your Pull and your promises. The rest is in ☰.' : jrOn() ? `Showing your stage’s tools: ${svStageName()}. The rest is in ☰.` : 'Showing the daily loop and the tools you keep. The rest is in ☰.');
+    }
+    function svKeep(id) {
+      const P = state.sv.pins, at = P.indexOf(id), i = svItem(id);
+      if (!i) return;
+      if (at >= 0) P.splice(at, 1); else P.push(id);
+      saveState();
+      renderAll();
+      if (currentTab === 'settings') renderSettingsTab();
+      if (isOpen('svModal')) svSheetRender();
+      buzz([8]);
+      showToast(at >= 0 ? `${i.t} is back under All other tools.` : `${i.t} stays in view${svView() === 'simple' ? ' in ☰' : ', in ☰ and on Today'}.`);
+    }
+    function svKeepBtn(id) {
+      const on = svPinned(id), i = svItem(id);
+      return `<button type="button" class="sv-keep ${on ? 'on' : ''}" onclick="svKeep('${id}')" aria-pressed="${on}" aria-label="${on ? 'Stop keeping' : 'Keep'} ${i.t} in view">${on ? '✓ Kept' : 'Keep'}</button>`;
+    }
+    // A new stage: its tools carry “New” until opened, and Today says once what came in
+    function svTick() {
+      if (!state.setupCompleted || svView() !== 'stage' || !jrOn() || !state.jr.placed) return;
+      const v = state.sv, st = state.jr.stage;
+      if (v.seen) return;
+      // someone who has just begun has nothing to look for: no notice about things that moved
+      if (state.ux.days <= 1 && !svUsed().length) { v.seen = st; saveState(); }
+    }
+    function svNoticeDone() { state.sv.seen = state.jr.stage; saveState(); renderAll(); }
+    function svNotice() {
+      const n = svStage(), v = state.sv;
+      if (!n || !state.jr.placed || v.seen === state.jr.stage) return '';
+      const names = svTools().map(t => t.t).join(', ');
+      return `
+        <div class="fm-card sv-in" style="--sv:var(--sv-${n})">
+          <button type="button" class="fm-card-m" onclick="svSheet('stage')"><b>${v.seen ? `${svStageName()}: new tools are here` : 'Today is lighter now'}</b><small>${v.seen ? `${names}.` : `You see your stage’s tools: ${names}. The rest is in ☰.`}</small></button>
+          <button type="button" class="fm-card-b" onclick="svSheet('stage')">See</button>
+          <button type="button" class="fm-x" onclick="svNoticeDone()" aria-label="Hide">✕</button>
+        </div>`;
+    }
+
+    /* ---------- the sheet: what a stage shows, and what to keep ---------- */
+    let svSh = '';
+    let svShList = [];
+    function svSheet(mode) {
+      svSh = mode;
+      if (isOpen('facDrawer')) closeFacDrawer(true);
+      // the list stays as it was when the sheet opened, so a row never jumps away under the finger
+      svShList = mode === 'stage' ? svUsed() : svOtherIds();
+      document.getElementById('svModal').classList.add('open');
+      svSheetRender();
+    }
+    function svOtherIds() { return Object.keys(SV_NEED).concat(['inbox'], SV_OLD.map(x => x[0]), SV_REST).filter(id => !svInStage(id) && !(id === 'map' && svStage() === 1)); }
+    function svSheetClose() { closeModal('svModal'); if (svSh === 'stage') svNoticeDone(); }
+    function svKeepRow(id) {
+      const i = svItem(id);
+      return `<div class="sv-kr"><span class="sv-kr-e">${i.e}</span><span class="sv-kr-m"><b>${i.t}</b><small>${SV_NEED[id] || i.s}</small></span>${svKeepBtn(id)}</div>`;
+    }
+    function svSheetRender() {
+      const el = document.getElementById('svPanel'), n = svStage(), keep = svShList;
+      if (svSh === 'stage' && n) {
+        el.innerHTML = sheetHead(`◎ ${state.jr.stage > 4 ? 'THE SUMMIT' : `STAGE ${toBn(n)} OF 4`} · ${svStageName().toUpperCase()}`, SV_STAGE[n - 1].q, 'Run the daily loop: Pick, Catch, Close. Beside it, use these three tools.', 'svSheetClose()') + `
+          <div class="sheet-body" style="--sv:var(--sv-${n})">
+            <div class="sv-list">${svTools().map(t => `<button type="button" class="sv-tr" onclick="closeModal('svModal'); svNoticeDone(); svAct('${t.id}')"><span class="sv-kr-e">${t.e}</span><span class="sv-kr-m"><b>${t.t}</b><small>${t.s}</small></span><i>›</i></button>`).join('')}</div>
+            <p class="sv-p">Everything else is in ☰ › <b>All other tools</b>. What is due today still shows here by itself.</p>
+            ${keep.length ? `<div class="sv-h">You used these lately. Keep any in view?</div>${keep.map(svKeepRow).join('')}` : ''}
+          </div>
+          <div class="sheet-foot"><button type="button" class="btn btn-outline" onclick="closeModal('svModal'); svNoticeDone(); svSet('all')">Show everything</button><button type="button" class="btn btn-gold" onclick="svSheetClose()">Got it</button></div>`;
+        return;
+      }
+      el.innerHTML = sheetHead('TOOLS YOU KEEP', 'Keep a tool in view', svView() === 'simple' ? 'A kept tool shows at the top level of ☰.' : 'A kept tool shows in ☰ and on Today, in every stage.', 'svSheetClose()') + `
+        <div class="sheet-body">${keep.map(svKeepRow).join('')}</div>
+        <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-gold" onclick="svSheetClose()">Done</button></div>`;
+    }
+
+    /* ---------- ☰ ---------- */
+    let svWeekOpen = false, svOtherOpen = false;
+    function svDrawer(top, util) {
+      const today = getLocalTodayISO(), n = svStage(), v = svView();
+      const loop = [
+        ['pick', '◎', 'Pick', 'Today’s Pull', (state.pullDay || {}).iso === today],
+        ['openCheck', '◉', 'Catch', 'One Tap Check', fmChecks(today).length > 0],
+        ['openNight', '🌙', 'Close', 'Day Close', !!(state.shutdown && state.shutdown.log && state.shutdown.log[today])]
+      ];
+      const row = (id, o) => { const i = svItem(id), k = o || {}; return `<button type="button" class="sv-r" onclick="svGo('${id}')"><span class="sv-r-e">${i.e}</span><span class="sv-r-m"><b>${i.t}${uxDot(id)}</b>${k.s ? `<small>${k.s}</small>` : ''}</span>${k.n ? `<span class="fd-badge">${toBn(k.n)}</span>` : ''}</button>`; };
+      const due = svDue().filter(x => !svPinned(x.id) && !svInStage(x.id)), kept = svKept();
+      const wd = svWeekDue(), wOpen = svWeekOpen;
+      const other = id => `<div class="sv-o">${row(id, { s: SV_NEED[id] || (svItem(id) || {}).s })}${svKeepBtn(id)}</div>`;
+      const old = SV_OLD.filter(x => !svInStage(x[0])), needs = Object.keys(SV_NEED);
+      const nOther = needs.length + old.length + SV_REST.length;
+      return `
+        ${top}
+        <div class="fd-label sv-lb">Every day<button type="button" onclick="fdGo('guide')">Focus Loop ›</button></div>
+        <div class="sv-loop">${loop.map(l => `<button type="button" class="${l[4] ? 'ok' : ''}" onclick="svGo('${l[0]}')"><span>${l[4] ? '✓' : l[1]}</span><b>${l[2]}</b><small>${l[3]}</small></button>`).join('')}</div>
+        ${n ? `
+        <div class="sv-card" style="--sv:var(--svd-${n})">
+          <button type="button" class="sv-card-h" onclick="fdGo('journey')">
+            <span><small>${state.jr.stage > 4 ? '◎ THE SUMMIT' : `◎ STAGE ${toBn(n)} OF 4`}</small><b>${state.jr.stage > 4 ? JR_TOP.n : svStageName()}</b><em>${jrReady() ? (state.jr.stage === 4 ? 'The summit is open' : `Stage ${toBn(n + 1)} is open: ${JR[n].n}`) : SV_STAGE[n - 1].q}</em></span>
+            <i>Your Path ›</i>
+          </button>
+          ${svTools().filter(t => !loop.some(l => l[0] === t.id)).map(t => row(t.id, { s: t.s })).join('')}
+          ${n === 1 ? '<div class="sv-note">Catch and Close, above, are this stage’s other two tools.</div>' : ''}
+        </div>` : jrOn() && v === 'simple' ? `<button type="button" class="fd-util-t sv-t" onclick="fdGo('journey')"><span>◎</span><span>Your Path<br/><small>Stage, quest and comebacks</small></span><i>›</i></button>` : ''}
+        ${due.length ? `<div class="fd-label">Due today</div><div class="sv-box">${due.map(x => row(x.id, { n: x.n })).join('')}</div>` : ''}
+        ${kept.length ? `<div class="fd-label sv-lb">Kept in view<button type="button" onclick="svSheet('keep')">Change ›</button></div><div class="sv-box">${kept.map(id => row(id, { n: svDueN(id) })).join('')}</div>` : ''}
+        <button type="button" class="fd-util-t sv-t" onclick="svWeekOpen=${!wOpen}; renderFacDrawer();" aria-expanded="${wOpen}"><span>🗓</span><span>Every week and month<br/><small>${wd.length ? 'Now: ' + wd.map(id => svItem(id).t).join(', ') : 'Reviews and reports'}</small></span>${wd.length ? `<span class="fd-badge">${toBn(wd.length)}</span>` : ''}<i>${wOpen ? '▴' : '▾'}</i></button>
+        ${wOpen ? `<div class="sv-box in">${SV_WEEK.map(id => row(id, { s: id === 'inbox' && svDueN('inbox') ? `${toBn(svDueN('inbox'))} ${svDueN('inbox') === 1 ? 'idea' : 'ideas'} waiting` : SV_WEEK_S[id] })).join('')}</div>` : ''}
+        <button type="button" class="fd-util-t sv-t" id="svOtherBtn" onclick="svOtherOpen=!svOtherOpen; renderFacDrawer();" aria-expanded="${svOtherOpen}"><span>▦</span><span>All other tools<br/><small>${toBn(nOther)} that can wait for their moment</small></span><i>${svOtherOpen ? '▴' : '▾'}</i></button>
+        ${svOtherOpen ? `<div class="sv-box in">
+          <div class="sv-g">When this happens, open that</div>${needs.map(other).join('')}
+          <div class="sv-g">${n ? 'From other stages' : 'From the four stages'}</div>${old.map(x => `<div class="sv-o">${row(x[0], { s: x[0] === 'openFocus' ? 'Stages 3 and 4' : `Stage ${toBn(x[1])} · ${JR[x[1] - 1].n}` })}${svKeepBtn(x[0])}</div>`).join('')}
+          <div class="sv-g">Always on your screen</div>${Object.keys(SV_HERE).map(id => `<div class="sv-o">${row(id, { s: SV_HERE[id] })}</div>`).join('')}
+          <div class="sv-g">Fine to ignore</div>${SV_REST.map(other).join('')}
+        </div>` : ''}
+        ${util}
+        <div class="sv-view"><span>${v === 'simple' ? 'Simple view' : n ? 'Showing your stage’s tools' : 'Showing the daily loop'}</span><button type="button" onclick="${v === 'simple' ? `svSet('stage')` : `svSet('all')`}; renderFacDrawer();">${v === 'simple' ? 'Show my stage' : 'Show everything'}</button></div>
+        <div class="fd-foot">Small promises, kept daily.</div>`;
+    }
+    function svDrawerTop() {
+      const n = svStage();
+      return n ? `${state.jr.stage > 4 ? 'Summit' : `Stage ${toBn(n)}`} · ${state.jr.stage > 4 ? 'Singularity' : svStageName()}` : svView() === 'simple' ? 'Simple view' : 'The daily loop';
+    }
+
+    /* ---------- Today ---------- */
+    // The switch on Today: Promises always; Behavior Modes while there is one to mark; Inbox on review days or when kept
+    function svHideSector(sec) {
+      if (svView() !== 'stage' || sec === currentSector || svPinned(sec)) return false;
+      if (sec === 'modes') return !state.behaviors.some(b => !b.archived);
+      if (sec === 'inbox') return !svWeekDue().includes('inbox');
+      return false;
+    }
+    // The last band: this stage's three tools, then what is due or kept, then Day Close and the way to the rest
+    function svBand() {
+      const n = svStage(), chip = (id, k) => { const i = svItem(id); return `<button type="button" class="sv-chip" onclick="svAct('${id}')">${i.e} ${i.t}${k ? `<i>${toBn(k)}</i>` : ''}</button>`; };
+      const shown = document.querySelector('#fmTodayContainer .f3-card, #fmTodayContainer .f3-chk');
+      const due = svDue().filter(x => !svPinned(x.id) && !svInStage(x.id) && !(x.id === 'decj' && shown)), kept = svKept().filter(id => id !== 'map');
+      if (svView() === 'simple') return `<div class="sv-two" style="margin-top:0;"><button type="button" onclick="openNight()">🌙 Day Close</button><button type="button" onclick="svOthers()">▦ All other tools</button></div>`;
+      return `
+        ${n ? `<div class="sv-tiles ${n === 1 ? 'two' : ''}" style="--sv:var(--sv-${n})">${svTools().filter(t => t.id !== 'map').map(t => `<button type="button" class="ux-rl" onclick="svAct('${t.id}')"><span>${t.e}</span><b>${t.t}</b>${uxDot(t.id)}<small>${t.s}</small></button>`).join('')}</div>` : ''}
+        ${due.length ? `<div class="sv-chips"><em>Due today</em>${due.map(x => chip(x.id, x.n)).join('')}</div>` : ''}
+        ${kept.length ? `<div class="sv-chips"><em>Kept</em>${kept.map(id => chip(id, svDueN(id))).join('')}</div>` : ''}
+        <div class="sv-two">${n === 1 ? '' : `<button type="button" onclick="openNight()">🌙 Day Close</button>`}<button type="button" onclick="svOthers()">▦ All other tools</button></div>`;
+    }
+    function svOthers() {
+      svOtherOpen = true;
+      openFacDrawer();
+      setTimeout(() => { const el = document.getElementById('svOtherBtn'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 220);
+    }
+    // “Hours not logged” belongs to stage 2: elsewhere it waits behind “more”
+    function svLater(el) { return svView() === 'stage' && el.classList.contains('fm-hs') && !svInStage('hourlog') && !svPinned('hourlog'); }
+
+    /* ---------- Search and Settings ---------- */
+    function svSearchItems() {
+      const inTools = new Set(ALL_MODULES.map(uxItemId));
+      const out = ALL_MODULES.map(i => ({ id: uxItemId(i), e: i.e, t: i.t, s: [SV_NEED[uxItemId(i)], i.s].filter(Boolean).join(' · ') }));
+      out.push({ id: 'drift', e: '⚠', t: 'Drift Forecast', s: 'Your risky hours, at the end of the Hour Log' });
+      SV_STAGE.forEach(x => x.tools.forEach(t => { if (!inTools.has(t.id)) out.push(t); }));
+      return out.filter(x => x.id !== 'openSearch' && (jrOn() || !['boss', 'back', 'lmap'].includes(x.id)));
+    }
+    function svSettingsHtml() {
+      const v = svView(), P = state.sv.pins.map(svItem).filter(Boolean);
+      const say = {
+        simple: 'Only your Pull and your promises on Today. Everything else is in ☰.',
+        stage: jrOn() ? `The daily loop and the tools of your stage, now <b>${svStageName()}</b>. Everything else is one tap away in ☰.` : 'Your Path is off, so there is no stage: you see the daily loop and the tools you keep. Everything else is in ☰.',
+        all: 'Every tool, in its place in ☰ and on Today.'
+      };
+      return `
+        <div class="ux-set sv-set">
+          <div class="ux-set-l"><strong>What the app shows</strong><div>${say[v]}</div></div>
+          <div class="ux-seg" role="group" aria-label="What the app shows">${[['simple', 'Simple'], ['stage', 'My stage'], ['all', 'Everything']].map(x => `<button type="button" class="${v === x[0] ? 'on' : ''}" aria-pressed="${v === x[0]}" onclick="svSet('${x[0]}')">${x[1]}</button>`).join('')}</div>
+          ${v === 'all' ? '' : `<button type="button" class="ux-set-arch" onclick="svSheet('keep')"><span>▦</span><b>Tools you keep in view</b><small>${P.length ? esc(P.map(i => i.t).join(', ')) : 'None yet'}</small><i>›</i></button>`}
+        </div>`;
+    }
+
+    // An opened Attention Map always shows; a tucked-away one goes back when Today is drawn again after closing it
+    jrWrap('renderPullMap', function (orig, args) {
+      const r = orig.apply(this, args), el = document.getElementById('pullMapContainer');
+      if (el && pullMapOpen) el.classList.remove('hidden');
+      return r;
+    });
+    jrWrap('fmRenderToday', function (orig, args) {
+      const r = orig.apply(this, args), el = document.getElementById('fmTodayContainer');
+      if (el && !sortMode && !state.fm.simple) { const h = svNotice(); if (h) el.insertAdjacentHTML('afterbegin', h); }
+      return r;
+    });
+    jrWrap('fmAfterRender', function (orig, args) {
+      // the very first run places him in a stage only after Today was drawn: draw its stage parts again then
+      const before = state.jr.placed, r = orig.apply(this, args);
+      svTick();
+      if (!before && state.jr.placed && currentTab === 'today') { fmRenderToday(); uxDecorateToday(); }
       return r;
     });
 
