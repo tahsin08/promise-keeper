@@ -2071,6 +2071,50 @@
     .mm-use-h { width: 22px; text-align: center; font-weight: 800; color: var(--muted); flex-shrink: 0; }
     .mm-use-h.y { color: var(--green); } .mm-use-h.n { color: var(--red); } .mm-use-h.p { color: var(--gold); }
     .mm-use-d { font-size: 0.75rem; color: var(--muted); flex-shrink: 0; }
+    /* One question at a time, predictions, picture card (Dec 29, 2026) */
+    .mm-ask-k { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin: 6px 0; }
+    .mm-ask-t { font-size: 1.1rem; font-weight: 800; color: var(--i-navy); line-height: 1.4; margin: 14px 0 4px; }
+    .mm-ask-s { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+    textarea.mm-ask-ta { min-height: 110px; }
+    .mm-ask-ref { background: var(--s-f2f6fb); border: 1px solid var(--l-c9d8ea); border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; font-size: 0.84rem; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .mm-ask-ref small { display: block; font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+    .mm-ask-ref > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--l-c9d8ea); }
+    .mm-ask .btn.btn-sm { min-height: 48px; }
+    .mm-pick { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 48px; text-align: left; font-family: inherit; font-size: 0.86rem; line-height: 1.5; color: var(--text); background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-bottom: 7px; cursor: pointer; }
+    .mm-pick i { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--l-cdbf9d); font-style: normal; font-size: 0.78rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .mm-pick.on { border-color: var(--gold); background: var(--gold-soft); }
+    .mm-pick.on i { background: var(--s-gold); border-color: var(--gold); color: var(--on-gold); }
+    .mm-pick span { min-width: 0; overflow-wrap: anywhere; }
+    .mm-link.big { display: block; width: 100%; min-height: 48px; text-align: center; }
+    .mm-need { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; text-align: left; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--i-navy); background: var(--s-fffaf0); border: 1px solid var(--l-ecdcb4); border-radius: 12px; padding: 8px 12px; margin-top: 8px; cursor: pointer; }
+    .mm-need b { color: var(--gold); flex-shrink: 0; }
+    .mm-ask-all { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .mm-ask-all button { font-family: inherit; font-size: 0.78rem; font-weight: 700; min-height: 48px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); cursor: pointer; }
+    .mm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .mm-two .btn.btn-sm { min-height: 48px; }
+    .mm-use .f3-chips { margin-bottom: 10px; }
+    .mm-use .f3-chips button, .mm-use .f3-date { min-height: 48px; }
+    .mm-use .btn.btn-sm, .mm-held button { min-height: 48px; }
+    .mm-pr { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px 8px 11px; margin-bottom: 7px; }
+    .mm-pr.due { border-color: var(--gold); background: var(--gold-soft); }
+    .mm-pr > div { flex: 1; min-width: 0; font-size: 0.84rem; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+    .mm-pr small { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .mm-pr button { flex-shrink: 0; min-height: 48px; font-family: inherit; font-weight: 800; font-size: 0.78rem; border-radius: 10px; cursor: pointer; padding: 0 11px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); }
+    .mm-pr.due button.go { background: var(--s-navy); border-color: var(--l-on); color: var(--gold-bright); }
+    .mm-pr button.x { min-width: 44px; padding: 0; border: none; background: none; color: var(--muted); }
+    .mm-said { font-size: 0.92rem; font-weight: 700; color: var(--i-navy); line-height: 1.5; margin: 2px 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .mm-pic-o { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .mm-pic-o button { flex: 1 1 auto; font-family: inherit; font-size: 0.8rem; font-weight: 800; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); cursor: pointer; }
+    .mm-pic-o button.on { background: var(--s-navy); border-color: var(--l-on); color: var(--gold-bright); }
+    .mm-pic-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .mm-pic-a .btn.btn-sm { flex: 1 1 120px; width: auto; min-height: 48px; }
+    /* A model's question inside a Problem (that sheet is always navy, in both modes) */
+    .pb-mm { position: relative; border: 1px solid var(--gold-bright); border-radius: 18px; padding: 10px 14px 12px; margin-bottom: 12px; background: var(--p-navy-2); }
+    .pb-mm-n { display: block; width: calc(100% - 44px); min-height: 44px; text-align: left; font-family: inherit; font-size: 0.78rem; font-weight: 800; line-height: 1.4; color: var(--gold-bright); background: none; border: none; padding: 0; cursor: pointer; }
+    .pb-mm-x { position: absolute; top: 4px; right: 4px; width: 48px; height: 48px; border: none; background: none; color: #c9d2e3; font-size: 0.9rem; cursor: pointer; }
+    .pb-mm-q { font-size: 1rem; font-weight: 800; line-height: 1.5; color: #fff; margin: 2px 0 4px; overflow-wrap: anywhere; }
+    .pb-mm-w { font-size: 0.76rem; line-height: 1.45; color: #c9d2e3; margin-bottom: 8px; }
+    .pb-mm .btn.btn-sm { min-height: 48px; }
     .mm-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 4px 0 8px; }
     .bmn-mm { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
     .bmn-mm span { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
@@ -4876,7 +4920,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-25.1';
+    const PK_BUILD = '2026-12-29.1';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -8103,12 +8147,13 @@
           </div>`;
       }
       testing.forEach(m => {
+        const dp = mmPredOpen(m).find(p => p.due <= today);
         h += `
           <div class="prac-row">
             <span style="font-size:1.15rem;">🧪</span>
-            <div class="pr-main"><div class="pr-name">${esc(m.name)}</div><div class="pr-q">${esc(m.q || m.core || 'Your model, being tested in life')}</div></div>
+            <div class="pr-main"><div class="pr-name">${esc(m.name)}</div><div class="pr-q">${dp ? '🔮 Did it happen? ' + esc(mmCut(dp.text, 90)) : esc(m.q || m.core || 'Your model, being tested in life')}</div></div>
             <div class="pr-n">${toBn(mmUseDays(m.id).length)}</div>
-            <button type="button" class="pr-plus" onclick="openMyModel('${m.id}', 'use')">Used it</button>
+            <button type="button" class="pr-plus" onclick="openMyModel('${m.id}', ${dp ? `'check', '${dp.id}'` : `'use'`})">${dp ? 'Check' : 'Used it'}</button>
           </div>`;
       });
       pinned.filter(m => m.id !== 'door').forEach(m => {
@@ -8223,7 +8268,9 @@
        The built-in models are archived (state.mmLibArch), never deleted, and can be restored.
        Data: state.mmCustom[] (stage, hunch, core, q, when, limits, ex, like, likeDiff, teach, hist[], created, stageAt{}),
              state.mmIns[] ({id, m, text, d, at, src, srcId, archived}; m '' = not in a model yet),
-             uses are state.reps with r.m = model id (r.note = where, r.held 'y'|'p'|'n', r.learn).
+             uses are state.reps with r.m = model id (r.note = where, r.held 'y'|'p'|'n', r.learn; r.src 'pred' or 'pb', r.srcId).
+       Dec 29: guided Shaping: m.pick[] (up to 3 insight ids), m.share (what they share), m.askAt (question he is on), m.full (prefers the whole form);
+             predictions: m.pred[] ({id, text, d, due, doneOn, held, archived}); a matching model's question in a Problem: x.mmNo[] (models that do not fit it).
        Readiness is a gentle sign, never a lock (except: testing needs the wording, mastery needs "Teach it"). */
     const MM_STAGE = {
       collect: { i: 0, e: '🌱', n: 'Collecting', s: 'Gather your insights under it. No rush.' },
@@ -8244,6 +8291,19 @@
       s.mmCustom.forEach(m => {
         if (!MM_STAGE[m.stage]) m.stage = (m.q || '').trim() ? 'shape' : 'collect';
         ['hunch', 'core', 'when', 'limits', 'ex', 'like', 'likeDiff', 'teach'].forEach(k => { if (typeof m[k] !== 'string') m[k] = ''; });
+        // Dec 29: the guided Shaping (share, pick, askAt, full) and predictions (pred)
+        ['share', 'askAt'].forEach(k => { if (typeof m[k] !== 'string') m[k] = ''; });
+        m.pick = Array.isArray(m.pick) ? m.pick.filter(x => typeof x === 'string').slice(0, 3) : [];
+        m.full = !!m.full;
+        m.pred = Array.isArray(m.pred) ? m.pred.filter(p => p && typeof p === 'object' && typeof p.text === 'string' && p.text.trim()) : [];
+        m.pred.forEach(p => {
+          if (!p.id) p.id = newId('mp_');
+          if (typeof p.d !== 'string' || !p.d) p.d = today;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(p.due || '')) p.due = p.d;
+          if (typeof p.doneOn !== 'string') p.doneOn = '';
+          if (!['y', 'p', 'n'].includes(p.held)) p.held = '';
+          p.archived = !!p.archived;
+        });
         if (!Array.isArray(m.hist)) m.hist = [];
         m.hist = m.hist.filter(h => h && typeof h === 'object' && typeof h.core === 'string');
         if (!m.created) m.created = (s.mmMeta && s.mmMeta[m.id] && s.mmMeta[m.id].at) || today;
@@ -8303,7 +8363,7 @@
     function mmCut(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
     function mmNewModel(name, topic) {
       const today = getLocalTodayISO();
-      const m = { id: newId('mm_'), name: name.trim().slice(0, 140), q: '', archived: false, stage: 'collect', hunch: '', core: '', when: '', limits: '', ex: '', like: '', likeDiff: '', teach: '', hist: [], created: today, createdAt: Date.now(), stageAt: { collect: today } };
+      const m = { id: newId('mm_'), name: name.trim().slice(0, 140), q: '', archived: false, stage: 'collect', hunch: '', core: '', when: '', limits: '', ex: '', like: '', likeDiff: '', teach: '', share: '', pick: [], askAt: '', full: false, pred: [], hist: [], created: today, createdAt: Date.now(), stageAt: { collect: today } };
       state.mmCustom.push(m);
       if (topic && findLearnTopic(topic)) Object.assign(mmMetaEdit(m.id), { topic, at: today });
       return m;
@@ -8323,15 +8383,16 @@
       document.getElementById('mmLibModal').classList.add('open');
       renderMM(true);
     }
-    function openMyModel(id, focus) {
+    function openMyModel(id, focus, pid) {
       if (!mmFind(id)) { openMMLibrary(); return; }
       mv = { view: 'list', id: '', newOpen: false, newName: '' };
       document.getElementById('mmLibModal').classList.add('open');
-      mmOpen(id, focus);
+      mmOpen(id, focus, pid);
     }
-    function mmOpen(id, focus) {
+    function mmOpen(id, focus, pid) {
       mv = { view: 'model', id, newIns: '', menu: '', edit: '', editText: '', moving: '', renaming: false, nameDraft: '', wd: null,
-        useOpen: focus === 'use', use: { where: '', held: '', learn: '' }, back: mv && mv.view === 'sort' ? 'sort' : 'list' };
+        useOpen: focus === 'use', use: { where: '', held: '', learn: '' }, back: mv && mv.view === 'sort' ? 'sort' : 'list', pf: null, ck: null, pic: null, pickAll: false };
+      if (focus === 'check') mmCkStart(pid, true);
       renderMM(true);
       if (focus === 'use') setTimeout(() => { const e = document.getElementById('mmUseWhere'); if (e) e.focus(); }, 240);
     }
@@ -8354,6 +8415,8 @@
       const line = m.core || m.hunch || (ins[0] && ins[0].text) || (m.q ? '❓ ' + m.q : 'No insights yet');
       const chips = [`<i>${toBn(ins.length)} insight${ins.length === 1 ? '' : 's'}${ins.length ? ` · ${toBn(days)} day${days === 1 ? '' : 's'}` : ''}</i>`];
       if (mmStageOf(m) === 'collect' && mmReadyToShape(m)) chips.push('<i class="g">May be ready to shape</i>');
+      const pn = mmPredOpen(m)[0];
+      if (pn) chips.push(pn.due <= getLocalTodayISO() ? '<i class="g">🔮 Prediction to check</i>' : `<i>🔮 Check on ${formatDateBn(pn.due)}</i>`);
       if (uses) chips.push(`<i>Used on ${toBn(uses)} day${uses === 1 ? '' : 's'}</i>`);
       return `
         <button type="button" class="mm-card" onclick="mmOpen('${m.id}')">
@@ -8369,7 +8432,7 @@
       const arch = state.mmLibArch || {};
       const libOff = MM_LIB.filter(m => m.id !== 'door' && arch[m.id]);
       const libOn = MM_LIB.filter(m => m.id !== 'door' && !arch[m.id]);
-      let body = '';
+      let body = mmDueHtml();
       if (unsorted.length) body += `
         <button type="button" class="mm-unsorted" onclick="mv={view:'sort'}; renderMM(true);">
           <span>📥</span><span><b>${toBn(unsorted.length)} insight${unsorted.length === 1 ? '' : 's'} not in a model yet</b><small>Give each one a model</small></span><span class="mm-go">›</span>
@@ -8396,7 +8459,7 @@
             <div class="mm-path-t">How a model becomes yours</div>
             <div class="mm-path-r"><span>🌱</span><div><b>Collect</b>Send insights into a model you name: from ⚡ Open loops, 📝 reflection notes, 📚 Learning or 💡 ideas. Or write them here.</div></div>
             <div class="mm-path-r"><span>✍️</span><div><b>Shape</b>When it feels rich enough, say it in your own words, with the question it makes you ask.</div></div>
-            <div class="mm-path-r"><span>🧪</span><div><b>Test</b>Use it in real life and note whether it held. Each lesson becomes a new insight.</div></div>
+            <div class="mm-path-r"><span>🧪</span><div><b>Test</b>Write what it says will happen, then check. Each lesson becomes a new insight.</div></div>
             <div class="mm-path-r"><span>🏛</span><div><b>Master</b>When you can teach it simply, it is yours.</div></div>
           </div>`;
       }
@@ -8461,7 +8524,7 @@
         <textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="${onIn}('${k}', this)" placeholder="${esc(ph)}">${esc(src[k])}</textarea>`;
       return f('core', 'In my own words', '(needed)', 'What do your insights add up to? One or two sentences, the way you would say it.') +
         f('q', 'The question it makes me ask', '(needed)', 'The question you will ask yourself when you use it.') +
-        f('when', 'When it works', '(optional)', 'The kind of moment or decision where it helps.') +
+        f('when', 'When it works', '(optional)', 'The moments where it helps, in the words you really use. A Problem with the same words shows its question.') +
         f('limits', 'Where it stops working', '(optional)', 'Its limits, so it does not become a hammer that sees nails everywhere.') +
         f('ex', 'An example from my own life', '(optional)', 'A real moment where you saw it.') +
         f('like', 'Looks like a known model?', '(optional)', 'e.g. a model you read about') +
@@ -8473,7 +8536,7 @@
         <div class="mm-cv">
           <div class="mm-cv-core">${esc(m.core || '—')}</div>
           ${m.q ? `<div class="mm-cv-q">❓ ${esc(m.q)}</div>` : ''}
-          ${row('When it works', m.when)}${row('Where it stops working', m.limits)}${row('From my life', m.ex)}
+          ${row('What my insights share', m.share)}${row('When it works', m.when)}${row('Where it stops working', m.limits)}${row('From my life', m.ex)}
           ${m.like && m.like.trim() ? `<div class="mm-cv-r"><small>Looks like</small><div>${esc(m.like)}${m.likeDiff && m.likeDiff.trim() ? `<br/><span class="mm-cv-diff">Mine differs: ${esc(m.likeDiff)}</span>` : ''}</div></div>` : ''}
         </div>`;
     }
@@ -8494,14 +8557,18 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="mv.useOpen=false; renderMM();">Cancel</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="mmLogUse()">Log it ✓</button>
           </div>
-        </div>` : `<button type="button" class="btn btn-gold btn-sm mm-used-btn" onclick="mv.useOpen=true; mv.use={where:'',held:'',learn:''}; renderMM(); setTimeout(()=>{const e=document.getElementById('mmUseWhere'); if(e) e.focus();},60);">＋ I used it</button>`;
+        </div>` : mv.pf ? mmPredFormHtml() : `
+        <div class="mm-two">
+          <button type="button" class="btn btn-outline btn-sm" onclick="mmPfStart()">🔮 Predict first</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="mv.useOpen=true; mv.use={where:'',held:'',learn:''}; renderMM(); setTimeout(()=>{const e=document.getElementById('mmUseWhere'); if(e) e.focus();},60);">＋ I used it</button>
+        </div>`;
       const H = { y: '✓', p: '◐', n: '✗' };
-      return form + (uses.length ? `
+      return form + mmPredRowsHtml(m) + (uses.length ? `
         <div class="mm-uses">
           ${uses.slice(0, 8).map(r => `
             <div class="mm-use-r">
               <span class="mm-use-h ${r.held || ''}">${H[r.held] || '•'}</span>
-              <div><b>${r.note ? esc(r.note) : 'Used it'}</b>${r.learn ? `<small>${esc(mmCut(r.learn, 160))}</small>` : ''}</div>
+              <div><b>${r.src === 'pred' ? '🔮 ' : r.src === 'pb' ? '🧩 ' : ''}${r.note ? esc(r.note) : 'Used it'}</b>${r.learn ? `<small>${esc(mmCut(r.learn, 160))}</small>` : ''}</div>
               <span class="mm-use-d">${formatDateBn(r.d)}</span>
             </div>`).join('')}
           ${uses.length > 8 ? `<div class="hint-line" style="margin:4px 0 0;">${toBn(uses.length - 8)} more uses</div>` : ''}
@@ -8525,17 +8592,19 @@
             <button type="button" class="btn ${ready ? 'btn-gold' : 'btn-outline'} btn-sm" onclick="mmStage('shape')">Start shaping it ›</button>
           </div>`;
       }
+      if (k === 'shape' && !m.full) return `<div class="ed-sec mm-now mm-ask">${head}${mmAskHtml(m)}</div>`;
       if (k === 'shape') return `
         <div class="ed-sec mm-now">${head}
           <div class="ed-sec-sub">Read your insights below, then say what they add up to. It may look like a model you have read about; what makes it yours is your own understanding. It saves as you type.</div>
+          <button type="button" class="mm-link big" onclick="mmAskFull(false)">Ask me one question at a time ›</button>
           ${mmWordingForm(m, 'mmField')}
           <button type="button" class="btn btn-gold btn-sm" onclick="mmStage('test')">Start testing it in life ›</button>
-          <div class="hint-line" style="margin:8px 0 0;">Testing starts once the first two are written. From then on it also shows as a lens in 🚀 Leap Decisions.</div>
+          <div class="hint-line" style="margin:8px 0 0;">Testing starts once the first two are written. From then on it also shows as a lens in 🚀 Leap Decisions, and its question shows in a 🧩 Problem it fits.</div>
         </div>`;
       const ud = mmUseDays(m.id).length;
       if (k === 'test') return `
         <div class="ed-sec mm-now">${head}
-          <div class="ed-sec-sub">A model becomes yours when life tests it. Each time you use it, note where and whether it held. Answers through it in 🚀 Leap Decisions count too.</div>
+          <div class="ed-sec-sub">A model becomes yours when life tests it. Say first what it tells you will happen, then see. Or note a time you used it. Answers through it in 🚀 Leap Decisions and 🧩 Problems count too.</div>
           ${mmUseHtml(m)}
           ${mmMeter('Used on different days', ud, MM_MASTER_DAYS)}
           <label class="field-label">Teach it <span class="field-sub">(explain it to a student in three simple sentences)</span></label>
@@ -8546,6 +8615,7 @@
       return `
         <div class="ed-sec mm-now">${head}
           <div class="ed-sec-sub">It is yours. It still grows: new insights and uses keep refining it.</div>
+          ${mmPicHtml(m)}
           <label class="field-label">How I teach it</label>
           ${mmTa('teach', m, 'Explain it to a student in three simple sentences')}
           ${mmUseHtml(m)}
@@ -8563,7 +8633,7 @@
           <input type="text" id="mmNameIn" value="${esc(mv.nameDraft)}" oninput="mv.nameDraft=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); mmRename();}" maxlength="140" />
           <button type="button" class="btn btn-navy btn-sm" onclick="mmRename()">Save</button>
         </div>` : '';
-      body += mmStageCardHtml(m);
+      body += mv.ck ? mmCkHtml(m) : mmStageCardHtml(m);
       if (k === 'test' || k === 'own') {
         body += `
           <div class="ed-sec">
@@ -8708,6 +8778,7 @@
         if (!last || last.core !== m.core || last.q !== m.q) m.hist.push({ d: today, core: m.core, q: m.q });
       }
       m.stage = to;
+      if (to === 'shape') m.askAt = '';
       m.stageAt[to] = today;
       mmAfterChange();
       const body = document.querySelector('#mmLibPanel .sheet-body');
@@ -8818,6 +8889,503 @@
       mmMetaEdit(id).practice = false;
       mmAfterChange();
       showToast('Archived, not deleted.');
+    }
+
+    /* ---------- ✍️ Shaping, one question at a time (his "Build all 4", Dec 29, 2026) ----------
+       The same fields as the whole form, plus which insights matter most and what they share. Every step can be skipped;
+       the whole form is one tap away (m.full remembers that choice). */
+    const MM_ASK = [
+      { k: 'pick', n: 'Insights', t: 'Which insights matter most?', s: 'Tap up to three: the ones this model could not live without.' },
+      { k: 'share', n: 'What they share', t: 'What do they share?', s: 'Look at them side by side. What one thing runs through all of them?', ph: 'They all say that…' },
+      { k: 'limits', n: 'When it is wrong', t: 'When would this be wrong?', s: 'Think of a moment where following it would mislead you. That is its edge.', ph: 'It stops working when…' },
+      { k: 'core', n: 'Your own words', need: 1, t: 'Now say it in your own words', s: 'One or two sentences, the way you would say it to a friend.', ph: 'What your insights add up to' },
+      { k: 'q', n: 'Its question', need: 1, t: 'What question does it make you ask?', s: 'The one you will ask yourself in the moment.', ph: 'e.g. Am I carrying this, or holding it?' },
+      { k: 'when', n: 'When it helps', t: 'When does it help?', s: 'Name the moments, in the words you really use. When a 🧩 Problem has the same words, this model’s question shows there.', ph: 'e.g. When I am angry and want to reply at once' },
+      { k: 'ex', n: 'An example', t: 'Where have you seen it in your own life?', s: 'One real moment is enough.', ph: 'A moment where you saw it' },
+      { k: 'like', n: 'A known model', t: 'Does it look like a model you know?', s: 'If you have read about something close, name it. If not, skip this.', ph: 'e.g. a model you read about' }
+    ];
+    function mmPicks(m) { const ins = mmInsOf(m.id); return m.pick.map(id => ins.find(n => n.id === id)).filter(Boolean); }
+    function mmAsks(m) {
+      const n = mmInsOf(m.id).length;
+      return MM_ASK.filter(a => a.k === 'pick' ? n > 1 : a.k === 'share' ? m.share.trim() || (n > 1 && mmPicks(m).length !== 1) : true);
+    }
+    function mmAsked(m, a) { return a.k === 'pick' ? mmPicks(m).length > 0 : !!m[a.k].trim(); }
+    // Where to begin: where he left off; a model that already has its words starts at the first empty question
+    function mmAskNow(m) {
+      const L = mmAsks(m);
+      if (m.askAt === 'end' || L.some(a => a.k === m.askAt)) return m.askAt;
+      const from = m.core.trim() ? L.filter(a => a.k !== 'pick' && a.k !== 'share') : L;
+      const a = from.find(x => !mmAsked(m, x));
+      return a ? a.k : 'end';
+    }
+    function mmAskHtml(m) {
+      const L = mmAsks(m), at = mmAskNow(m), i = L.findIndex(a => a.k === at), a = L[i];
+      m.askAt = at; // stay on this question while it is being answered
+      const full = `<button type="button" class="mm-link big" onclick="mmAskFull(true)">See the whole form</button>`;
+      if (!a) {
+        const miss = L.filter(x => x.need && !mmAsked(m, x));
+        return `
+          <div class="mm-ask-t">${miss.length ? 'Almost there' : 'Here is your model'}</div>
+          <div class="mm-ask-s">${miss.length ? 'Testing starts once these are written.' : 'Read it once as if someone else wrote it. Does it sound like you?'}</div>
+          ${['core', 'q', 'share', 'when', 'limits', 'ex', 'like'].some(k => m[k].trim()) ? mmCardView(m) : ''}
+          ${miss.map(x => `<button type="button" class="mm-need" onclick="mmAskGo('${x.k}')"><span>${x.t}</span><b>Write it ›</b></button>`).join('')}
+          <label class="field-label" style="margin-top:12px;">Change an answer</label>
+          <div class="mm-ask-all" style="margin-top:4px;">${L.map(x => `<button type="button" onclick="mmAskGo('${x.k}')">${mmAsked(m, x) ? '✓' : '＋'} ${x.n}</button>`).join('')}</div>
+          <button type="button" class="btn ${miss.length ? 'btn-outline' : 'btn-gold'}" onclick="mmStage('test')">Start testing it in life ›</button>
+          ${full}`;
+      }
+      const picks = mmPicks(m);
+      let ref = '', field = '';
+      if (a.k === 'pick') {
+        const all = mmInsOf(m.id), show = mv.pickAll ? all : all.filter((n, j) => j < 8 || m.pick.includes(n.id));
+        field = show.map(n => { const on = m.pick.includes(n.id); return `<button type="button" class="mm-pick ${on ? 'on' : ''}" aria-pressed="${on}" onclick="mmPickIns('${n.id}')"><i>${on ? '✓' : ''}</i><span>${esc(mmCut(n.text, 240))}</span></button>`; }).join('') +
+          (show.length < all.length ? `<button type="button" class="mm-link big" onclick="mv.pickAll=true; renderMM();">Show all ${toBn(all.length)} insights</button>` : '');
+      } else {
+        if (a.k === 'share' && picks.length) ref = `<div class="mm-ask-ref">${picks.map(n => `<div>${esc(n.text)}</div>`).join('')}</div>`;
+        if (a.k === 'core' && m.share.trim()) ref = `<div class="mm-ask-ref"><small>What they share</small>${esc(m.share)}</div>${m.core.trim() ? '' : `<button type="button" class="mm-link big" onclick="mmAskStart()">Start from these words</button>`}`;
+        if ((a.k === 'q' || a.k === 'when') && m.core.trim()) ref = `<div class="mm-ask-ref"><small>In your own words</small>${esc(m.core)}</div>`;
+        field = `<textarea class="dz-ans grow mm-ta mm-ask-ta" maxlength="${MM_TEXT_MAX}" aria-label="${esc(a.t)}" oninput="mmField('${a.k}', this); mmAskBtn(this.value)" placeholder="${esc(a.ph)}">${esc(m[a.k])}</textarea>` +
+          (a.k === 'like' && m.like.trim() ? `<label class="field-label">How is yours different?</label><textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mmField('likeDiff', this)" placeholder="What your own understanding adds, or where it parts ways">${esc(m.likeDiff)}</textarea>` : '');
+      }
+      const has = mmAsked(m, a);
+      return `
+        <div class="mm-ask-k"><span>Question ${toBn(i + 1)} of ${toBn(L.length)}</span><span>${a.need ? 'Needed for testing' : 'Optional'}</span></div>
+        <div class="mm-bar"><i style="width:${Math.round((i + 1) * 100 / L.length)}%"></i></div>
+        <div class="mm-ask-t">${a.t}</div>
+        <div class="mm-ask-s">${a.s}</div>
+        ${ref}${field}
+        <div class="btn-row" style="margin-top:4px;">
+          <button type="button" class="btn btn-outline btn-sm" ${i ? '' : 'disabled style="visibility:hidden;"'} onclick="mmAskMove(-1)">‹ Back</button>
+          <button type="button" id="mmAskNext" class="btn ${has ? 'btn-gold' : 'btn-outline'} btn-sm" onclick="mmAskMove(1)">${has ? 'Next ›' : 'Skip for now ›'}</button>
+        </div>
+        ${full}`;
+    }
+    function mmAskBtn(v) {
+      const b = document.getElementById('mmAskNext'), has = !!String(v || '').trim();
+      if (!b) return;
+      b.textContent = has ? 'Next ›' : 'Skip for now ›';
+      b.classList.toggle('btn-gold', has);
+      b.classList.toggle('btn-outline', !has);
+    }
+    function mmAskGo(k) {
+      const m = mmFind(mv && mv.id);
+      if (!m) return;
+      m.askAt = k;
+      saveState();
+      renderMM(true);
+    }
+    function mmAskMove(by) {
+      const m = mmFind(mv && mv.id);
+      if (!m) return;
+      const L = mmAsks(m), i = L.findIndex(a => a.k === mmAskNow(m)) + by;
+      mmAskGo(i >= L.length ? 'end' : L[Math.max(0, i)].k);
+    }
+    function mmAskFull(on) {
+      const m = mmFind(mv && mv.id);
+      if (!m) return;
+      m.full = on;
+      saveState();
+      renderMM(true);
+    }
+    function mmAskStart() {
+      const m = mmFind(mv && mv.id);
+      if (!m || m.core.trim()) return;
+      m.core = m.share.trim();
+      saveState();
+      renderMM();
+      const e = document.querySelector('#mmLibPanel .mm-ask-ta');
+      if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); }
+    }
+    function mmPickIns(id) {
+      const m = mmFind(mv && mv.id);
+      if (!m) return;
+      const now = mmPicks(m).map(n => n.id);
+      if (now.includes(id)) m.pick = now.filter(x => x !== id);
+      else if (now.length >= 3) { showToast('Three at most. Tap one to let it go first.'); return; }
+      else m.pick = now.concat(id);
+      saveState();
+      buzz([8]);
+      renderMM();
+    }
+
+    /* ---------- 🔮 Predictions: what the model says will happen, and a day to check it ---------- */
+    function mmPredOpen(m) { return m.pred.filter(p => !p.archived && !p.doneOn).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0); }
+    function mmPredDue() {
+      const t = getLocalTodayISO(), out = [];
+      mmOwnLive().forEach(m => mmPredOpen(m).forEach(p => { if (p.due <= t) out.push({ m, p }); }));
+      return out.sort((a, b) => a.p.due < b.p.due ? -1 : a.p.due > b.p.due ? 1 : 0);
+    }
+    function mmDueHtml() {
+      return mmPredDue().map(({ m, p }) => `
+        <div class="mm-pr due"><div><small>🔮 ${esc(mmCut(m.name, 50))}</small>${esc(mmCut(p.text, 120))}</div><button type="button" class="go" onclick="mmOpen('${m.id}', 'check', '${p.id}')">What happened?</button></div>`).join('');
+    }
+    function mmPredRowsHtml(m) {
+      const t = getLocalTodayISO(), done = m.pred.filter(p => p.doneOn && !p.archived), c = k => done.filter(p => p.held === k).length;
+      return mmPredOpen(m).map(p => `
+        <div class="mm-pr ${p.due <= t ? 'due' : ''}">
+          <div><small>🔮 ${p.due < t ? `Check day was ${formatDateBn(p.due)}` : p.due === t ? 'Check it today' : `Check on ${formatDateBn(p.due)}`}</small>${esc(p.text)}</div>
+          <button type="button" class="go" onclick="mmCkStart('${p.id}')">${p.due <= t ? 'What happened?' : 'Check now'}</button>
+          <button type="button" class="x" onclick="mmPredArchive('${m.id}', '${p.id}', true)" aria-label="Archive this prediction">✕</button>
+        </div>`).join('') +
+        (done.length ? `<div class="hint-line" style="margin:2px 0 8px;">🔮 ${toBn(done.length)} ${done.length === 1 ? 'prediction' : 'predictions'} checked: ${toBn(c('y'))} held, ${toBn(c('p'))} partly, ${toBn(c('n'))} did not hold.</div>` : '');
+    }
+    function mmPfStart() {
+      mv.pf = { text: '', due: addDaysISO(getLocalTodayISO(), 7) };
+      renderMM();
+      const e = document.getElementById('mmPfText');
+      if (e) e.focus();
+    }
+    function mmPfDue(d) { if (/^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= getLocalTodayISO()) { mv.pf.due = d; renderMM(); } }
+    function mmPredFormHtml() {
+      return `
+        <div class="mm-use">
+          <label class="field-label">What does your model say will happen?</label>
+          <textarea id="mmPfText" class="dz-ans grow mm-ta" maxlength="1000" oninput="mv.pf.text=this.value; autoGrow(this)" placeholder="e.g. If I wait one hour before replying, the talk will stay calm">${esc(mv.pf.text)}</textarea>
+          <label class="field-label">Which day will you check it?</label>
+          ${fm3DateChips(mv.pf.due, 'mmPfDue')}
+          <div class="hint-line" style="margin:0 0 8px;">It comes back on that day when you open the app.</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="mv.pf=null; renderMM();">Cancel</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="mmPredSave()">Save</button>
+          </div>
+        </div>`;
+    }
+    function mmPredSave() {
+      const m = mmFind(mv && mv.id), text = String((mv.pf || {}).text || '').trim();
+      if (!m) return;
+      if (!text) { showToast('Write what you expect to happen first.'); return; }
+      m.pred.push({ id: newId('mp_'), text: text.slice(0, 1000), d: getLocalTodayISO(), due: mv.pf.due, doneOn: '', held: '', archived: false });
+      const due = mv.pf.due;
+      mv.pf = null;
+      mmAfterChange();
+      showToast(`🔮 Saved. Check it on ${formatDateBn(due)}.`);
+    }
+    function mmPredFind(m, pid) { return m && m.pred.find(p => p.id === pid) || null; }
+    function mmCkStart(pid, quiet) {
+      const p = mmPredFind(mmFind(mv && mv.id), pid);
+      if (!p || p.doneOn || p.archived) return;
+      mv.ck = { id: pid, held: '', learn: '', move: false };
+      mv.pf = null; mv.useOpen = false;
+      if (!quiet) renderMM(true);
+    }
+    function mmCkHtml(m) {
+      const p = mmPredFind(m, mv.ck.id), ck = mv.ck;
+      if (!p) return '';
+      return `
+        <div class="ed-sec mm-now"><div class="mm-now-k">🔮 On ${formatDateBn(p.d)} you predicted</div>
+          <div class="mm-said">${esc(p.text)}</div>
+          <div class="mm-use" style="margin-bottom:0;">
+            ${ck.move ? `
+              <label class="field-label">Check it on another day</label>
+              ${fm3DateChips('', 'mmCkMove')}
+              <button type="button" class="btn btn-outline btn-sm" onclick="mv.ck.move=false; renderMM();">Cancel</button>` : `
+              <label class="field-label">Did it hold?</label>
+              <div class="mm-held">${[['y', '✓ Held'], ['p', '◐ Partly'], ['n', '✗ Did not hold']].map(([k, l]) => `<button type="button" class="${ck.held === k ? 'on' : ''}" aria-pressed="${ck.held === k}" onclick="mv.ck.held='${k}'; renderMM();">${l}</button>`).join('')}</div>
+              <label class="field-label">${ck.held === 'n' || ck.held === 'p' ? 'What did the model miss?' : 'What did you learn?'} <span class="field-sub">(optional · it is added as a new insight)</span></label>
+              <textarea class="dz-ans grow mm-ta" maxlength="${MM_TEXT_MAX}" oninput="mv.ck.learn=this.value; autoGrow(this)" placeholder="What life showed you about this model">${esc(ck.learn)}</textarea>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="mv.ck=null; renderMM(true);">Later</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="mmCkSave()">Save</button>
+              </div>
+              <button type="button" class="mm-link big" onclick="mv.ck.move=true; renderMM();">Too early to say? Pick another day</button>`}
+          </div>
+        </div>`;
+    }
+    function mmCkMove(d) {
+      const p = mmPredFind(mmFind(mv && mv.id), mv.ck && mv.ck.id);
+      if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(d || '') || d <= getLocalTodayISO()) return;
+      p.due = d;
+      mv.ck = null;
+      mmAfterChange();
+      showToast(`🔮 Check it on ${formatDateBn(d)}.`);
+    }
+    function mmCkSave() {
+      const m = mmFind(mv && mv.id), ck = mv.ck, p = ck && mmPredFind(m, ck.id);
+      if (!p) return;
+      if (!ck.held) { showToast('Choose one: held, partly, or did not hold.'); return; }
+      const today = getLocalTodayISO(), learn = String(ck.learn || '').trim().slice(0, MM_TEXT_MAX);
+      p.held = ck.held; p.doneOn = today;
+      const r = { id: newId('r_'), m: m.id, k: '', d: today, at: Date.now(), note: p.text.slice(0, 300), held: p.held, learn, src: 'pred', srcId: p.id, archived: false };
+      state.reps.push(r);
+      if (learn) state.mmIns.push({ id: newId('mi_'), m: m.id, text: learn, d: today, at: Date.now(), src: 'test', srcId: r.id, archived: false });
+      mv.ck = null;
+      mmAfterChange();
+      buzz([12]);
+      showToast(`🧪 ${{ y: 'It held', p: 'It held partly', n: 'It did not hold. That teaches too' }[p.held]}${learn ? ' · lesson added as an insight' : ''}`);
+    }
+    function mmPredArchive(mid, pid, on) {
+      const p = mmPredFind(mmFind(mid), pid);
+      if (!p) return;
+      p.archived = !!on;
+      mmAfterChange();
+      if (on) lsShowUndo('🗄 Prediction archived', () => { p.archived = false; mmAfterChange(); });
+      else showToast('Restored.');
+    }
+
+    /* ---------- 🧩 The model that fits a Problem: its question, inside the Problem ----------
+       On the phone only. His "When it works" line is compared with the Problem's words. Bengali endings are trimmed
+       (রাগের → রাগ), and a small list joins words of one meaning in both languages (রাগ = angry).
+       It stays quiet unless the match is clear, and it always says which words matched. */
+    const MM_MEAN = [
+      [1, 'angr anger furious irritat temper রাগ রেগে ক্রোধ মেজাজ'],
+      [1, 'fear afraid scare panic anxi worr nervous ভয় ভীত দুশ্চিন্ত উদ্বেগ আতঙ্ক আশঙ্ক টেনশন'],
+      [1, 'sleep insomn bedtime ঘুম'],
+      [1, 'phone mobile scroll facebook youtube instagram screen reels ফোন মোবাইল স্ক্রল ফেসবুক ইউটিউব ইনস্টাগ্রাম স্ক্রিন রিলস'],
+      [1, 'procrastinat postpon delay lazy laziness গড়িমসি টালবাহান আলসেমি আলস্য অলস'],
+      [0.7, 'focus distract attention concentrat মনোযোগ ফোকাস ডিস্ট্রাক'],
+      [1, 'money financ debt loan spend expens টাকা ঋণ খরচ আর্থিক'],
+      [1, 'argu quarrel conflict ঝগড়া তর্ক বিরোধ'],
+      [1, 'family wife husband spouse marriage পরিবার স্ত্রী স্বামী সংসার'],
+      [1, 'child kids daughter parenting সন্তান ছেলে মেয়ে বাচ্চা শিশু'],
+      [1, 'perfect পারফেক্ট নিখুঁত'],
+      [1, 'compar envy jealous তুলনা হিংসা ঈর্ষা'],
+      [1, 'critici সমালোচনা নিন্দা'],
+      [1, 'overwhelm overload stress burnout pressure চাপ স্ট্রেস'],
+      [1, 'habit routine consisten অভ্যাস নিয়মিত ধারাবাহিক'],
+      [1, 'prayer praying salah salat namaz নামাজ নামায সালাত ইবাদত'],
+      [1, 'study exam পড়াশোনা পড়ালেখা পরীক্ষা'],
+      [1, 'diet eating food খাবার খাওয়া ডায়েট'],
+      [1, 'camera speech speaking ক্যামেরা বক্তৃতা'],
+      [1, 'tired exhaust fatigue energy ক্লান্ত অবসাদ এনার্জি'],
+      [0.4, 'decision decid choose choice সিদ্ধান্ত'],
+      [0.4, 'time সময় সময়ে'], [0.4, 'work কাজ'], [0.4, 'problem সমস্যা'], [0.4, 'day days daily দিন প্রতিদিন'], [0.4, 'life জীবন'],
+      [0.4, 'person people someone মানুষ'], [0.4, 'start starting শুরু'], [0.4, 'new নতুন'], [0.4, 'late early দেরি']
+    ].map(([w, l]) => ({ w, l: l.normalize('NFC').split(' ') }));
+    const MM_QUIET = ('when while whenever because every always never should must something anything everything feel feeling feels really much many how why where which who good bad same other before after again still even like want wants know think keep keeps going does doing done make makes takes take way moment moments help helps works working being having ' +
+      'যখন তখন যদি তাহলে কারণ খুব অনেক বেশি কম নয় মনে মনের করতে করার করলে করলেও হচ্ছে হলে হয়ে হতে কোনো কোন আমাদের তোমার তোমাকে নিজের নিজেকে নিজে একজন যায় যাই গেলে গিয়ে থাকে থাকি থাকা পারি পারছি পারা চাই এমন যেন যার যেটা সেটাই সবসময় প্রায় মতো পর আগে পরে বার বারবার মুহূর্ত মুহূর্তে বিষয় জিনিস ভালো খারাপ আরও আবার শুধু এর ওর এক দুই হয়ে যায় ফেলি ফেলে লাগে').normalize('NFC').split(/\s+/);
+    let mmStopC = null;
+    function mmStem(w) {
+      if (/[\u0980-\u09FF]/.test(w)) {
+        const E = ['গুলোকে', 'গুলোর', 'গুলো', 'গুলি', 'দেরকে', 'দের', 'টাকে', 'টার', 'য়ের', 'টা', 'টি', 'ের', 'তে', 'কে', 'রা', 'র', 'য়', 'ে', 'ই', 'ও', 'া', 'ি', 'ী'].map(x => x.normalize('NFC'));
+        for (let n = 0; n < 2; n++) {
+          const e = E.find(x => w.endsWith(x) && (w.slice(0, -x.length).match(/\p{L}/gu) || []).length >= 2);
+          if (!e) break;
+          w = w.slice(0, -e.length);
+        }
+        return w;
+      }
+      let t = w.replace(/'s?$/, '');
+      if (t.length > 5) t = t.replace(/(ing|ed|ly)$/, '');
+      if (t.length > 4) t = t.replace(/ies$/, 'y').replace(/([^s])s$/, '$1');
+      return t.replace(/([bdgklmnprt])\1$/, '$1').replace(/e$/, '');
+    }
+    // text → [{ key, word, w }], one for each meaning or word stem
+    function mmWords(text) {
+      if (!mmStopC) mmStopC = new Set([...AS_STOP].map(x => x.normalize('NFC')).concat(MM_QUIET));
+      const out = new Map();
+      String(text || '').normalize('NFC').toLowerCase().split(/[^\p{L}\p{M}\p{N}']+/u).forEach(word => {
+        if (word.length < (/[\u0980-\u09FF]/.test(word) ? 2 : 3) || mmStopC.has(word) || /^\p{N}+$/u.test(word)) return;
+        const i = MM_MEAN.findIndex(g => g.l.some(p => word === p || (g.w > 0.4 ? word.startsWith(p) : mmStem(word) === mmStem(p))));
+        const key = i >= 0 ? '#' + i : mmStem(word);
+        if (!out.has(key)) out.set(key, { key, word, w: i >= 0 ? MM_MEAN[i].w : 1 });
+      });
+      return [...out.values()];
+    }
+    function mmMatchScore(m, pbName, pbRest) {
+      const mine = new Map(), put = (text, f) => mmWords(text).forEach(t => { if (!mine.has(t.key)) mine.set(t.key, { f, word: t.word }); });
+      put(m.when, 1); put(m.name, 0.8); put(m.q, 0.6); put(m.core, 0.4);
+      const edge = new Set(mmWords(m.limits).map(t => t.key)); // where he wrote that it stops working
+      let v = 0, best = null;
+      const seen = new Set();
+      [...pbName.map(t => [t, 1.6]), ...pbRest.map(t => [t, 1])].forEach(([t, place]) => {
+        if (seen.has(t.key)) return;
+        seen.add(t.key);
+        const x = mine.get(t.key), s = x ? t.w * place * x.f : 0;
+        if (edge.has(t.key) && !(x && x.f === 1)) { v -= t.w * place; return; }
+        v += s;
+        if (s && (!best || s > best.s)) best = { s, here: t.word, there: x.word };
+      });
+      return { m, v, best };
+    }
+    // The clearest match, or null. x is a problem
+    function mmForProblem(x) {
+      const nm = mmWords(x.name), rest = mmWords([x.note, x.outcome].join(' '));
+      if (!nm.length && !rest.length) return null;
+      const today = getLocalTodayISO();
+      const list = mmOwnLive().filter(m => mmActive(m.id) && !x.mmNo.includes(m.id))
+        .map(m => mmMatchScore(m, nm, rest)).filter(r => r.v >= 1.5 && r.best)
+        .sort((a, b) => b.v - a.v || MM_STAGE[mmStageOf(b.m)].i - MM_STAGE[mmStageOf(a.m)].i);
+      if (!list.length) return null;
+      // answered here today already: enough for one day
+      if (state.reps.some(r => !r.archived && r.src === 'pb' && r.srcId === x.id && r.d === today)) return null;
+      return list[0];
+    }
+    function pbMmHtml(x) {
+      if (pb.mmOff || x.status === 'solved' || x.paused || x.archived) return '';
+      const r = pb.mmId && pb.mmAns ? { m: mmFind(pb.mmId), best: pb.mmBest } : mmForProblem(x);
+      if (!r || !r.m) return '';
+      pb.mmId = r.m.id; pb.mmBest = r.best;
+      const { here, there } = r.best;
+      return `
+        <div class="pb-mm">
+          <button type="button" class="pb-mm-x" onclick="pbMmNo()" aria-label="Does not fit this problem">✕</button>
+          <button type="button" class="pb-mm-n" onclick="pbMmModel()">🧠 Your model: ${esc(mmCut(r.m.name, 60))} ›</button>
+          <div class="pb-mm-q">${esc(r.m.q)}</div>
+          <div class="pb-mm-w">${here === there ? `Both mention “${esc(here)}”.` : `“${esc(here)}” here, “${esc(there)}” in your model.`}</div>
+          ${pb.mmOpen ? `
+            <textarea class="dz-ans" id="pbMmIn" maxlength="${MM_TEXT_MAX}" aria-label="Your answer" oninput="pb.mmAns=this.value; autoGrow(this); updatePbStatus()" placeholder="What do you see when you ask it here?">${esc(pb.mmAns)}</textarea>
+            <button type="button" class="btn btn-gold btn-sm" onclick="pbMmSave()">Save</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="pb.mmOpen=true; renderProblemSheet(); (document.getElementById('pbMmIn')||{focus(){}}).focus();">Answer it</button>`}
+        </div>`;
+    }
+    function pbMmNo() {
+      const x = pb && findProblem(pb.id), id = pb && pb.mmId;
+      if (!x || !id) return;
+      const keep = pb.mmAns;
+      x.mmNo.push(id);
+      pb.mmOff = true; pb.mmAns = ''; pb.mmOpen = false;
+      saveState();
+      renderProblemSheet();
+      lsShowUndo('🧠 This model will not show here again', () => {
+        x.mmNo = x.mmNo.filter(z => z !== id);
+        saveState();
+        if (pb && pb.id === x.id) { pb.mmOff = false; pb.mmAns = keep; pb.mmOpen = !!keep; renderProblemSheet(); }
+      });
+    }
+    // Opens the model; closing it comes back to the Problem
+    function pbMmModel() {
+      if (!pb || !pb.mmId) return;
+      if (pbUnsaved()) { showToast('“Save” first, then open.'); return; }
+      const rid = pb.id, id = pb.mmId;
+      closeModal('problemModal');
+      pb = null;
+      pbReturnId = rid;
+      openMyModel(id);
+    }
+    // The answer becomes a note of the Problem, and one use of the model
+    function pbMmCommit(x) {
+      const a = String((pb && pb.mmAns) || '').trim(), m = a && mmFind(pb.mmId);
+      if (!m) return false;
+      const today = getLocalTodayISO();
+      x.reflections.push({ id: newId('pr_'), iso: today, text: `🧠 ${m.q}\n${a}`, archived: false });
+      state.reps.push({ id: newId('r_'), m: m.id, k: '', d: today, at: Date.now(), note: x.name, held: '', learn: '', src: 'pb', srcId: x.id, archived: false });
+      pb.mmAns = ''; pb.mmOpen = false;
+      return true;
+    }
+    function pbMmSave() {
+      const x = pb && findProblem(pb.id);
+      if (!x) return;
+      if (!pbMmCommit(x)) { showToast('Write a few words first.'); return; }
+      saveState();
+      renderProblemSheet();
+      renderAll();
+      showToast('🧠 Saved in this problem’s notes, and counted as a use of the model.');
+    }
+
+    /* ---------- 🖼 A mastered model as one picture, for a class or a book ---------- */
+    function mmPicKey(m) { return JSON.stringify([m.name, m.core, m.q, mv.pic.ex ? m.ex : '', mv.pic.dark, state.userName]); }
+    function mmPicHtml(m) {
+      if (!mv.pic) return `<button type="button" class="btn btn-gold btn-sm mm-used-btn" style="min-height:48px;" onclick="mv.pic={dark:true, ex:true, url:'', key:''}; renderMM();">🖼 Make a picture card</button>`;
+      const p = mv.pic, ok = p.key === mmPicKey(m);
+      if (!ok) setTimeout(mmPicDraw, 0);
+      return `
+        <div class="mm-use">
+          <div class="mm-pic-o" role="group" aria-label="Card look">
+            <button type="button" class="${p.dark ? 'on' : ''}" aria-pressed="${p.dark}" onclick="mv.pic.dark=true; renderMM();">Dark, for a class</button>
+            <button type="button" class="${p.dark ? '' : 'on'}" aria-pressed="${!p.dark}" onclick="mv.pic.dark=false; renderMM();">Light, for a book</button>
+            ${m.ex.trim() ? `<button type="button" class="${p.ex ? 'on' : ''}" aria-pressed="${p.ex}" onclick="mv.pic.ex=!mv.pic.ex; renderMM();">${p.ex ? '✓' : '＋'} My example</button>` : ''}
+          </div>
+          ${m.ex.trim() ? '' : '<div class="hint-line" style="margin:6px 0 0;">Add an example from your life with ✎ Edit below, and it shows on the card.</div>'}
+          <div id="mmPicBox">${p.url ? `<img class="f2-st-img" src="${p.url}" alt="Picture card of this model" />` : '<div class="hint-line" style="margin:14px 0;">Drawing the card…</div>'}</div>
+          <div class="mm-pic-a">
+            <button type="button" class="btn btn-gold btn-sm" onclick="mmPicSave()">Save picture</button>
+            ${navigator.share ? '<button type="button" class="btn btn-outline btn-sm" onclick="mmPicShare()">↗ Share</button>' : ''}
+            <button type="button" class="btn btn-outline btn-sm" onclick="mv.pic=null; renderMM();">Close card</button>
+          </div>
+          <div class="hint-line" style="margin:8px 0 0;">If it does not appear in your Downloads, long-press the picture above or take a screenshot.</div>
+        </div>`;
+    }
+    // Bengali letters are drawn in their own font: it has to be loaded before the canvas is painted
+    async function mmPicFonts(text) {
+      if (!document.fonts || !document.fonts.load) return;
+      const jobs = [];
+      ['Inter', 'Noto Sans Bengali'].forEach(f => [500, 600, 700, 800].forEach(w => jobs.push(document.fonts.load(`${w} 40px "${f}"`, text))));
+      await Promise.race([Promise.all(jobs).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+    }
+    async function mmPicDraw() {
+      const v = mv, m = v && mmFind(v.id);
+      if (!m || !v.pic) return;
+      const key = mmPicKey(m), d = { name: m.name, core: m.core, q: m.q, ex: v.pic.ex ? m.ex : '', dark: v.pic.dark, by: (state.userName || '').trim() };
+      if (v.pic.key === key || v.pic.busy === key) return;
+      v.pic.busy = key;
+      await mmPicFonts([d.name, d.core, d.q, d.ex, d.by].join(' ') + ' অA');
+      if (mv !== v || !v.pic || v.pic.busy !== key) return;
+      try { v.pic.c = mmPicCanvas(d); v.pic.url = v.pic.c.toDataURL('image/png'); } catch (e) { v.pic.busy = ''; showToast('Could not draw the picture on this phone.'); return; }
+      v.pic.key = key; v.pic.busy = '';
+      const box = document.getElementById('mmPicBox');
+      if (box) box.innerHTML = `<img class="f2-st-img" src="${v.pic.url}" alt="Picture card of this model" />`;
+    }
+    // Lines that fit a width: keeps his line breaks, and breaks a word only when it is wider than the card
+    function mmPicLines(x, text, maxW) {
+      const out = [];
+      String(text).trim().split(/\n+/).forEach(par => fm2Wrap2(x, par.trim(), maxW).forEach(line => {
+        if (x.measureText(line).width <= maxW) { out.push(line); return; }
+        const g = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('bn').segment(line)].map(s => s.segment) : Array.from(line);
+        let cur = '';
+        g.forEach(ch => { if (cur && x.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; } else cur += ch; });
+        if (cur) out.push(cur);
+      }));
+      return out;
+    }
+    function mmPicCanvas(d) {
+      const W = 1080, P = 92, F = "'Inter', 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif";
+      const T = d.dark ? { bg: ['#0b1528', '#0f1d36', '#13264a'], name: '#ffffff', core: '#e8ecf4', q: '#ffe39e', qb: 'rgba(212,166,72,0.13)', ql: 'rgba(212,166,72,0.55)', ex: '#c9d2e3', gold: '#d4a648', on: '#0f1d36', foot: '#aeb8cc' }
+        : { bg: ['#fffdf7', '#fffdf7', '#f9f6ee'], name: '#0f1d36', core: '#1c222e', q: '#0f1d36', qb: '#f5efe0', ql: '#d9c38f', ex: '#4c5a75', gold: '#b8892c', on: '#ffffff', foot: '#646b78' };
+      const c = document.createElement('canvas');
+      c.width = W; c.height = 10;
+      let x = c.getContext('2d');
+      const plan = k => {
+        const blk = (text, wt, size, lh, w) => { const s = Math.round(size * k); x.font = `${wt} ${s}px ${F}`; const L = mmPicLines(x, text, w); return { L, s, lh: s * lh, font: x.font, h: L.length * s * lh }; };
+        const b = { name: blk(d.name, 800, d.name.length > 40 ? 64 : 80, 1.36, W - 2 * P), core: blk(d.core, 600, 46, 1.55, W - 2 * P), q: blk(d.q, 700, 42, 1.5, W - 2 * P - 200) };
+        if (d.ex.trim()) b.ex = blk(d.ex, 500, 35, 1.58, W - 2 * P - 36);
+        b.h = 62 + b.name.h + 58 + b.core.h + 54 + Math.max(b.q.h, 72) + 72 + (b.ex ? 50 + b.ex.h : 0);
+        return b;
+      };
+      const top = P, foot = 128;
+      let k = 1, b = plan(k);
+      while (b.h > 1350 - top - foot && k > 0.62) { k -= 0.04; b = plan(k); }
+      // long words of his are never cut: the card grows instead
+      const H = Math.max(1350, Math.ceil(b.h + top + foot));
+      c.height = H;
+      x = c.getContext('2d');
+      const bg = x.createLinearGradient(0, 0, W * 0.4, H);
+      T.bg.forEach((col, i) => bg.addColorStop([0, 0.6, 1][i], col));
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      if (d.dark) {
+        const glow = x.createRadialGradient(W * 0.88, 0, 10, W * 0.88, 0, 560);
+        glow.addColorStop(0, 'rgba(243,198,95,0.20)'); glow.addColorStop(1, 'rgba(243,198,95,0)');
+        x.fillStyle = glow; x.fillRect(0, 0, W, H);
+      }
+      x.textBaseline = 'alphabetic';
+      const put = (bl, left, y0, color) => { x.font = bl.font; x.fillStyle = color; bl.L.forEach((l, i) => x.fillText(l, left, y0 + i * bl.lh + bl.lh / 2 + bl.s * 0.35)); };
+      let y = top + Math.max(0, H - top - foot - b.h) * 0.42;
+      x.fillStyle = T.gold; x.font = `800 27px ${F}`; x.fillText('MENTAL MODEL', P, y + 26);
+      y += 62;
+      put(b.name, P, y, T.name); y += b.name.h + 22;
+      x.fillStyle = T.gold; x.fillRect(P, y, 96, 6); y += 36;
+      put(b.core, P, y, T.core); y += b.core.h + 54;
+      const qh = Math.max(b.q.h, 72) + 72, r = 28;
+      x.beginPath(); x.moveTo(P + r, y); x.arcTo(W - P, y, W - P, y + qh, r); x.arcTo(W - P, y + qh, P, y + qh, r); x.arcTo(P, y + qh, P, y, r); x.arcTo(P, y, W - P, y, r); x.closePath();
+      x.fillStyle = T.qb; x.fill(); x.strokeStyle = T.ql; x.lineWidth = 2; x.stroke();
+      x.beginPath(); x.arc(P + 76, y + qh / 2, 36, 0, Math.PI * 2); x.fillStyle = T.gold; x.fill();
+      x.fillStyle = T.on; x.font = `800 44px ${F}`; x.textAlign = 'center'; x.fillText('?', P + 76, y + qh / 2 + 16); x.textAlign = 'left';
+      put(b.q, P + 142, y + (qh - b.q.h) / 2, T.q); y += qh;
+      if (b.ex) { y += 50; x.fillStyle = T.gold; x.fillRect(P, y + 8, 5, b.ex.h - 16); put(b.ex, P + 36, y, T.ex); }
+      x.font = `700 26px ${F}`; x.fillStyle = T.foot;
+      if (d.by) x.fillText(mmPicLines(x, d.by, W - 2 * P - 260)[0], P, H - 58);
+      x.fillStyle = T.gold; x.textAlign = d.by ? 'right' : 'left'; x.fillText('Focus Manager', d.by ? W - P : P, H - 58);
+      return c;
+    }
+    function mmPicReady() {
+      const m = mmFind(mv && mv.id);
+      if (m && mv.pic && mv.pic.c && mv.pic.key === mmPicKey(m)) return m;
+      showToast('One moment, the card is still being drawn.');
+      return null;
+    }
+    function mmPicFile(m) { return `model-${m.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 40) || 'card'}.png`; }
+    function mmPicSave() { const m = mmPicReady(); if (m) fmPicSave(mv.pic.c, mmPicFile(m), 'Your phone did not save it. Long-press the picture, or take a screenshot.'); }
+    function mmPicShare() {
+      const m = mmPicReady();
+      if (m) fmPicShare(mv.pic.c, mmPicFile(m), m.name, [m.name, '', m.core, '', '❓ ' + m.q].concat(mv.pic.ex && m.ex.trim() ? ['', m.ex] : []).join('\n'), () => showToast('Could not share from this phone. Save the picture instead.'));
     }
 
     /* ---------- 🧠 Add to a model: one picker for every place an insight comes from ---------- */
@@ -12943,7 +13511,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'intent', e: '◉', n: 'Intention behavior' },
       { k: 'auto', e: '⟳', n: 'Automate behavior' }
     ];
-    const PB_RETURN_MODALS = ['addPromiseModal', 'taskModal', 'decModal', 'decSessionModal', 'bmModal', 'promiseEditModal'];
+    const PB_RETURN_MODALS = ['mmLibModal', 'addPromiseModal', 'taskModal', 'decModal', 'decSessionModal', 'bmModal', 'promiseEditModal'];
     let pbReturnId = null;
     let pendingProblemLink = null;
 
@@ -12966,6 +13534,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         });
         // 🧩 ওয়ার্কস্পেস (v10): কাঙ্ক্ষিত ফল, থামানো, প্রতিফলন, সব মডিউলের লিংক
         if (typeof x.outcome !== 'string') x.outcome = '';
+        x.mmNo = Array.isArray(x.mmNo) ? x.mmNo.filter(d => typeof d === 'string') : []; // models he said do not fit this problem
         x.paused = !!x.paused && x.status !== 'solved';
         x.reflections = Array.isArray(x.reflections) ? x.reflections.filter(r => isObj(r) && typeof r.text === 'string' && r.text.trim()) : [];
         x.reflections.forEach(r => {
@@ -13024,7 +13593,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let x = findProblemByName(nm);
       let back = false;
       if (!x) {
-        x = { id: newId('pb_'), name: nm, note: String(note || '').trim(), status: 'open', archived: false, created: getLocalTodayISO(), solvedLog: [], checks: [], outcome: '', paused: false, reflections: [], links: [] };
+        x = { id: newId('pb_'), name: nm, note: String(note || '').trim(), status: 'open', archived: false, created: getLocalTodayISO(), solvedLog: [], checks: [], outcome: '', paused: false, reflections: [], links: [], mmNo: [] };
         state.problems.push(x);
       } else {
         x.archived = false;
@@ -13242,7 +13811,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function openProblem(id) {
       const x = findProblem(id);
       if (!x) return;
-      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', goalId: x.goalId || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false };
+      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', goalId: x.goalId || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false, mmOpen: false, mmAns: '', mmOff: false };
       pb.orig = JSON.stringify([pb.name, pb.note, pb.outcome, pb.goalId]);
       document.getElementById('problemModal').classList.add('open');
       renderProblemSheet(true);
@@ -13255,7 +13824,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       setTimeout(() => { const el = document.getElementById('pbfName'); if (el) el.focus(); }, 250);
     }
     function pbDirty() { return !!pb && JSON.stringify([pb.name, pb.note, pb.outcome, pb.goalId || '']) !== pb.orig; }
-    function pbUnsaved() { return pbDirty() || !!(pb && pb.refl && pb.refl.trim()); }
+    function pbUnsaved() { return pbDirty() || !!(pb && ((pb.refl && pb.refl.trim()) || (pb.mmAns && pb.mmAns.trim()))); }
     function pbSet(k, val) {
       if (!pb) return;
       pb[k] = val;
@@ -13373,6 +13942,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <button type="button" class="pbw-edit" onclick="pbToggleEdit()">${pb.edit ? '▴ Close edit' : '✎ Name, details, desired outcome'}</button>
         </div>
         ${pb.edit ? pbEditFields() : ''}
+        ${pbMmHtml(x)}
         <div class="ed-sec">
           <div class="ed-sec-title">🧰 Resources · ${toBn(res.length)}</div>
           <div class="ed-sec-sub">One problem, many paths. Each item stays in its own place; here it is only linked. Marking it here marks it there too.</div>
@@ -13570,6 +14140,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       x.outcome = pb.outcome.trim();
       x.goalId = validGoalId(pb.goalId);
       if (pb.refl && pb.refl.trim()) x.reflections.push({ id: newId('pr_'), iso: getLocalTodayISO(), text: pb.refl.trim(), archived: false });
+      pbMmCommit(x);
       saveState();
       closeModal('problemModal');
       pb = null;
@@ -17425,8 +17996,17 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let url;
       try { url = r.c.toDataURL('image/png'); } catch (e) { url = ''; }
       if (url) fm2StoryPreview(url);
+      fmPicSave(r.c, name, 'Your phone did not save it. Use the picture below, or “Copy text”.');
+    }
+    function fm2StoryShare() {
+      let r;
+      try { r = fm2StoryCanvas(); } catch (e) { fm2StoryCopy(); return; }
+      fmPicShare(r.c, `attention-story-${r.X.S.key}.png`, 'Attention Story', fm2StoryText(r.X), fm2StoryCopy);
+    }
+    // Any drawn picture (Attention Story, a model's card): to Downloads, or to the phone's share sheet
+    function fmPicSave(c, name, fail) {
       try {
-        r.c.toBlob(b => {
+        c.toBlob(b => {
           if (!b) return;
           const u = URL.createObjectURL(b);
           const a = document.createElement('a');
@@ -17434,18 +18014,16 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           document.body.appendChild(a); a.click();
           setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 4000);
         }, 'image/png');
-        showToast('🖼 Picture sent to your Downloads. If it is not there, use the picture below.');
-      } catch (e) { showToast('Your phone did not save it. Use the picture below, or “Copy text”.'); }
+        showToast('🖼 Picture sent to your Downloads. If it is not there, use the picture on this page.');
+      } catch (e) { showToast(fail); }
     }
-    function fm2StoryShare() {
-      let r;
-      try { r = fm2StoryCanvas(); } catch (e) { fm2StoryCopy(); return; }
-      r.c.toBlob(b => {
+    function fmPicShare(c, name, title, text, fallback) {
+      c.toBlob(b => {
         try {
-          const file = b ? new File([b], `attention-story-${r.X.S.key}.png`, { type: 'image/png' }) : null;
-          if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Attention Story' }).catch(() => {});
-          else navigator.share({ title: 'Attention Story', text: fm2StoryText(r.X) }).catch(() => {});
-        } catch (e) { fm2StoryCopy(); }
+          const file = b ? new File([b], name, { type: 'image/png' }) : null;
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title }).catch(() => {});
+          else navigator.share({ title, text }).catch(() => {});
+        } catch (e) { fallback(); }
       }, 'image/png');
     }
 
@@ -17786,8 +18364,17 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>`;
       }
       if (state.fm.simple) return h;
-      const ck = fm3Checks();
-      if (ck.length && state.fm.decCkHide !== today) {
+      // One check-back place for both: a model's prediction (its day was chosen by hand, so it goes first) and a decision's 30/90 days
+      const ck = fm3Checks(), pd = mmPredDue();
+      if (pd.length && state.fm.decCkHide !== today) {
+        const { m, p } = pd[0], go = `openMyModel('${m.id}', 'check', '${p.id}')`, more = pd.length - 1 + ck.length;
+        h += `
+          <div class="fm-card f3-chk">
+            <button type="button" class="fm-card-m" onclick="${go}"><b>🔮 You predicted this. What actually happened?</b><small>${esc(fmCut(p.text, 60))}${more ? ` · +${toBn(more)} more` : ''}</small></button>
+            <button type="button" class="fm-card-b" onclick="${go}">Answer</button>
+            <button type="button" class="fm-x" onclick="state.fm.decCkHide=getLocalTodayISO(); saveState(); renderAll();" aria-label="Hide for today">✕</button>
+          </div>`;
+      } else if (ck.length && state.fm.decCkHide !== today) {
         const r = ck[0], days = fm3CheckDue(r) === 'd90' ? 90 : 30;
         h += `
           <div class="fm-card f3-chk">
@@ -18652,6 +19239,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       (state.identities || []).filter(x => x.archived).forEach(x => add('Identity', '🪪', 'i:' + x.id, x.name, `restoreIdentity('${x.id}')`));
       (state.cinbox || []).filter(x => x.status === 'discarded').forEach(x => add('Inbox idea', '📥', 'c:' + x.id, x.title, `ciRestore('${x.id}')`, x.decidedISO));
       (state.mmCustom || []).filter(x => x.archived).forEach(x => add('Mental model', '🧠', 'm:' + x.id, x.name, `mlRestore('${x.id}')`));
+      (state.mmCustom || []).forEach(m => (m.pred || []).filter(p => p.archived).forEach(p => add('Prediction', '🔮', 'q:' + p.id, p.text, `mmPredArchive('${m.id}', '${p.id}', false)`)));
       (state.reps || []).filter(r => r.archived).forEach(r => add(r.k === 'irr' ? 'Paused decision' : r.k === 'rev' ? 'Fast decision' : 'Practice', r.k === 'irr' ? '🚪' : r.k === 'rev' ? '↩' : '🧠', 'r:' + r.id, r.note || r.exp || 'No note', `uxRestoreRep('${r.id}')`));
       return out;
     }
@@ -20614,6 +21202,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const c = planCounts();
       if (id === 'task' || id === 'recurring') return c[id];
       if (id === 'decj') return fm3Due().length + fm3Checks().length;
+      if (id === 'openMMLibrary') return mmPredDue().length;
       if (id === 'problems') return liveProblems().filter(pbNeedsCheck).length;
       if (id === 'modes') return fdCounts().bmLeft;
       if (id === 'inbox') { const x = ciCounts(); return (x.new || 0) + (x.pending || 0); }
@@ -20621,7 +21210,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     // Problems has its own count in the bottom bar and Behavior Modes sit on Today; Simple hides both
     function svDue() {
-      const ids = svView() === 'simple' ? ['task', 'recurring', 'decj', 'modes', 'problems'] : ['task', 'recurring', 'decj'];
+      const ids = svView() === 'simple' ? ['task', 'recurring', 'decj', 'openMMLibrary', 'modes', 'problems'] : ['task', 'recurring', 'decj', 'openMMLibrary'];
       return ids.map(id => ({ id, n: svDueN(id) })).filter(x => x.n);
     }
     // What the week or the month asks for now
@@ -20794,7 +21383,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function svBand() {
       const n = svStage(), chip = (id, k) => { const i = svItem(id); return `<button type="button" class="sv-chip" onclick="svAct('${id}')">${i.e} ${i.t}${k ? `<i>${toBn(k)}</i>` : ''}</button>`; };
       const shown = document.querySelector('#fmTodayContainer .f3-card, #fmTodayContainer .f3-chk');
-      const due = svDue().filter(x => !svPinned(x.id) && !svInStage(x.id) && !(x.id === 'decj' && shown)), kept = svKept().filter(id => id !== 'map');
+      const due = svDue().filter(x => !svPinned(x.id) && !svInStage(x.id) && !((x.id === 'decj' || x.id === 'openMMLibrary') && shown)), kept = svKept().filter(id => id !== 'map');
       if (svView() === 'simple') return `<div class="sv-two" style="margin-top:0;"><button type="button" onclick="openNight()">🌙 Day Close</button><button type="button" onclick="svOthers()">▦ All other tools</button></div>`;
       return `
         ${n ? `<div class="sv-tiles ${n === 1 ? 'two' : ''}" style="--sv:var(--sv-${n})">${svTools().filter(t => t.id !== 'map').map(t => `<button type="button" class="ux-rl" onclick="svAct('${t.id}')"><span>${t.e}</span><b>${t.t}</b>${uxDot(t.id)}<small>${t.s}</small></button>`).join('')}</div>` : ''}
