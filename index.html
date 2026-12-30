@@ -3396,10 +3396,26 @@
     .fm-leg span { display: inline-flex; align-items: center; gap: 5px; }
     .fm-leg i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
     .fm-leg b { color: var(--i-navy); }
-    .fm-dc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px 8px; margin-bottom: 14px; }
-    .fm-dc-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .fm-dc-h b { font-size: 0.88rem; color: var(--i-navy); }
-    .fm-dc-h span { font-size: 0.75rem; color: var(--muted); }
+    /* Day Close: did the energy go where he meant it to? */
+    .en-k { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.6px; color: var(--muted); margin: 10px 0 5px; }
+    .dz-step-head + .en-k { margin-top: 0; }
+    .en-d { display: flex; gap: 8px; padding: 3px 0; font-size: 0.9rem; line-height: 1.4; color: var(--text); }
+    .en-d > i { flex: none; width: 16px; font-style: normal; font-weight: 800; color: var(--muted); }
+    .en-d.ok > i { color: var(--i-2f8a5c); }
+    .en-d > span { min-width: 0; overflow-wrap: anywhere; }
+    .en-d small { display: block; font-size: 0.75rem; color: var(--muted); }
+    .en-d small s { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .en-n { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .en-w { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; font-size: 0.82rem; color: var(--text); }
+    .en-w span { overflow-wrap: anywhere; }
+    .en-w i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+    .en-w i.un { background: #c25e5e; }
+    .en-h { margin-top: 10px; }
+    .en-a { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .en-a button { font-family: inherit; font-size: 0.92rem; font-weight: 700; min-height: 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+    .en-a button.on { background: var(--s-navy); color: #fff; border-color: var(--l-on); }
+    .lk-en { font-size: 0.92rem; line-height: 1.5; color: var(--text); margin: 12px 0 0; }
+    .lk-en b { color: var(--i-navy); }
     /* Hour Log page */
     .fm-hl-day { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 8px; }
     .fm-hl-day b { font-size: 1rem; color: var(--i-navy); }
@@ -5058,7 +5074,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.8';
+    const PK_BUILD = '2026-12-30.9';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5371,6 +5387,7 @@
       migrateVitalState(s);
       migrateTodoState(s);
       migrateLookState(s);
+      migrateEnergyState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -13218,7 +13235,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
       /* ৫ · রাতের প্রশ্ন */
       const journalHtml = `
-        <textarea id="nightReflect" class="grow" style="min-height:52px; margin-bottom:0;" placeholder="One line is enough (optional)" oninput="saveNightReflect(this.value); autoGrow(this)">${esc(state.journal[iso] || '')}</textarea>`;
+        <textarea id="nightReflect" class="grow" style="min-height:52px; margin:10px 0 0;" placeholder="Which of my desires did I strengthen most today? (optional)" aria-label="Which of my desires did I strengthen most today? Optional" oninput="saveNightReflect(this.value); autoGrow(this)">${esc(state.journal[iso] || '')}</textarea>`;
 
       /* ৬ · শর্ত */
       const condHtml = conds.map((c, i) => {
@@ -13242,12 +13259,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
       const body = `
         <div class="sheet-body">
-          ${fmDayCloseHtml()}
           ${nightStep(1, 'Today’s marks', '✓ or ✗ on each. ✗ is an event, not a verdict.', marksHtml, { ok: marksOk && act.length })}
           ${nightStep(2, 'Clear your mind', 'Each loop closes once it has a place. First check whether it links to something older.', loopsHtml, { ok: loopsOk })}
           ${nightStep(3, 'Check progress', lines.length ? 'Compare with your definition. Tap what happened.' : '', progHtml, { ok: pr.state === 'yes' })}
           ${nightStep(4, 'Identity votes', 'Which person today’s actions voted for.', idnHtml, {})}
-          ${nightStep(5, 'Night question', 'Which of my desires did I strengthen most today?', journalHtml, {})}
+          ${nightStep(5, 'Did your energy go where you meant it to?', '', enNightHtml(iso) + journalHtml, { ok: !!state.energy[iso] })}
           ${nightStep(6, 'Shutdown conditions', ready ? 'All conditions met. Time to rest.' : `${toBn(conds.length - metN)} left`, condHtml, { ok: ready, id: 'ntConds', cls: 'final' })}
         </div>`;
 
@@ -15750,16 +15766,22 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const r = pullRank(g);
       return r > 0 ? PULL_COLORS[(r - 1) % PULL_COLORS.length] : '#8a8f99';
     }
-    // Today's Pull: the one picked today, or #1 when none is picked
+    // Today's Pull: the one picked by hand today, or the Pull of the first decision in Today's Vital Few, or #1 (Dec 30, 2026)
+    function pullLead() {
+      let g = null;
+      try { const x = vfItems()[0]; g = x ? vfPull(x.gid) : null; } catch (e) { g = null; } // before the Vital Few module is ready, #1 leads
+      if (g && g.status === 'active') return { g, picked: false, vital: true };
+      const top = activeGoals()[0];
+      return top ? { g: top, picked: false, vital: false } : null;
+    }
     function pullToday() {
       const today = getLocalTodayISO();
       const pd = state.pullDay || {};
       if (pd.iso === today) {
         const g = findGoal(pd.id);
-        if (g && !g.archived && g.status === 'active' && !isUninvited(g)) return { g, picked: true };
+        if (g && !g.archived && g.status === 'active' && !isUninvited(g)) return { g, picked: true, vital: false };
       }
-      const top = activeGoals()[0];
-      return top ? { g: top, picked: false } : null;
+      return pullLead();
     }
     function focusGoal() { const t = pullToday(); return t ? t.g : null; }
     function goalWeekStart(iso) { return addDaysISO(iso, -WEEK_ORDER.indexOf(parseISO(iso).getDay())); }
@@ -15896,7 +15918,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <button type="button" class="gl-line pl-line" onclick="openPullPick()" style="--pc:${pullColor(t.g)}">
             <span class="gl-line-k">◉ Today’s Pull</span>
             <span class="gl-line-t">${esc(t.g.title)}</span>
-            <span class="gl-line-d">${n ? `${toBn(n)} ${pullMovesWord(n)}` : (t.picked ? 'picked' : '#1')}</span>
+            <span class="gl-line-d">${n ? `${toBn(n)} ${pullMovesWord(n)}` : (t.picked ? 'picked' : t.vital ? '◆ your first decision' : '#1')}</span>
             <span class="gl-line-go">›</span>
           </button>`;
       } else {
@@ -15999,8 +16021,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!panel) return;
       const today = getLocalTodayISO();
       const t = pullToday();
-      const list = activeGoals();
-      panel.innerHTML = sheetHead('◉ TODAY’S PULL', 'One Pull for today', 'Singular focus: the one that gets your best attention today. If you pick none, #1 leads.', "closeModal('pullPickModal')") + `
+      const list = activeGoals(), L = t && t.picked ? pullLead() : t;
+      panel.innerHTML = sheetHead('◉ TODAY’S PULL', 'One Pull for today', 'It follows your first decision in Today’s Vital Few. With none there, #1 leads. Tap another to change it for today.', "closeModal('pullPickModal')") + `
         <div class="sheet-body">
           ${list.map((g, i) => {
             const on = t && t.g.id === g.id;
@@ -16008,11 +16030,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             return `
               <button type="button" class="pp-row ${on ? 'on' : ''}" onclick="pullSetToday('${g.id}')">
                 <span class="pm-rank" style="${pullFill(g)}">${toBn(i + 1)}</span>
-                <span class="pp-name">${esc(g.title)}<small>${n ? `${toBn(n)} ${pullMovesWord(n)} today` : 'No move yet today'}</small></span>
-                <span class="pp-mark">${on ? (t.picked ? '◉' : '◉ #1') : '○'}</span>
+                <span class="pp-name">${esc(g.title)}<small>${n ? `${toBn(n)} ${pullMovesWord(n)} today` : 'No move yet today'}${L && L.vital && L.g.id === g.id ? ' · ◆ your first decision' : ''}</small></span>
+                <span class="pp-mark">${on ? (t.picked || t.vital ? '◉' : '◉ #1') : '○'}</span>
               </button>`;
           }).join('') || fmEmpty('No ranked Pulls yet', 'Name what deserves your attention, then pick one for today.', 'Deen · AMC · Family', { e: '🧲', b: '＋ Name a Pull', fn: `closeModal('pullPickModal'); openGoal()` })}
-          ${t && t.picked ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="pullSetToday('')">Let #1 lead today</button>` : ''}
+          ${t && t.picked ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="pullSetToday('')">${L && L.vital ? '◆ Follow my first decision again' : 'Let #1 lead today'}</button>` : ''}
         </div>
         <div class="sheet-foot">
           <button type="button" class="btn btn-outline" onclick="closeModal('pullPickModal'); openGoalsSection();">🧲 All Pulls</button>
@@ -16029,7 +16051,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       renderAll();
       if (isOpen('pullPickModal')) renderPullPick();
       const t = pullToday();
-      showToast(t ? `◉ Today’s Pull: “${t.g.title.length > 30 ? t.g.title.slice(0, 30) + '…' : t.g.title}”${t.picked ? '' : ' (#1 leads)'}` : 'No Pull for today');
+      showToast(t ? `◉ Today’s Pull: “${t.g.title.length > 30 ? t.g.title.slice(0, 30) + '…' : t.g.title}”${t.picked ? '' : t.vital ? ' (your first decision)' : ' (#1 leads)'}` : 'No Pull for today');
     }
     function goalSetFocus(id) { pullSetToday(id); }
 
@@ -16073,7 +16095,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const n = goalMovesOn(t.g, today);
         focusHtml = `
           <button type="button" class="gl-focus" onclick="openPullPick()">
-            <div class="gl-focus-l">◉ TODAY’S PULL${t.picked ? '' : ' · #1 LEADS'}</div>
+            <div class="gl-focus-l">◉ TODAY’S PULL${t.picked ? '' : t.vital ? ' · ◆ DECISION 1' : ' · #1 LEADS'}</div>
             <div class="gl-focus-t">${esc(t.g.title)}</div>
             <div class="gl-focus-m">${toBn(n)} ${pullMovesWord(n)} today · tap to change</div>
           </button>`;
@@ -16081,7 +16103,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         focusHtml = `
           <div class="gl-focus empty">
             <div class="gl-focus-l">◉ TODAY’S PULL</div>
-            <div class="gl-focus-t">Name the Pulls that deserve your attention, then rank them. #1 leads each day.</div>
+            <div class="gl-focus-t">Name the Pulls that deserve your attention, then rank them. #1 leads until you decide your Vital Few.</div>
           </div>`;
       }
       const cards = act.map((g, i) => {
@@ -16286,7 +16308,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             </div>` : ''}
           <label class="check-row" style="margin:0;">
             <input type="checkbox" ${ge.focus ? 'checked' : ''} ${ge.status === 'achieved' ? 'disabled' : ''} onchange="ge.focus=this.checked" />
-            <span><strong>◉ Today’s Pull</strong><br/><span style="color:var(--muted); font-size:0.76rem;">One at a time, for today. With none picked, #1 leads.</span></span>
+            <span><strong>◉ Today’s Pull</strong><br/><span style="color:var(--muted); font-size:0.76rem;">One at a time, for today. Not picked by hand, it follows your first decision, or #1.</span></span>
           </label>
         </div>
         <div class="ed-sec">
@@ -17244,19 +17266,41 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!t.length) return '';
       return `<div class="fm-leg">${t.slice(0, max || 6).map(x => { const i = fmInfo(x.e); return `<span><i style="background:${i.c}"></i>${esc(fmCut(i.t, 16))} <b>${toBn(x.n)}h</b></span>`; }).join('')}</div>`;
     }
-    // Day Close: the coloured timeline of the day
-    function fmDayCloseHtml() {
+    /* Day Close: did the energy go where he meant it to? What was decided this morning, where the day's moves and hours
+       really went, and one tap. (Dec 30, 2026; it took the place of the old night question and of the hours block)
+       state.energy = { iso: 'y' yes | 'p' partly | 'n' no }; a second tap on the same answer takes it back. */
+    const EN_ANS = [['y', 'Yes'], ['p', 'Partly'], ['n', 'No']];
+    function enSet(v) {
       const iso = getLocalTodayISO();
-      const un = fmUnlogged(iso);
-      const t = fmDayTally(iso);
-      const lost = t.filter(x => x.e.k === 'u').reduce((a, x) => a + x.n, 0);
+      if (state.energy[iso] === v) delete state.energy[iso]; else state.energy[iso] = v;
+      buzz([10]);
+      saveState();
+      renderNight();
+    }
+    function enNightHtml(iso) {
+      const items = vfItems(), top = items.slice(0, VF_TOP), t = pullToday(), v = state.energy[iso] || '';
+      const A = pullAttention('today'), un = fmUnlogged(iso);
+      const meant = top.length
+        ? top.map(x => { const g = vfPull(x.gid); return `<div class="en-d ${x.done ? 'ok' : ''}"><i>${x.done ? '✓' : '○'}</i><span>${esc(fmCut(x.text, 80))}${g ? `<small><s style="background:${pullColor(g)}"></s>${esc(fmCut(g.title, 30))}</small>` : ''}</span></div>`; }).join('') + (items.length > top.length ? `<div class="en-n">and ${toBn(items.length - top.length)} more</div>` : '')
+        : `<div class="en-n">${t ? `No decision was written today. Today’s Pull: <b>${esc(fmCut(t.g.title, 40))}</b>` : 'No decision was written today.'}</div>`;
+      const w = A.rows.filter(r => r.n).sort((a, b) => b.n - a.n).map(r => [pullColor(r.g), r.g.title, r.n]);
+      if (A.none) w.push([PULL_NONE_COLOR, 'No Pull', A.none]);
+      if (A.uninv) w.push(['', 'Uninvited', A.uninv]);
+      const went = w.length
+        ? `${pullBarHtml(A)}<div class="en-w">${w.map(x => `<span><i class="${x[0] ? '' : 'un'}" ${x[0] ? `style="background:${x[0]}"` : ''}></i>${esc(fmCut(x[1], 22))} <b>${toBn(x[2])}</b></span>`).join('')}</div>`
+        : '<div class="en-n">Nothing counted yet. Marks, decisions, hours and focus time count.</div>';
       return `
-        <div class="fm-dc">
-          <div class="fm-dc-h"><b>🕐 Where your hours went today</b><span>${toBn(fmHoursLogged(iso))} logged${lost ? ` · ${toBn(lost)} to uninvited Pulls` : ''}</span></div>
-          ${fmTimelineHtml(iso)}
-          ${fmLegendHtml(iso, 5)}
-          ${un.length ? `<button type="button" class="mini-link" onclick="openHour('${iso}')">Fill ${toBn(un.length)} empty ${un.length === 1 ? 'hour' : 'hours'} →</button>` : ''}
-        </div>`;
+        <div class="en-k">You meant</div>${meant}
+        <div class="en-k">It went</div>${went}
+        ${fmHoursLogged(iso) ? `<div class="en-h">${fmTimelineHtml(iso)}</div>` : ''}
+        ${fmHoursLogged(iso) && un.length ? `<button type="button" class="mini-link" onclick="openHour('${iso}')">Fill ${toBn(un.length)} empty ${un.length === 1 ? 'hour' : 'hours'} →</button>` : ''}
+        <div class="en-a" role="group" aria-label="Did your energy go where you meant it to?">${EN_ANS.map(a => `<button type="button" class="${v === a[0] ? 'on' : ''}" aria-pressed="${v === a[0]}" onclick="enSet('${a[0]}')">${a[1]}</button>`).join('')}</div>`;
+    }
+    // One line for the weekly look back: only nights that were answered
+    function enWeekHtml(start, end) {
+      const d = Object.keys(state.energy).filter(k => k >= start && k <= end), n = d.length, c = v => d.filter(k => state.energy[k] === v).length;
+      if (!n) return '';
+      return `<div class="lk-en">Your energy went where you meant it to on <b>${toBn(c('y'))} of ${toBn(n)}</b> ${n === 1 ? 'night' : 'nights'}${c('p') ? `, and partly on ${toBn(c('p'))}` : ''}.</div>`;
     }
     // Hour Log page (☰ › Focus Defense › Hour Log)
     let fmHlDay = '';
@@ -17421,7 +17465,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       fmCk = null;
       if (currentTab !== 'today') switchTab('today');
       const tp = pullToday();
-      if (g && !(tp && tp.picked && tp.g.id === id)) pullSetToday(id);
+      if (g && !(tp && (tp.picked || tp.vital) && tp.g.id === id)) pullSetToday(id);
       else { renderAll(); showToast(`◉ ${g ? fmCut(g.title, 30) : 'Today’s Pull'} until the next check`); }
     }
 
@@ -19889,7 +19933,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       btn.classList.toggle('hidden', sortMode || (!has && !rest));
       btn.setAttribute('aria-expanded', String(!less));
       const nx = less && !state.fm.simple ? guideNext() : null;
-      const inside = [has ? 'Today’s Pull' : '', nx && nx.s.id !== 'd_pick' ? esc(nx.s.t) : '', rest ? `${toBn(rest)} more` : ''].filter(Boolean).join(' · ');
+      const inside = [has ? 'Today’s Pull' : '', nx ? esc(nx.s.t) : '', rest ? `${toBn(rest)} more` : ''].filter(Boolean).join(' · ');
       btn.innerHTML = less ? `<b>Show more <span>▾</span></b>${inside ? `<small>${inside}</small>` : ''}` : '<b>Show less <span>▴</span></b>';
     }
     function uxFoldToggle() {
@@ -20428,9 +20472,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
         auto: guideTopFed },
 
-      { id: 'd_vital', ph: 'day', when: 'Morning', opt: true, t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
+      { id: 'd_vital', ph: 'day', when: 'Morning', t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result, and say what each is for. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
         auto: () => vfItems().length > 0 },
-      { id: 'd_pick', ph: 'day', when: 'Morning', t: 'Pick Today’s Pull', d: 'Choose the one Pull that gets your best attention today. If you pick none, #1 leads.', where: 'Today › Today’s Pull',
+      { id: 'd_pick', ph: 'day', when: 'Morning', opt: true, t: 'Change Today’s Pull', d: 'It follows your first decision by itself, or #1 when there is none. Change it here only when the day calls for another.', where: 'Today › Today’s Pull',
         auto: () => (state.pullDay || {}).iso === getLocalTodayISO() },
       { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See your 1 to 3 promises and when you will do each. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
         auto: () => getHabitTodayCounts().done > 0 },
@@ -20537,10 +20581,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (r) return r;
       }
       const st = id => guideStep(id);
-      if (h >= 4 && h < 15 && activeGoals().length && !guideDone(st('d_pick'))) {
-        const r = pick('d_pick', h < 12 ? 'Morning' : 'Today', st('d_pick'));
-        if (r) return r;
-      }
+      // The morning step, the Vital Few, asks for itself at the top of Today
       if (h >= 19 || h < 4) {
         if (!guideDone(st('d_close'))) { const r = pick('d_close', 'Tonight', st('d_close')); if (r) return r; }
         else if (state.goals.some(g => !g.archived) && !guideDone(st('d_map'))) { const r = pick('d_map', 'Tonight', st('d_map')); if (r) return r; }
@@ -20683,7 +20724,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="wt-k">THEN, EVERY DAY</div>
           <div class="wt-t">Morning, during the day, night</div>
           <div class="wt-list">
-            <div><b>☀️ Morning</b>Decide your Vital Few · pick Today’s Pull · look at your promises</div>
+            <div><b>☀️ Morning</b>Decide your Vital Few, the first one leads Today’s Pull · look at your promises</div>
             <div><b>◉ After each prayer</b>One Tap Check: what is pulling you right now?</div>
             <div><b>⏱ During the day</b>＋1 when attention slips · ideas to Inbox · stuck → Problems</div>
             <div><b>🌙 Night</b>Close the day · look at the Attention Map</div>
@@ -21912,7 +21953,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       else if (id === 'back') jrGo('jrBack');
       else if (id === 'lmap') switchTab('strength');
       else if (id === 'deep') { openFocus(); if (!state.fm.focus.run) { fmFoc.min = 45; renderFocus(); } }
-      else if (id === 'pick') guideGo('d_pick');
       else if (id === 'drift') fm2DriftOpen();
       else if (id === 'vital') vfGo();
       else { const i = svItem(id); if (i) facAct(i); }
@@ -22055,7 +22095,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function svDrawer(top, util) {
       const today = getLocalTodayISO(), n = svStage(), v = svView();
       const loop = [
-        ['pick', '◎', 'Pick', 'Today’s Pull', (state.pullDay || {}).iso === today],
+        ['vital', '◎', 'Pick', 'Your Vital Few', vfItems().length > 0],
         ['openCheck', '◉', 'Catch', 'One Tap Check', fmChecks(today).length > 0],
         ['openNight', '🌙', 'Close', 'Day Close', !!(state.shutdown && state.shutdown.log && state.shutdown.log[today])]
       ];
@@ -22462,6 +22502,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Data: task.won / output.won = { v 'b' big | 's' small | '', d: the day it was finished, at: the day he answered, p: promise id, b: behavior id }
              state.look = { last: looked back up to this day, hide: week start the card is hidden for }
        ===================================================================== */
+    function migrateEnergyState(s) {
+      const e = s.energy && typeof s.energy === 'object' && !Array.isArray(s.energy) ? s.energy : {};
+      s.energy = {};
+      Object.keys(e).forEach(k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && ['y', 'p', 'n'].includes(e[k])) s.energy[k] = e[k]; });
+    }
     // (runs inside migrateState: keep it free of this module's variables)
     function migrateLookState(s) {
       const isObj = v => v && typeof v === 'object' && !Array.isArray(v), day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
@@ -22582,7 +22627,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function lkHtml() {
       const W = lkWeek(fmRepOff), n = W.rows.length, open = W.rows.filter(r => !r.v).length, now = fmRepOff === 0;
       const left = W.left ? '<div class="lk-n" style="margin:6px 0 0;">Worship, and what is tied to it, is not asked about here.</div>' : '';
-      const head = '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
+      const head = enWeekHtml(W.start, W.end) + '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
       const auto = lkAutoHtml();
       if (!n) return `<div class="lk" id="lkBox">${head}${fmEmpty(now ? 'No finished decision to look at yet' : 'No finished decision to look at in this week', 'What you tick in Today’s Vital Few and in Leap Decisions comes here.', '', { e: '◆' })}${left}${auto}</div>`;
       const made = lkMade(), top = lkAll || n <= LK_TOP + 1 ? W.rows : W.rows.slice(0, LK_TOP);
