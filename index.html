@@ -2805,6 +2805,7 @@
 
     .bm-item { background: var(--p-navy); border: 1px solid rgba(212, 166, 72, 0.18); border-left: 3px solid var(--gold-bright); border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; color: #e8ecf4; }
     .bm-item.bm-intent { border-left-style: double; border-left-width: 4px; }
+    .bm-open { cursor: pointer; }
     .bm-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .bm-item-name { font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.35; }
     .bm-ico { color: var(--gold-bright); margin-right: 7px; }
@@ -4920,7 +4921,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.1';
+    const PK_BUILD = '2026-12-30.2';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5066,7 +5067,8 @@
         reminderTime: '21:30',
         setup: defaultSetup(),
         nights: Array.from({ length: NIGHTS }, (_, i) => blankNight(i)),
-        celebratedMilestones: []
+        celebratedMilestones: [],
+        moved: null, away: [], fromB: ''
       };
     }
 
@@ -5117,6 +5119,7 @@
         if (typeof p.floor !== 'string') p.floor = '';
         // ⚖️ Sent to Behavior Modes: moved {b: behavior id, iso, rit}, away [{from, to}] = days it spent there
         if (!p.moved || typeof p.moved !== 'object' || !p.archived || typeof p.moved.b !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.moved.iso || '')) p.moved = null;
+        if (typeof p.fromB !== 'string') p.fromB = ''; // id of the behavior it came from
         p.away = Array.isArray(p.away) ? p.away.filter(a => a && typeof a.from === 'string' && typeof a.to === 'string') : [];
       });
 
@@ -13751,7 +13754,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pbStatus(r) {
       const it = r.item;
       const today = getLocalTodayISO();
-      if (it.archived) return { t: r.k === 'promise' && it.moved ? '⚖️ Moved to Behavior Modes · history kept' : '🗄 Archived · kept in its own module', due: false, done: false, cls: 'off' };
+      if (it.archived) return { t: r.k === 'promise' && it.moved ? '⚖️ Moved to Behavior Modes · history kept' : r.k === 'bm' && b2pLive(it) ? '🎯 Moved to Promises · history kept' : '🗄 Archived · kept in its own module', due: false, done: false, cls: 'off' };
       if (r.k === 'promise') {
         const tried = wasTried(it) ? ' · Tested' : '';
         if (it.automatic) return { t: `⚙️ Automatic · ${toBn(totalKept(it))} ✓ total`, due: false, done: false, cls: 'ok' };
@@ -14559,7 +14562,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <summary>🗄 Archive (${toBn(archived.length)})</summary>
           ${archived.map(b => `
             <div class="bm-arch-row">
-              <span>${esc(b.name)}<small>${b.archivedISO ? formatDateBn(b.archivedISO) + ' · archived' : ''} · history kept</small></span>
+              <span>${esc(b.name)}<small>${b.archivedISO ? formatDateBn(b.archivedISO) + ' · archived' : ''} · ${b2pLive(b) ? 'now a 🎯 promise' : 'history kept'}</small></span>
               <button type="button" class="btn btn-sm btn-outline" onclick="bmRestore('${b.id}')">Restore</button>
             </div>`).join('')}
         </details>` : '';
@@ -14600,11 +14603,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </div>` : '';
       return `
         <div class="bm-item pk-sortable bm-${b.mode} ${e.s === 'y' ? 'is-y' : e.s === 'n' ? 'is-n' : ''}" data-sk="b:${b.id}">
+          <div class="bm-open" onclick="openBmEdit('${b.id}')">
           <div class="bm-item-top">
             <div class="bm-item-name"><span class="bm-ico">${M.ico}</span>${pullDot(b.goalId)}${esc(b.name)}</div>
-            <button type="button" class="bm-edit" onclick="openBmEdit('${b.id}')" aria-label="Edit">✎</button>
+            <button type="button" class="bm-edit" aria-label="Edit">✎</button>
           </div>
           ${sub}
+          </div>
           ${bmTimerHtml(b, iso)}
           <div class="bm-marks">
             <button type="button" class="bm-mk y ${e.s === 'y' ? 'on' : ''}" onclick="bmMark('${b.id}', 'y')">${M.yes}</button>
@@ -14895,6 +14900,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="sheet-why">${auto ? 'What should happen without thinking: one trigger, one default action.' : 'Where attention is needed: one daily intention, one cue.'}</div>
         </div>
         <div class="sheet-body">
+          ${bmEditId ? b2pBtn(findBehavior(bmEditId)) : ''}
           <div class="card">
             <div class="seg bm-seg">
               <button type="button" class="seg-btn ${auto ? 'active' : ''}" onclick="bmEditSwitch('auto')">${BM.auto.ico} AUTOMATE</button>
@@ -14911,7 +14917,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <p class="hint-line" style="margin:${state.goals.length ? '10px' : '0'} 0 0;">Mark: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · plus optional reflection'}</p>
           </div>
           ${bmFromPid ? p2bNote(findPromise(bmFromPid)) : ''}
-          ${bmEditId ? p2bBackBtn(bmEditId) + jrEditBtn('b', bmEditId) : ''}
+          ${bmEditId ? jrEditBtn('b', bmEditId) : ''}
         </div>
         <div class="sheet-foot" style="grid-template-columns:${bmEditId || bmFromPid ? '1fr 2fr' : '1fr'};">
           ${bmFromPid ? `<button type="button" class="btn btn-outline" onclick="closeModal('bmModal')">Cancel</button>` : ''}
@@ -14963,6 +14969,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function bmRestore(id) {
       const b = findBehavior(id);
       if (!b) return;
+      if (b.archived && b2pLive(b)) { b2pBack(b2pLive(b).id, id); return; }
       b.archived = false;
       b.archivedISO = '';
       saveState();
@@ -14974,7 +14981,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Any promise can move: open it and tap “Send to Behavior Modes”, then choose AUTOMATE or INTENTION.
        It is a move: the promise is archived with every ✓ and ✗, and a behavior with its name, plan, Pull,
        problems, path setting and today’s mark takes its place. promise.moved and behavior.fromP tie the two.
-       Going back (Undo, ✎ on the behavior, or Restore) archives the behavior and brings its marks to the promise.
+       Going back (Undo, the button on the behavior, or Restore) archives the behavior and brings its marks to the promise.
        Days spent there and left unmarked are not misses (promise.away). */
     function p2bAway(p, iso) {
       return (!!p.moved && iso >= p.moved.iso) || (p.away || []).some(a => iso >= a.from && iso < a.to);
@@ -14982,10 +14989,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     // The active behavior this promise became, or null
     function p2bLive(p) { const b = p && p.moved && findBehavior(p.moved.b); return b && !b.archived ? b : null; }
     // The same practice marked in both places on one day is one move, not two
-    function p2bSame(b, iso) {
-      const p = b.fromP ? findPromise(b.fromP) : null;
-      return !!p && nightStatusOn(p, iso) === 'kept';
-    }
+    function p2bSame(b, iso) { return b2pTwins(b).some(p => nightStatusOn(p, iso) === 'kept'); }
     function p2bMarks(p) {
       const c = { y: 0, n: 0 };
       const add = s => { if (s === 'kept') c.y++; else if (s === 'broken') c.n++; };
@@ -15012,6 +15016,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (p.archived) {
         const b = p2bLive(p);
         return b ? btn(`p2bShow('${b.id}')`, 'Now in Behavior Modes', `${BM[b.mode].ico} ${BM[b.mode].name}: “${esc(fmCut(b.name, 40))}”. Tap to open it.`) : '';
+      }
+      const home = p.fromB && findBehavior(p.fromB);
+      if (home && home.archived) {
+        const c = b2pMarks(home);
+        return btn(`b2pBack('${p.id}', '${home.id}')`, `Send back to ${BM[home.mode].name}`, livePromises().length > 1
+          ? `It came from there${c.y + c.n ? ` with ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗, all saved` : ''}. Your marks here go back with it.` : 'Add another promise first; the app needs at least one.');
       }
       return btn(`p2bOpen('${p.id}')`, 'Send to Behavior Modes', livePromises().length > 1
         ? 'As AUTOMATE or INTENTION. Its ✓ and ✗ stay saved.' : 'Add another promise first; the app needs at least one.');
@@ -15045,7 +15055,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               <li>It leaves your promises, and you mark it here from now on.${st ? ` Today’s ${st === 'kept' ? '✓' : '✗'} comes along.` : ''}</li>
               <li class="keep">${c.y + c.n ? `Its ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗ stay saved.` : 'Everything you wrote in it stays saved.'} The move is not a miss.</li>
               ${idn && !idn.archived ? `<li class="tip">Its past votes for ${idn.emoji} ${esc(idn.name)} stay. Behaviors do not vote, so new ones stop.</li>` : ''}
-              <li class="tip">To bring it back later: ✎ on the behavior › Make it a promise again.</li>
+              <li class="tip">To bring it back later: tap the behavior › Make it a promise again.</li>
             </ul>
           </div>`;
     }
@@ -15053,7 +15063,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const today = getLocalTodayISO(), st = statusOnDateRaw(p, today);
       b.fromP = p.id;
       if (p.jrs) b.jrs = p.jrs;
-      if (st) b.log[today] = { s: st === 'kept' ? 'y' : 'n', r: 0, note: '' };
+      if (st) b.log[today] = Object.assign({ r: 0, note: '' }, b.log[today], { s: st === 'kept' ? 'y' : 'n' });
       state.problems.forEach(x => { if (pbIsLinked(x, 'promise', p.id)) pbLink(x, 'bm', b.id); });
       p.moved = { b: b.id, iso: today, rit: p.ritualId || '' };
       p.archived = true;
@@ -15076,22 +15086,137 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         });
         if (!b.archived) { b.archived = true; b.archivedISO = today; }
       }
-      if (m.iso < today) p.away.push({ from: m.iso, to: today });
+      if (m.iso < today) (p.away = p.away || []).push({ from: m.iso, to: today });
       if (m.rit && state.rituals.some(r => r.id === m.rit)) p.ritualId = m.rit;
       p.moved = null;
     }
-    function p2bBackBtn(bid) {
-      const p = state.promises.find(x => x.moved && x.moved.b === bid);
-      if (!p) return '';
-      const c = p2bMarks(p);
-      return `<button type="button" class="fs-edit" onclick="p2bBack('${p.id}')"><span>🎯</span><span><b>Make it a promise again</b><small>It came from a promise${c.y + c.n ? ` with ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗, all saved` : ''}. Your marks here go back with it.</small></span></button>`;
-    }
-    function p2bBack(pid) {
+    function p2bBack(pid, bid) {
+      const p = findPromise(pid), today = getLocalTodayISO();
+      if (!p) return;
       const snap = JSON.stringify(state);
+      if (!p.moved || p.moved.b !== bid) {
+        // Both were archived in between: its days away start after the last night it was marked
+        let last = addDaysISO(p.startDate, -1);
+        p.nights.forEach((n, i) => { if (n.status) last = addDaysISO(p.startDate, i); });
+        const from = addDaysISO(last, 1);
+        p.moved = { b: bid, iso: from < today ? from : today, rit: '' };
+      }
       closeModal('bmModal');
       restorePromise(pid);
       renderModesTab();
       fmShowUndo('Back in your promises', snap);
+    }
+
+    /* ---------- ⚖️ → 🎯 Send a behavior to Promises (Tahsin, 30 Dec 2026) ----------
+       The same move the other way: tap the behavior, then “Send to Promises”. A new promise starts its 40 nights
+       today with the same name, plan, Pull, problems, path setting and today’s mark; the behavior is archived with
+       every mark, reflection and timer minute. promise.fromB ties the two. One that came from a promise goes back
+       to that promise. Going back (Undo, the button on the promise, or Restore) reopens the same behavior and
+       brings the marks along, so no copies pile up. */
+    let b2pDraft = null;
+    // Promises that are the same practice as this behavior
+    function b2pTwins(b) { return state.promises.filter(p => (p.fromB && p.fromB === b.id) || (b.fromP && b.fromP === p.id)); }
+    function b2pLive(b) { return b2pTwins(b).find(p => !p.archived) || null; }
+    function b2pMarks(b) {
+      const v = Object.values(b.log);
+      return { y: v.filter(e => e.s === 'y').length, n: v.filter(e => e.s === 'n').length };
+    }
+    function b2pBtn(b) {
+      const btn = (fn, t, s) => `<button type="button" class="fs-edit" onclick="${fn}"><span>🎯</span><span><b>${t}</b><small>${s}</small></span></button>`;
+      const live = b2pLive(b);
+      if (live) return btn(`b2pShow('${live.id}')`, b.archived ? 'Now a promise' : 'Also in your promises', `“${esc(fmCut(live.title, 40))}”. Tap to open it.`);
+      if (b.archived) return '';
+      const old = state.promises.find(p => p.moved && p.moved.b === b.id) || b2pTwins(b).filter(p => !p2bLive(p)).pop();
+      if (old) {
+        const c = p2bMarks(old);
+        return btn(`p2bBack('${old.id}', '${b.id}')`, 'Make it a promise again', `It was a promise${c.y + c.n ? ` with ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗, all saved` : ' before'}. Your marks here go back with it.`);
+      }
+      return btn(`b2pOpen('${b.id}')`, 'Send to Promises', 'As a 40-night promise. Its marks and reflections stay saved.');
+    }
+    function b2pShow(pid) {
+      const back = pbReturnId;
+      pbReturnId = null;
+      closeModal('bmModal');
+      pbReturnId = back;
+      openPromiseEdit(pid);
+    }
+    function b2pOpen(bid) {
+      const b = findBehavior(bid);
+      if (!b || b.archived || b2pLive(b)) return;
+      bmReadForm(); // what was just typed in the sheet comes along
+      const auto = bmEditMode === 'auto';
+      b2pDraft = { bid, name: bmDraft.name || b.name, when: auto ? bmDraft.trigger : bmDraft.cue, where: '', what: auto ? bmDraft.action : bmDraft.intention, goalId: bmDraft.goalId || '' };
+      b2pRender();
+    }
+    function b2pRender() {
+      const d = b2pDraft, b = findBehavior(d.bid), c = b2pMarks(b), st = bmEntry(b, getLocalTodayISO()).s;
+      const notes = bmNotesCount(b), f = (k, label, ph) => `<label class="field-label" for="b2p_${k}">${label}</label><input type="text" id="b2p_${k}" maxlength="160" value="${esc(d[k])}" oninput="b2pDraft.${k} = this.value" placeholder="${ph}" />`;
+      document.getElementById('bmPanel').innerHTML = sheetHead('🎯 PROMISES', 'Send to Promises', 'One small thing, marked ✓ or ✗ every night for 40 nights.', "closeModal('bmModal')") + `
+        <div class="sheet-body">
+          <div class="card">
+            ${f('name', 'Short name of the promise', 'e.g. Phone away')}
+            ${f('when', 'When?', 'e.g. At 11 PM')}
+            ${f('where', 'Where?', 'e.g. Outside the bedroom')}
+            ${f('what', 'What and how much?', 'e.g. Charge the phone in another room')}
+            ${goalPickerHtml('b2p_goalId', d.goalId, 'b2pDraft.goalId = this.value')}
+          </div>
+          <div class="ed-sec">
+            <div class="ed-sec-title">What happens to the behavior</div>
+            <ul class="fs-list" style="margin-top:8px;">
+              <li>It leaves Behavior Modes, and its 40 nights start today.${st ? ` Today’s ${st === 'y' ? '✓' : '✗'} comes along.` : ''}</li>
+              <li class="keep">${c.y + c.n ? `Its ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗ stay saved` : 'Everything in it stays saved'}${notes ? `, with ${toBn(notes)} ${notes === 1 ? 'reflection' : 'reflections'}` : ''}. The streak of 28 starts new.</li>
+              ${b.mode === 'intent' ? '<li class="tip">A promise has no daily timer or awareness score.</li>' : ''}
+              <li class="tip">To bring it back later: open the promise › Send back to ${BM[b.mode].name}.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sheet-foot" style="grid-template-columns:1fr 2fr;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('bmModal')">Cancel</button>
+          <button type="button" class="btn btn-gold" onclick="b2pSave()">Send to Promises</button>
+        </div>`;
+      document.querySelector('#bmPanel .sheet-body')?.scrollTo(0, 0);
+    }
+    function b2pSave() {
+      const d = b2pDraft, b = d && findBehavior(d.bid), today = getLocalTodayISO();
+      if (!b || b.archived || b2pLive(b)) return;
+      if (!d.name.trim()) { showToast('Give the promise a name.'); document.getElementById('b2p_name')?.focus(); return; }
+      const snap = JSON.stringify(state);
+      if (state.bmRun && state.bmRun.id === b.id) bmTimerEnd(true);
+      const p = createPromiseObj(d.name.trim(), today), st = bmEntry(b, today).s;
+      Object.assign(p.setup, { firstWhen: d.when.trim(), firstWhere: d.where.trim(), firstWhat: d.what.trim() });
+      Object.assign(p, { fromB: b.id, goalId: validGoalId(d.goalId), identityId: '', floor: '' });
+      if (b.jrs) p.jrs = b.jrs;
+      if (st) p.nights[0].status = st === 'y' ? 'kept' : 'broken';
+      state.promises.push(p);
+      state.problems.forEach(x => { if (pbIsLinked(x, 'bm', b.id)) pbLink(x, 'promise', p.id); });
+      b.archived = true;
+      b.archivedISO = today;
+      b2pDraft = null;
+      expandedKey = null;
+      normalizeOrderOf(state);
+      saveState();
+      closeModal('bmModal');
+      renderModesTab();
+      renderAll();
+      fmShowUndo('Sent to 🎯 Promises', snap);
+    }
+    function b2pBack(pid, bid) {
+      const p = findPromise(pid), b = findBehavior(bid);
+      if (!b || !p2bCan(p) || !p2bLeave()) return;
+      const snap = JSON.stringify(state), from = b.archivedISO || getLocalTodayISO();
+      // every night marked while it was a promise comes home; notes and minutes already there stay
+      jrNights(p, (iso, s) => { if (s && iso >= from) b.log[iso] = Object.assign({ r: 0, note: '' }, b.log[iso], { s: s === 'kept' ? 'y' : 'n' }); });
+      b.archived = false;
+      b.archivedISO = '';
+      bmMode = b.mode;
+      p2bMove(p, b);
+      saveState();
+      const ret = pbReturnId;
+      pbReturnId = null;
+      renderModesTab();
+      renderAll();
+      if (ret && findProblem(ret)) openProblem(ret);
+      fmShowUndo(`Back in ${BM[b.mode].ico} ${BM[b.mode].name}`, snap);
     }
 
     /* =====================================================================
@@ -16115,7 +16240,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let tail = '';
       if (x.status === 'committed' && x.link) {
         const ref = x.link.kind === 'promise' ? state.promises.find(p => p.id === x.link.id) : findBehavior(x.link.id);
-        tail = `<div class="ci-link">→ ${x.link.kind === 'promise' && !(ref && ref.moved) ? '🎯 Promise' : '⚖️ Behavior'}${ref ? '' : ' (no longer exists)'} · ${formatDateBn(x.decidedISO || x.created)}</div>`;
+        tail = `<div class="ci-link">→ ${x.link.kind === 'promise' && !(ref && ref.moved) ? '🎯 Promise' : x.link.kind === 'behavior' && ref && ref.archived && b2pLive(ref) ? '🎯 Promise' : '⚖️ Behavior'}${ref ? '' : ' (no longer exists)'} · ${formatDateBn(x.decidedISO || x.created)}</div>`;
       }
       const restore = x.status === 'discarded'
         ? `<button type="button" class="ci-restore" onclick="event.stopPropagation(); ciRestore('${x.id}')">↺ Restore</button>` : '';
@@ -16299,7 +16424,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>`;
       }
       const linkLine = x.status === 'committed' && x.link
-        ? `<div class="ci-link big">→ Taken on as ${x.link.kind === 'promise' ? '🎯 Promise' : '⚖️ Behavior'}${x.link.kind === 'promise' && (findPromise(x.link.id) || {}).moved ? ', now a ⚖️ Behavior' : ''} · ${formatDateBn(x.decidedISO || x.created)}</div>` : '';
+        ? `<div class="ci-link big">→ Taken on as ${x.link.kind === 'promise' ? '🎯 Promise' : '⚖️ Behavior'}${x.link.kind === 'promise' && (findPromise(x.link.id) || {}).moved ? ', now a ⚖️ Behavior' : x.link.kind === 'behavior' && (findBehavior(x.link.id) || {}).archived && b2pLive(findBehavior(x.link.id)) ? ', now a 🎯 Promise' : ''} · ${formatDateBn(x.decidedISO || x.created)}</div>` : '';
       panel.innerHTML = head(`📥 COMMITMENT INBOX · ${st.e} ${st.n}`, 'Think it through', `Captured: ${formatDateBn(x.created)}. An idea is not a promise.`) + `
         <div class="sheet-body">
           ${linkLine}
@@ -17083,7 +17208,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       state.inbox.forEach(x => add('Open loops', '⚡', x.text.split('\n')[0], x.status === 'open' ? 'Open loop' : 'closed', `openCapture()`, x.status !== 'open'));
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
-      (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
+      (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
       state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
       return out;
     }
@@ -19382,7 +19507,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const add = (type, e, key, title, fn, when) => out.push({ type, e, key, title: title || 'Untitled', fn, when: when || '' });
       (state.promises || []).filter(p => p.archived).forEach(p => add(p2bLive(p) ? 'Promise, now in Behavior Modes' : 'Promise', '🎯', 'p:' + p.id, p.title, `restorePromise('${p.id}')`));
       (state.goals || []).filter(g => g.archived).forEach(g => add(isUninvited(g) ? 'Uninvited Pull' : 'Pull', '🧲', 'g:' + g.id, g.title, `goalRestore('${g.id}')`, g.archivedISO));
-      (state.behaviors || []).filter(b => b.archived).forEach(b => add('Behavior Mode', '⚖️', 'b:' + b.id, b.name || b.title, `bmRestore('${b.id}')`, b.archivedISO));
+      (state.behaviors || []).filter(b => b.archived).forEach(b => add(b2pLive(b) ? 'Behavior Mode, now a promise' : 'Behavior Mode', '⚖️', 'b:' + b.id, b.name || b.title, `bmRestore('${b.id}')`, b.archivedISO));
       (state.tasks || []).filter(t => t.archived).forEach(t => add(isLeapDecision(t) ? 'Leap Decision' : isRecTask(t) ? 'Recurring task' : 'Task', isLeapDecision(t) ? '🚀' : '📌', 't:' + t.id, t.title, `restoreTask('${t.id}')`));
       (state.problems || []).filter(x => x.archived).forEach(x => add('Problem', '🧩', 'x:' + x.id, x.name, `restoreProblem('${x.id}')`));
       (state.identities || []).filter(x => x.archived).forEach(x => add('Identity', '🪪', 'i:' + x.id, x.name, `restoreIdentity('${x.id}')`));
