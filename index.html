@@ -2526,6 +2526,10 @@
     .prob-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
     .prob-pick { font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card); color: var(--i-navy); cursor: pointer; }
     .prob-pick.on { border-color: var(--gold); background: var(--gold-soft); color: var(--i-7a5c1e); box-shadow: 0 0 0 3px rgba(212, 166, 72, 0.16); }
+    .np-for { margin: 0 0 14px; padding: 12px 14px; border: 1.5px solid var(--gold); border-radius: 14px; background: var(--gold-soft); }
+    .np-for span { display: block; font-size: 0.75rem; font-weight: 700; color: var(--i-7a5c1e); }
+    .np-for b { display: block; font-size: 1rem; line-height: 1.4; color: var(--i-navy); overflow-wrap: anywhere; }
+    .np-for p { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
     .prob-hint { font-size: 0.75rem; font-weight: 700; min-height: 0; margin: 0 2px 8px; line-height: 1.45; }
     .prob-hint:empty { margin: 0; }
     .prob-hint.ok { color: var(--green); }
@@ -2640,7 +2644,7 @@
     .pbw-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--s-gold), var(--gold-bright)); transition: width 0.35s ease; }
     .pbw-nums { font-size: 0.75rem; color: #9fb0cc; }
     .pbw-edit { font-family: inherit; margin-top: 10px; font-size: 0.76rem; font-weight: 700; color: #cfd7e6; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-    .pbw-add { width: 100%; margin: 10px 0 4px; }
+    .pbw-add { width: 100%; min-height: 48px; margin: 10px 0 0; }
     .pbw-g { margin-top: 12px; }
     .pbw-gh { display: flex; align-items: center; gap: 6px; padding: 0 2px 6px; border-bottom: 1px solid rgba(212, 166, 72, 0.22); margin-bottom: 6px; }
     .pbw-gh .pbw-ge { font-size: 0.95rem; }
@@ -2648,6 +2652,7 @@
     .pbw-gh i { font-style: normal; font-size: 0.75rem; font-weight: 800; color: #0b1528; background: var(--gold-bright); border-radius: 999px; padding: 0 7px; }
     .pbw-gadd { margin-left: auto; font-family: inherit; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(212, 166, 72, 0.5); background: transparent; color: var(--gold-bright); font-size: 0.95rem; cursor: pointer; }
     .pbw-res { border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); margin-bottom: 6px; }
+    .pbw-res.fresh { border-color: var(--gold-bright); background: rgba(212, 166, 72, 0.14); }
     .pbw-res.open { border-color: rgba(212, 166, 72, 0.5); }
     .pbw-res.off { opacity: 0.55; }
     .pbw-rrow { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 4px; }
@@ -5084,7 +5089,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.93'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.1'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5871,18 +5876,22 @@
     }
 
     /* ================= প্রমিস ফর্ম (সেটআপ ও নতুন প্রমিস) ================= */
-    function renderPromiseForm(pre) {
+    // forX: made from inside a problem, so step 1 is already answered and is not asked again
+    function renderPromiseForm(pre, forX) {
+      let n = 0;
+      const step = t => `<div class="step-label">${toBn(++n)} · ${t}</div>`;
       return `
-        <div class="step-label">1 · Which problem is this for?</div>
+        ${forX ? `<input type="hidden" id="${pre}ProbName" /><input type="hidden" id="${pre}Problem" />` : `
+        ${step('Which problem is this for?')}
         <div class="filter-line">Name it in a few words. You can add more attempts on the same problem later.</div>
         ${renderProbPicker(pre + 'ProbName', '', '', '')}
         <label class="field-label">Say a bit more <span class="field-sub">(optional)</span></label>
-        <input type="text" id="${pre}Problem" placeholder="e.g. My nights go to my phone, so I sleep late" />
-        <div class="step-label">2 · One possible solution</div>
+        <input type="text" id="${pre}Problem" placeholder="e.g. My nights go to my phone, so I sleep late" />`}
+        ${step('One possible solution')}
         <input type="text" id="${pre}Solution" placeholder="e.g. Keep the phone away before sleep" />
         <div class="filter-line">Pick one that fixes many other things on its own.</div>
 
-        <div class="step-label">3 · One tiny action from it</div>
+        ${step('One tiny action from it')}
         <label class="field-label">Short name for the promise</label>
         <input type="text" id="${pre}Title" placeholder="e.g. Phone away / Read a book" />
         <div class="card-soft">
@@ -5896,10 +5905,10 @@
         <label class="field-label">When ___, then ___ <span class="field-sub">(optional)</span></label>
         <input type="text" id="${pre}IfThen" placeholder="e.g. When the urge comes, I will turn on focus mode" />
 
-        <div class="step-label">4 · Rule for ✓</div>
+        ${step('Rule for ✓')}
         <textarea id="${pre}Rules" placeholder="When do you tick? e.g. ✓ if the phone is in another room. ✗ if I take it to bed."></textarea>
 
-        <div class="step-label">5 · Filter · keep halving until every answer is yes</div>
+        ${step('Filter · keep halving until every answer is yes')}
         <label class="check-row"><input type="checkbox" id="${pre}Small" /><span><strong>Small:</strong> Doable in ten minutes even on a tired day?</span></label>
         <label class="check-row"><input type="checkbox" id="${pre}Clear" /><span><strong>Clear:</strong> At night, can you say ✓ or ✗ in one second?</span></label>
         <label class="check-row"><input type="checkbox" id="${pre}Control" /><span><strong>In control:</strong> Is all of it in my hands? (“In bed at 2” is; “Asleep 3 hours earlier” is not)</span></label>
@@ -5939,7 +5948,7 @@
       const c = f => document.getElementById(pre + f).checked;
       p.problem = v('Problem');
       // 🧩 সমস্যার নাম: খাতায় থাকলে সেটাই, না থাকলে নতুন
-      const pr = ensureProblem(v('ProbName'), p.problem);
+      const pr = ensureProblem(v('ProbName'), p.problem, pre === 'newP' ? npFor : '');
       p.problemId = pr ? pr.x.id : '';
       p.solution = v('Solution');
       p.ifThen = v('IfThen');
@@ -11426,15 +11435,19 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       showToast(back ? 'Back in your promises. All history kept.' : 'Promise restored.');
     }
 
+    let npFor = ''; // the problem this promise is being made from (prefill._for), else ''
     function openAddPromiseModal(prefill) {
       if (!getSlotInfo().canAdd) { explainLock(); return; }
       if (!prefill || typeof prefill !== 'object') { prefill = null; pendingIdeaId = null; pendingTopicLink = null; pendingInboxId = null; }
       pendingCinboxId = (prefill && prefill._ci) || null;
       lkFrom = (prefill && prefill._lk) || null;
-      document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP');
+      const forX = findProblem((prefill && prefill._for) || '');
+      npFor = forX ? forX.id : '';
+      if (forX) prefill = Object.assign({}, prefill, { ProbName: forX.name, _goal: validGoalId(forX.goalId) });
+      document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP', forX);
       resetPromiseForm('newP', prefill);
       // From ＋ Add: the name sits further down, so say on top that his words came along
-      document.getElementById('newPFrom').innerHTML = prefill && prefill._q ? `<div class="hint-line" style="margin:0 0 12px;">“${esc(fmCut(prefill.Title, 60))}” is its name, in step 3.</div>` : '';
+      document.getElementById('newPFrom').innerHTML = forX ? `<div class="np-for"><span>🧩 For this problem</span><b>${esc(forX.name)}</b>${forX.note ? `<p>${esc(fmCut(forX.note, 160))}</p>` : ''}</div>` : prefill && prefill._q ? `<div class="hint-line" style="margin:0 0 12px;">“${esc(fmCut(prefill.Title, 60))}” is its name, in step 3.</div>` : '';
       document.getElementById('newPDate').value = getLocalTodayISO();
       document.getElementById('newPRitual').innerHTML =
         `<option value="">— Separate commitment —</option>` +
@@ -11479,8 +11492,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       currentSector = 'habit';
       sortMode = false;
       saveState();
+      const fromProb = !!npFor && !!pr;
+      if (fromProb) pbFresh = 'promise:' + np.id; // the problem opens again with this row in sight
+      npFor = '';
       closeModal('addPromiseModal');
       renderAll();
+      if (fromProb) { showToast(`🎯 Promise added${pr.back ? `, “${pr.x.name}” is open again` : ` to “${pr.x.name}”`}. It is on Today too.`); return; }
       if (lkSnap) { fmShowUndo('🎯 New promise started', lkSnap); return; }
       const n = pr ? problemAttempts(pr.x).length : 0;
       showToast(!pr ? 'New 40-night promise started!'
@@ -13976,6 +13993,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     ];
     const PB_RETURN_MODALS = ['mmLibModal', 'addPromiseModal', 'taskModal', 'decModal', 'decSessionModal', 'bmModal', 'promiseEditModal'];
     let pbReturnId = null;
+    let pbFresh = ''; // key of the promise just made from the problem that opens next
     let pendingProblemLink = null;
 
     function migrateProblemState(s) {
@@ -14050,10 +14068,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function wasTried(p) { return totalKept(p) >= PROB_TRIED || everGraduated(p) || p.automatic; }
 
     // নাম খাতায় থাকলে সেটাই (আর্কাইভ বা সমাধান হয়ে থাকলে আবার খোলে), না থাকলে নতুন
-    function ensureProblem(name, note) {
+    function ensureProblem(name, note, id) {
       const nm = normProb(name);
       if (!nm) return null;
-      let x = findProblemByName(nm);
+      let x = findProblem(id) || findProblemByName(nm);
       let back = false;
       if (!x) {
         x = { id: newId('pb_'), name: nm, note: String(note || '').trim(), status: 'open', archived: false, created: getLocalTodayISO(), solvedLog: [], checks: [], outcome: '', paused: false, reflections: [], links: [], mmNo: [] };
@@ -14276,10 +14294,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function openProblem(id) {
       const x = findProblem(id);
       if (!x) return;
-      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', goalId: x.goalId || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false, mmOpen: false, mmAns: '', mmOff: false };
+      pb = { id: x.id, name: x.name, note: x.note, outcome: x.outcome || '', goalId: x.goalId || '', armed: false, edit: false, menu: '', archArmed: false, refl: '', showArch: false, mmOpen: false, mmAns: '', mmOff: false, fresh: pbFresh };
+      pbFresh = '';
       pb.orig = JSON.stringify([pb.name, pb.note, pb.outcome, pb.goalId]);
       document.getElementById('problemModal').classList.add('open');
       renderProblemSheet(true);
+      const row = document.querySelector('#problemPanel .pbw-res.fresh');
+      if (row) row.scrollIntoView({ block: 'center' });
     }
     function openNewProblem() {
       pb = { id: null, isNew: true, name: '', note: '', outcome: '', goalId: '', armed: false, edit: true, menu: '', archArmed: false, refl: '', showArch: false };
@@ -14341,7 +14362,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </div>
         <div class="pbw-menu-note">Unlinking or replacing only removes the link. The original item stays as it is in its own place.</div>` : '';
       return `
-        <div class="pbw-res ${r.item.archived ? 'off' : ''} ${pb.menu === r.key ? 'open' : ''}">
+        <div class="pbw-res ${r.item.archived ? 'off' : ''} ${pb.fresh === r.key ? 'fresh' : ''} ${pb.menu === r.key ? 'open' : ''}">
           <div class="pbw-rrow">
             <button type="button" class="pbw-rmain" onclick="pbOpenRes('${r.k}', '${r.id}')"><b>${esc(pbItemTitle(r.k, r.item))}</b><small class="${s.cls}">${s.t}</small></button>
             ${quick}
@@ -14411,10 +14432,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="ed-sec">
           <div class="ed-sec-title">🧰 Resources · ${toBn(res.length)}</div>
           <div class="ed-sec-sub">One problem, many paths. Each item stays in its own place; here it is only linked. Marking it here marks it there too.</div>
-          <button type="button" class="btn btn-gold pbw-add" onclick="openPbAdd()">＋ Add to problem</button>
+          <button type="button" class="btn btn-gold pbw-add" onclick="pbCreate('promise')">🎯 Make a promise</button>
+          <button type="button" class="btn btn-outline pbw-add" onclick="openPbAdd()">＋ Add to problem</button>
           ${groups || `
-            <div class="pbw-empty">Which angle will you attack from? Pick one:</div>
-            <div class="pbw-quick">${PB_CATS.map(c => `<button type="button" onclick="pbCreate('${c.k}')"><span>${c.e}</span>${c.n}</button>`).join('')}</div>`}
+            <div class="pbw-empty">Or make one of these for it:</div>
+            <div class="pbw-quick">${PB_CATS.filter(c => c.k !== 'promise').map(c => `<button type="button" onclick="pbCreate('${c.k}')"><span>${c.e}</span>${c.n}</button>`).join('')}</div>`}
         </div>
         <div class="ed-sec">
           <div class="ed-sec-title">📏 How is the problem now, compared to the start?</div>
@@ -14532,7 +14554,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         pendingIdeaId = null;
         pendingTopicLink = null;
         pendingInboxId = null;
-        openAddPromiseModal({ ProbName: x.name });
+        openAddPromiseModal({ _for: x.id });
       } else if (cat === 'task') openTaskModal('task');
       else if (cat === 'rec') openTaskModal('recurring');
       else if (cat === 'dec') openDecModal(null);
@@ -14592,7 +14614,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         saveState();
         renderAll();
         openProblem(r.x.id);
-        showToast(had ? `“${r.x.name}” was already in the workspace; opened it.` : '🧩 Added. Now link paths with “＋ Add to problem”.');
+        showToast(had ? `“${r.x.name}” was already in the workspace; opened it.` : '🧩 Added. Now make a promise for it, or add what you have.');
         return;
       }
       const x = findProblem(pb.id);
@@ -14633,7 +14655,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       renderAll();
       showToast('Restored to the workspace, with its links.');
     }
-    function newPromiseForProblem() { pbCreate('promise'); }
 
     /* ---------- ＋ সমস্যায় যোগ করুন: ছয় ঘর, খোঁজা, একসাথে অনেকগুলো ---------- */
     let pa = null;
