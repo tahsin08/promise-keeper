@@ -3647,21 +3647,92 @@
     .ux-band.ux-empty .ux-bh { display: none; }
     .ux-bh { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--i-7a6f5a); margin: 4px 2px 9px; }
     .ux-bh::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    /* Hero: Today's Pull + the next step, the one thing to notice first */
-    .ux-hero { background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); border: 1px solid rgba(212, 166, 72, 0.35); border-radius: 20px; padding: 6px; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(15, 29, 54, 0.18); }
-    .ux-hero .gl-line { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'k go' 't go' 'd go'; align-items: center; row-gap: 2px; width: 100%; background: transparent !important; border: none !important; box-shadow: none !important; padding: 12px 12px 12px 14px; margin: 0; color: #fff; text-align: left; min-height: 72px; }
-    .ux-hero .gl-line .gl-line-k { grid-area: k; font-size: 0.75rem; letter-spacing: 1.4px; color: var(--gold-bright); }
-    .ux-hero .gl-line .gl-line-t { grid-area: t; font-size: 1.28rem; font-weight: 800; line-height: 1.3; color: #fff; white-space: normal; overflow-wrap: anywhere; }
-    .ux-hero .gl-line .gl-line-d { grid-area: d; font-size: 0.8rem; color: #aebbd2; background: none; padding: 0; }
-    .ux-hero .gl-line .gl-line-go { grid-area: go; font-size: 1.4rem; color: var(--gold-bright); padding-left: 10px; }
-    .ux-hero .gl-line.soft .gl-line-t { font-size: 1rem; color: #e3e9f3; }
-    .ux-hero #nextStepContainer:not(:empty) { margin-top: 2px; }
-    .ux-hero .nx-line { margin: 0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 14px; box-shadow: none; }
-    .ux-hero .nx-line .nx-main { min-height: 48px; }
+    /* Today's Pull + the next step: a quiet card since Dec 30, 2026, when Today's Vital Few took the first place */
+    .ux-hero { background: var(--card); border: 1px solid var(--l-e3cf9e); border-radius: 18px; padding: 5px; margin-bottom: 10px; }
+    .ux-hero .gl-line { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'k go' 't go' 'd go'; align-items: center; row-gap: 1px; width: 100%; background: transparent !important; border: none !important; box-shadow: none !important; padding: 10px 12px; margin: 0; color: var(--i-navy); text-align: left; min-height: 48px; }
+    .ux-hero .gl-line .gl-line-k { grid-area: k; font-size: 0.75rem; letter-spacing: 1.2px; color: var(--i-8a6518); }
+    .ux-hero .gl-line .gl-line-t { grid-area: t; font-size: 1.05rem; font-weight: 800; line-height: 1.3; color: var(--i-navy); white-space: normal; overflow-wrap: anywhere; }
+    .ux-hero .gl-line .gl-line-d { grid-area: d; font-size: 0.78rem; color: var(--muted); background: none; padding: 0; }
+    .ux-hero .gl-line .gl-line-go { grid-area: go; font-size: 1.3rem; color: var(--gold); padding-left: 10px; }
+    .ux-hero .gl-line.soft .gl-line-t { font-size: 0.95rem; color: var(--muted); }
+    .ux-hero .nx-line { margin: 0; background: var(--s-fbf4e4); border: 1px solid var(--l-ecdcb4); border-radius: 13px; box-shadow: none; }
+    .ux-hero .nx-line .nx-main { min-height: 48px; color: var(--i-navy); }
+    .ux-hero .nx-line .nx-k { color: var(--i-8a6518); }
+    .ux-hero .nx-line .nx-go { color: var(--gold); }
+    .ux-hero .nx-line .nx-x { border-left-color: var(--l-ecdcb4); color: var(--muted); }
+    .ux-hero .jr-line { color: var(--i-navy); border-top-color: var(--border); }
+    .ux-hero .jr-line-k { color: var(--i-8a6518); }
+    .ux-hero .jr-line-r { color: var(--muted); }
+    .ux-hero .jr-line .jr-bar { background: var(--s-ece6d6); }
     /* Situational cards: at most three, the rest behind one line */
     .ux-more { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin: 0 0 10px; border: 1px dashed var(--l-d8cba8); border-radius: 14px; background: transparent; color: var(--i-navy); font: 700 0.84rem/1.2 inherit; font-family: inherit; cursor: pointer; }
     .ux-more span { color: var(--gold); }
-    /* Same kind, same look: every situational card is quieter than the hero */
+    #uxFoldBtn { flex-direction: column; gap: 2px; padding: 8px 14px; }
+    #uxFoldBtn small { max-width: 100%; font-size: 0.75rem; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* ◆ Today's Vital Few: the one dark, prominent card on Today. Always on navy, in the light and the dark look */
+    :root { --vf-t: #ffffff; --vf-m: #b4c0d6; --vf-d: #8d9cb8; --vf-ln: rgba(255, 255, 255, 0.11); --vf-in: rgba(255, 255, 255, 0.08); --vf-gl: rgba(212, 166, 72, 0.45); --vf-ok: #2c8a5b; }
+    .vf { background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); border: 1px solid var(--vf-gl); border-radius: 20px; padding: 14px 14px 8px; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(15, 29, 54, 0.18); color: var(--vf-t); }
+    .vf-h { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .vf-h > div { flex: 1; min-width: 0; }
+    .vf-k { font-size: 0.84rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-bright); line-height: 1.3; }
+    .vf-s { font-size: 0.78rem; color: var(--vf-m); margin-top: 1px; line-height: 1.4; }
+    .vf-c { flex-shrink: 0; font-size: 0.84rem; font-weight: 800; color: var(--vf-t); font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 999px; background: var(--vf-in); }
+    .vf-c.ok { background: var(--vf-ok); }
+    .vf-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--vf-ln); }
+    .vf-h + .vf-list > .vf-row:first-child { border-top: none; }
+    .vf-m { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; min-height: 56px; padding: 9px 0; background: none; border: none; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+    .vf-n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--vf-gl); color: var(--gold-bright); font-size: 0.86rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .vf-x { min-width: 0; flex: 1; }
+    .vf-x b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .vf-x small { display: block; font-size: 0.75rem; color: var(--vf-m); margin-top: 2px; line-height: 1.35; overflow-wrap: anywhere; }
+    .vf-x small i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .vf-row.now .vf-n { background: var(--gold-bright); border-color: var(--gold-bright); color: var(--navy); }
+    .vf-row.now .vf-x b { font-size: 1.24rem; font-weight: 800; line-height: 1.28; }
+    .vf-row.done .vf-x b { color: var(--vf-d); text-decoration: line-through; font-weight: 600; }
+    .vf-row.done .vf-n { border-color: var(--vf-ln); color: var(--vf-d); }
+    .vf-x small i, .vf-pk button i { box-shadow: 0 0 0 1.5px var(--vf-m); }
+    .vf-ok { flex-shrink: 0; width: 48px; height: 48px; border-radius: 15px; border: 1.5px solid var(--vf-gl); background: var(--vf-in); color: var(--vf-m); font-family: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+    .vf-row.done .vf-ok { background: var(--vf-ok); border-color: var(--vf-ok); color: var(--vf-t); }
+    body:has(.vf input:focus) .fab, body:has(.vf input:focus) .fab-plus { display: none; }
+    /* the plan under a decision */
+    .vf-it { border-top: 1px solid var(--vf-ln); }
+    .vf-it:first-child, .vf-it .vf-row { border-top: none; }
+    .vf-p { display: block; font-size: 0.82rem; font-weight: 600; color: var(--vf-t); margin-top: 3px; line-height: 1.4; overflow-wrap: anywhere; }
+    .vf-x .vf-p b { display: inline !important; font-size: 0.82rem !important; font-weight: 800; color: var(--gold-bright); font-variant-numeric: tabular-nums; margin-right: 3px; }
+    .vf-row.done .vf-p, .vf-row.done .vf-p b { color: var(--vf-d); text-decoration: none; }
+    .vf-plan { margin: 0 0 8px 13px; padding: 0 0 0 16px; border-left: 2px solid var(--vf-gl); }
+    .vf-t { display: flex; align-items: center; }
+    .vf-tk { flex-shrink: 0; width: 48px; height: 48px; margin-left: -10px; display: grid; place-items: center; background: none; border: none; cursor: pointer; }
+    .vf-tk i { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; border: 1.5px solid var(--vf-d); color: transparent; font-style: normal; font-size: 0.8rem; font-weight: 800; }
+    .vf-t.done .vf-tk i { background: var(--vf-ok); border-color: var(--vf-ok); color: var(--vf-t); }
+    .vf-tt { flex: 1; min-width: 0; min-height: 48px; padding: 6px 0; background: none; border: none; color: var(--vf-t); font-family: inherit; font-size: 0.92rem; font-weight: 600; line-height: 1.35; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .vf-tt small { display: block; font-size: 0.75rem; color: var(--vf-m); }
+    .vf-t.done .vf-tt { color: var(--vf-d); text-decoration: line-through; }
+    .vf-plan .vf-in { margin: 4px 0 6px; }
+    .vf-in button.o { background: none; border: 1.5px solid var(--vf-gl); color: var(--gold-bright); padding: 0 12px; }
+    .vf-plan .vf-l { border-top: none; }
+    .vf-l { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 0; border: none; border-top: 1px solid var(--vf-ln); background: none; color: var(--vf-m); font-family: inherit; font-size: 0.84rem; font-weight: 700; text-align: left; line-height: 1.4; cursor: pointer; }
+    .vf-l > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .vf-l b { color: var(--vf-t); }
+    .vf-l i { flex-shrink: 0; font-style: normal; font-weight: 800; color: var(--gold-bright); }
+    .vf-l.add { color: var(--gold-bright); }
+    .vf-q { font-size: 1.14rem; font-weight: 800; line-height: 1.35; margin: 8px 0 10px; }
+    .vf-add { padding: 4px 0 8px; }
+    .vf-list + .vf-add { border-top: 1px solid var(--vf-ln); padding-top: 10px; }
+    .vf-in { display: flex; gap: 8px; }
+    .vf-in input { flex: 1; min-width: 0; min-height: 50px; margin: 0; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--vf-gl); background: var(--vf-in); color: var(--vf-t); font-family: inherit; font-size: 1rem; }
+    .vf-in input::placeholder { color: var(--vf-d); opacity: 1; }
+    .vf-in input:focus { outline: none; border-color: var(--gold-bright); }
+    .vf-in button { flex-shrink: 0; min-width: 62px; min-height: 50px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--gold-bright), var(--s-gold)); color: var(--navy); font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; }
+    .vf-pk { margin-top: 10px; font-size: 0.78rem; font-weight: 600; color: var(--vf-m); }
+    .vf-pk > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .vf-pk button { max-width: 100%; min-height: 48px; padding: 6px 13px; border-radius: 14px; border: 1px solid var(--vf-ln); background: var(--vf-in); color: var(--vf-t); font-family: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; line-height: 1.3; overflow-wrap: anywhere; cursor: pointer; }
+    .vf-pk button i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+    .vf-pk button.on { border-color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--gold-bright); }
+    .vf-add.typing .vf-have, .vf-add:not(.typing) .vf-for { display: none; }
+    .vf-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .vf-acts button { min-height: 52px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.86rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    /* Same kind, same look: every situational card is quieter than Today's Vital Few */
     #fmTodayContainer > .fm-card, #fmTodayContainer > .fm-hs, #fmTodayContainer > .f3-card, .ux-more-box > .fm-card, .ux-more-box > .fm-hs, .ux-more-box > .f3-card { box-shadow: none; }
     /* A linked Pull's colour as a strip on the card */
     .ux-strip { box-shadow: inset 4px 0 0 var(--uxpc, var(--gold)), var(--shadow); }
@@ -4149,7 +4220,12 @@
         <!-- ✦ UI/UX redesign (Tahsin, Dec 22, 2026): three bands. Now (hero + at most 3 situational cards) ·
              Today's commitments · Review (Attention Map and quiet links). Nothing removed, only moved. -->
         <div class="ux-band ux-now" id="uxBandNow">
-          <div class="ux-bh">Now</div>
+          <!-- ◆ Today's Vital Few: the decisions made today, first thing on opening (Tahsin, Dec 30, 2026) -->
+          <div id="vfBox"></div>
+          <!-- ✦ Situational cards: decide-by, drift, unlogged hours, reports, backup (most urgent first, at most 3) -->
+          <div id="fmTodayContainer"></div>
+          <!-- Today's Pull and the rest of the cards: folded by Show less, back with Show more. The choice stays (ux.less) -->
+          <div id="uxFold">
           <div class="ux-hero" id="uxHero">
             <!-- 🧲 Today's Pull (Tahsin, Dec 21, 2026) -->
             <div id="goalLineContainer"></div>
@@ -4158,8 +4234,9 @@
             <!-- ◎ Your Path: this week’s quest, or a stage that is open -->
             <div id="jrLine"></div>
           </div>
-          <!-- ✦ Situational cards: decide-by, drift, unlogged hours, reports, backup (most urgent first, at most 3) -->
-          <div id="fmTodayContainer"></div>
+          <div class="ux-more-box" id="uxRest"></div>
+          </div>
+          <button type="button" class="ux-more" id="uxFoldBtn" onclick="uxFoldToggle()"></button>
         </div>
         <div class="ux-band ux-commit">
         <div class="ux-bh">Today’s commitments</div>
@@ -4910,6 +4987,10 @@
   <div class="modal-bg sheet-bg" id="svModal">
     <div class="modal-panel sheet" id="svPanel"></div>
   </div>
+  <!-- ◆ Today's Vital Few: one decision opened -->
+  <div class="modal-bg sheet-bg" id="vfModal">
+    <div class="modal-panel sheet" id="vfPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -4921,7 +5002,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.2';
+    const PK_BUILD = '2026-12-30.3';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5151,7 +5232,7 @@
             if (!L || typeof L !== 'object') { delete t.log[iso]; return; }
             if (!Array.isArray(L.outputs)) L.outputs = [];
             L.outputs = L.outputs.filter(o => o && typeof o === 'object' && typeof o.text === 'string');
-            L.outputs.forEach(o => { if (typeof o.taskId !== 'string') o.taskId = ''; o.done = !!o.done; });
+            L.outputs.forEach(o => { if (typeof o.taskId !== 'string') o.taskId = ''; o.done = !!o.done; if (o.id !== undefined && typeof o.id !== 'string') delete o.id; });
             if (!Array.isArray(L.qa)) L.qa = [];
             if (!Array.isArray(L.lens)) L.lens = [];
             if (typeof L.note !== 'string') L.note = '';
@@ -5230,6 +5311,7 @@
       migrateResetState(s);
       migrateJrState(s);
       migrateSvState(s);
+      migrateVitalState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -5895,6 +5977,7 @@
         currentSector = HOME_SECTORS.includes(homeSector) ? homeSector : 'habit';
       }
       homeSector = currentSector;
+      vfRender();
       renderNextStep();
       fmRenderToday();
       renderGoalLine();
@@ -6841,6 +6924,7 @@
           const nm = topicNames(t.srcTopics);
           if (nm.length) parts.push(`<span class="tag-src">📚 ${esc(nm[0])}</span>`);
         }
+        parts.push(...vfTag(t));
         const tIdn = findIdentity(taskIdentityId(t));
         if (tIdn) parts.push(`<span class="tag-idn">${tIdn.emoji} ${esc(tIdn.name)}</span>`);
         if (t.doneOn) parts.push('Done: ' + formatDateBn(t.doneOn));
@@ -7374,7 +7458,7 @@
         dz = {
           id, answers: t.questions.map(q => (D.qa && D.qa[q]) || ''),
           lens: Object.assign({}, D.lens || {}), extra: (D.extra || []).filter(mmGet),
-          outputs: (D.outputs || []).map(o => ({ text: o.text || '', taskId: o.taskId || '', done: !!o.done })),
+          outputs: (D.outputs || []).map(o => ({ text: o.text || '', taskId: o.taskId || '', done: !!o.done, id: o.id || '' })),
           note: D.note || ''
         };
       } else {
@@ -7385,7 +7469,7 @@
         dz = {
           id, answers: t.questions.map(q => qa[q] || ''),
           lens, extra: L ? L.lens.map(x => x.id).filter(m => !t.models.includes(m) && mmActive(m)) : [],
-          outputs: L ? L.outputs.map(o => { const tk = o.taskId ? findTask(o.taskId) : null; return { text: tk ? tk.title : o.text, taskId: tk ? tk.id : '', done: !!o.done }; }) : [],
+          outputs: L ? L.outputs.map(o => { const tk = o.taskId ? findTask(o.taskId) : null; return { text: tk ? tk.title : o.text, taskId: tk ? tk.id : '', done: !!o.done, id: o.id || '' }; }) : [],
           note: L ? L.note : ''
         };
       }
@@ -7549,7 +7633,7 @@
       t.questions.forEach((q, i) => { if ((dz.answers[i] || '').trim()) qa[q] = dz.answers[i]; });
       t.draft = {
         iso: getLocalTodayISO(), qa, lens: Object.assign({}, dz.lens), extra: [...dz.extra],
-        outputs: dz.outputs.map(o => ({ text: o.text, taskId: o.taskId, done: !!o.done })), note: dz.note
+        outputs: dz.outputs.map(o => ({ text: o.text, taskId: o.taskId, done: !!o.done, id: o.id || '' })), note: dz.note
       };
       saveState();
     }
@@ -7631,7 +7715,7 @@
       const t = findTask(dz.id);
       if (!t) return;
       const today = getLocalTodayISO();
-      const filled = dz.outputs.map(o => ({ text: o.text.trim(), taskId: o.taskId, done: !!o.done })).filter(o => o.text);
+      const filled = dz.outputs.map(o => ({ text: o.text.trim(), taskId: o.taskId, done: !!o.done, id: o.id || '' })).filter(o => o.text);
       if (!filled.length) { showToast('Write at least one decision. One line is enough.'); return; }
       clearTimeout(dzDraftTimer);
 
@@ -7664,7 +7748,7 @@
       t.log[today] = {
         qa: t.questions.map((q, i) => ({ q, a: (dz.answers[i] || '').trim() })).filter(x => x.a),
         lens: dzLensIds(t).map(id => ({ id, a: (dz.lens[id] || '').trim() })),
-        outputs: filled.map(o => ({ text: o.text, taskId: o.taskId, done: o.done })),
+        outputs: filled.map(o => Object.assign({ text: o.text, taskId: o.taskId, done: o.done }, o.id ? { id: o.id } : {})), // id: only when it has a plan (vitOf)
         note: dz.note.trim(),
         at: Date.now()
       };
@@ -19352,9 +19436,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     /* =====================================================================
        ✦ UI/UX redesign (Tahsin, Dec 22, 2026), by his 12 principles and five screen questions
        (clarity, priority, effort, predictability, control). Nothing is removed: things move, fold or get re-styled.
-       1 Today hero: Today's Pull + the next step in one prominent card; everything else quieter
+       1 Today: the decisions of the day first (“◆ Today's Vital Few”, Dec 30, 2026), then Today's Pull + the next step in a quieter card
        2 Today in three bands: Now · Today's commitments · Review; Pull colour as a strip on linked cards
-       3 At most 3 situational cards on Today (most urgent first); the rest fold into one "N more" line.
+       3 At most 3 situational cards on Today (most urgent first); Show less folds the rest together with Today's Pull (ux.less).
          ☰: each faculty shows up to 5 main parts, the rest under "More"; the utility list is folded
        4 Text labels beside icons whose meaning is not obvious (＋ Add, ⚡ Open loop, ＋1 Pulled me, 🚪 Paused, ↩ Fast)
        5 Progressive disclosure: since Dec 24 the Stage view decides what shows (see “◎ Stage view”)
@@ -19383,6 +19467,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       u.text = [0, 1, 2].includes(u.text) ? u.text : 0;
       if (!isObj(u.archSeen)) u.archSeen = {};
       u.init = !!u.init;
+      u.less = !!u.less; // Today’s Pull and the later cards are folded (Show less), until Show more
       if (fresh && s.setupCompleted) {
         // An existing user: count the days already marked, so what they have been using stays in view
         const days = new Set();
@@ -19418,7 +19503,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* ---------- 3. Today: at most 3 situational cards, most urgent first ---------- */
-    let uxSitOpen = false;
     const UX_SIT = [
       ['.f3-card.due', 1], ['.f2-drift', 2], ['.fm-hs', 3], ['.f3-chk:not(.rv)', 4], ['.f3-chk.rv', 5],
       ['.f2-stc', 7], ['.fm-card.rep', 6], ['.fm-card.bk', 8], ['.as-card', 3.5]
@@ -19430,24 +19514,33 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function uxCapCards() {
       const el = document.getElementById('fmTodayContainer');
       if (!el) return;
-      const cards = Array.from(el.children).filter(c => !c.classList.contains('ux-more') && !c.classList.contains('ux-more-box'));
+      const cards = Array.from(el.children);
       cards.sort((a, b) => uxSitRank(a) - uxSitRank(b));
       cards.forEach(c => el.appendChild(c));
       // Stage view shows the one most urgent card; the rest wait behind “more for today”
-      const main = cards.filter(c => !svLater(c)).slice(0, svView() === 'stage' ? 1 : 3), rest = cards.filter(c => !main.includes(c));
-      if (!rest.length) return;
-      const box = document.createElement('div');
-      box.className = 'ux-more-box' + (uxSitOpen ? '' : ' hidden');
-      rest.forEach(c => box.appendChild(c));
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ux-more';
-      btn.setAttribute('onclick', 'uxSitToggle()');
-      btn.innerHTML = uxSitOpen ? 'Show less <span>▴</span>' : `${toBn(rest.length)} more for today <span>▾</span>`;
-      el.appendChild(btn);
-      el.appendChild(box);
+      const main = cards.filter(c => !svLater(c)).slice(0, svView() === 'stage' ? 1 : 3), box = document.getElementById('uxRest');
+      box.innerHTML = '';
+      cards.filter(c => !main.includes(c)).forEach(c => box.appendChild(c));
+      uxFoldDraw();
     }
-    function uxSitToggle() { uxSitOpen = !uxSitOpen; fmRenderToday(); }
+    // Show less folds Today's Pull and the later cards; Show more brings them back. It stays as he left it (Tahsin, Dec 30, 2026)
+    function uxFoldDraw() {
+      const less = state.ux.less, hero = document.getElementById('uxHero'), rest = document.getElementById('uxRest').children.length, btn = document.getElementById('uxFoldBtn');
+      const has = !!hero && !hero.classList.contains('hidden');
+      document.getElementById('uxFold').classList.toggle('hidden', less);
+      btn.classList.toggle('hidden', sortMode || (!has && !rest));
+      btn.setAttribute('aria-expanded', String(!less));
+      const nx = less && !state.fm.simple ? guideNext() : null;
+      const inside = [has ? 'Today’s Pull' : '', nx && nx.s.id !== 'd_pick' ? esc(nx.s.t) : '', rest ? `${toBn(rest)} more` : ''].filter(Boolean).join(' · ');
+      btn.innerHTML = less ? `<b>Show more <span>▾</span></b>${inside ? `<small>${inside}</small>` : ''}` : '<b>Show less <span>▴</span></b>';
+    }
+    function uxFoldToggle() {
+      state.ux.less = !state.ux.less;
+      saveState();
+      uxFoldDraw();
+      const box = document.getElementById('vfBox');
+      if (state.ux.less && box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     /* ---------- 1 & 2. Today hero, bands, Pull colour strips ---------- */
     function uxDecorateToday() {
@@ -19456,8 +19549,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const has = ['goalLineContainer', 'nextStepContainer', 'jrLine'].some(id => { const e = document.getElementById(id); return e && e.children.length; });
         hero.classList.toggle('hidden', !has);
       }
-      const now = document.getElementById('uxBandNow');
-      if (now) now.classList.toggle('ux-empty', !!(hero && hero.classList.contains('hidden')) && !document.getElementById('fmTodayContainer').children.length);
+      uxFoldDraw();
       const rv = document.getElementById('uxReviewLinks');
       if (rv) {
         const link = (fn, e, t, d) => `<button type="button" class="ux-rl" onclick="${fn}"><span>${e}</span><b>${t}</b><small>${d}</small></button>`;
@@ -19978,6 +20070,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises or Behavior Modes to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
         auto: guideTopFed },
 
+      { id: 'd_vital', ph: 'day', when: 'Morning', opt: true, t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
+        auto: () => vfItems().length > 0 },
       { id: 'd_pick', ph: 'day', when: 'Morning', t: 'Pick Today’s Pull', d: 'Choose the one Pull that gets your best attention today. If you pick none, #1 leads.', where: 'Today › Today’s Pull',
         auto: () => (state.pullDay || {}).iso === getLocalTodayISO() },
       { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See your 1 to 3 promises and when you will do each. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
@@ -20054,6 +20148,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         case 's_rank': openGoalsSection(); break;
         case 's_un': if (currentTab !== 'strength') switchTab('strength'); guideScrollTo('unPullSec', 120); break;
         case 's_feed': if (top) openGoal(top.id); else openGoalsSection(); break;
+        case 'd_vital': vfGo(); break;
         case 'd_pick': if (activeGoals().length) openPullPick(); else openGoalsSection(); break;
         case 'd_prom': switchSector('habit'); guideScrollTo('todayCardContainer', 120); break;
         case 'd_slip': openCapture(); break;
@@ -20230,13 +20325,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="wt-k">THEN, EVERY DAY</div>
           <div class="wt-t">Morning, during the day, night</div>
           <div class="wt-list">
-            <div><b>☀️ Morning</b>Pick Today’s Pull · look at your promises</div>
+            <div><b>☀️ Morning</b>Decide your Vital Few · pick Today’s Pull · look at your promises</div>
             <div><b>◉ After each prayer</b>One Tap Check: what is pulling you right now?</div>
             <div><b>⏱ During the day</b>＋1 when attention slips · ideas to Inbox · stuck → Problems</div>
             <div><b>🌙 Night</b>Close the day · look at the Attention Map</div>
             <div><b>📊 Every week</b>Review and re-rank your Pulls · empty the Inbox</div>
           </div>
-          <div class="wt-d">The line at the top of Today always shows your next step. The full guide is in ☰ › Focus Loop.</div>`;
+          <div class="wt-d">Your Vital Few open at the top of Today. The card under them shows Today’s Pull and your next step. The full guide is in ☰ › Focus Loop.</div>`;
       }
       panel.innerHTML = `
         <div class="sheet-head">
@@ -21462,6 +21557,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       else if (id === 'deep') { openFocus(); if (!state.fm.focus.run) { fmFoc.min = 45; renderFocus(); } }
       else if (id === 'pick') guideGo('d_pick');
       else if (id === 'drift') fm2DriftOpen();
+      else if (id === 'vital') vfGo();
       else { const i = svItem(id); if (i) facAct(i); }
     }
     function svGo(id) {
@@ -21525,7 +21621,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       fmApplyLook();
       renderAll();
       if (currentTab === 'settings') renderSettingsTab();
-      showToast(v === 'all' ? 'Every tool is showing in ☰ and on Today.' : v === 'simple' ? 'Simple: your Pull and your promises. The rest is in ☰.' : jrOn() ? `Showing your stage’s tools: ${svStageName()}. The rest is in ☰.` : 'Showing the daily loop and the tools you keep. The rest is in ☰.');
+      showToast(v === 'all' ? 'Every tool is showing in ☰ and on Today.' : v === 'simple' ? 'Simple: your Vital Few, your Pull and your promises. The rest is in ☰.' : jrOn() ? `Showing your stage’s tools: ${svStageName()}. The rest is in ☰.` : 'Showing the daily loop and the tools you keep. The rest is in ☰.');
     }
     function svKeep(id) {
       const P = state.sv.pins, at = P.indexOf(id), i = svItem(id);
@@ -21656,7 +21752,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     // The last band: this stage's three tools, then what is due or kept, then Day Close and the way to the rest
     function svBand() {
       const n = svStage(), chip = (id, k) => { const i = svItem(id); return `<button type="button" class="sv-chip" onclick="svAct('${id}')">${i.e} ${i.t}${k ? `<i>${toBn(k)}</i>` : ''}</button>`; };
-      const shown = document.querySelector('#fmTodayContainer .f3-card, #fmTodayContainer .f3-chk');
+      const shown = document.querySelector('#uxBandNow .f3-card, #uxBandNow .f3-chk');
       const due = svDue().filter(x => !svPinned(x.id) && !svInStage(x.id) && !((x.id === 'decj' || x.id === 'openMMLibrary') && shown)), kept = svKept().filter(id => id !== 'map');
       if (svView() === 'simple') return `<div class="sv-two" style="margin-top:0;"><button type="button" onclick="openNight()">🌙 Day Close</button><button type="button" onclick="svOthers()">▦ All other tools</button></div>`;
       return `
@@ -21677,6 +21773,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function svSearchItems() {
       const inTools = new Set(ALL_MODULES.map(uxItemId));
       const out = ALL_MODULES.map(i => ({ id: uxItemId(i), e: i.e, t: i.t, s: [SV_NEED[uxItemId(i)], i.s].filter(Boolean).join(' · ') }));
+      out.push({ id: 'vital', e: '◆', t: 'Today’s Vital Few', s: 'The decisions you made for today, at the top of Today' });
       out.push({ id: 'drift', e: '⚠', t: 'Drift Forecast', s: 'Your risky hours, at the end of the Hour Log' });
       SV_STAGE.forEach(x => x.tools.forEach(t => { if (!inTools.has(t.id)) out.push(t); }));
       return out.filter(x => x.id !== 'openSearch' && (jrOn() || !['boss', 'back', 'lmap'].includes(x.id)));
@@ -21684,7 +21781,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function svSettingsHtml() {
       const v = svView(), P = state.sv.pins.map(svItem).filter(Boolean);
       const say = {
-        simple: 'Only your Pull and your promises on Today. Everything else is in ☰.',
+        simple: 'Only your Vital Few, your Pull and your promises on Today. Everything else is in ☰.',
         stage: jrOn() ? `The daily loop and the tools of your stage, now <b>${svStageName()}</b>. Everything else is one tap away in ☰.` : 'Your Path is off, so there is no stage: you see the daily loop and the tools you keep. Everything else is in ☰.',
         all: 'Every tool, in its place in ☰ and on Today.'
       };
@@ -21714,6 +21811,297 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!before && state.jr.placed && currentTab === 'today') { fmRenderToday(); uxDecorateToday(); }
       return r;
     });
+
+    /* =====================================================================
+       ◆ Today's Vital Few (Tahsin, Dec 30, 2026): the decisions he made for today, first thing on opening the app,
+       so his energy goes to the 20% that brings 80% of the result. (“Vital few”: Juran's name for that 20%.)
+       What it shows, with no store of its own:
+         · what he writes here: an ordinary 📌 task dated today, marked task.vit = the day it was decided
+           (so giving it another day anywhere in the app moves the decision to that day's list)
+         · what a 🚀 Leap Decision brought today (task.log[today].outputs), without changing that page
+         · as one quiet line each: a 🚀 Leap Decision still to make today, and a 🚪 decision settled today
+         ↩ fast decisions stay out: they are small on purpose.
+       The plan (his addition, same day): each decision can hold tasks, so it comes with how it gets done.
+         They are ordinary 📌 tasks too, tied by task.vitOf = the decision's task id, or the output's id when it has no task.
+         One task, two places: ticked, dated or renamed in either, it is the same task. They stay folded behind a small
+         count; the biggest row names the next one. When a decision moves to another day, its open tasks come along; when it is
+         finished, taken off or archived, its tasks stay where they are in Tasks, with the decision's name on them.
+       The first three show; the others wait behind one line. The first one not done yet is the biggest.
+       A new day starts empty: what was left unfinished is offered as a tap, never carried over by itself.
+       state.vital = { iso, order:[keys, his ranking for that day], off:[keys taken off for that day], draft: half-written text }
+       key = 't:' + task id, or 'o:' + decision id + ':' + number, for a decision that makes no task
+       ===================================================================== */
+    // (runs inside migrateState: keep it free of this module's variables)
+    function migrateVitalState(s) {
+      const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+      const keys = v => Array.isArray(v) ? v.filter((x, i, a) => typeof x === 'string' && a.indexOf(x) === i) : [];
+      if (!s.vital || typeof s.vital !== 'object' || Array.isArray(s.vital)) s.vital = {};
+      const v = s.vital;
+      v.iso = day(v.iso);
+      v.order = keys(v.order);
+      v.off = keys(v.off);
+      v.draft = typeof v.draft === 'string' ? v.draft.slice(0, 200) : '';
+      s.tasks.forEach(t => {
+        if (t.vit !== undefined) t.vit = day(t.vit);
+        if (t.vitOf !== undefined && typeof t.vitOf !== 'string') t.vitOf = '';
+      });
+    }
+    const VF_TOP = 3;
+    let vfAddOpen = false, vfAllOpen = false, vfGoal = '', vfS = null, vfPlan = '', vfTask = '';
+    function vfRoll() {
+      const v = state.vital, today = getLocalTodayISO();
+      if (v.iso !== today) { v.iso = today; v.order = []; v.off = []; vfAddOpen = vfAllOpen = false; vfPlan = vfTask = ''; }
+      return v;
+    }
+    function vfItems() {
+      const v = vfRoll(), today = v.iso, out = [];
+      const here = t => t && !t.archived && (t.doneOn || (t.date || '') <= today);
+      const add = x => { if (x.text && !v.off.includes(x.key) && !out.some(y => y.key === x.key)) out.push(x); };
+      state.tasks.forEach(d => {
+        if (d.archived || !isLeapDecision(d) || !d.log[today]) return;
+        decOuts(d, today).forEach(o => {
+          const t = o.taskId ? findTask(o.taskId) : null;
+          if (t && !here(t)) return;
+          add({ key: t ? 't:' + t.id : `o:${d.id}:${o.i}`, text: o.text, done: o.done, gid: (t && t.goalId) || d.goalId || '', t, d, i: o.i, ref: t ? t.id : d.log[today].outputs[o.i].id || '' });
+        });
+      });
+      state.tasks.forEach(t => { if (t.kind === 'task' && t.vit && t.date === today && !t.archived && (!t.doneOn || t.doneOn === today)) add({ key: 't:' + t.id, text: t.title, done: !!t.doneOn, gid: t.goalId || '', t, d: null, i: 0, ref: t.id }); });
+      const at = k => { const i = v.order.indexOf(k); return i < 0 ? 999 : i; };
+      return out.map((x, i) => [x, i]).sort((a, b) => at(a[0].key) - at(b[0].key) || a[1] - b[1]).map(x => x[0]);
+    }
+    // The plan of a decision: its tasks, in the order they were written
+    function vfTasks(ref) { return ref ? state.tasks.filter(t => t.kind === 'task' && t.vitOf === ref && !t.archived) : []; }
+    // The decision a task belongs to: a task, or an output of a 🚀 Leap Decision that makes no task
+    function vfParent(t) {
+      if (!t || !t.vitOf) return null;
+      const p = findTask(t.vitOf);
+      if (p) return { title: p.title, open: !p.archived && !p.doneOn };
+      for (const d of state.tasks) for (const iso of Object.keys(d.log || {})) { const o = d.log[iso].outputs.find(y => y.id === t.vitOf); if (o) return { title: o.text, open: iso === getLocalTodayISO() && !d.archived && !o.done }; }
+      return null;
+    }
+    // The line under a task in Planner › Tasks: whose plan it is, or how far its own plan is
+    function vfTag(t) {
+      const p = vfParent(t), k = vfTasks(t.id);
+      return [p ? `<span class="tag-dec">◆ ${esc(fmCut(p.title, 40))}</span>` : '', k.length ? `◆ ${toBn(k.filter(x => x.doneOn).length)}/${toBn(k.length)} tasks` : ''].filter(Boolean);
+    }
+    // When a decision goes to another day, its open tasks that were due by now go with it
+    function vfCarry(ref, iso) { const today = getLocalTodayISO(); vfTasks(ref).forEach(t => { if (!t.doneOn && (t.date || '') <= today) t.date = iso; }); }
+    // What he already has and could choose: unfinished from the last days first, then today's other tasks
+    function vfHave(items) {
+      const today = getLocalTodayISO(), from = addDaysISO(today, -7), inList = new Set(items.map(x => x.key));
+      const open = state.tasks.filter(t => t.kind === 'task' && !t.archived && !t.doneOn && (t.date || '') <= today && !inList.has('t:' + t.id) && !(vfParent(t) || {}).open);
+      const left = open.filter(t => t.vit && t.date < today && t.date >= from).sort((a, b) => b.date.localeCompare(a.date));
+      const rest = open.filter(t => !left.includes(t) && t.date >= from).sort((a, b) => b.date.localeCompare(a.date));
+      return left.map(t => ({ t, left: true })).concat(rest.map(t => ({ t, left: false }))).slice(0, 4);
+    }
+    function vfPull(gid) { const g = gid && findGoal(gid); return g && !g.archived && !isUninvited(g) ? g : null; }
+    function vfRow(x, i, now) {
+      const g = vfPull(x.gid), plan = vfTasks(x.ref), done = plan.filter(t => t.doneOn).length, next = now && plan.find(t => !t.doneOn), open = vfPlan === x.key;
+      const sub = [g ? `<i style="background:${pullColor(g)}"></i>${esc(g.title)}` : '', x.d ? `🚀 ${esc(fmCut(x.d.title, 34))}` : ''].filter(Boolean).join(' · ');
+      const step = plan.length ? `<span class="vf-p">${done === plan.length ? `<b>${toBn(done)}/${toBn(plan.length)}</b> tasks done ✓` : `<b>${toBn(done)}/${toBn(plan.length)}</b> ${next && !open ? `Next: ${esc(fmCut(next.title, 70))}` : 'tasks done'}`}</span>` : '';
+      return `
+        <div class="vf-it ${open ? 'open' : ''}">
+        <div class="vf-row ${x.done ? 'done' : now ? 'now' : ''}">
+          <button type="button" class="vf-m" onclick="vfToggle('${x.key}')" aria-expanded="${open}"><span class="vf-n">${toBn(i + 1)}</span><span class="vf-x"><b>${esc(x.text)}</b>${step}${sub ? `<small>${sub}</small>` : ''}</span></button>
+          <button type="button" class="vf-ok" onclick="vfTick('${x.key}')" aria-pressed="${x.done}" aria-label="Decision done">✓</button>
+        </div>
+        ${open ? vfPlanHtml(x, plan) : ''}
+        </div>`;
+    }
+    function vfPlanHtml(x, plan) {
+      const today = getLocalTodayISO();
+      return `
+        <div class="vf-plan">
+          ${plan.map(t => `
+          <div class="vf-t ${t.doneOn ? 'done' : ''}">
+            <button type="button" class="vf-tk" onclick="vfTickTask('${t.id}')" aria-pressed="${!!t.doneOn}" aria-label="Task done"><i>✓</i></button>
+            <button type="button" class="vf-tt" onclick="openTaskModal('task', '${t.id}')">${esc(t.title)}${!t.doneOn && t.date && t.date !== today ? `<small>${t.date < today ? 'From ' : ''}${formatDateBn(t.date)}</small>` : ''}</button>
+          </div>`).join('')}
+          <div class="vf-in"><input type="text" id="vfTaskInput" maxlength="200" value="${esc(vfTask)}" oninput="vfTask=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();vfAddTask();}" placeholder="${plan.length ? 'Next task' : 'How will you do it? First task'}" aria-label="A task for this decision" enterkeyhint="done" /><button type="button" class="o" onmousedown="event.preventDefault()" onclick="vfAddTask()">＋ Task</button></div>
+          <button type="button" class="vf-l" onclick="vfOpen('${x.key}')"><span>✎ Change, rank or move this decision</span><i>›</i></button>
+        </div>`;
+    }
+    function vfAddHtml(items) {
+      const have = vfHave(items), pulls = activeGoals(), draft = state.vital.draft;
+      const chips = have.map(h => `<button type="button" onclick="vfTake('${h.t.id}')">${h.left ? '↩' : '＋'} ${esc(fmCut(h.t.title, 60))}</button>`).join('');
+      return `
+        <div class="vf-add ${draft.trim() ? 'typing' : ''}" id="vfAdd">
+          <div class="vf-in"><input type="text" id="vfInput" maxlength="200" value="${esc(draft)}" oninput="vfType(this.value)" onblur="saveState()" onkeydown="if(event.key==='Enter'){event.preventDefault();vfWrite();}" placeholder="One line, as an action" aria-label="A decision for today" enterkeyhint="done" /><button type="button" onmousedown="event.preventDefault()" onclick="vfWrite()">Add</button></div>
+          ${pulls.length ? `<div class="vf-pk vf-for">Which Pull does it serve? (optional)<div>${pulls.map(g => `<button type="button" data-g="${g.id}" class="${vfGoal === g.id ? 'on' : ''}" onmousedown="event.preventDefault()" onclick="vfFor('${g.id}')"><i style="background:${pullColor(g)}"></i>${esc(g.title)}</button>`).join('')}</div></div>` : ''}
+          ${chips ? `<div class="vf-pk vf-have">${have[0].left ? 'Left unfinished, or already in your tasks' : 'Or choose from your tasks'}<div>${chips}</div></div>` : ''}
+        </div>`;
+    }
+    function vfRender(force) {
+      const el = document.getElementById('vfBox');
+      if (!el) return;
+      if (sortMode) { el.innerHTML = ''; return; }
+      const ae = document.activeElement, typing = !!ae && el.contains(ae) && ae.tagName === 'INPUT' ? ae.id : '';
+      if (typing && !force) return; // never redraw under his fingers
+      const today = getLocalTodayISO(), items = vfItems(), n = items.length, done = items.filter(x => x.done).length, now = items.findIndex(x => !x.done);
+      const all = vfAllOpen || items.findIndex(x => x.key === vfPlan) >= VF_TOP, top = all ? items : items.slice(0, VF_TOP), more = n - VF_TOP;
+      const leaps = state.tasks.filter(t => isLeapDecision(t) && !t.archived && isRecurringDueToday(t) && !t.doneLog[today]);
+      const doors = fm3Doors().filter(r => r.k === 'irr' && r.st === 'done' && r.doneOn === today && (r.choice || r.note));
+      el.innerHTML = `
+        <div class="vf">
+          <div class="vf-h">
+            <div><div class="vf-k">◆ Today’s Vital Few</div><div class="vf-s">${n && done === n ? 'All done. Most of today’s result is in.' : 'The 20% that brings the 80%'}</div></div>
+            ${n ? `<span class="vf-c ${done === n ? 'ok' : ''}" aria-label="${toBn(done)} of ${toBn(n)} done">${toBn(done)}/${toBn(n)}</span>` : ''}
+          </div>
+          ${n ? `<div class="vf-list">${top.map((x, i) => vfRow(x, i, i === now)).join('')}</div>` : '<div class="vf-q">Which few decisions will bring most of today’s result?</div>'}
+          ${more > 0 ? `<button type="button" class="vf-l" onclick="vfAllOpen=${!all}; vfPlan=''; vfRender(true);" aria-expanded="${all}"><span>${all ? 'Show only the first 3' : `<b>${toBn(more)} more.</b> Your best energy goes to the first 3.`}</span><i>${all ? '▴' : '▾'}</i></button>` : ''}
+          ${!n || vfAddOpen ? vfAddHtml(items) : ''}
+          ${leaps.length ? `<button type="button" class="vf-l" onclick="openDecSession('${leaps[0].id}')"><span>🚀 <b>${esc(fmCut(leaps[0].title, 60))}</b>${leaps.length > 1 ? ` · +${toBn(leaps.length - 1)} more` : ''}</span><i>Decide ›</i></button>` : ''}
+          ${doors.slice(0, 2).map(r => `<button type="button" class="vf-l" onclick="switchTab('decj')"><span>🚪 Decided: <b>${esc(fmCut(r.choice || r.note, 80))}</b></span><i>›</i></button>`).join('')}
+          ${n && !vfAddOpen ? '<button type="button" class="vf-l add" onclick="vfAddStart()">＋ Add a decision</button>' : ''}
+        </div>`;
+      if (typing) { const i = document.getElementById(typing); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); } }
+    }
+    function vfAddStart() { vfAddOpen = true; vfPlan = ''; vfRender(true); const i = document.getElementById('vfInput'); if (i) i.focus(); }
+    function vfGo() {
+      switchSector('habit');
+      setTimeout(() => { const b = document.getElementById('vfBox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (!document.getElementById('vfInput')) vfAddStart(); else document.getElementById('vfInput').focus({ preventScroll: true }); }, 120);
+    }
+    function vfType(v) {
+      state.vital.draft = v.slice(0, 200);
+      document.getElementById('vfAdd').classList.toggle('typing', !!v.trim());
+    }
+    function vfFor(id) {
+      vfGoal = vfGoal === id ? '' : id;
+      document.querySelectorAll('#vfAdd .vf-for button').forEach(b => b.classList.toggle('on', b.dataset.g === vfGoal));
+    }
+    // Put a task on today's list, after what is already ranked
+    function vfPut(t) {
+      const v = vfRoll(), key = 't:' + t.id, ranked = vfItems().map(x => x.key);
+      t.vit = v.iso;
+      vfCarry(t.id, v.iso);
+      t.date = v.iso;
+      v.off = v.off.filter(k => k !== key);
+      v.order = ranked.filter(k => k !== key).concat(key);
+    }
+    // Decided: its plan opens at once, with the cursor on the first task. Leaving it empty is fine
+    function vfAfterAdd(key) {
+      const n = vfItems().length;
+      vfAddOpen = false;
+      vfPlan = key;
+      vfTask = '';
+      saveState();
+      buzz([10]);
+      vfRender(true);
+      vfFocusTask();
+      renderAll();
+      showToast(n > VF_TOP ? `That makes ${toBn(n)}. Which 3 would bring most of the result?` : 'Decided ✓ Now, how will you do it?');
+    }
+    function vfWrite() {
+      const text = state.vital.draft.trim(), today = getLocalTodayISO(), i = document.getElementById('vfInput');
+      if (!text) { showToast('Write one decision. One line is enough.'); if (i) i.focus(); return; }
+      // The same words as an open task: use that task, no second copy
+      const same = x => x.kind === 'task' && !x.archived && !x.doneOn && (x.date || '') <= today && x.title.trim().toLowerCase() === text.toLowerCase();
+      let t = state.tasks.find(same);
+      if (!t) {
+        t = { id: newId('t_'), kind: 'task', title: text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', identityId: '', goalId: '', srcTopics: [] };
+        state.tasks.push(t);
+      }
+      if (validGoalId(vfGoal)) t.goalId = vfGoal;
+      vfPut(t);
+      state.vital.draft = '';
+      vfGoal = '';
+      vfAfterAdd('t:' + t.id);
+    }
+    function vfTake(id) { const t = findTask(id); if (!t) return; vfPut(t); vfAfterAdd('t:' + id); }
+    /* ---------- the plan: tasks under a decision ---------- */
+    function vfFocusTask() { const i = document.getElementById('vfTaskInput'); if (i) i.focus({ preventScroll: true }); }
+    function vfToggle(key) { vfPlan = vfPlan === key ? '' : key; vfTask = ''; vfAddOpen = false; vfRender(true); }
+    function vfAddTask() {
+      const x = vfItems().find(y => y.key === vfPlan), title = vfTask.trim(), today = getLocalTodayISO();
+      if (!x) return;
+      if (!title) { showToast('Write one task. One line is enough.'); vfFocusTask(); return; }
+      if (!x.ref) x.ref = x.d.log[today].outputs[x.i].id = newId('o_');
+      state.tasks.push({ id: newId('t_'), kind: 'task', title, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', identityId: '', goalId: validGoalId(x.gid), srcTopics: [], vitOf: x.ref });
+      vfTask = '';
+      saveState();
+      buzz([10]);
+      vfRender(true);
+      vfFocusTask();
+      renderAll();
+    }
+    function vfTickTask(id) {
+      const t = findTask(id);
+      if (!t) return;
+      buzz([10]);
+      toggleTaskDone(id);
+      vfRender(true);
+      const plan = vfTasks(t.vitOf), x = vfItems().find(y => y.ref === t.vitOf);
+      if (t.doneOn && x && !x.done && plan.every(y => y.doneOn)) showToast('All its tasks are done. Is the decision done too? Tap its ✓.');
+    }
+    function vfTick(key) {
+      const x = vfItems().find(y => y.key === key);
+      if (!x) return;
+      buzz([10]);
+      if (x.t) toggleTaskDone(x.t.id); else toggleDecOut(x.d.id, x.i);
+      vfRender(true);
+      const all = vfItems(), left = vfTasks(x.ref).filter(t => !t.doneOn).length;
+      if (!x.done && left) showToast(`Done ✓ ${toBn(left)} of its tasks ${left === 1 ? 'is' : 'are'} still open in Tasks.`);
+      else if (!x.done && all.every(y => y.done)) { launchConfetti(); showToast('◆ Your Vital Few are done. Most of today’s result is in.'); }
+    }
+
+    /* ---------- one decision opened: change it, rank it, focus on it, or move it ---------- */
+    function vfOpen(key) {
+      const x = vfItems().find(y => y.key === key);
+      if (!x) return;
+      vfS = { key, text: x.text, gid: (x.t && x.t.goalId) || '' };
+      document.getElementById('vfModal').classList.add('open');
+      const at = vfItems().findIndex(y => y.key === key), g = vfPull(x.gid);
+      document.getElementById('vfPanel').innerHTML = sheetHead(`◆ TODAY’S VITAL FEW · #${toBn(at + 1)}`, esc(fmCut(x.text, 90)), x.d ? `Decided in 🚀 ${esc(x.d.title)}` : '', "closeModal('vfModal')") + `
+        <div class="sheet-body">
+          <label class="field-label" for="vfEdit">The decision</label>
+          <input type="text" id="vfEdit" maxlength="200" value="${esc(x.text)}" oninput="vfS.text=this.value" />
+          ${x.t ? goalPickerHtml('vfEditPull', vfS.gid, 'vfS.gid=this.value') : ''}
+          <div class="vf-acts">
+            ${at > 0 ? `<button type="button" onclick="vfFirst('${key}')">▲ Make it #1</button>` : ''}
+            ${x.done ? '' : `<button type="button" onclick="closeModal('vfModal'); openFocus('${g ? g.id : ''}')">⏱ Focus on it now</button>`}
+            ${x.t && !x.done ? `<button type="button" onclick="vfTomorrow('${key}')">→ Move to tomorrow</button>` : ''}
+            <button type="button" onclick="vfOff('${key}')">Take it off this list</button>
+          </div>
+        </div>
+        <div class="sheet-foot"><button type="button" class="btn btn-outline" onclick="closeModal('vfModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="vfSave()">Save</button></div>`;
+    }
+    function vfSave() {
+      const x = vfS && vfItems().find(y => y.key === vfS.key), text = vfS ? vfS.text.trim() : '';
+      if (!x) { closeModal('vfModal'); return; }
+      if (!text) { showToast('Write the decision, or take it off the list.'); return; }
+      if (x.t) {
+        const gid = validGoalId(vfS.gid), was = x.t.goalId || '';
+        vfTasks(x.ref).forEach(t => { if (!t.doneOn && (t.goalId || '') === was) t.goalId = gid; }); // its open tasks serve the same Pull
+        x.t.title = text;
+        x.t.goalId = gid;
+      }
+      if (x.d) x.d.log[getLocalTodayISO()].outputs[x.i].text = text;
+      vfDone('Saved ✓');
+    }
+    function vfDone(msg) { vfPlan = ''; saveState(); closeModal('vfModal'); vfRender(true); renderAll(); if (msg) showToast(msg); }
+    function vfFirst(key) {
+      vfRoll().order = [key].concat(vfItems().map(x => x.key).filter(k => k !== key));
+      vfDone('▲ Now #1 for today');
+    }
+    function vfTomorrow(key) {
+      const x = vfItems().find(y => y.key === key), snap = JSON.stringify(state);
+      if (!x || !x.t) return;
+      const to = addDaysISO(getLocalTodayISO(), 1);
+      if (!x.t.vit) x.t.vit = getLocalTodayISO();
+      vfCarry(x.ref, to);
+      x.t.date = to;
+      vfDone();
+      fmShowUndo(vfTasks(x.ref).length ? 'On tomorrow’s list, with its open tasks' : 'On tomorrow’s Vital Few', snap);
+    }
+    function vfOff(key) {
+      const x = vfItems().find(y => y.key === key), snap = JSON.stringify(state);
+      if (!x) return;
+      if (x.t && x.t.vit) x.t.vit = '';
+      if (x.d) state.vital.off.push(key);
+      vfDone();
+      fmShowUndo(x.t ? 'Off this list · still in Tasks' : 'Off this list · still in Leap Decisions', snap);
+    }
+
 
     if (history.state && history.state.pkTrap) { try { history.replaceState(null, ''); } catch (e) { /* — */ } }
 
