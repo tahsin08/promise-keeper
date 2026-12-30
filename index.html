@@ -3060,9 +3060,6 @@
     .mv-row button.k-task { color: var(--k-task); border-color: var(--l-c5d8ee); }
     .mv-row button.k-dec { color: var(--i-8a6416); border-color: var(--l-ead6a6); }
     .mv-row button.k-learn { color: var(--k-learn); border-color: var(--l-dccbe9); }
-    .tm-kind { margin-bottom: 10px; }
-    .tm-kind .seg-btn.k-task.active { color: var(--k-task); }
-    .tm-kind .seg-btn.k-rec.active { color: var(--k-rec); }
 
     /* ◎ Goals (Tahsin, Dec 21, 2026): top of Identity, one slim line on Today, links from promises, behaviors and Leap Decisions */
     .gl-sec { margin-bottom: 16px; }
@@ -3729,7 +3726,36 @@
     .vf-pk button { max-width: 100%; min-height: 48px; padding: 6px 13px; border-radius: 14px; border: 1px solid var(--vf-ln); background: var(--vf-in); color: var(--vf-t); font-family: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; line-height: 1.3; overflow-wrap: anywhere; cursor: pointer; }
     .vf-pk button i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
     .vf-pk button.on { border-color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--gold-bright); }
-    .vf-add.typing .vf-have, .vf-add:not(.typing) .vf-for { display: none; }
+    .vf-add.typing .vf-have, .vf-add:not(.typing) .vf-aim { display: none; }
+    .vf-aim { width: 100%; min-height: 48px; margin: 10px 0 0; padding: 0 12px; border-radius: 14px; border: 1px solid var(--vf-ln); background: var(--vf-in); color: var(--vf-t); font-family: inherit; font-size: 0.88rem; font-weight: 600; }
+    .vf-aim option, .vf-aim optgroup { background: var(--card); color: var(--text); }
+    /* 📌 Tasks: a plain to-do list */
+    .goal-pick-lbl + select, #vfEdit { min-height: 48px; }
+    .td-in { display: flex; gap: 8px; margin: 2px 0 12px; }
+    .td-in input { flex: 1; min-width: 0; min-height: 52px; margin: 0; padding: 0 14px; border-radius: 14px; font-size: 1rem; }
+    .td-in button { flex-shrink: 0; min-width: 66px; min-height: 52px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--gold-bright), var(--s-gold)); color: var(--navy); font-family: inherit; font-size: 0.94rem; font-weight: 800; cursor: pointer; }
+    body:has(#tdInput:focus) .fab, body:has(#tdInput:focus) .fab-plus { display: none; }
+    .td-list { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2px 12px 2px 2px; margin-bottom: 10px; }
+    .td-row { display: flex; align-items: flex-start; }
+    .td-row + .td-row { border-top: 1px solid var(--l-f0ead9); }
+    .td-tk { flex-shrink: 0; width: 50px; height: 52px; display: grid; place-items: center; background: none; border: none; cursor: pointer; }
+    .td-tk.off { font-size: 0.86rem; opacity: 0.6; }
+    .td-tk i { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; border: 2px solid var(--l-cdbf9d); color: transparent; font-style: normal; font-size: 0.84rem; font-weight: 800; }
+    .td-row.done .td-tk i { background: var(--s-green); border-color: var(--s-green); color: #fff; }
+    .td-tt { flex: 1; min-width: 0; min-height: 52px; padding: 13px 0; background: none; border: none; color: var(--text); font-family: inherit; font-size: 0.98rem; font-weight: 600; line-height: 1.4; text-align: left; overflow-wrap: anywhere; cursor: pointer; -webkit-user-select: none; user-select: none; }
+    .td-tt > span { display: block; }
+    .td-tt small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 600; color: var(--muted); line-height: 1.45; }
+    .td-row.done .td-tt > span { color: var(--muted); text-decoration: line-through; font-weight: 500; }
+    .td-fold .collapse-body .td-list { border: none; padding: 0; margin: 0; }
+    .td-line, .cap-input.td-line { min-height: 54px; font-size: 1.04rem; font-weight: 600; margin-bottom: 8px; }
+    .td-more { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 6px 2px; background: none; border: none; color: var(--i-navy); font-family: inherit; font-size: 0.9rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .td-more i { flex-shrink: 0; font-style: normal; font-size: 0.8rem; color: var(--muted); }
+    .td-days { margin: 10px 0 0; }
+    #taskPanel .day-chip, #taskPanel .mv-row button { min-height: 48px; }
+    .td-kept { margin-top: 10px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+    .ls-two { display: flex; gap: 8px; align-items: stretch; }
+    .ls-two .ls-row { flex: 1; min-width: 0; }
+    .ls-two .ls-tm { flex-shrink: 0; width: auto; justify-content: center; padding: 0 12px; font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--i-navy); }
     .vf-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
     .vf-acts button { min-height: 52px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.86rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
     /* Same kind, same look: every situational card is quieter than Today's Vital Few */
@@ -4737,45 +4763,9 @@
     </div>
   </div>
 
-  <!-- Add / Edit Task Modal (একবারের টাস্ক; রোজ ফেরা জিনিস এখন 🧭 সিদ্ধান্তে) -->
-  <div class="modal-bg" id="taskModal">
-    <div class="modal-panel">
-      <div class="kicker" id="taskModalKicker">New task</div>
-      <h3 style="margin:0 0 10px; color:var(--i-navy);" id="taskModalTitle">Add task</h3>
-      <div class="seg seg2 tm-kind" id="tmKind"></div>
-      <div class="ed-tip" id="tmKindHint">📌 Task = something you do once, today or on a set day. Comes back daily? If it should happen without thinking, make it a <strong>🎯 Promise</strong>; if it needs thought each day, a <strong>🧭 Decision</strong>.</div>
-
-      <label class="field-label">Task name</label>
-      <input type="text" id="tmTitle" placeholder="e.g. Pay the bill / Weekly review" />
-
-      <div id="tmDateWrap">
-        <label class="field-label">When will you do it?</label>
-        <input type="date" id="tmDate" />
-      </div>
-
-      <div id="tmDaysWrap">
-        <label class="field-label">Which days does it repeat?</label>
-        <div class="day-chips" id="tmDays"></div>
-      </div>
-
-      <label class="field-label">Time <span class="field-sub">(optional)</span></label>
-      <input type="time" id="tmTime" />
-
-      <label class="field-label">Note / when it counts as “done” <span class="field-sub">(optional)</span></label>
-      <textarea id="tmNotes" placeholder="e.g. Done only when the payment is confirmed in the app."></textarea>
-
-      <div id="tmPullWrap"></div>
-
-      <div id="tmIdentityWrap">
-        <label class="field-label">🪪 A vote for which identity? <span class="field-sub">(optional)</span></label>
-        <select id="tmIdentity"></select>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-outline" onclick="closeModal('taskModal')">Cancel</button>
-        <button type="button" class="btn btn-gold" onclick="saveTaskModal()">Save</button>
-      </div>
-    </div>
+  <!-- 📌 One task: a line to write and tick (bottom sheet) -->
+  <div class="modal-bg sheet-bg" id="taskModal">
+    <div class="modal-panel sheet" id="taskPanel"></div>
   </div>
 
   <!-- 🧭 সিদ্ধান্ত বানানো / এডিট (বটম শিট) -->
@@ -5002,7 +4992,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.3';
+    const PK_BUILD = '2026-12-30.4';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5312,6 +5302,7 @@
       migrateJrState(s);
       migrateSvState(s);
       migrateVitalState(s);
+      migrateTodoState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -5339,9 +5330,6 @@
     let entryNote = null;
     let entryNoteDismissed = false;
     let hiddenAt = 0;
-    let editingTaskId = null;
-    let taskModalKind = 'task';
-    let taskModalDays = [0, 1, 2, 3, 4, 5, 6];
     let cycleModalPid = null;
     let shrinkCtx = null;
     let pendingIdeaId = null;
@@ -6812,165 +6800,116 @@
               <div class="order-num">${toBn(i + 1)}</div>
               <div class="item-left">
                 <div class="item-title">${pullDot(t.goalId)}${esc(t.title)}</div>
-                <div class="item-meta">${taskMetaText(t)}</div>
+                <div class="item-meta">${tdMeta(t)}</div>
               </div>
               <span class="pk-handle" aria-label="Drag to reorder">⠿</span>
             </div>
           </div>`).join('') + `</div>`;
-    }
-    function taskGroupHtml(list, isRec) {
-      const today = getLocalTodayISO();
-      let html = '';
-      let pending, done, other, otherLabel, old = [];
-      if (isRec) {
-        const due = list.filter(isRecurringDueToday);
-        pending = due.filter(t => !t.doneLog[today]);
-        done = due.filter(t => t.doneLog[today]);
-        other = list.filter(t => !isRecurringDueToday(t));
-        otherLabel = 'Not scheduled today';
-      } else {
-        pending = list.filter(t => !t.doneOn && (t.date || '') <= today);
-        done = list.filter(t => t.doneOn === today);
-        other = list.filter(t => !t.doneOn && (t.date || '') > today).sort((a, b) => a.date.localeCompare(b.date));
-        otherLabel = 'Upcoming';
-        old = list.filter(t => t.doneOn && t.doneOn < today);
-      }
-      if (pending.length) {
-        html += `<div class="section-label">Remaining · ${toBn(pending.length)}</div>`;
-        html += pending.map(renderTaskRow).join('');
-      } else if (done.length) {
-        html += fmEmpty(`All of today’s ${isRec ? 'recurring tasks' : 'tasks'} are done`, isRec ? '' : 'Your attention is free for Today’s Pull.', '', isRec || !activeGoals().length ? { k: 'done' } : { k: 'done', b: '⏱ Start a focus block', fn: 'openFocus()' });
-      } else {
-        html += fmEmpty('Nothing scheduled for today', isRec ? 'Recurring tasks show here on the days you picked.' : 'One-time tasks with today’s date show here.', isRec ? '' : 'Call the printer about the book cover', { e: '📅', b: isRec ? '＋ Add a recurring task' : '＋ Add one for today', fn: `openTaskModal('${isRec ? 'recurring' : 'task'}')` });
-      }
-      if (done.length) {
-        html += `<div class="section-label done-label">Done today · ${toBn(done.length)}</div>`;
-        html += done.map(renderTaskRow).join('');
-      }
-      if (other.length) {
-        html += `<div class="section-label">${otherLabel} · ${toBn(other.length)}</div>`;
-        html += other.map(renderTaskRow).join('');
-      }
-      if (old.length) {
-        html += `
-          <details class="settings-collapse" style="margin-top:10px;">
-            <summary>✓ Done earlier (${toBn(old.length)})</summary>
-            <div class="collapse-body">${old.map(renderTaskRow).join('')}</div>
-          </details>`;
-      }
-      return html;
     }
     function renderTaskSector() {
       ['repCardContainer', 'yesterdayReminderContainer', 'shrinkContainer', 'neverMissBannerContainer', 'nightQuestionContainer', 'homeReminderContainer'].forEach(id => {
         document.getElementById(id).innerHTML = '';
       });
       const cardEl = document.getElementById('planCardContainer');
-      const list = state.tasks.filter(t => t.kind === 'task' && !t.archived);
-      const recs = state.tasks.filter(t => isRecTask(t) && !t.archived);
-      const archived = state.tasks.filter(t => (t.kind === 'task' || isRecTask(t)) && t.archived);
-
-      let html = `
-        <div class="list-toolbar">
-          <div class="toolbar-title">📌 Tasks<div class="field-sub" style="font-size:0.75rem;">One-time tasks on top · Recurring tasks below</div></div>
-          <div class="toolbar-btns">
-            ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ Done</button>` : ''}
-            ${sortMode ? '' : `<button type="button" class="tool-btn gold" onclick="openTaskModal('task')">+ New</button>`}
+      if (sortMode) {
+        const list = state.tasks.filter(t => t.kind === 'task' && !t.archived), recs = state.tasks.filter(t => isRecTask(t) && !t.archived);
+        cardEl.innerHTML = `
+          <div class="list-toolbar">
+            <div class="toolbar-title">📌 Tasks</div>
+            <div class="toolbar-btns"><button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ Done</button></div>
           </div>
+          <div class="sort-hint">📐 Put what you will do first at the top. Drop a row on another tab at the top to move it there.</div>
+          ${list.length ? `<div class="kind-label k-task">📌 Tasks</div>` + taskSortListHtml(list, 'tasks:task') : ''}
+          ${recs.length ? `<div class="kind-label k-rec">🔁 Repeating</div>` + taskSortListHtml(recs, 'tasks:rec') : ''}`;
+        return;
+      }
+      // Never redraw the box under his fingers: while he writes, only the list below it changes
+      const box = document.getElementById('tdInput'), html = tdListHtml();
+      if (box && box === document.activeElement && cardEl.contains(box)) { document.getElementById('tdList').innerHTML = html; return; }
+      cardEl.innerHTML = `
+        <div class="td-in">
+          <input type="text" id="tdInput" maxlength="300" value="${esc(tdDraft)}" oninput="tdDraft=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();tdAdd();}" placeholder="Write a task" aria-label="Write a task" enterkeyhint="done" />
+          <button type="button" onmousedown="event.preventDefault()" onclick="tdAdd()">Add</button>
         </div>
-      `;
-
-      if (!list.length && !recs.length) {
-        html += fmEmpty('No tasks yet', 'Things you do once, or things that come back, like a weekly review or a bill.', 'Send the Batch 2 poster to the designer on Sunday', { e: '📌', b: '＋ Add a task', fn: `openTaskModal('task')`, b2: '🔁 Add a recurring one', fn2: `openTaskModal('recurring')` });
-      } else if (sortMode) {
-        html += `<div class="sort-hint">📐 Put what you will do first at the top. Drop a row on another tab at the top to move it there.</div>`;
-        if (list.length) html += `<div class="kind-label k-task">📌 Tasks</div>` + taskSortListHtml(list, 'tasks:task');
-        if (recs.length) html += `<div class="kind-label k-rec">🔁 Recurring tasks</div>` + taskSortListHtml(recs, 'tasks:rec');
-      } else {
-        html += `<div class="kind-label k-task">📌 Tasks · ${toBn(list.length)}</div>`;
-        html += list.length ? taskGroupHtml(list, false) : fmEmpty('No one-time tasks', 'Things you do once, today or on a set day.', 'Send the Batch 2 poster to the designer on Sunday', { e: '📌', b: '＋ Add a task', fn: `openTaskModal('task')` });
-        html += `<div class="kind-label k-rec">🔁 Recurring tasks · ${toBn(recs.length)}</div>`;
-        html += recs.length ? taskGroupHtml(recs, true) : fmEmpty('No recurring tasks', 'Tasks that come back on the days you pick.', 'AMC weekly review every Friday', { e: '🔁', b: '＋ Add a recurring task', fn: `openTaskModal('recurring')` });
-      }
-
-      if (archived.length && !sortMode) {
-        html += `
-          <details class="settings-collapse" style="margin-top:10px;">
-            <summary>🗄 Archive (${toBn(archived.length)})</summary>
-            <div class="collapse-body">
-              ${archived.map(t => `
-                <div class="promise-list-item">
-                  <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--i-navy);">${esc(t.title)}</div><div style="font-size:0.75rem; color:var(--muted);">${taskMetaText(t)}</div></div>
-                  <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="restoreTask('${t.id}')">Restore</button>
-                </div>`).join('')}
-            </div>
-          </details>`;
-      }
-      cardEl.innerHTML = html;
+        <div id="tdList">${html}</div>`;
     }
 
-    function taskMetaText(t) {
+    /* ---------- 📌 Tasks as a plain to-do list (Tahsin, Dec 30, 2026) ----------
+       “Just a normal to-do list, I only tick.” Write one line, tick it later. Nothing is asked about a Pull, an Identity,
+       a Problem or a time: that is chosen once, on the decision (see “What is this for?”).
+       • Written tasks go on today's list. Another day, or repeating, sits one tap inside the opened task.
+       • What older tasks already hold (time, note, Pull, Identity, Problem) stays in the data and is shown when opened.
+       • Saving the line changes only what was changed on the sheet. */
+    let tdDraft = '', tdS = null;
+    const tdOpen = {};
+    function tdNew(title, o) {
+      return Object.assign({ id: newId('t_'), kind: 'task', title, notes: '', time: '', date: getLocalTodayISO(), days: [...ALL_DAYS], startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', archived: false, decId: '', identityId: '', goalId: '', srcTopics: [] }, o || {});
+    }
+    function tdAdd() {
+      const title = tdDraft.trim(), i = document.getElementById('tdInput');
+      if (!title) { if (i) i.focus(); return; }
+      state.tasks.unshift(tdNew(title));
+      tdDraft = '';
+      if (i) { i.value = ''; i.focus({ preventScroll: true }); }
+      saveState();
+      buzz([10]);
+      renderAll();
+    }
+    function tdFold(k, title, inner) {
+      return `<details class="settings-collapse td-fold" ${tdOpen[k] ? 'open' : ''} ontoggle="tdOpen['${k}']=this.open"><summary>${title}</summary><div class="collapse-body">${inner}</div></details>`;
+    }
+    function tdListHtml() {
       const today = getLocalTodayISO();
-      const parts = [];
-      if (t.kind === 'recurring') {
-        parts.push(daysLabel(t.days));
-        if (t.time) parts.push('⏰ ' + toBn(t.time));
-        parts.push('🔥 ' + toBn(getRecurringStreak(t)));
-      } else {
-        if (t.decId) {
-          const d = findTask(t.decId);
-          if (d) parts.push(`<span class="tag-dec">🧭 ${esc(d.title)}</span>`);
-        }
-        if (t.srcTopics && t.srcTopics.length) {
-          const nm = topicNames(t.srcTopics);
-          if (nm.length) parts.push(`<span class="tag-src">📚 ${esc(nm[0])}</span>`);
-        }
+      const one = state.tasks.filter(t => t.kind === 'task' && !t.archived), recs = state.tasks.filter(t => isRecTask(t) && !t.archived), due = recs.filter(isRecurringDueToday);
+      const open = one.filter(t => !t.doneOn && (t.date || '') <= today).concat(due.filter(t => !t.doneLog[today]));
+      const done = one.filter(t => t.doneOn === today).concat(due.filter(t => t.doneLog[today]));
+      const later = one.filter(t => !t.doneOn && (t.date || '') > today).sort((a, b) => a.date.localeCompare(b.date)).concat(recs.filter(t => !due.includes(t)));
+      const old = one.filter(t => t.doneOn && t.doneOn < today).sort((a, b) => b.doneOn.localeCompare(a.doneOn));
+      const archived = state.tasks.filter(t => (t.kind === 'task' || isRecTask(t)) && t.archived);
+      const list = l => `<div class="td-list">${l.map(renderTaskRow).join('')}</div>`;
+      let html = open.length ? list(open)
+        : done.length ? fmEmpty('All done for today', '', '', { k: 'done' })
+        : fmEmpty(later.length || old.length ? 'Nothing left for today' : 'Your to-do list is empty', 'Write it above in one line, then tick it when it is done.', 'Send the Batch 2 poster to the designer', { e: '📌' });
+      if (done.length) html += `<div class="section-label done-label">Done today · ${toBn(done.length)}</div>` + list(done);
+      if (later.length) html += tdFold('later', `Later · ${toBn(later.length)}`, list(later));
+      if (old.length) html += tdFold('old', `✓ Done earlier · ${toBn(old.length)}`, list(old));
+      if (archived.length) html += tdFold('arch', `🗄 Archive · ${toBn(archived.length)}`, archived.map(t => `
+        <div class="promise-list-item">
+          <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--i-navy);">${esc(t.title)}</div><div style="font-size:0.75rem; color:var(--muted);">${tdMeta(t)}</div></div>
+          <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="restoreTask('${t.id}')">Restore</button>
+        </div>`).join(''));
+      return html;
+    }
+    // The small line under a task: only what helps him do it. Today's own tasks have none
+    function tdMeta(t) {
+      const today = getLocalTodayISO(), parts = [];
+      if (t.kind === 'recurring') parts.push('🔁 ' + daysLabel(t.days));
+      else {
+        const d = t.decId && findTask(t.decId);
+        if (d) parts.push(`<span class="tag-dec">🚀 ${esc(fmCut(d.title, 40))}</span>`);
         parts.push(...vfTag(t));
-        const tIdn = findIdentity(taskIdentityId(t));
-        if (tIdn) parts.push(`<span class="tag-idn">${tIdn.emoji} ${esc(tIdn.name)}</span>`);
-        if (t.doneOn) parts.push('Done: ' + formatDateBn(t.doneOn));
-        else if (!t.date) parts.push('Any day');
-        else if (t.date < today) parts.push(`<span class="tag-overdue">Overdue · ${formatDateBn(t.date)}</span>`);
-        else if (t.date === today) parts.push('Today');
-        else parts.push(formatDateBn(t.date));
-        if (t.time) parts.push('⏰ ' + toBn(t.time));
+        if (t.doneOn && t.doneOn < today) parts.push(formatDateBn(t.doneOn));
+        else if (!t.doneOn && t.date && t.date !== today) parts.push((t.date < today ? 'From ' : '') + formatDateBn(t.date));
       }
+      if (t.time) parts.push('⏰ ' + toBn(t.time));
+      if (t.notes) parts.push('📝 Note');
       return parts.join(' · ');
     }
 
     function renderTaskRow(t) {
-      const done = isTaskDoneToday(t);
-      const open = expandedKey === 't:' + t.id;
-      const canTick = t.kind === 'task' || isRecurringDueToday(t);
-      const right = canTick ? `
-        <div class="quick-btns" onclick="event.stopPropagation()">
-          <button type="button" class="q-btn q-kept ${done ? 'on' : ''}" onclick="toggleTaskDone('${t.id}')" aria-label="Done">✓</button>
-        </div>` : '';
+      const done = isTaskDoneToday(t), meta = tdMeta(t);
       return `
-        <div class="item-row ${t.kind === 'recurring' ? 'k-rec' : 'k-task'} ${done ? 'is-done' : ''} ${!canTick ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
-          <div class="item-head" data-lp="t:${t.id}" onclick="toggleExpand('t', '${t.id}')">
-            <div class="item-left">
-              <div class="item-title" style="${done ? 'text-decoration:line-through;' : ''}">${pullDot(t.goalId)}${esc(t.title)}</div>
-              <div class="item-meta">${taskMetaText(t)}</div>
-            </div>
-            ${right}
-          </div>
-          ${open ? `
-            <div class="item-detail">
-              ${t.notes ? `<div class="notes-box">${esc(t.notes)}</div>` : `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">No notes.</div>`}
-              <div class="btn-row">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openTaskModal('${t.kind}', '${t.id}')">✎ Edit</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="archiveTask('${t.id}')">🗄 Archive</button>
-              </div>
-              ${planMoveRow('t:' + t.id)}
-            </div>` : ''}
-        </div>
-      `;
+        <div class="td-row ${done ? 'done' : ''}" id="row-${t.id}">
+          ${t.kind === 'task' || isRecurringDueToday(t) ? `<button type="button" class="td-tk" onclick="toggleTaskDone('${t.id}')" aria-pressed="${done}" aria-label="Done"><i>✓</i></button>` : '<span class="td-tk off">🔁</span>'}
+          <button type="button" class="td-tt" data-lp="t:${t.id}" onclick="openTaskModal('${t.kind}', '${t.id}')"><span>${pullDot(taskPull(t))}${esc(t.title)}</span>${meta ? `<small>${meta}</small>` : ''}</button>
+        </div>`;
     }
 
     function toggleTaskDone(id) {
       const t = findTask(id);
       if (!t) return;
       const today = getLocalTodayISO();
+      const idn = findIdentity(t.kind === 'recurring' ? t.identityId : taskIdentityId(t)), votes = idn ? identityVotesOn(idn, today) : 0;
       let nowDone;
       if (t.kind === 'recurring') {
         if (!isRecurringDueToday(t)) { showToast('This task is not scheduled today.'); return; }
@@ -6983,7 +6922,7 @@
       }
       saveState();
       renderAll();
-      if (nowDone) showToast('Done ✓' + voteNote(t.kind === 'recurring' ? t.identityId : taskIdentityId(t)));
+      if (nowDone) showToast('Done ✓' + (idn && identityVotesOn(idn, today) > votes ? voteNote(idn.id) : ''));
     }
 
     function moveTask(id, dir) {
@@ -7018,90 +6957,239 @@
       showToast('Task restored.');
     }
 
+    // The opened task: its line, and one quiet row for the day. A new one is only the line
     function openTaskModal(kind, editId) {
       // Tasks hold one-time and recurring tasks; a leap decision opens its own editor
-      const ex = editId ? findTask(editId) : null;
-      if ((ex && isLeapDecision(ex)) || (!ex && kind === 'decision')) { openDecModal(editId || null); return; }
-      editingTaskId = editId || null;
-      const t = ex;
-      taskModalKind = t ? t.kind : (kind === 'recurring' ? 'recurring' : 'task');
-      taskModalDays = t ? [...t.days] : [0, 1, 2, 3, 4, 5, 6];
-      document.getElementById('tmTitle').value = t ? t.title : '';
-      document.getElementById('tmDate').value = t ? (t.date || '') : getLocalTodayISO();
-      document.getElementById('tmTime').value = t ? (t.time || '') : '';
-      document.getElementById('tmNotes').value = t ? (t.notes || '') : '';
-      document.getElementById('tmIdentity').innerHTML = identityOptions(t ? t.identityId : '');
-      document.getElementById('tmIdentityWrap').classList.toggle('hidden', !liveIdentities().length);
-      document.getElementById('tmPullWrap').innerHTML = goalPickerHtml('tmPull', t ? (t.goalId || '') : '', '');
-      document.getElementById('taskModalKicker').textContent = t ? 'Edit' : 'New task';
-      document.getElementById('taskModalTitle').textContent = t ? 'Edit task' : 'Add a new task';
-      setTaskModalKind(taskModalKind);
+      const t = editId ? findTask(editId) : null;
+      if ((t && isLeapDecision(t)) || (!t && kind === 'decision')) { openDecModal(editId || null); return; }
+      if (editId && !t) return;
+      tdS = t
+        ? { id: t.id, kind: t.kind, title: t.title, notes: t.notes || '', hasNote: !!t.notes, date: t.date || '', days: [...t.days], aim: aimOf(t), more: false }
+        : { id: '', kind: kind === 'recurring' ? 'recurring' : 'task', title: '', notes: '', hasNote: false, date: getLocalTodayISO(), days: [...ALL_DAYS], aim: '', more: false };
       document.getElementById('taskModal').classList.add('open');
+      renderTaskSheet(true);
+      if (!t) setTimeout(() => { const i = document.getElementById('tdLine'); if (i && isOpen('taskModal')) i.focus(); }, 220);
     }
-
-    function setTaskModalKind(k) {
-      taskModalKind = k === 'recurring' ? 'recurring' : 'task';
-      const rec = taskModalKind === 'recurring';
-      document.getElementById('tmDateWrap').classList.toggle('hidden', rec);
-      document.getElementById('tmDaysWrap').classList.toggle('hidden', !rec);
-      document.getElementById('tmKind').innerHTML = `
-        <button type="button" class="seg-btn k-task ${rec ? '' : 'active'}" onclick="setTaskModalKind('task')">📌 Task</button>
-        <button type="button" class="seg-btn k-rec ${rec ? 'active' : ''}" onclick="setTaskModalKind('recurring')">🔁 Recurring</button>`;
-      document.getElementById('tmKindHint').innerHTML = rec
-        ? '🔁 Recurring task = comes back on the days you pick. It sits under Tasks, below the one-time tasks.'
-        : '📌 Task = something you do once, today or on a set day. Small daily habits belong in <strong>🌱 Habit Builder</strong>; big 10x choices in <strong>🚀 Leap Decisions</strong>.';
-      if (rec) renderTaskDays();
+    // What an older task already holds, in one line to read. Nothing here is asked, and nothing here is lost
+    function tdKept(t) {
+      const g = findGoal(t.goalId), i = findIdentity(t.identityId), st = t.kind === 'recurring' ? getRecurringStreak(t) : 0;
+      return [
+        t.time ? '⏰ ' + toBn(t.time) : '',
+        g && !t.vit ? '🧲 ' + esc(g.title) : '',
+        i && !t.vit ? `${i.emoji} ${esc(i.name)}` : '',
+        ...(t.vit ? [] : state.problems.filter(x => !x.archived && pbIsLinked(x, 'task', t.id)).map(x => '🧩 ' + esc(x.name))),
+        ...topicNames(t.srcTopics).map(n => '📚 ' + esc(n)),
+        st > 1 ? `🔥 ${toBn(st)} in a row` : ''
+      ].filter(Boolean).join(' · ');
     }
-
-    function renderTaskDays() {
-      const all = taskModalDays.length === 7;
-      document.getElementById('tmDays').innerHTML =
-        `<button type="button" class="day-chip ${all ? 'on' : ''}" onclick="toggleTaskDay('all')">Every day</button>` +
-        WEEK_ORDER.map(d => `<button type="button" class="day-chip ${taskModalDays.includes(d) ? 'on' : ''}" onclick="toggleTaskDay(${d})">${BN_DAYS[d]}</button>`).join('');
+    function tdDayLabel() {
+      const today = getLocalTodayISO();
+      if (tdS.kind === 'recurring') return '🔁 ' + (tdS.days.length ? daysLabel(tdS.days) : 'Pick a day');
+      return '📅 ' + (!tdS.date ? 'Any day' : tdS.date === today ? 'Today' : tdS.date === addDaysISO(today, 1) ? 'Tomorrow' : (tdS.date < today ? 'From ' : '') + formatDateBn(tdS.date));
     }
-
-    function toggleTaskDay(d) {
-      if (d === 'all') taskModalDays = taskModalDays.length === 7 ? [] : [0, 1, 2, 3, 4, 5, 6];
-      else if (taskModalDays.includes(d)) taskModalDays = taskModalDays.filter(x => x !== d);
-      else taskModalDays.push(d);
-      renderTaskDays();
+    function renderTaskSheet(reset) {
+      const panel = document.getElementById('taskPanel'), t = tdS.id ? findTask(tdS.id) : null;
+      const today = getLocalTodayISO(), tom = addDaysISO(today, 1), rec = tdS.kind === 'recurring', kept = t ? tdKept(t) : '';
+      const days = rec ? `
+        <div class="day-chips td-days">
+          <button type="button" class="day-chip ${tdS.days.length === 7 ? 'on' : ''}" onclick="tdDay('all')">Every day</button>
+          ${WEEK_ORDER.map(d => `<button type="button" class="day-chip ${tdS.days.includes(d) ? 'on' : ''}" onclick="tdDay(${d})">${BN_DAYS[d]}</button>`).join('')}
+        </div>` : '';
+      const p = t && vfParent(t);
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead(rec ? '🔁 REPEATING TASK' : '📌 TASK', t ? 'Change this task' : 'Write it in one line', p ? `For ◆ ${esc(fmCut(p.title, 70))}` : '', "closeModal('taskModal')") + `
+          <div class="sheet-body">
+            <textarea id="tdLine" class="cap-input grow td-line" rows="1" maxlength="300" aria-label="The task" enterkeyhint="done" oninput="tdS.title=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveTaskModal();}" placeholder="${rec ? 'e.g. AMC weekly review' : 'e.g. Send the poster to the designer'}">${esc(tdS.title)}</textarea>
+            ${tdS.hasNote ? `<label class="field-label" for="tdNote">Your note</label><textarea id="tdNote" class="dz-ans grow" oninput="tdS.notes=this.value; autoGrow(this)">${esc(tdS.notes)}</textarea>` : ''}
+            ${t && t.vit ? aimPickerHtml('tdAim', tdS.aim, 'tdS.aim=this.value', t) : ''}
+            ${t ? `
+              <button type="button" class="td-more" onclick="tdS.more=!tdS.more; renderTaskSheet()" aria-expanded="${tdS.more}"><span>${tdDayLabel()}</span><i>${tdS.more ? '▴' : 'Change ▾'}</i></button>
+              ${tdS.more ? `
+                <div class="ls-chips">
+                  <button type="button" class="${!rec && tdS.date === today ? 'on' : ''}" onclick="tdWhen('${today}')">Today</button>
+                  <button type="button" class="${!rec && tdS.date === tom ? 'on' : ''}" onclick="tdWhen('${tom}')">Tomorrow</button>
+                  <button type="button" class="${rec ? 'on' : ''}" onclick="tdWhen('rec')">🔁 Repeat</button>
+                  <input type="date" aria-label="Another day" value="${rec ? '' : esc(tdS.date)}" onchange="if(this.value) tdWhen(this.value)" />
+                </div>
+                ${days}
+                <div class="mv-row">⇄ Move to ${['recurring', 'learn'].map(k => `<button type="button" class="${PLAN_TAB[k].c}" onclick="closeModal('taskModal'); planMoveItem('t:${t.id}', '${k}')">${PLAN_TAB[k].e} ${PLAN_TAB[k].t}</button>`).join('')}</div>` : ''}` : days}
+            ${kept ? `<div class="td-kept">Kept with it: ${kept}</div>` : ''}
+          </div>
+          <div class="sheet-foot">
+            ${!t ? `<button type="button" class="btn btn-outline" onclick="closeModal('taskModal')">Cancel</button>`
+              : t.archived ? `<button type="button" class="btn btn-outline" onclick="closeModal('taskModal'); restoreTask('${t.id}')">Restore</button>`
+              : `<button type="button" class="btn btn-outline" onclick="closeModal('taskModal'); archiveTask('${t.id}')">🗄 Archive</button>`}
+            <button type="button" class="btn btn-gold" onclick="saveTaskModal()">${t ? 'Save' : 'Add'}</button>
+          </div>`;
+      }, reset);
     }
-
+    function tdWhen(v) {
+      if (v === 'rec') { if (tdS.kind !== 'recurring') { tdS.kind = 'recurring'; tdS.days = [...ALL_DAYS]; } }
+      else { tdS.kind = 'task'; tdS.date = v; }
+      renderTaskSheet();
+    }
+    function tdDay(d) {
+      if (d === 'all') tdS.days = tdS.days.length === 7 ? [] : [...ALL_DAYS];
+      else tdS.days = tdS.days.includes(d) ? tdS.days.filter(x => x !== d) : tdS.days.concat(d);
+      renderTaskSheet();
+    }
     function saveTaskModal() {
-      const title = document.getElementById('tmTitle').value.trim();
-      if (!title) { showToast('Enter a task name.'); return; }
-      if (taskModalKind === 'recurring' && !taskModalDays.length) { showToast('Pick at least one day.'); return; }
-      const data = {
-        kind: taskModalKind,
-        title,
-        notes: document.getElementById('tmNotes').value.trim(),
-        time: document.getElementById('tmTime').value || '',
-        date: taskModalKind === 'task' ? (document.getElementById('tmDate').value || '') : '',
-        days: taskModalKind === 'recurring' ? [...taskModalDays].sort() : [0, 1, 2, 3, 4, 5, 6],
-        identityId: findIdentity(document.getElementById('tmIdentity').value) ? document.getElementById('tmIdentity').value : '',
-        goalId: validGoalId((document.getElementById('tmPull') || {}).value || '')
-      };
-      const wasEditing = !!editingTaskId;
-      if (editingTaskId) {
-        const t = findTask(editingTaskId);
-        if (t) {
-          Object.assign(t, data);
-          if (t.kind === 'recurring') { pkEnsureRecFields(t); if (t.lane !== 'dec') t.lane = 'rec'; }
+      if (!tdS) return;
+      const title = tdS.title.replace(/\s+/g, ' ').trim(), rec = tdS.kind === 'recurring';
+      if (!title) { showToast('Write the task in one line.'); const i = document.getElementById('tdLine'); if (i) i.focus(); return; }
+      if (rec && !tdS.days.length) { showToast('Pick at least one day.'); return; }
+      const days = [...tdS.days].sort();
+      let t = tdS.id ? findTask(tdS.id) : null;
+      if (t) {
+        // Once ↔ repeating: what was already ticked keeps its place in the past, so the old one is archived and a fresh one goes on
+        if (t.kind !== tdS.kind && (t.doneOn || Object.keys(t.doneLog || {}).length)) {
+          const was = t;
+          t = Object.assign(JSON.parse(JSON.stringify(was)), { id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', log: {} });
+          delete t.old;
+          was.archived = true;
+          state.tasks.splice(state.tasks.indexOf(was), 0, t);
+          state.problems.forEach(x => { if (x.links.some(l => l.k === 'task' && l.id === was.id)) pbLink(x, 'task', t.id); });
         }
+        t.title = title;
+        if (tdS.hasNote) t.notes = tdS.notes.trim();
+        if (t.kind !== tdS.kind) { t.kind = tdS.kind; t.startDate = getLocalTodayISO(); }
+        if (rec) { t.date = ''; t.days = days; pkEnsureRecFields(t); if (t.lane !== 'dec') t.lane = 'rec'; }
+        else t.date = tdS.date;
+        if (t.vit) aimSet(t, tdS.aim);
       } else {
-        const nt = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, doneOn: '', archived: false, decId: '', srcTopics: [] }, data);
-        if (nt.kind === 'recurring') { pkEnsureRecFields(nt); nt.lane = 'rec'; }
-        state.tasks.push(nt);
-        pbAfterCreate('task', nt.id);
+        t = tdNew(title);
+        if (rec) { Object.assign(t, { kind: 'recurring', date: '', days }); pkEnsureRecFields(t); t.lane = 'rec'; }
+        state.tasks.unshift(t);
+        pbAfterCreate('task', t.id);
       }
+      const isNew = !tdS.id;
       saveState();
       closeModal('taskModal');
-      currentSector = 'task';
-      sortMode = false;
-      expandedKey = null;
-      editingTaskId = null;
+      tdS = null;
+      if (currentTab === 'plan') { currentSector = planSector = 'task'; sortMode = false; expandedKey = null; }
       renderAll();
-      showToast(wasEditing ? 'Task updated.' : 'New task added!');
+      showToast(isNew ? 'Added ✓' : 'Saved ✓');
+    }
+
+    /* ---------- “What is this for?” (Tahsin, Dec 30, 2026) ----------
+       The one question of a decision, with one answer: a Pull, an Identity or a Problem, or none.
+       The answer lives in the fields the app already had, so votes, Problem progress and the Attention Map keep working:
+         Pull → task.goalId · Identity → task.identityId · Problem → a link in problem.links (and the Problem's own Pull, if it has one)
+       task.aim ('g:' | 'i:' | 'x:' + id) only remembers which of them was the answer.
+       The tasks under a decision take its Pull by themselves. Ties made elsewhere stay, and are named under the question. */
+    // (runs inside migrateState: keep it free of this module's variables)
+    function migrateTodoState(s) {
+      const today = getLocalTodayISO(), day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+      // The day this way of counting began. Everything ticked before it keeps its old count, so no past number moves
+      if (!day(s.todoFrom)) {
+        s.todoFrom = today;
+        s.tasks.forEach(t => { if (t.kind === 'task' ? t.doneOn === today : t.doneLog[today]) t.old = today; });
+      }
+      s.tasks.forEach(t => {
+        if (t.old !== undefined && !day(t.old)) delete t.old;
+        if (t.aim !== undefined && (typeof t.aim !== 'string' || !/^([gix]:.+)?$/.test(t.aim))) delete t.aim;
+      });
+    }
+    function aimHolds(t, a) {
+      const id = a.slice(2);
+      if (a[0] === 'g') return !!findGoal(id) && t.goalId === id;
+      if (a[0] === 'i') return !!findIdentity(id) && t.identityId === id;
+      const x = a[0] === 'x' && findProblem(id);
+      return !!x && pbIsLinked(x, 'task', t.id);
+    }
+    function aimOf(t) {
+      if (!t) return '';
+      if (t.aim && aimHolds(t, t.aim)) return t.aim;
+      if (t.goalId && findGoal(t.goalId)) return 'g:' + t.goalId;
+      if (t.identityId && findIdentity(t.identityId)) return 'i:' + t.identityId;
+      const x = state.problems.find(p => !p.archived && pbIsLinked(p, 'task', t.id));
+      return x ? 'x:' + x.id : '';
+    }
+    function aimText(a) {
+      const id = (a || '').slice(2), g = a && a[0] === 'g' && findGoal(id), i = a && a[0] === 'i' && findIdentity(id), x = a && a[0] === 'x' && findProblem(id);
+      return g ? `<i style="background:${pullColor(g)}"></i>${esc(g.title)}` : i ? `${i.emoji} ${esc(i.name)}` : x ? `🧩 ${esc(x.name)}` : '';
+    }
+    // Ties this decision has besides the answer (made on other pages, or from before)
+    function aimAlso(t, a) {
+      const out = [], x = a[0] === 'x' && findProblem(a.slice(2));
+      const g = a[0] !== 'g' && findGoal(t.goalId), i = a[0] !== 'i' && findIdentity(t.identityId);
+      if (g) out.push('🧲 ' + esc(g.title) + (x && x.goalId === g.id ? ' (from this Problem)' : ''));
+      if (i) out.push(`${i.emoji} ${esc(i.name)}`);
+      state.problems.forEach(p => { if (!p.archived && 'x:' + p.id !== a && pbIsLinked(p, 'task', t.id)) out.push('🧩 ' + esc(p.name)); });
+      return out;
+    }
+    function aimOptions(sel, first) {
+      const opt = (v, n) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${n}</option>`;
+      const grp = (n, l) => l.length ? `<optgroup label="${n}">${l.join('')}</optgroup>` : '';
+      return opt('', first)
+        + grp('🧲 Pulls', state.goals.filter(g => !isUninvited(g) && ((!g.archived && g.status === 'active') || 'g:' + g.id === sel)).sort((a, b) => a.order - b.order).map(g => opt('g:' + g.id, (pullRank(g) ? '#' + pullRank(g) + ' ' : '') + esc(g.title))))
+        + grp('🪪 Identities', state.identities.filter(i => !i.archived || 'i:' + i.id === sel).map(i => opt('i:' + i.id, `${i.emoji} ${esc(i.name)}`)))
+        + grp('🧩 Problems', state.problems.filter(x => (!x.archived && x.status !== 'solved') || 'x:' + x.id === sel).map(x => opt('x:' + x.id, '🧩 ' + esc(x.name))));
+    }
+    function aimAny() { return activeGoals().length || liveIdentities().length || liveProblems().some(x => x.status !== 'solved'); }
+    function aimPickerHtml(id, sel, onchange, t) {
+      if (!sel && !aimAny()) return '';
+      const also = t ? aimAlso(t, sel) : [];
+      return `<label class="field-label goal-pick-lbl" for="${id}">What is this for? <span class="field-sub">(optional)</span></label>
+        <select id="${id}" onchange="${onchange}" style="margin-bottom:0;">${aimOptions(sel, '— Nothing picked —')}</select>
+        ${also.length ? `<div class="hint-line" style="margin:6px 0 0;">Also tied to it: ${also.join(' · ')}</div>` : ''}`;
+    }
+    function aimSet(t, a) {
+      const cur = aimOf(t), id = (a || '').slice(2);
+      if (a && !(a[0] === 'g' ? validGoalId(id) : a[0] === 'i' ? findIdentity(id) : findProblem(id))) a = '';
+      if (a === cur) return;
+      const gid = t.goalId || '', idn = t.identityId || '';
+      if (cur[0] === 'g') t.goalId = '';
+      if (cur[0] === 'i') t.identityId = '';
+      if (cur[0] === 'x') { const x = findProblem(cur.slice(2)); if (x) { pbUnlinkRaw(x, 'task', t.id); if ((x.goalId || '') === gid) t.goalId = ''; } }
+      if (a[0] === 'g') t.goalId = id;
+      if (a[0] === 'i') t.identityId = id;
+      if (a[0] === 'x') { const x = findProblem(id); pbLink(x, 'task', t.id, isLeapDecision(t) ? 'dec' : ''); if (validGoalId(x.goalId)) t.goalId = x.goalId; }
+      t.aim = a;
+      aimSpread(t, gid, idn);
+    }
+    // Its open tasks follow a new answer; finished ones and ones tied to something else stay as they are
+    function aimSpread(t, gid, idn) {
+      const now = t.goalId || '', plan = ref => state.tasks.forEach(k => { if (ref && k.vitOf === ref && !k.doneOn && (!k.goalId || k.goalId === gid)) k.goalId = now; });
+      plan(t.id);
+      if (!isLeapDecision(t)) return;
+      state.tasks.forEach(k => {
+        if (k.kind !== 'task' || k.decId !== t.id || k.doneOn) return;
+        if (!k.goalId || k.goalId === gid) k.goalId = now;
+        if ((k.identityId || '') === idn) k.identityId = t.identityId || '';
+        plan(k.id);
+      });
+      Object.keys(t.log || {}).forEach(iso => t.log[iso].outputs.forEach(o => plan(o.id)));
+    }
+    // A Problem was given another Pull: the open decisions made for that Problem go with it
+    function aimFollow(x, gid) {
+      const now = validGoalId(x.goalId);
+      if (now === gid) return;
+      state.tasks.forEach(t => { if (t.aim === 'x:' + x.id && !t.doneOn && (t.goalId || '') === gid && aimHolds(t, t.aim)) { t.goalId = now; aimSpread(t, gid, t.identityId || ''); } });
+    }
+
+    /* What a ticked task counts for on the Attention Map (his rule, Dec 30, 2026: the map shows the bigger work)
+         · under a decision: a move for the decision's Pull   · an older task with its own Pull: a move for that Pull
+         · a decision: one move, unless one of its tasks already counted that day (the same work is not counted twice)
+         · a loose task: nothing, not even under “Not tied to a Pull”
+       Days before state.todoFrom, and what was ticked on that day before the update (task.old), keep the old count. */
+    function taskUp(t) {
+      if (!t.vitOf) return null;
+      const p = findTask(t.vitOf);
+      return p || state.tasks.find(d => d.log && Object.values(d.log).some(L => (L.outputs || []).some(o => o.id === t.vitOf))) || null;
+    }
+    function taskPull(t) {
+      if (t.goalId) return t.goalId;
+      const p = taskUp(t) || (t.decId && findTask(t.decId));
+      return p && p !== t ? p.goalId || (p.decId ? (findTask(p.decId) || {}).goalId : '') || '' : '';
+    }
+    function taskOldDay(t, iso) { return iso < (state.todoFrom || '') || t.old === iso; }
+    function taskMove(t, iso) { // a Pull id, '' = not tied to a Pull, null = not counted
+      if (!(t.kind === 'task' ? t.doneOn === iso : (t.doneLog && t.doneLog[iso]) || (t.log && t.log[iso]))) return null;
+      if (isLeapDecision(t) || taskOldDay(t, iso)) return t.goalId || '';
+      const gid = taskPull(t);
+      if (t.kind !== 'task' || t.vitOf || !(t.vit || t.decId)) return gid || null;
+      return state.tasks.some(k => k.vitOf === t.id && k.doneOn === iso && taskPull(k)) ? null : gid;
     }
 
     /* ================= 🧭 রোজকার সিদ্ধান্ত =================
@@ -7731,7 +7819,7 @@
           tk.archived = false;
           if (!tk.doneOn && (tk.date || '') < today) tk.date = today; // leftover task from an earlier day moves to today
         } else {
-          tk = { id: newId('t_'), kind: 'task', title: o.text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: t.id, identityId: t.identityId || '', srcTopics: [] };
+          tk = { id: newId('t_'), kind: 'task', title: o.text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: t.id, identityId: t.identityId || '', goalId: t.goalId || '', srcTopics: [] };
           fresh.push(tk);
         }
         o.taskId = tk.id;
@@ -7774,15 +7862,14 @@
         : { id: null, tpl: '', title: '', why: '', days: [...ALL_DAYS], time: '', questions: [], models: [], outCount: 1, autoTask: true, srcTopics: [] };
       de.ideaId = '';
       de.inboxId = '';
-      de.identityId = t ? (t.identityId || '') : '';
-      de.goalId = t ? (t.goalId || '') : '';
+      de.aim = t ? aimOf(t) : pendingProblemLink && findProblem(pendingProblemLink.pid) ? 'x:' + pendingProblemLink.pid : '';
       if (!t && prefill) {
         if (prefill.title) de.title = prefill.title;
         if (prefill.srcTopic) de.srcTopics = [prefill.srcTopic];
         if (Array.isArray(prefill.models)) de.models = prefill.models.filter(mmGet);
         de.ideaId = prefill.ideaId || '';
         de.inboxId = prefill.inboxId || '';
-        if (prefill.identityId) de.identityId = prefill.identityId;
+        if (prefill.identityId) de.aim = 'i:' + prefill.identityId;
       }
       de.newQ = '';
       de.mmForm = false;
@@ -7838,9 +7925,7 @@
           </div>
           <label class="field-label">When will you decide? <span class="field-sub">(optional)</span></label>
           <input type="time" value="${esc(de.time)}" onchange="de.time=this.value" />
-          <label class="field-label">🪪 Which identity does it support? <span class="field-sub">(optional · a vote when a task from here is ✓)</span></label>
-          <select onchange="de.identityId=this.value" style="margin-bottom:0;">${identityOptions(de.identityId)}</select>
-          ${goalPickerHtml('de-goalId', de.goalId, 'de.goalId=this.value')}
+          ${aimPickerHtml('de-aim', de.aim, 'de.aim=this.value', de.id ? findTask(de.id) : null)}
         </div>
 
         <div class="ed-sec">
@@ -7965,9 +8050,7 @@
         models: de.models.filter(mmGet),
         outCount: de.outCount,
         autoTask: de.autoTask,
-        srcTopics: [...de.srcTopics],
-        identityId: de.identityId && findIdentity(de.identityId) ? de.identityId : '',
-        goalId: validGoalId(de.goalId)
+        srcTopics: [...de.srcTopics]
       };
       const wasEdit = !!de.id;
       if (!wasEdit) data.srcAt = Object.fromEntries(de.srcTopics.map(x => [x, getLocalTodayISO()]));
@@ -7978,10 +8061,11 @@
       if (!wasEdit && de.inboxId) closeInboxItem(de.inboxId, 'routed', { dest: 'decision' });
       if (wasEdit) {
         const t = findTask(de.id);
-        if (t) Object.assign(t, data);
+        if (t) { Object.assign(t, data); aimSet(t, de.aim); }
       } else {
-        const nd = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '', lane: 'dec' }, data);
+        const nd = Object.assign({ id: newId('t_'), startDate: getLocalTodayISO(), doneLog: {}, log: {}, doneOn: '', date: '', notes: '', archived: false, decId: '', identityId: '', goalId: '', lane: 'dec' }, data);
         state.tasks.push(nd);
+        aimSet(nd, de.aim);
         pbAfterCreate('task', nd.id);
       }
       saveState();
@@ -9643,7 +9727,7 @@
       const dests = BR_DEST.filter(d => !(d.k === 'later' && br.ideaId));
       let extra = '';
       if (br.dest === 'promise') extra = `<div class="ed-tip">Next, the promise plan opens. Make it small enough to do even on tired days.</div>`;
-      if (br.dest === 'task') extra = `<div class="ed-sec"><label class="field-label">When will you do it?</label><input type="date" value="${esc(br.date)}" onchange="br.date=this.value" style="margin-bottom:0;" /></div>`;
+      if (br.dest === 'task') extra = `<div class="seg-mini" style="margin-top:10px;">${[[getLocalTodayISO(), 'Today'], [addDaysISO(getLocalTodayISO(), 1), 'Tomorrow']].map(([d, n]) => `<button type="button" class="${br.date === d ? 'on' : ''}" onclick="brSet('date', '${d}')">${n}</button>`).join('')}</div>`;
       if (br.dest === 'decision') extra = `
         <div class="ed-sec">
           <div class="seg-mini">
@@ -11248,7 +11332,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { go: 'settings', e: '✎', t: 'Manage Promises', s: 'Add, edit and archive promises' }
       ] },
       { k: 'plan', e: '🗓', t: 'Planner', s: 'Tasks, leap decisions and learning', items: [
-        { sector: 'task', e: '📌', t: 'Tasks', s: 'One-time tasks on top, recurring tasks below' },
+        { sector: 'task', e: '📌', t: 'Tasks', s: 'A plain to-do list: write a line, tick it' },
         { sector: 'recurring', e: '🚀', t: 'Leap Decisions', s: 'Big decisions for 10x growth' },
         { sector: 'learn', e: '📚', t: 'Learning', s: 'From learning to a promise, decision, task or model' }
       ] },
@@ -12175,9 +12259,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const x = findIdentity(id);
       return x && !x.archived ? ` <span class="id-badge" title="${esc(x.name)}">${x.emoji}</span>` : '';
     }
-    function taskIdentityId(t) {
+    function taskIdentityId(t, own) { // own: only what is on the task itself, as days before Dec 30, 2026 were counted
       if (!t) return '';
       if (t.identityId) return t.identityId;
+      const up = own ? null : taskUp(t);
+      if (up && up !== t) return taskIdentityId(up, true);
       if (t.decId) { const d = findTask(t.decId); return d ? (d.identityId || '') : ''; }
       return '';
     }
@@ -12189,13 +12275,18 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     // এক দিনে একটা পরিচয়ের ভোট: রাখা কথা (মন ছাড় চাওয়ার পরেও রাখলে দ্বিগুণ), নেওয়া সিদ্ধান্ত, শেষ করা কাজ
     function identityVotesOn(idn, iso) {
       let v = 0;
+      const plans = new Set(); // a decision and the tasks under it are one vote a day
       state.promises.forEach(p => {
         if (p.identityId !== idn.id) return;
         if (statusOnDateRaw(p, iso) === 'kept') v += resistedOnDate(p, iso) ? 2 : 1;
       });
       state.tasks.forEach(t => {
         if (t.kind === 'recurring') { if (t.identityId === idn.id && t.doneLog[iso]) v++; }
-        else if (t.doneOn === iso && taskIdentityId(t) === idn.id) v++;
+        else if (t.doneOn === iso) {
+          if (taskOldDay(t, iso)) { if (taskIdentityId(t, true) === idn.id) v++; return; }
+          const k = t.vitOf || t.id;
+          if (taskIdentityId(t) === idn.id && !plans.has(k)) { plans.add(k); v++; }
+        }
       });
       return v;
     }
@@ -12422,7 +12513,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        ===================================================================== */
     const LOOP_DEST = [
       { g: 'Do something about it' },
-      { k: 'task', e: '📌', n: 'Task', s: 'Do it once, then it is finished. You pick the day.' },
+      { k: 'task', e: '📌', n: 'Task', s: 'On today’s to-do list' },
       { k: 'promise', e: '🎯', n: 'Promise', s: 'Do it every day until it becomes automatic.' },
       { k: 'decision', e: '🧭', n: 'Daily decision', s: 'Something you need to choose again each day.' },
       { g: 'Think it over first' },
@@ -12453,15 +12544,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (d.g) return `<div class="ls-g">${d.g}</div>`;
         const name = d.k === 'external' ? `Send to ${esc(ext)}` : d.n;
         let more = '';
-        if (ls.open === d.k && d.k === 'task') more = `
-          <div class="ls-more">
-            <div class="ls-more-l">When will you do it?</div>
-            <div class="ls-chips">
-              <button type="button" onclick="lsSend('task', '${today}')">Today</button>
-              <button type="button" onclick="lsSend('task', '${addDaysISO(today, 1)}')">Tomorrow</button>
-              <input type="date" aria-label="Pick a day" value="${esc(ls.date)}" min="${today}" onchange="ls.date=this.value" />
-              <button type="button" class="on" onclick="lsSend('task', ls.date)">Add on this day</button>
-            </div>
+        // A task goes straight on today's list; only “Tomorrow” sits beside it
+        if (d.k === 'task') return `
+          <div class="ls-two">
+            <button type="button" class="dest-card ls-row" onclick="lsSend('task', '${today}')"><span class="dest-ico">${d.e}</span><span><b>${name}</b><small>${d.s}</small></span><span class="ls-go">›</span></button>
+            <button type="button" class="dest-card ls-tm" onclick="lsSend('task', '${addDaysISO(today, 1)}')">Tomorrow</button>
           </div>`;
         if (ls.open === d.k && d.k === 'link') more = `
           <div class="ls-more">
@@ -12469,8 +12556,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <div class="link-list" id="lsLinkList">${lsLinkList()}</div>
           </div>`;
         return `
-          <button type="button" class="dest-card ls-row ${ls.open === d.k ? 'on' : ''}" onclick="${d.k === 'task' || d.k === 'link' ? `lsToggle('${d.k}')` : `lsSend('${d.k}')`}">
-            <span class="dest-ico">${d.e}</span><span><b>${name}</b><small>${d.s}</small></span><span class="ls-go">${d.k === 'task' || d.k === 'link' ? (ls.open === d.k ? '▴' : '▾') : '›'}</span>
+          <button type="button" class="dest-card ls-row ${ls.open === d.k ? 'on' : ''}" onclick="${d.k === 'link' ? `lsToggle('${d.k}')` : `lsSend('${d.k}')`}">
+            <span class="dest-ico">${d.e}</span><span><b>${name}</b><small>${d.s}</small></span><span class="ls-go">${d.k === 'link' ? (ls.open === d.k ? '▴' : '▾') : '›'}</span>
           </button>${more}`;
       };
       keepScroll(panel, () => {
@@ -13342,7 +13429,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="idn-intro">
           <div class="kicker">🪪 Identity · Who I am becoming</div>
           <h2 class="card-title" style="margin-bottom:4px;">Every action is a vote</h2>
-          <p class="idn-intro-p">Kept promises, decisions made and finished tasks vote for an identity. <b>Identity strength</b> means how many of the last 28 days you acted like that person. You can see the result, so you can see the progress.</p>
+          <p class="idn-intro-p">Kept promises, decisions and the tasks under them vote for an identity. <b>Identity strength</b> means how many of the last 28 days you acted like that person. You can see the result, so you can see the progress.</p>
           <button type="button" class="btn btn-gold btn-sm" onclick="openIdentity()">+ New identity</button>
         </div>`;
       if (!ids.length) {
@@ -13855,7 +13942,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (r.k === 'task' && it.kind === 'task') {
         if (it.doneOn) return { t: `✓ Done · ${formatDateBn(it.doneOn)}`, due: true, done: true, cls: 'ok', tick: true, once: true };
         if (it.date && it.date < today) return { t: `⏰ Overdue · was ${formatDateBn(it.date)}`, due: true, done: false, cls: 'bad', tick: true, once: true };
-        return { t: it.date ? `📅 ${it.date === today ? 'Today' : formatDateBn(it.date)}` : 'Open · no date', due: true, done: false, cls: '', tick: true, once: true };
+        const plan = vfTasks(it.id);
+        return { t: (it.date ? `📅 ${it.date === today ? 'Today' : formatDateBn(it.date)}` : 'Open') + (plan.length ? ` · ${toBn(plan.filter(k => k.doneOn).length)}/${toBn(plan.length)} tasks` : ''), due: true, done: false, cls: '', tick: true, once: true };
       }
       if (r.k === 'task') {
         const due = isRecurringDueToday(it);
@@ -14237,7 +14325,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       x.name = nm;
       x.note = pb.note.replace(/\s+$/, '');
       x.outcome = pb.outcome.trim();
+      const pull0 = x.goalId || '';
       x.goalId = validGoalId(pb.goalId);
+      aimFollow(x, pull0);
       if (pb.refl && pb.refl.trim()) x.reflections.push({ id: newId('pr_'), iso: getLocalTodayISO(), text: pb.refl.trim(), archived: false });
       pbMmCommit(x);
       saveState();
@@ -15307,7 +15397,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        🧲 Pulls (Tahsin, Dec 21, 2026) · was ◎ Goals
        Core idea: "You do not own your attention by guarding it, but by ordering everything that pulls it."
        • A Pull holds attention; it never owns it. You rank your chosen Pulls (#1 should get the most).
-       • Every promise, behavior, task, Leap Decision and problem can serve one Pull.
+       • Every promise, behavior, decision and problem can serve one Pull; tasks take the Pull of their decision (Dec 30, 2026).
        • The Attention Map on Today shows where attention actually went, next to your ranking.
        • Uninvited Pulls (phone, scrolling…) and ⚡ open loops are counted apart: attention nobody chose.
        • Today's Pull: one Pull for singular focus; falls back to #1.
@@ -15422,12 +15512,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <select id="${id}" ${onchange ? `onchange="${onchange}"` : ''} style="margin-bottom:0;">${goalOptions(sel)}</select>`;
     }
     function validGoalId(id) { const g = id && findGoal(id); return g && !isUninvited(g) ? id : ''; }
+    // Tied to a Pull one by one: decisions, and what was tied before. A task under a decision goes with it
+    function pullTie(t) { return pullTaskOk(t) && !isLeapDecision(t) && !t.vitOf; }
     function pullTaskOk(t) { return !t.archived && (t.kind === 'recurring' || !t.doneOn); }
     function goalLinks(g) {
       return {
         p: state.promises.filter(p => p.goalId === g.id && !p.archived),
         b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).sort((x, y) => x.order - y.order),
-        t: state.tasks.filter(t => t.goalId === g.id && pullTaskOk(t) && !isLeapDecision(t)),
+        t: state.tasks.filter(t => t.goalId === g.id && pullTie(t)),
         d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)),
         x: state.problems.filter(x => x.goalId === g.id && !x.archived)
       };
@@ -15444,10 +15536,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const add = gid => { const g = gid && findGoal(gid); if (g && !fsCounts(g, iso)) return; if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++; };
       state.promises.forEach(p => { if (statusOnDateRaw(p, iso) === 'kept') add(p.goalId); });
       state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y' && !p2bSame(b, iso)) add(b.goalId); });
-      state.tasks.forEach(t => {
-        if (t.kind === 'task') { if (t.doneOn === iso) add(t.goalId); }
-        else if ((t.doneLog && t.doneLog[iso]) || (t.log && t.log[iso])) add(t.goalId);
-      });
+      state.tasks.forEach(t => { const m = taskMove(t, iso); if (m !== null) add(m); });
       state.problems.forEach(x => {
         if ((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) add(x.goalId);
       });
@@ -15522,11 +15611,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const parts = [
         ...L.p.map(p => `${getStage(p).icon} ${esc(p.title)}`),
         ...L.b.map(b => `${BM[b.mode].ico} ${esc(b.name)}`),
-        ...L.t.map(t => `${t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`),
+        ...L.t.map(t => `${t.vit ? '◆' : t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`),
         ...L.d.map(t => `🚀 ${esc(t.title)}`),
         ...L.x.map(x => `🧩 ${esc(x.name)}`)
       ];
-      if (!parts.length) return '<span>Nothing tied to it yet. Tap to tie promises, behaviors, tasks, decisions or problems.</span>';
+      if (!parts.length) return '<span>Nothing tied to it yet. Tap to tie promises, behaviors, decisions or problems.</span>';
       const shown = parts.slice(0, 3).join(' · ');
       return `<b>Fed by</b> ${shown}${parts.length > 3 ? ` · +${toBn(parts.length - 3)} more` : ''}`;
     }
@@ -15563,7 +15652,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return `<div class="pm-bar ${cls || ''}">${A.rows.map(r => seg(r.n, pullColor(r.g), r.g.title)).join('')}${seg(A.none, PULL_NONE_COLOR, 'No Pull')}${seg(A.uninv, '', 'Uninvited', 'un')}</div>`;
     }
     function pullVerdict(A) {
-      if (!A.chosen) return A.uninv ? 'Only uninvited Pulls so far. Do one move for your #1.' : 'Nothing counted yet. Keep a promise or finish a task to see where attention goes.';
+      if (!A.chosen) return A.uninv ? 'Only uninvited Pulls so far. Do one move for your #1.' : 'Nothing counted yet. Keep a promise or finish a decision to see where attention goes.';
       const up = A.rows.filter(r => r.delta > 0).sort((a, b) => b.delta - a.delta)[0];
       const dn = A.rows.filter(r => r.delta < 0).sort((a, b) => a.delta - b.delta)[0];
       if (!up && !dn) return '✓ Attention follows your ranking.';
@@ -15800,7 +15889,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>
           ${act.length ? `
             <div class="pl-cap">Ranked · long-press ⠿ to reorder · ◉ = Today’s Pull</div>
-            <div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : fmEmpty('Start with three to five Pulls', 'Put the one that deserves the most attention at #1, then tie your promises, tasks and problems to them.', 'Deen · AMC · Family · My book · Health', { e: '🧲', b: '＋ Name your #1 Pull', fn: 'openGoal()' })}
+            <div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : fmEmpty('Start with three to five Pulls', 'Put the one that deserves the most attention at #1, then tie your promises, decisions and problems to them.', 'Deen · AMC · Family · My book · Health', { e: '🧲', b: '＋ Name your #1 Pull', fn: 'openGoal()' })}
           ${unHtml}
           ${won.length ? `
             <details class="gl-more">
@@ -15833,7 +15922,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             focus: !!(tp && tp.picked && tp.g.id === g.id),
             p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
             b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
-            t: state.tasks.filter(t => t.goalId === g.id && pullTaskOk(t) && !isLeapDecision(t)).map(t => t.id),
+            t: state.tasks.filter(t => t.goalId === g.id && pullTie(t)).map(t => t.id),
             d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id),
             x: state.problems.filter(x => x.goalId === g.id && !x.archived).map(x => x.id) }
         : { id: null, kind: kind === 'uninvited' ? 'uninvited' : 'chosen', title: '', why: '', target: '', status: 'active', focus: false, color: fmFreeColor(), ifThen: '', budget: 0, p: [], b: [], t: [], d: [], x: [] };
@@ -15897,7 +15986,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </label>`;
       const proms = livePromises();
       const behs = state.behaviors.filter(b => !b.archived).sort((x, y) => (x.mode === y.mode ? x.order - y.order : x.mode === 'auto' ? -1 : 1));
-      const tasks = state.tasks.filter(t => pullTaskOk(t) && !isLeapDecision(t)).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'task' ? -1 : 1));
+      const tasks = state.tasks.filter(t => pullTie(t) && (t.vit || (g && t.goalId === g.id) || ge.t.includes(t.id))).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'task' ? -1 : 1));
       const decs = state.tasks.filter(t => !t.archived && isLeapDecision(t));
       const probs = state.problems.filter(x => !x.archived && x.status !== 'solved');
       let mom = '';
@@ -15907,7 +15996,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         mom = `
           <div class="gl-mom">
             <b>${toBn(wk.total)}</b>
-            <span>${pullMovesWord(wk.total)} in the last 7 days${r ? ` · ranked #${toBn(r)}` : ''}.<br/>A kept promise, a behavior done, a task done, a decision made or work on a problem each count as one.</span>
+            <span>${pullMovesWord(wk.total)} in the last 7 days${r ? ` · ranked #${toBn(r)}` : ''}.<br/>A kept promise, a behavior done, a decision, a task under a decision or work on a problem each count as one. Loose tasks are not counted.</span>
           </div>`;
       }
       const body = `
@@ -15939,10 +16028,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </div>
         <div class="ed-sec">
           <div class="ed-sec-title">🔗 What feeds this Pull?</div>
-          <div class="ed-sec-sub">Each item serves one Pull. You can also pick the Pull while making a promise, behavior, task, decision or problem.</div>
+          <div class="ed-sec-sub">Each item serves one Pull. Tasks are not tied one by one: a task under a decision takes the decision’s Pull.</div>
           ${proms.length ? `<div class="gl-ed-group">🎯 Promises</div>${proms.map(p => row('p', p.id, `${getStage(p).icon} ${esc(p.title)}`, p.goalId)).join('')}` : ''}
           ${behs.length ? `<div class="gl-ed-group">⚖️ Behavior Modes</div>${behs.map(b => row('b', b.id, `${BM[b.mode].ico} ${esc(b.name)}`, b.goalId)).join('')}` : ''}
-          ${tasks.length ? `<div class="gl-ed-group">📌 Tasks</div>${tasks.map(t => row('t', t.id, `${t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`, t.goalId)).join('')}` : ''}
+          ${tasks.length ? `<div class="gl-ed-group">◆ Decisions of the day${tasks.some(t => !t.vit) ? ', and tasks tied before' : ''}</div>${tasks.map(t => row('t', t.id, `${t.vit ? '◆' : t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${decs.length ? `<div class="gl-ed-group">🚀 Leap Decisions</div>${decs.map(t => row('d', t.id, `🚀 ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${probs.length ? `<div class="gl-ed-group">🧩 Problems</div>${probs.map(x => row('x', x.id, `🧩 ${esc(x.name)}`, x.goalId)).join('')}` : ''}
           ${proms.length || behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
@@ -15993,6 +16082,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (g.status === 'achieved' && !wasWon) g.achievedISO = today;
       if (g.status === 'active') g.achievedISO = '';
       // Links: ticked items serve this Pull; unticked ones that served it are freed (nothing deleted)
+      const before = state.tasks.filter(t => t.vit || isLeapDecision(t)).map(t => [t, t.goalId || '']), probs = state.problems.map(x => [x, x.goalId || '']);
       const link = (arr, ids, ok) => arr.forEach(x => {
         if (!ok(x)) return;
         if (ids.includes(x.id)) x.goalId = g.id;
@@ -16000,9 +16090,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       });
       link(state.promises, ge.p, p => !p.archived);
       link(state.behaviors, ge.b, b => !b.archived);
-      link(state.tasks, ge.t, t => pullTaskOk(t) && !isLeapDecision(t));
+      link(state.tasks, ge.t, pullTie);
       link(state.tasks, ge.d, t => !t.archived && isLeapDecision(t));
       link(state.problems, ge.x, x => !x.archived && x.status !== 'solved');
+      before.forEach(([t, was]) => { if ((t.goalId || '') === was) return; if (t.goalId) t.aim = 'g:' + t.goalId; aimSpread(t, was, t.identityId || ''); });
+      probs.forEach(([x, was]) => aimFollow(x, was));
       if (g.status === 'active' && ge.focus) state.pullDay = { iso: today, id: g.id };
       else if (state.pullDay.id === g.id) state.pullDay = { iso: '', id: '' };
       saveState();
@@ -17222,7 +17314,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           kind: 'task', title: first.slice(0, 160), notes: text.includes('\n') ? text.slice(text.indexOf('\n') + 1).trim() : '', time: '', date: today,
           days: [0, 1, 2, 3, 4, 5, 6], identityId: '', goalId: '' };
         state.tasks.push(nt);
-        msg = '📌 Task added for today. It shows in ☰ until it is done.';
+        msg = '📌 On today’s to-do list';
       } else if (k === 'problem') {
         const r = ensureProblem(first.slice(0, 80), text.includes('\n') ? text.slice(text.indexOf('\n') + 1) : '');
         if (!r) { showToast('Name the problem in a few words.'); return; }
@@ -17358,7 +17450,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const top = R.rows.slice().sort((a, b) => b.n - a.n)[0];
       const first = R.rows[0];
       let verdict = '';
-      if (!R.total) verdict = 'No moves counted this week yet. A kept promise, a task done, a logged hour or a focus session each count.';
+      if (!R.total) verdict = 'No moves counted this week yet. A kept promise, a decision done, a logged hour or a focus session each count.';
       else if (first && top && top.g.id === first.g.id) verdict = `✓ Your #1, <b>${esc(first.g.title)}</b>, got the most attention: ${toBn(pullShare(first.n, R.total))}% of your moves.`;
       else if (first && top) verdict = `<b>${esc(top.g.title)}</b> got the most attention, but <b>${esc(first.g.title)}</b> is your #1. Re-rank, or give #1 more next week.`;
       const topUn = R.unRows[0];
@@ -18667,7 +18759,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       openDecModal(null, null, { title: r.note || '', models: ['door', 'premortem', 'second', 'regret'] });
       fm3LeapFrom = id;
       if (!de) return;
-      de.goalId = validGoalId(r.goalId) || de.goalId;
+      if (validGoalId(r.goalId)) de.aim = 'g:' + r.goalId;
       if (r.exp && !de.why) de.why = 'I expect: ' + r.exp;
       if (!de.questions.length) de.questions = ['What exactly am I deciding, and by when?', 'What is the worst case, and can I live with it?', 'What will I regret in 10 years?'];
       renderDecEditor(true);
@@ -20710,7 +20802,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       };
       state.promises.forEach(p => { if (jrScored(p) && statusOnDateRaw(p, iso) === 'kept') add(p.goalId); });
       state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y' && jrScored(b) && !p2bSame(b, iso)) add(b.goalId); });
-      state.tasks.forEach(t => { if ((t.kind === 'task' ? t.doneOn === iso : (t.doneLog && t.doneLog[iso]) || (t.log && t.log[iso])) && jrScored(t)) add(t.goalId); });
+      state.tasks.forEach(t => { const m = taskMove(t, iso); if (m !== null && jrScored(t)) add(m); });
       state.problems.forEach(x => { if (((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) && jrScored(x)) add(x.goalId); });
       fmMovesInto(iso, add);
       state.goals.forEach(g => { if (isUninvited(g) && g.hits[iso] && jrScored(g) && (raw || fsCounts(g, iso))) un[g.id] = (un[g.id] || 0) + g.hits[iso]; });
@@ -21847,7 +21939,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       });
     }
     const VF_TOP = 3;
-    let vfAddOpen = false, vfAllOpen = false, vfGoal = '', vfS = null, vfPlan = '', vfTask = '';
+    let vfAddOpen = false, vfAllOpen = false, vfAim = '', vfS = null, vfPlan = '', vfTask = '';
     function vfRoll() {
       const v = state.vital, today = getLocalTodayISO();
       if (v.iso !== today) { v.iso = today; v.order = []; v.off = []; vfAddOpen = vfAllOpen = false; vfPlan = vfTask = ''; }
@@ -21895,9 +21987,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return left.map(t => ({ t, left: true })).concat(rest.map(t => ({ t, left: false }))).slice(0, 4);
     }
     function vfPull(gid) { const g = gid && findGoal(gid); return g && !g.archived && !isUninvited(g) ? g : null; }
+    // What this decision is for. One that came out of a 🚀 Leap Decision answers with that decision's answer
+    function vfAimOf(x) { return x.d ? (x.t && x.t.goalId ? 'g:' + x.t.goalId : aimOf(x.d)) : aimOf(x.t); }
     function vfRow(x, i, now) {
-      const g = vfPull(x.gid), plan = vfTasks(x.ref), done = plan.filter(t => t.doneOn).length, next = now && plan.find(t => !t.doneOn), open = vfPlan === x.key;
-      const sub = [g ? `<i style="background:${pullColor(g)}"></i>${esc(g.title)}` : '', x.d ? `🚀 ${esc(fmCut(x.d.title, 34))}` : ''].filter(Boolean).join(' · ');
+      const plan = vfTasks(x.ref), done = plan.filter(t => t.doneOn).length, next = now && plan.find(t => !t.doneOn), open = vfPlan === x.key;
+      const sub = [aimText(vfAimOf(x)), x.d ? `🚀 ${esc(fmCut(x.d.title, 34))}` : ''].filter(Boolean).join(' · ');
       const step = plan.length ? `<span class="vf-p">${done === plan.length ? `<b>${toBn(done)}/${toBn(plan.length)}</b> tasks done ✓` : `<b>${toBn(done)}/${toBn(plan.length)}</b> ${next && !open ? `Next: ${esc(fmCut(next.title, 70))}` : 'tasks done'}`}</span>` : '';
       return `
         <div class="vf-it ${open ? 'open' : ''}">
@@ -21922,12 +22016,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </div>`;
     }
     function vfAddHtml(items) {
-      const have = vfHave(items), pulls = activeGoals(), draft = state.vital.draft;
+      const have = vfHave(items), draft = state.vital.draft;
       const chips = have.map(h => `<button type="button" onclick="vfTake('${h.t.id}')">${h.left ? '↩' : '＋'} ${esc(fmCut(h.t.title, 60))}</button>`).join('');
       return `
         <div class="vf-add ${draft.trim() ? 'typing' : ''}" id="vfAdd">
           <div class="vf-in"><input type="text" id="vfInput" maxlength="200" value="${esc(draft)}" oninput="vfType(this.value)" onblur="saveState()" onkeydown="if(event.key==='Enter'){event.preventDefault();vfWrite();}" placeholder="One line, as an action" aria-label="A decision for today" enterkeyhint="done" /><button type="button" onmousedown="event.preventDefault()" onclick="vfWrite()">Add</button></div>
-          ${pulls.length ? `<div class="vf-pk vf-for">Which Pull does it serve? (optional)<div>${pulls.map(g => `<button type="button" data-g="${g.id}" class="${vfGoal === g.id ? 'on' : ''}" onmousedown="event.preventDefault()" onclick="vfFor('${g.id}')"><i style="background:${pullColor(g)}"></i>${esc(g.title)}</button>`).join('')}</div></div>` : ''}
+          ${aimAny() ? `<select id="vfAim" class="vf-aim" aria-label="What is this for? Optional" onchange="vfAim=this.value">${aimOptions(vfAim, 'What is this for? (optional)')}</select>` : ''}
           ${chips ? `<div class="vf-pk vf-have">${have[0].left ? 'Left unfinished, or already in your tasks' : 'Or choose from your tasks'}<div>${chips}</div></div>` : ''}
         </div>`;
     }
@@ -21965,10 +22059,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       state.vital.draft = v.slice(0, 200);
       document.getElementById('vfAdd').classList.toggle('typing', !!v.trim());
     }
-    function vfFor(id) {
-      vfGoal = vfGoal === id ? '' : id;
-      document.querySelectorAll('#vfAdd .vf-for button').forEach(b => b.classList.toggle('on', b.dataset.g === vfGoal));
-    }
     // Put a task on today's list, after what is already ranked
     function vfPut(t) {
       const v = vfRoll(), key = 't:' + t.id, ranked = vfItems().map(x => x.key);
@@ -22001,10 +22091,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         t = { id: newId('t_'), kind: 'task', title: text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', identityId: '', goalId: '', srcTopics: [] };
         state.tasks.push(t);
       }
-      if (validGoalId(vfGoal)) t.goalId = vfGoal;
       vfPut(t);
+      if (vfAim) aimSet(t, vfAim);
       state.vital.draft = '';
-      vfGoal = '';
+      vfAim = '';
       vfAfterAdd('t:' + t.id);
     }
     function vfTake(id) { const t = findTask(id); if (!t) return; vfPut(t); vfAfterAdd('t:' + id); }
@@ -22048,14 +22138,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function vfOpen(key) {
       const x = vfItems().find(y => y.key === key);
       if (!x) return;
-      vfS = { key, text: x.text, gid: (x.t && x.t.goalId) || '' };
+      vfS = { key, text: x.text, aim: vfAimOf(x) };
       document.getElementById('vfModal').classList.add('open');
       const at = vfItems().findIndex(y => y.key === key), g = vfPull(x.gid);
       document.getElementById('vfPanel').innerHTML = sheetHead(`◆ TODAY’S VITAL FEW · #${toBn(at + 1)}`, esc(fmCut(x.text, 90)), x.d ? `Decided in 🚀 ${esc(x.d.title)}` : '', "closeModal('vfModal')") + `
         <div class="sheet-body">
           <label class="field-label" for="vfEdit">The decision</label>
           <input type="text" id="vfEdit" maxlength="200" value="${esc(x.text)}" oninput="vfS.text=this.value" />
-          ${x.t ? goalPickerHtml('vfEditPull', vfS.gid, 'vfS.gid=this.value') : ''}
+          ${x.t && (!x.d || (x.t.goalId && x.t.goalId !== x.d.goalId)) ? aimPickerHtml('vfEditAim', vfS.aim, 'vfS.aim=this.value', x.t) : ''}
           <div class="vf-acts">
             ${at > 0 ? `<button type="button" onclick="vfFirst('${key}')">▲ Make it #1</button>` : ''}
             ${x.done ? '' : `<button type="button" onclick="closeModal('vfModal'); openFocus('${g ? g.id : ''}')">⏱ Focus on it now</button>`}
@@ -22070,10 +22160,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!x) { closeModal('vfModal'); return; }
       if (!text) { showToast('Write the decision, or take it off the list.'); return; }
       if (x.t) {
-        const gid = validGoalId(vfS.gid), was = x.t.goalId || '';
-        vfTasks(x.ref).forEach(t => { if (!t.doneOn && (t.goalId || '') === was) t.goalId = gid; }); // its open tasks serve the same Pull
         x.t.title = text;
-        x.t.goalId = gid;
+        if (vfS.aim !== vfAimOf(x)) aimSet(x.t, vfS.aim);
       }
       if (x.d) x.d.log[getLocalTodayISO()].outputs[x.i].text = text;
       vfDone('Saved ✓');
