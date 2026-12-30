@@ -3766,6 +3766,33 @@
     .ls-two .ls-tm { flex-shrink: 0; width: auto; justify-content: center; padding: 0 12px; font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--i-navy); }
     .vf-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
     .vf-acts button { min-height: 52px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.86rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    /* ◆ The weekly look back at finished decisions: big result or small */
+    .lk { scroll-margin-top: 76px; }
+    .lk-r { padding: 11px 0 12px; border-top: 1px solid var(--l-f0ead9); }
+    .fm-rep-h + .lk-r, .lk-n + .lk-r { border-top: none; padding-top: 4px; }
+    .lk-n { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin: 0 0 6px; }
+    .lk-r > b { display: block; font-size: 0.96rem; font-weight: 700; color: var(--i-navy); line-height: 1.38; overflow-wrap: anywhere; }
+    .lk-r > small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; line-height: 1.45; overflow-wrap: anywhere; }
+    .lk-r > small i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .lk-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .lk-b button, .lk-m { min-height: 48px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    .lk-b button.on.b { background: var(--gold-soft); border-color: var(--s-gold); color: var(--i-5a4512); font-weight: 800; }
+    .lk-b button.on.s { background: var(--s-f1efe9); border-color: var(--muted); font-weight: 800; }
+    .lk-m { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 8px 12px; text-align: left; border-style: dashed; border-color: var(--s-gold); }
+    .lk-m.ok { border-style: solid; border-color: var(--border); }
+    .lk-m span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .lk-m i { flex-shrink: 0; font-style: normal; color: var(--gold); font-weight: 800; }
+    .lk-sum { font-size: 0.88rem; color: var(--text); background: var(--gold-soft); border-radius: 11px; padding: 10px 12px; line-height: 1.5; margin-top: 4px; overflow-wrap: anywhere; }
+    .lk-sum b { color: var(--i-navy); }
+    .lk .f3-more { min-height: 48px; font-size: 0.84rem; }
+    .lk-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 76px; margin: 0 0 10px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--card); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .lk-opt.first { border-color: var(--s-gold); background: var(--gold-soft); }
+    .lk-opt > i { flex-shrink: 0; width: 30px; font-style: normal; font-size: 1.35rem; font-weight: 800; text-align: center; color: var(--gold); }
+    .lk-opt b { display: block; font-size: 1rem; font-weight: 800; color: var(--i-navy); }
+    .lk-opt small { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .fm-card.lk-c { border-left: 3px solid var(--gold-bright); }
+    .fm-card.lk-c .fm-card-m, .fm-card.lk-c .fm-card-b, .fm-card.lk-c .fm-x { min-height: 48px; }
+    .fm-card.lk-c .fm-x { width: 40px; }
     /* Same kind, same look: every situational card is quieter than Today's Vital Few */
     #fmTodayContainer > .fm-card, #fmTodayContainer > .fm-hs, #fmTodayContainer > .f3-card, .ux-more-box > .fm-card, .ux-more-box > .fm-hs, .ux-more-box > .f3-card { box-shadow: none; }
     /* A linked Pull's colour as a strip on the card */
@@ -4989,6 +5016,10 @@
   <div class="modal-bg sheet-bg" id="vfModal">
     <div class="modal-panel sheet" id="vfPanel"></div>
   </div>
+  <!-- ◆ A decision with a big result: make it repeatable -->
+  <div class="modal-bg sheet-bg" id="lkModal">
+    <div class="modal-panel sheet" id="lkPanel"></div>
+  </div>
   <div class="ci-undo fm-undo" id="fmUndo"><span></span><button type="button">↺ Undo</button></div>
 
   <!-- 🏹 ধনুক ছাড়া: দিন বন্ধের মুহূর্ত -->
@@ -5000,7 +5031,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.6';
+    const PK_BUILD = '2026-12-30.7';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5311,6 +5342,7 @@
       migrateSvState(s);
       migrateVitalState(s);
       migrateTodoState(s);
+      migrateLookState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -7852,6 +7884,7 @@
         note: dz.note.trim(),
         at: Date.now()
       };
+      if (prev) t.log[today].outputs.forEach(o => { const was = !o.taskId && prev.outputs.find(x => x.won && !x.taskId && x.text === o.text); if (was) o.won = was.won; });
       t.doneLog[today] = true;
       delete t.draft;
       saveState();
@@ -11253,6 +11286,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!getSlotInfo().canAdd) { explainLock(); return; }
       if (!prefill || typeof prefill !== 'object') { prefill = null; pendingIdeaId = null; pendingTopicLink = null; pendingInboxId = null; }
       pendingCinboxId = (prefill && prefill._ci) || null;
+      lkFrom = (prefill && prefill._lk) || null;
       document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP');
       resetPromiseForm('newP', prefill);
       document.getElementById('newPDate').value = getLocalTodayISO();
@@ -11265,6 +11299,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     function createNewPromise() {
       if (!getSlotInfo().canAdd) { explainLock(); return; }
+      const npSnap = lkFrom ? JSON.stringify(state) : '';
       const title = document.getElementById('newPTitle').value.trim() || `Promise ${toBn(state.promises.length + 1)}`;
       const date = document.getElementById('newPDate').value || getLocalTodayISO();
       const np = createPromiseObj(title, date);
@@ -11291,6 +11326,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         ciMarkCommitted(pendingCinboxId, 'promise', np.id);
         pendingCinboxId = null;
       }
+      const lkSnap = lkFrom && lkTie('p', np.id, npSnap);
       state.activePromiseId = np.id;
       expandedKey = null;
       currentSector = 'habit';
@@ -11298,6 +11334,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       saveState();
       closeModal('addPromiseModal');
       renderAll();
+      if (lkSnap) { fmShowUndo('🎯 New promise started', lkSnap); return; }
       const n = pr ? problemAttempts(pr.x).length : 0;
       showToast(!pr ? 'New 40-night promise started!'
         : pr.back ? `🧩 “${pr.x.name}” reopened. New attempt started!`
@@ -11408,7 +11445,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { k: 'close', e: '🧭', t: 'Progress & Shutdown', s: 'What progress means today, and when to shut down' }
       ] },
       { k: 'feedback', e: '🪞', t: 'Feedback', s: 'See your own work clearly', items: [
-        { k: 'weekrep', e: '🗓', t: 'Weekly Report', s: 'Every Saturday: the week on one page' },
+        { k: 'weekrep', e: '🗓', t: 'Weekly Report', s: 'Every Saturday: the week on one page, and which decisions brought a big result' },
         { k: 'story', e: '📖', t: 'Attention Story', s: 'Each month on one page, saveable as a picture' },
         { k: 'decj', e: '🚪', t: 'Decision Journal', s: 'Paused decisions, 30 and 90-day checks, fast-decision review' },
         { k: 'pullrev', e: '📊', t: 'Pulls Review', s: 'Weekly: which Pulls got more or less than their rank' },
@@ -11558,6 +11595,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!state.setupCompleted || document.getElementById('mainAppScreen').classList.contains('hidden')) return true;
       return !pkTopModal() && currentTab === 'today' && pkNavStack.length <= 1 && !sortMode;
     }
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* — */ } // back closes a sheet and leaves the page where it was
     let pkHistBusy = false, pkSyncT = null, pkBusyT = null;
     function pkSync() {
       clearTimeout(pkSyncT);
@@ -15104,7 +15142,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       bmEditMode = b ? b.mode : (mode === 'intent' ? 'intent' : 'auto');
       bmCinboxId = !b && prefill && prefill.ci ? prefill.ci : null;
       bmFromPid = !b && prefill && prefill.pid ? prefill.pid : null;
-      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue, goalId: b.goalId || '', tmin: b.tmin } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '', goalId: '', tmin: 1 };
+      lkFrom = (!b && prefill && prefill.lk) || null;
+      bmDraft = b ? { name: b.name, trigger: b.trigger, action: b.action, intention: b.intention, cue: b.cue, goalId: b.goalId || '', tmin: b.tmin } : { name: (prefill && prefill.name) || '', trigger: '', action: '', intention: '', cue: '', goalId: (prefill && prefill.goalId) || '', tmin: 1 };
       if (bmFromPid) Object.assign(bmDraft, prefill.draft);
       renderBmEdit();
       document.getElementById('bmModal').classList.add('open');
@@ -15164,7 +15203,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       let b = bmEditId ? findBehavior(bmEditId) : null;
       const src = !b && bmFromPid ? findPromise(bmFromPid) : null;
       if (src && !p2bCan(src)) return;
-      const snap = src ? JSON.stringify(state) : '';
+      const snap = src || (!b && lkFrom) ? JSON.stringify(state) : '';
       if (!b) {
         b = { id: newId('bh_'), created: getLocalTodayISO(), archived: false, archivedISO: '', fromP: '', log: {},
               order: state.behaviors.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
@@ -15182,10 +15221,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       bmCinboxId = null;
       if (src) p2bMove(src, b);
       bmFromPid = null;
+      const tied = lkFrom && lkTie('b', b.id, snap);
       saveState();
       closeModal('bmModal');
       renderModesTab();
-      if (fromCi || src) renderAll();
+      if (fromCi || src || tied) renderAll();
+      if (tied) { fmShowUndo(`${BM[b.mode].ico} Added to ${BM[b.mode].name}`, tied); return; }
       if (src) { fmShowUndo(`Sent to ${BM[b.mode].ico} ${BM[b.mode].name}`, snap); return; }
       showToast(fromCi ? '✓ Committed: added as a ⚖️ behavior' : bmEditId ? 'Changes saved' : 'New behavior added');
     }
@@ -17656,7 +17697,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <button type="button" class="fm-x" onclick="fmHourHideToday()" aria-label="Hide for today">✕</button>
           </div>`);
       }
-      if (parseISO(today).getDay() === 6 && state.fm.repSeen !== goalWeekStart(today) && state.goals.some(g => !g.archived)) {
+      const lkc = lkCard();
+      if (lkc) out.push(lkc); // it opens the same page, so the report needs no card of its own that day
+      else if (parseISO(today).getDay() === 6 && state.fm.repSeen !== goalWeekStart(today) && state.goals.some(g => !g.archived)) {
         const R = fmReport(-1);
         const top = R.rows.slice().sort((a, b) => b.n - a.n)[0];
         out.push(`
@@ -19655,7 +19698,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* ---------- 3. Today: at most 3 situational cards, most urgent first ---------- */
     const UX_SIT = [
-      ['.f3-card.due', 1], ['.f2-drift', 2], ['.fm-hs', 3], ['.f3-chk:not(.rv)', 4], ['.f3-chk.rv', 5],
+      ['.f3-card.due', 1], ['.f2-drift', 2], ['.fm-card.lk-c', 2.5], ['.fm-hs', 3], ['.f3-chk:not(.rv)', 4], ['.f3-chk.rv', 5],
       ['.f2-stc', 7], ['.fm-card.rep', 6], ['.fm-card.bk', 8], ['.as-card', 3.5]
     ];
     function uxSitRank(el) {
@@ -21740,7 +21783,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const wk = goalWeekStart(today);
       if (activeGoals().length > 1 && last < wk && (wd === 4 || wd === 5 || (last && last < addDaysISO(today, -7)))) out.push('pullrev');
       if ((wd === 4 || wd === 5) && svDueN('inbox')) out.push('inbox');
-      if (wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) out.push('weekrep');
+      if ((wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) || lkDue().length) out.push('weekrep');
       if (parseISO(today).getDate() <= 3 && fm2StoryCard()) out.push('story');
       return out;
     }
@@ -22248,6 +22291,224 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       vfDone();
       fmShowUndo(x.t ? 'Off this list · still in Tasks' : 'Off this list · still in Leap Decisions', snap);
     }
+
+    /* =====================================================================
+       ◆ The weekly look back at finished decisions (Tahsin, Dec 30, 2026): the app counted moves and never asked about results.
+       Once a week, one tap for each finished decision: big result or small. In a few weeks it shows where his 20% is.
+       Then the wheel turns: a big one can become a promise (practise it until it runs by itself), or go straight to
+       AUTOMATE when it already does. The decision itself is never changed; it only remembers what came of it.
+       What is asked: decisions ticked in Today's Vital Few, and ticked outputs of 🚀 Leap Decisions. Plain tasks are not.
+       The same words more than once in a week are one row. Worship, and anything tied to it, is never asked about.
+       Where: in the Weekly Report (last week, or this week so far), and one card on Today from Saturday until it is
+       answered, skipped or hidden. Leaving any of it open costs nothing: no score, no reminder after that.
+       Data: task.won / output.won = { v 'b' big | 's' small | '', d: the day it was finished, at: the day he answered, p: promise id, b: behavior id }
+             state.look = { last: looked back up to this day, hide: week start the card is hidden for }
+       ===================================================================== */
+    // (runs inside migrateState: keep it free of this module's variables)
+    function migrateLookState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v), day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+      if (!isObj(s.look)) s.look = {};
+      s.look.last = day(s.look.last) || addDaysISO(goalWeekStart(getLocalTodayISO()), -8); // the first look back starts with last week, not with years of history
+      s.look.hide = day(s.look.hide);
+      const fix = o => {
+        if (o.won === undefined) return;
+        const w = o.won;
+        if (!isObj(w)) { delete o.won; return; }
+        if (w.v !== 'b' && w.v !== 's') w.v = '';
+        w.d = day(w.d); w.at = day(w.at);
+        ['p', 'b'].forEach(k => { if (typeof w[k] !== 'string') w[k] = ''; });
+      };
+      s.tasks.forEach(t => { fix(t); Object.keys(t.log || {}).forEach(iso => t.log[iso].outputs.forEach(fix)); });
+    }
+    const LK_WEEKS = 8, LK_TOP = 6;
+    let lkFrom = null, lkAll = false;
+    // The task or output that carries the answer
+    function lkHold(key) {
+      if (key[0] === 't') return findTask(key.slice(2));
+      const [, id, iso, i] = key.split(':'), d = findTask(id);
+      return (d && d.log && d.log[iso] && d.log[iso].outputs[i]) || null;
+    }
+    function lkSame(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+    function lkSacred(x) {
+      const id = x.aim.slice(2), i = x.aim[0] === 'i' && findIdentity(id), p = x.aim[0] === 'x' && findProblem(id), g = findGoal(x.gid);
+      return [x.text, x.d && x.d.title, g && g.title, i && i.name, p && p.name].some(n => n && jrWorship(n)) || !jrScored(x.t || x.d) || !!(x.d && !jrScored(x.d));
+    }
+    // Every decision finished between two days, one entry each
+    function lkItems(from, to) {
+      const out = [], seen = new Set();
+      const add = (key, day, text, t, d) => {
+        if (!text || !day || day < from || day > to || !fsDayCounts(day) || seen.has(key)) return;
+        seen.add(key);
+        const h = lkHold(key), w = h && h.won, aim = d && !(t && t.goalId) ? aimOf(d) : aimOf(t);
+        out.push({ key, day, text, t, d, aim, gid: (t && taskPull(t)) || (d && d.goalId) || '', v: w && w.d === day ? w.v : '', at: (w && w.at) || '' });
+      };
+      state.tasks.forEach(d => {
+        if (!isLeapDecision(d)) return;
+        Object.keys(d.log || {}).forEach(iso => d.log[iso].outputs.forEach((o, i) => {
+          const t = o.taskId ? findTask(o.taskId) : null;
+          if (t) { if (!t.archived || t.won) add('t:' + t.id, t.doneOn, t.title, t, d); }
+          else if (o.done) add(`o:${d.id}:${iso}:${i}`, iso, o.text, null, d);
+        }));
+      });
+      state.tasks.forEach(t => { if (t.kind === 'task' && t.vit && (!t.archived || t.won)) add('t:' + t.id, t.doneOn, t.title, t, null); });
+      return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
+    }
+    // One row for the same words
+    function lkRows(items) {
+      const rows = [];
+      items.forEach(x => {
+        const k = lkSame(x.text), r = rows.find(y => y.k === k);
+        if (!r) rows.push({ k, key: x.key, text: x.text, xs: [x] });
+        else r.xs.push(x);
+      });
+      rows.forEach(r => { r.v = (r.xs.find(x => x.v) || {}).v || ''; r.gid = (r.xs.find(x => x.gid) || {}).gid || ''; r.aim = (r.xs.find(x => x.aim) || {}).aim || ''; r.d = r.xs[0].d; });
+      return rows;
+    }
+    // One week's rows. Last week also brings what no look back has reached yet (at most three weeks more)
+    function lkWeek(off) {
+      const wk = goalWeekStart(getLocalTodayISO()), start = addDaysISO(wk, 7 * off), end = addDaysISO(start, 6), after = addDaysISO(state.look.last, 1), min = addDaysISO(start, -21);
+      const early = off === -1 ? lkItems(min, addDaysISO(start, -1)).filter(x => x.v ? x.at >= wk : x.day >= after) : [];
+      const all = early.concat(lkItems(start, end)), ok = all.filter(x => !lkSacred(x));
+      return { start, end, rows: lkRows(ok), left: all.length - ok.length };
+    }
+    function lkDue() {
+      const L = state.look, wk = goalWeekStart(getLocalTodayISO());
+      return !state.setupCompleted || L.hide === wk || L.last >= addDaysISO(wk, -1) ? [] : lkWeek(-1).rows.filter(r => !r.v);
+    }
+
+    /* ---------- the card on Today, and the way there ---------- */
+    function lkCard() {
+      const n = lkDue().length;
+      if (!n) return '';
+      return `
+          <div class="fm-card lk-c">
+            <button type="button" class="fm-card-m" onclick="lkGo()"><b>◆ Which decision brought a big result?</b><small>${toBn(n)} finished last week · one tap each</small></button>
+            <button type="button" class="fm-card-b" onclick="lkGo()">Look</button>
+            <button type="button" class="fm-x" onclick="lkHide()" aria-label="Hide for this week">✕</button>
+          </div>`;
+    }
+    function lkGo() {
+      fmRepOff = -1;
+      lkAll = false;
+      switchTab('weekrep');
+      setTimeout(() => { const el = document.getElementById('lkBox'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 140);
+    }
+    function lkHide() { state.look.hide = state.fm.repSeen = goalWeekStart(getLocalTodayISO()); saveState(); renderAll(); }
+    function lkSkip() {
+      const snap = JSON.stringify(state);
+      state.look.last = addDaysISO(goalWeekStart(getLocalTodayISO()), -1);
+      saveState();
+      renderAll();
+      fmShowUndo('Skipped for this week', snap);
+    }
+
+    /* ---------- in the Weekly Report ---------- */
+    function lkRowHtml(r, made) {
+      const today = getLocalTodayISO(), n = r.xs.length, last = r.xs[n - 1].day, big = r.v === 'b', m = big && made[r.k];
+      const sub = [aimText(r.aim) || aimText(r.gid ? 'g:' + r.gid : ''), last === today ? 'Today' : `${BN_DAYS[parseISO(last).getDay()]} ${formatDateBn(last)}`, n > 1 ? `${toBn(n)} times` : '', r.d ? '🚀 ' + esc(fmCut(r.d.title, 30)) : ''].filter(Boolean).join(' · ');
+      const b = (v, t) => `<button type="button" class="${v} ${r.v === v ? 'on' : ''}" onclick="lkMark('${r.key}', '${v}')" aria-pressed="${r.v === v}">${r.v === v ? '✓ ' : ''}${t}</button>`;
+      return `
+        <div class="lk-r">
+          <b>${esc(r.text)}</b><small>${sub}</small>
+          <div class="lk-b">${b('b', 'Big result')}${b('s', 'Small result')}</div>
+          ${m ? `<button type="button" class="lk-m ok" onclick="${m.fn}"><span>${m.t}</span><i>›</i></button>`
+            : big ? `<button type="button" class="lk-m" onclick="lkOpen('${r.key}')"><span>↻ Make it repeatable</span><i>›</i></button>` : ''}
+        </div>`;
+    }
+    function lkHtml() {
+      const W = lkWeek(fmRepOff), n = W.rows.length, open = W.rows.filter(r => !r.v).length, now = fmRepOff === 0;
+      const left = W.left ? '<div class="lk-n" style="margin:6px 0 0;">Worship, and what is tied to it, is not asked about here.</div>' : '';
+      const head = '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
+      if (!n) return `<div class="lk" id="lkBox">${head}${fmEmpty(now ? 'No finished decision to look at yet' : 'No finished decision to look at in this week', 'What you tick in Today’s Vital Few and in Leap Decisions comes here.', '', { e: '◆' })}${left}</div>`;
+      const made = lkMade(), top = lkAll || n <= LK_TOP + 1 ? W.rows : W.rows.slice(0, LK_TOP);
+      const skip = fmRepOff === -1 && open && state.look.last < W.end;
+      return `<div class="lk" id="lkBox">${head}
+          ${open ? '<div class="lk-n">One tap each. Leave out any you are not sure of.</div>' : ''}
+          ${top.map(r => lkRowHtml(r, made)).join('')}
+          ${top.length < n ? `<button type="button" class="f3-more" onclick="lkAll=true; renderWeekRep();">Show ${toBn(n - top.length)} more ▾</button>` : ''}
+          ${n - open ? `<div class="lk-sum" aria-live="polite">${lkCommon(W)}</div>` : ''}
+          ${skip ? `<button type="button" class="f3-more" onclick="lkSkip()">Skip ${open === n ? 'this week' : 'the rest'}</button>` : ''}${left}
+        </div>`;
+    }
+    // What most of the big ones share, from what is already in the data. Counts only
+    function lkCommon(W) {
+      const weeks = {};
+      lkItems(addDaysISO(W.end, 1 - 7 * LK_WEEKS), W.end).filter(x => x.v === 'b' && !lkSacred(x)).forEach(x => { const s = goalWeekStart(x.day); (weeks[s] = weeks[s] || []).push(x); });
+      const big = Object.keys(weeks).reduce((a, s) => a.concat(lkRows(weeks[s])), []), n = big.length, many = Object.keys(weeks).length > 1;
+      const here = W.rows.filter(r => r.v === 'b').length, small = W.rows.filter(r => r.v === 's').length;
+      const plain = `<b>${toBn(here)}</b> big, <b>${toBn(small)}</b> small.`;
+      const most = of => { const c = {}; big.forEach(r => { const k = of(r); if (k) c[k] = (c[k] || 0) + 1; }); const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return k && c[k] > 1 && c[k] * 2 > n ? { k, c: c[k] } : null; };
+      const said = (m, what) => `${many ? `In ${toBn(LK_WEEKS)} weeks, ` : ''}<b>${m.c === n ? (n === 2 ? 'both' : `all ${toBn(n)}`) : `${toBn(m.c)} of ${toBn(n)}`}</b> big results ${what}`;
+      const cap = t => t.replace(/^(<b>)?([a-z])/, (x, b, c) => (b || '') + c.toUpperCase());
+      const g = most(r => { const p = vfPull(r.gid); return p ? p.id : ''; });
+      if (g) { const p = findGoal(g.k), k = pullRank(p); return cap(said(g, `serve <b>${esc(p.title)}</b>.`)) + (k ? ` It is #${toBn(k)} in your ranking.` : ''); }
+      const a = most(r => r.aim && r.aim[0] !== 'g' ? r.aim : '');
+      if (a) return cap(said(a, `were for <b>${aimText(a.k)}</b>.`));
+      const l = most(r => r.d ? r.d.id : '');
+      if (l) return cap(said(l, `came out of 🚀 <b>${esc(findTask(l.k).title)}</b>.`));
+      return plain + (n < 3 ? ' After a few weeks, this line shows what your big ones share.' : '');
+    }
+    function lkFind(key) { return lkWeek(fmRepOff).rows.find(r => r.key === key) || null; }
+    function lkMark(key, v) {
+      const r = lkFind(key), today = getLocalTodayISO();
+      if (!r) return;
+      const set = r.v === v ? '' : v;
+      r.xs.forEach(x => { const h = lkHold(x.key); h.won = Object.assign({ p: '', b: '' }, h.won, { v: set, d: x.day, at: today }); });
+      saveState();
+      buzz([10]);
+      renderAll();
+    }
+
+    /* ---------- a big one: make it repeatable ---------- */
+    // Decisions that already became a promise or a behavior, by their words: { words: {t, fn} }
+    function lkMade() {
+      const out = {}, at = (w, text) => {
+        if (!w || !(w.p || w.b)) return;
+        let p = w.p && findPromise(w.p), b = w.b && findBehavior(w.b);
+        if (p && p.archived) { b = p2bLive(p) || b; p = null; }
+        if (!p && b && b.archived) { p = b2pLive(b); b = null; }
+        if (p) out[lkSame(text)] = { t: `🎯 Now a promise: <b>${esc(fmCut(p.title, 60))}</b>`, fn: `openPromiseEdit('${p.id}')` };
+        else if (b) out[lkSame(text)] = { t: `${BM[b.mode].ico} In ${BM[b.mode].name}: <b>${esc(fmCut(b.name, 60))}</b>`, fn: `openBmEdit('${b.id}')` };
+      };
+      state.tasks.forEach(t => { at(t.won, t.title); Object.keys(t.log || {}).forEach(iso => t.log[iso].outputs.forEach(o => at(o.won, o.text))); });
+      return out;
+    }
+    function lkOpen(key) {
+      const r = lkFind(key);
+      if (!r) return;
+      document.getElementById('lkModal').classList.add('open');
+      document.getElementById('lkPanel').innerHTML = sheetHead('◆ BIG RESULT', 'Make it repeatable', esc(r.text), "closeModal('lkModal')") + `
+        <div class="sheet-body">
+          <button type="button" class="lk-opt first" onclick="lkSend('${key}', 'p')"><i>🎯</i><span><b>Make it a promise</b><small>Do a small part of it every day. What you practise becomes automatic.</small></span></button>
+          <button type="button" class="lk-opt" onclick="lkSend('${key}', 'b')"><i>⟳</i><span><b>Already automatic</b><small>You do it without thinking. It goes to AUTOMATE.</small></span></button>
+          <p class="hint-line" style="margin:4px 2px 0;">Nothing is added until you save it on the next page. The decision stays as it is.</p>
+        </div>
+        <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-outline" onclick="closeModal('lkModal')">Cancel</button></div>`;
+    }
+    function lkSend(key, to) {
+      const r = lkFind(key);
+      closeModal('lkModal');
+      if (!r) return;
+      const x = r.aim[0] === 'x' && findProblem(r.aim.slice(2)), g = vfPull(r.gid), from = r.xs.map(y => y.key);
+      if (to === 'p') {
+        openAddPromiseModal({ Title: r.text, ProbName: x && !x.archived && x.status !== 'solved' ? x.name : '', _goal: g ? g.id : '', _lk: from });
+        // open at his own words: name, when, where and how much. The problem and the date are just above
+        const el = document.getElementById('newPTitle'), box = el.closest('.modal-panel');
+        box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 90;
+      } else openBmEdit('', 'auto', { name: r.text.slice(0, 160), goalId: g ? g.id : '', lk: from });
+    }
+    // Called by the two editors when he saves: the decision remembers what it became. Gives back the state from before, for Undo
+    function lkTie(k, id, snap) {
+      const hs = lkFrom.map(lkHold).filter(Boolean);
+      lkFrom = null;
+      hs.forEach(h => { if (h.won) h.won = Object.assign(h.won, { p: '', b: '' }, { [k]: id }); });
+      return hs.length ? snap : '';
+    }
+    jrWrap('renderWeekRep', function (orig, args) {
+      const r = orig.apply(this, args), v = document.querySelector('#weekRepBox .fm-rep .fm-rep-v');
+      if (v) v.insertAdjacentHTML('afterend', lkHtml());
+      return r;
+    });
 
 
     if (history.state && history.state.pkTrap) { try { history.replaceState(null, ''); } catch (e) { /* — */ } }
