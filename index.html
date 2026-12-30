@@ -486,6 +486,17 @@
     .prev-promise-box.has-edit > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .pr-edit { flex-shrink: 0; min-width: 72px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--gold); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
     .pr-edit:active { transform: scale(0.96); }
+    .pm-prob { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; margin: 0 0 12px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .pm-prob span { min-width: 0; overflow-wrap: anywhere; }
+    .pm-prob b { flex-shrink: 0; color: var(--i-7a5c1e); font-size: 0.82rem; }
+    .pm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .pm-chip { min-height: 48px; max-width: 100%; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .pm-chip.on { border-color: var(--gold); background: var(--gold-soft); color: var(--i-7a5c1e); }
+    .pm-new { display: flex; gap: 8px; }
+    .pm-new input { flex: 1; min-width: 0; min-height: 48px; margin: 0; }
+    .pm-add { flex-shrink: 0; min-width: 72px; min-height: 48px; border: 1.5px solid var(--gold); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer; }
+    #pmPanel .fs-edit > span:first-child { flex: 0 0 1.4rem; text-align: center; }
+    .pm-arch { display: block; min-height: 48px; margin: 2px auto 0; padding: 0 14px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .pe-more > summary { min-height: 52px; gap: 10px; }
     .pe-more > summary small { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); line-height: 1.4; margin-top: 2px; }
     .pe-more > .collapse-body { padding: 12px 10px 4px; }
@@ -760,7 +771,6 @@
       margin-bottom: 8px;
       background: var(--s-fcfaf4);
     }
-    .promise-list-item.is-active { border-color: var(--gold); background: var(--gold-soft); }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -1941,15 +1951,8 @@
     .tag-src { color: var(--i-7a5a14); font-weight: 800; }
 
     /* ✎ প্রমিস এডিট: পরিষ্কার সংরক্ষণ */
-    .pl-main { min-width: 0; flex: 1; cursor: pointer; }
     .pl-title { font-weight: 800; font-size: 0.88rem; color: var(--i-navy); }
     .pl-meta { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
-    .pl-active { display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
-    .pl-switch { background: none; border: none; padding: 0; margin-top: 4px; font-family: inherit; font-size: 0.75rem; font-weight: 800; color: var(--i-3b5f8f); cursor: pointer; }
-    .pl-edit { flex-shrink: 0; border: 1px solid var(--l-on); background: var(--card); color: var(--i-navy); border-radius: 10px; padding: 8px 11px; font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
-    .promise-list-item.just-saved { border-color: var(--green); background: var(--green-bg); animation: savedPulse 0.6s ease; }
-    .promise-list-item.just-saved .pl-edit { border-color: var(--green); color: var(--green); }
-    @keyframes savedPulse { 0% { transform: scale(0.98); } 60% { transform: scale(1.01); } 100% { transform: none; } }
     .saved-tag { font-size: 0.75rem; font-weight: 800; color: var(--green); margin-left: 6px; opacity: 0; transition: opacity 0.25s; }
     .saved-tag.show { opacity: 1; }
     .pe-status { font-size: 0.76rem; font-weight: 800; padding: 8px 16px; background: var(--card); border-top: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
@@ -2520,7 +2523,6 @@
     .prob-kick { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; font-family: inherit; font-size: 0.75rem; font-weight: 800; line-height: 1.5; padding: 0 8px; margin: 0 0 3px; border-radius: 999px; border: 1px solid var(--l-e6d6ad); background: var(--gold-soft); color: var(--i-7a5c1e); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .prob-kick.solved { background: var(--green-bg); border-color: var(--l-b9e0c9); color: var(--green); }
     .item-left .prob-kick { display: flex; width: fit-content; }
-    .pl-main .prob-kick { display: flex; width: fit-content; margin-bottom: 2px; }
     .prob-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
     .prob-pick { font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card); color: var(--i-navy); cursor: pointer; }
     .prob-pick.on { border-color: var(--gold); background: var(--gold-soft); color: var(--i-7a5c1e); box-shadow: 0 0 0 3px rgba(212, 166, 72, 0.16); }
@@ -2912,6 +2914,7 @@
     .pk-handle:active { background: var(--gold-soft); color: var(--gold); }
     .pk-sort-list .pk-sortable { position: relative; }
     .pk-lifted { z-index: 30; transition: none !important; box-shadow: 0 16px 34px rgba(15, 29, 54, 0.24) !important; border-color: var(--gold) !important; }
+    .pk-held { border-color: var(--gold) !important; box-shadow: 0 10px 24px rgba(15, 29, 54, 0.2) !important; transform: scale(1.015); transition: transform 0.14s ease; }
     body.pk-dragging-on, body.pk-dragging-on * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
     .modal-panel.sheet.pk-swiping { animation: none; }
     .modal-panel.sheet .sheet-head { touch-action: none; }
@@ -4388,19 +4391,12 @@
         <div id="identityBox"></div>
       </section>
 
-      <!-- TAB: সেটিংস (শুধু আমার প্রমিস আর পরিবর্তন) -->
+      <!-- TAB: Settings (display, assistant, path, name). Promises are added, edited and linked on Today only -->
       <section id="tab-settings" class="hidden">
         <div id="fmSettingsBox"></div>
         <div class="card">
-          <div class="kicker">🎯 Promises</div>
-            <p class="hint-line">To change a promise, tap<strong>✎ Edit</strong>. When you are done, tap <strong>Save</strong> below to keep the changes; otherwise nothing changes.</p>
-            <div id="settingsPromisesList"></div>
-            <p style="font-size:0.76rem; color:var(--muted); margin:-2px 0 10px;">To reorder, on the “Today” tab <strong>press and hold</strong> any promise, then drag it up or down.</p>
-            <div id="settingsAddBtnBox"></div>
-
-            <label class="field-label">Your name <span class="saved-tag" id="nameSavedTag">✓ Saved</span></label>
-            <input type="text" id="settingsUserName" oninput="updateGlobalUserName(this.value)" placeholder="Your name" />
-            <div id="settingsArchivedBox"></div>
+          <label class="field-label" for="settingsUserName">Your name <span class="saved-tag" id="nameSavedTag">✓ Saved</span></label>
+          <input type="text" id="settingsUserName" oninput="updateGlobalUserName(this.value)" placeholder="Your name" style="margin-bottom:0;" />
         </div>
       </section>
 
@@ -4868,6 +4864,9 @@
   </div>
 
   <!-- ✎ প্রমিস এডিট (বটম শিট, স্পষ্ট সংরক্ষণ) -->
+  <div class="modal-bg sheet-bg" id="pmModal">
+    <div class="modal-panel sheet" id="pmPanel"></div>
+  </div>
   <div class="modal-bg sheet-bg" id="promiseEditModal">
     <div class="modal-panel sheet" id="promiseEditPanel"></div>
   </div>
@@ -5085,7 +5084,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.92'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-30.93'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -6308,7 +6307,7 @@
       const units = getDailyUnits();
       let html = reviewHtml + `
         <div class="list-toolbar">
-          <div class="toolbar-title">Day Design<div class="field-sub" style="font-size:0.75rem;">${sortMode ? 'Press and hold, then drag to reorder' : 'Mark each ✓ or ✗ · press and hold to reorder'}</div></div>
+          <div class="toolbar-title">Day Design<div class="field-sub" style="font-size:0.75rem;">${sortMode ? 'Press and hold, then drag to reorder' : 'Hold one for its problem, edit or archive · hold and drag to reorder'}</div></div>
           <div class="toolbar-btns">
             ${sortMode ? `<button type="button" class="tool-btn on" onclick="toggleSortMode()">✓ Done</button>` : ''}
             ${sortMode ? '' : `<button type="button" class="tool-btn" onclick="openIdeasModal()">💡${openIdeas ? ' ' + toBn(openIdeas) : ''}</button>`}
@@ -6356,6 +6355,8 @@
           html += `<div class="section-label">Waiting · start or review</div>`;
           html += waitingUnits.map(renderUnit).join('');
         }
+        const gone = state.promises.filter(p => p.archived && !p2bLive(p)).length;
+        if (gone) html += `<button type="button" class="pm-arch" onclick="switchTab('archived')">🗄 ${toBn(gone)} archived ${gone === 1 ? 'promise' : 'promises'} ›</button>`;
       }
       cardEl.innerHTML = html;
 
@@ -6623,7 +6624,8 @@
           ${incoming.where ? `<div class="prev-line"><strong>Where:</strong> ${esc(incoming.where)}</div>` : ''}
           ${incoming.what ? `<div class="prev-line"><strong>Action:</strong> ${esc(incoming.what)}</div>` : ''}</div>
           <button type="button" class="pr-edit" onclick="openPromiseEdit('${p.id}')">✎ Edit</button>
-        </div>`;
+        </div>
+        ${pmProbBtn(p)}`;
       const hasMultiWords = (nightObj.blocker || '').trim().includes(' ');
 
       return `
@@ -8214,8 +8216,6 @@
 
     /* ================= ✎ প্রমিস এডিট: বদলান, তারপর স্পষ্ট “সংরক্ষণ” ================= */
     let pe = null;
-    let plFlashId = null;
-    let plFlashTimer = null;
 
     /* The plan (when, where, what) of today sits in the night before it; setup.first* is only night 1.
        So the editor reads and writes the plan that is in force today, and leaves every earlier night alone. */
@@ -8419,28 +8419,108 @@
       saveState();
       closeModal('promiseEditModal');
       pe = null;
-      plFlashId = p.id;
       renderAll();
       showToast(`✓ Saved: “${p.title}”`);
-      clearTimeout(plFlashTimer);
-      plFlashTimer = setTimeout(() => { plFlashId = null; if (currentTab === 'settings') renderSettingsTab(); }, 2600);
     }
 
     function archivePromiseFromEdit() {
-      const id = pe && pe.id;
-      if (!id) return;
-      if (livePromises().length <= 1) { showToast('You need at least 1 active promise.'); return; }
+      if (!pe || !archivePromise(pe.id)) return;
+      closeModal('promiseEditModal');
+      pe = null;
+      renderAll();
+      showToast('Archived. History is kept.');
+    }
+    function archivePromise(id) {
+      if (livePromises().length <= 1) { showToast('You need at least 1 active promise.'); return false; }
       const p = findPromise(id);
+      if (!p) return false;
       p.archived = true;
       p.ritualId = '';
       if (state.activePromiseId === id) state.activePromiseId = livePromises()[0].id;
       expandedKey = null;
       normalizeOrderOf(state);
       saveState();
-      closeModal('promiseEditModal');
-      pe = null;
+      return true;
+    }
+
+    /* ================= Hold a promise on Today (Tahsin, 30 Dec 2026) =================
+       Everything about a promise is done where the promise is; Settings no longer lists promises.
+       Hold and let go: this sheet. One tap adds it to a problem (or takes it out), or opens Edit, or archives it.
+       Hold and move: reorder, as before (pkHold). The opened promise shows the problem button too,
+       so nothing depends on knowing the gesture. A promise can serve more than one problem:
+       the first is promise.problemId, the rest are problem.links, as in the Problem Workspace. */
+    let pmId = '';
+    function pmProblems(p) {
+      const x = problemOf(p);
+      return (x ? [x] : []).concat(liveProblems().filter(y => y !== x && pbIsLinked(y, 'promise', p.id)));
+    }
+    function pmProbBtn(p) {
+      const L = pmProblems(p);
+      return `<button type="button" class="pm-prob" onclick="openPromiseMenu('${p.id}')"><span>🧩 ${L.length ? L.map(x => esc(x.name)).join(' · ') : 'Add to a problem'}</span><b>${L.length ? 'Change' : '＋'}</b></button>`;
+    }
+    function openPromiseMenu(id) {
+      const p = findPromise(id);
+      if (!p || p.archived) return;
+      pmId = id;
+      const on = pmProblems(p), rest = liveProblems().filter(x => x.status === 'open' && !on.includes(x)).reverse();
+      const chip = (x, y) => `<button type="button" class="pm-chip ${y ? 'on' : ''}" aria-pressed="${y}" onclick="pmToggle('${x.id}')">${y ? '✓' : '🧩'} ${esc(x.name)}</button>`;
+      const act = (fn, ico, t, sub) => `<button type="button" class="fs-edit" onclick="${fn}"><span>${ico}</span><span><b>${t}</b><small>${sub}</small></span></button>`;
+      document.getElementById('pmPanel').innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-grip"></div>
+          <button type="button" class="sheet-close" onclick="closeModal('pmModal')" aria-label="Close">✕</button>
+          <div class="sheet-kicker">🎯 Promise</div>
+          <div class="sheet-title">${esc(p.title)}</div>
+        </div>
+        <div class="sheet-body">
+          <div class="ed-sec">
+            <div class="ed-sec-title">🧩 Add to a problem</div>
+            ${on.length + rest.length ? `<div class="ed-sec-sub">${on.length ? 'Tap one to add it. Tap a ✓ to take it out.' : 'One tap adds it.'}</div>
+            <div class="pm-chips">${on.map(x => chip(x, true)).join('')}${rest.map(x => chip(x, false)).join('')}</div>` : ''}
+            <div class="pm-new">
+              <input type="text" id="pmNew" maxlength="40" placeholder="${on.length + rest.length ? 'Or a new problem, 2-3 words' : 'Name the problem, 2-3 words'}" onkeydown="if (event.key === 'Enter') { event.preventDefault(); pmSaveNew(); }" />
+              <button type="button" class="pm-add" onclick="pmSaveNew()">Add</button>
+            </div>
+          </div>
+          ${act('pmEdit()', '✎', 'Edit', 'Name, plan, ✓ rule, identity, Pull and the rest')}
+          ${livePromises().length > 1 ? act('pmArchive()', '🗄', 'Archive', 'Leaves the list. Its history is kept.') : ''}
+        </div>`;
+      document.getElementById('pmModal').classList.add('open');
+    }
+    function pmLink(p, x) {
+      if (pbIsLinked(x, 'promise', p.id)) return false;
+      if (problemOf(p)) return pbLink(x, 'promise', p.id);
+      // Its first problem is archived: that one keeps a link, the new one comes first
+      const old = findProblem(p.problemId);
+      if (old) old.links.push({ k: 'promise', id: p.id, at: getLocalTodayISO(), as: '' });
+      p.problemId = x.id;
+      return true;
+    }
+    function pmDone(label, snap) {
+      saveState();
+      closeModal('pmModal');
       renderAll();
-      showToast('Archived. History is kept.');
+      fmShowUndo(label, snap);
+    }
+    function pmToggle(xid) {
+      const p = findPromise(pmId), x = findProblem(xid);
+      if (!p || !x) return;
+      const snap = JSON.stringify(state);
+      if (pbIsLinked(x, 'promise', p.id)) { pbUnlinkRaw(x, 'promise', p.id); pmDone(`🧩 Taken out of “${x.name}”`, snap); }
+      else { pmLink(p, x); pmDone(`🧩 Added to “${x.name}”`, snap); }
+    }
+    function pmSaveNew() {
+      const p = findPromise(pmId), el = document.getElementById('pmNew'), snap = JSON.stringify(state);
+      const r = p && ensureProblem(el.value, p.problem);
+      if (!r) { el.focus(); return; }
+      pmLink(p, r.x);
+      pmDone(r.back ? `🧩 “${r.x.name}” reopened, promise added` : `🧩 Added to “${r.x.name}”`, snap);
+    }
+    function pmEdit() { closeModal('pmModal'); openPromiseEdit(pmId); }
+    function pmArchive() {
+      if (!archivePromise(pmId)) return;
+      closeModal('pmModal');
+      renderAll();
     }
 
     /* ================= 🧠 সিদ্ধান্তের অনুশীলন =================
@@ -11235,42 +11315,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('settingsReminderTime').value = p.reminderTime || '21:30';
       document.getElementById('settingsReminderDetails').style.display = remOn ? 'block' : 'none';
 
-      document.getElementById('settingsPromisesList').innerHTML = livePromises().map((item, idx) => {
-        const active = item.id === p.id;
-        const saved = plFlashId === item.id;
-        return `
-          <div class="promise-list-item ${active ? 'is-active' : ''} ${saved ? 'just-saved' : ''}">
-            <div class="pl-main" onclick="openPromiseEdit('${item.id}')">
-              ${problemKick(item)}
-              <div class="pl-title">${toBn(idx + 1)}. ${getStage(item).icon} ${esc(item.title)}</div>
-              <div class="pl-meta">${item.automatic ? '⟳ Runs by itself · in Automate' : `Started: ${formatDateBn(item.startDate)} · Streak ${toBn(getStreak(item))}/28 · ${toBn(getPoints(item))} points`}</div>
-              ${saved ? `<span class="pl-active" style="color:var(--green);">✓ Saved</span>`
-                : active ? `<span class="pl-active">● Shown on the 40 Nights page</span>`
-                : `<button type="button" class="pl-switch" onclick="event.stopPropagation(); switchActivePromise('${item.id}')">Show on 40 Nights</button>`}
-            </div>
-            <button type="button" class="pl-edit" onclick="openPromiseEdit('${item.id}')">✎ Edit</button>
-          </div>`;
-      }).join('');
       document.getElementById('solveBox').innerHTML = renderSolveBox();
       document.getElementById('closeSettingsBox').innerHTML = renderCloseSettings();
 
-      const slots = getSlotInfo();
-      document.getElementById('settingsAddBtnBox').innerHTML = slots.canAdd
-        ? `<button type="button" class="btn btn-gold btn-sm" style="margin-bottom:12px;" onclick="openAddPromiseModal()">+ Add new promise</button>`
-        : `<button type="button" class="btn btn-sm lock-btn" style="margin-bottom:12px; border:1px solid;" onclick="explainLock()">🔒 New promise: unlocks after 28 ✓ in a row</button>`;
-
       const nameEl = document.getElementById('settingsUserName');
       if (document.activeElement !== nameEl) nameEl.value = state.userName || '';
-
-      const archived = state.promises.filter(x => x.archived);
-      document.getElementById('settingsArchivedBox').innerHTML = archived.length ? `
-        <div class="kicker" style="margin-top:14px;">🗄 Archive (${toBn(archived.length)})</div>
-        ${archived.map(a => `
-          <div class="promise-list-item">
-            <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--i-navy);">${esc(a.title)}</div><div style="font-size:0.75rem; color:var(--muted);">${toBn(keptCount(a))} ✓ · ${p2bLive(a) ? `Now in ${p2bWhere(a)}` : 'History kept'}</div></div>
-            <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="restorePromise('${a.id}')">Restore</button>
-          </div>`).join('')}
-      ` : '';
     }
 
     function switchActivePromise(id, quiet) {
@@ -11518,13 +11567,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Item kinds: k = own page (tab-k), sector = a switch on Today or the Planner, go = bottom bar tab, fn = opens a sheet. */
     const FACULTIES = [
       { k: 'habit', e: '🌱', t: 'Habit Builder', s: 'Promises, behaviors and ideas, kept daily', items: [
-        { sector: 'habit', e: '🎯', t: 'Promises', s: 'Today’s promises, ✓ or ✗ on each' },
+        { sector: 'habit', e: '🎯', t: 'Promises', s: 'Mark, add, edit, archive, link to a problem' },
         { sector: 'intent', e: '◉', t: 'Intention', s: 'What should always stay conscious' },
         { sector: 'auto', e: '⟳', t: 'Automate', s: 'What now runs by itself' },
         { sector: 'inbox', e: '📥', t: 'Inbox', s: 'Ideas you might add to your Day Design' },
         { k: 'ritual', e: '🔗', t: 'Rituals', s: 'Bundle similar promises together' },
-        { k: 'atol', e: '🛡', t: 'Unshakeable', s: '100% vs 98%, a floor for every promise' },
-        { go: 'settings', e: '✎', t: 'Manage Promises', s: 'Add, edit and archive promises' }
+        { k: 'atol', e: '🛡', t: 'Unshakeable', s: '100% vs 98%, a floor for every promise' }
       ] },
       { k: 'plan', e: '🗓', t: 'Planner', s: 'Tasks, leap decisions and learning', items: [
         { sector: 'task', e: '📌', t: 'Tasks', s: 'A plain to-do list: write a line, tick it' },
@@ -11721,10 +11769,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* ---------- চেপে ধরে টেনে সাজানো (তাহসিন, ২০ ডিসেম্বর ২০২৬) ----------
        • In sort mode: grabbing the ⠿ handle starts the drag, as does a short press anywhere on the row.
-       • In normal lists: a short press on a promise/ritual/task/decision opens sort mode and picks that item up.
+       • In normal lists: a short press on a ritual/task/decision opens sort mode and picks that item up.
+       • A promise on Today waits, lifted: move and it is picked up to reorder, let go and its sheet opens (openPromiseMenu).
        • Saving works as before: order of state.promises and state.tasks (rituals stay together). */
     const PK_LP_MS = 380;
-    let pkPress = null, pkDrag = null, pkSuppressClickUntil = 0, pkLastTouch = 0;
+    let pkPress = null, pkDrag = null, pkHold = null, pkSuppressClickUntil = 0, pkLastTouch = 0;
 
     function pkPt(e) { const t = e.touches ? (e.touches[0] || e.changedTouches[0]) : (e.changedTouches ? e.changedTouches[0] : e); return { x: t.clientX, y: t.clientY }; }
 
@@ -11732,6 +11781,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (e.type === 'touchstart') pkLastTouch = Date.now();
       else if (Date.now() - pkLastTouch < 900 || e.button !== 0) return;
       if (pkDrag || pkSheet) return;
+      pkHoldEnd();
       if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
       const t = e.target;
       if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
@@ -11750,8 +11800,26 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function pkPressCancel() { if (pkPress) { clearTimeout(pkPress.timer); pkPress = null; } }
 
+    function pkHoldEnd() {
+      const h = pkHold;
+      pkHold = null;
+      if (h) h.row.classList.remove('pk-held');
+      return h;
+    }
+
     function pkMove(e) {
       if (e.type === 'mousemove' && Date.now() - pkLastTouch < 900) return;
+      if (pkHold) {
+        if (e.cancelable) e.preventDefault(); // held: the page must not scroll under it
+        const pt = pkPt(e);
+        if (Math.abs(pt.x - pkHold.x) <= 10 && Math.abs(pt.y - pkHold.y) <= 10) return;
+        const h = pkHoldEnd(), p = findPromise(h.id);
+        pkSuppressClickUntil = Date.now() + 800;
+        if (!p || (getDailyUnits().length < 2 && !(p.ritualId && dailyPromises().filter(x => x.ritualId === p.ritualId).length > 1))) return; // nothing to reorder
+        pkPress = { sortItem: null, lp: h.lp, x: pt.x, y: pt.y, target: h.target, timer: null, move: true };
+        pkActivate();
+        return;
+      }
       if (pkDrag) { if (e.cancelable) e.preventDefault(); const pt = pkPt(e); pkDrag.y = pt.y; pkDrag.x = pt.x; pkDragLayout(); return; }
       if (!pkPress) return;
       const pt = pkPt(e);
@@ -11760,6 +11828,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pkEnd(e, cancel) {
       if (e.type === 'mouseup' && Date.now() - pkLastTouch < 900) return;
       if (pkDrag) { if (e.cancelable) e.preventDefault(); pkDragEnd(!!cancel); return; }
+      if (pkHold) {
+        if (e.cancelable) e.preventDefault();
+        const h = pkHoldEnd();
+        pkSuppressClickUntil = Date.now() + 350;
+        if (!cancel) openPromiseMenu(h.id);
+        return;
+      }
       pkPressCancel();
     }
 
@@ -11775,6 +11850,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       pkPress = null;
       if (!pr) return;
       clearTimeout(pr.timer);
+      if (!pr.move && pr.lp && pr.lp.dataset.lp.startsWith('p:')) {
+        const row = pr.lp.closest('.item-row') || pr.lp;
+        pkHold = { id: pr.lp.dataset.lp.slice(2), lp: pr.lp, row, target: pr.target, x: pr.x, y: pr.y };
+        row.classList.add('pk-held');
+        try { navigator.vibrate && navigator.vibrate(12); } catch (e) { /* fine without vibration too */ }
+        return;
+      }
       let el = pr.sortItem;
       if (!el) {
         const [k, id] = [pr.lp.dataset.lp.slice(0, 1), pr.lp.dataset.lp.slice(2)];
@@ -12070,7 +12152,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     document.addEventListener('mousedown', pkPressStart);
     document.addEventListener('mousemove', pkMove);
     document.addEventListener('mouseup', e => pkEnd(e));
-    document.addEventListener('contextmenu', e => { if (pkPress || pkDrag) e.preventDefault(); });
+    document.addEventListener('contextmenu', e => { if (pkPress || pkDrag || pkHold) e.preventDefault(); });
     document.addEventListener('click', e => {
       if (e.isTrusted && Date.now() < pkSuppressClickUntil) { e.stopPropagation(); e.preventDefault(); }
     }, true);
@@ -13993,10 +14075,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* ---------- প্রমিসের পাশে সমস্যার নাম ---------- */
     function problemKick(p) {
-      const x = problemOf(p);
+      const L = pmProblems(p), x = L[0];
       if (!x) return '';
       const sv = x.status === 'solved';
-      return `<button type="button" class="prob-kick ${sv ? 'solved' : ''}" onclick="event.stopPropagation(); openProblem('${x.id}')">🧩 ${esc(x.name)}${sv ? ' ✓' : ''}</button>`;
+      return `<button type="button" class="prob-kick ${sv ? 'solved' : ''}" onclick="event.stopPropagation(); openProblem('${x.id}')">🧩 ${esc(x.name)}${sv ? ' ✓' : ''}${L.length > 1 ? ` +${toBn(L.length - 1)}` : ''}</button>`;
     }
 
     // ফর্ম আর এডিট শিটে: খাতার সমস্যা এক ট্যাপে, নতুন হলে লিখে
@@ -18048,7 +18130,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       window[name] = w;
     }
     [['archiveIdea', 'Archived'], ['archiveTask', 'Archived · kept in history'], ['archiveDecFromEditor', 'Archived · kept in history'],
-     ['archivePromiseFromEdit', 'Archived · kept in history'], ['archiveCurrentPromise', 'Archived · kept in history'], ['archiveRep', 'Archived'],
+     ['archivePromiseFromEdit', 'Archived · kept in history'], ['pmArchive', 'Archived · kept in history'], ['archiveCurrentPromise', 'Archived · kept in history'], ['archiveRep', 'Archived'],
      ['mlArchive', 'Archived'], ['archiveProgressLine', 'Archived'], ['archiveCond', 'Archived'], ['archiveIdentity', 'Archived'],
      ['archiveProblem', 'Archived · kept in history'], ['bmArchive', 'Archived · kept in history'], ['goalArchive', 'Archived · links kept'],
      ['planMoveItem', 'Moved'], ['pullMove', 'Moved'], ['moveTask', 'Moved'], ['moveUnit', 'Moved']
@@ -21943,8 +22025,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       learn: 'You are studying something and want to use it',
       ritual: 'Several promises always happen together',
       atol: 'Each morning you ask, “Is today an exception?”',
-      close: 'You want to choose what counts as progress',
-      settings: 'A promise needs adding, editing or archiving'
+      close: 'You want to choose what counts as progress'
     };
     const SV_OLD = [['map', 1], ['hourlog', 2], ['words', 2], ['openFocus', 3]];
     const SV_REST = ['rank', 'nights', 'thread'];
