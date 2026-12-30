@@ -2787,7 +2787,7 @@
     .ci-undo.show { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
     .ci-undo button { font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #0b1528; background: var(--gold-bright); border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 
-    /* ◐ Behavior Modes: গাঢ় নেভি, সোনালি রেখা */
+    /* ◉ Intention and ⟳ Automate: গাঢ় নেভি, সোনালি রেখা */
     .bm-strip { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .bm-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
     .bm-strip-m { font-size: 0.8rem; font-weight: 800; color: #dfe5ef; background: rgba(255, 255, 255, 0.07); border-radius: 999px; padding: 3px 10px; }
@@ -2883,6 +2883,25 @@
     .bm-arch-row small { display: block; color: var(--muted); font-size: 0.75rem; }
     .bm-arch-row .btn { width: auto; }
     .bm-seg { grid-template-columns: 1fr 1fr; }
+    .bm-kicker { display: flex; justify-content: space-between; gap: 10px; }
+    .bm-kicker span { letter-spacing: 0; color: #dfe5ef; text-align: right; }
+    .bm-hero .bm-motto:last-child { margin-bottom: 0; }
+    .bm-hero .bm-dateline:last-child { margin-bottom: 0; }
+    .au-ft { font-size: 0.78rem; color: #9fb0cc; margin-top: 7px; line-height: 1.45; }
+    .bm-item.au-stop { border-left-color: rgba(255, 255, 255, 0.35); }
+    .au-stop .bm-mk { min-height: 48px; }
+    .au-old .bm-cal { margin: 12px 0 0; }
+    .lk-a { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 0; border-top: 1px solid var(--l-f0ead9); }
+    .lk-n + .lk-a { border-top: none; }
+    .lk-a > b { flex: 1; min-width: 0; font-size: 0.94rem; font-weight: 700; color: var(--i-navy); line-height: 1.38; overflow-wrap: anywhere; }
+    .lk-a > b small { display: block; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .lk-a > button { flex-shrink: 0; min-height: 48px; padding: 0 14px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .lk-a > button.go { border-color: var(--s-gold); background: var(--gold-soft); color: var(--i-5a4512); font-weight: 800; }
+    .lk-a.off { flex-wrap: wrap; padding: 10px 0; }
+    .lk-a.off > b { flex-basis: 100%; }
+    .lk-a.off > button.go { flex: 1; order: -1; }
+    .lk-a.off > b { order: -2; }
+    .lk-all { width: 100%; min-height: 48px; margin-top: 8px; }
 
     /* ===== আধুনিক চলাফেরা (২০ ডিসেম্বর ২০২৬): টেনে সাজানো, শিট টেনে বন্ধ, আজকের পাতার “আরও” ===== */
     .today-more-label { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; color: var(--muted); letter-spacing: 0.4px; margin: 20px 4px 8px; }
@@ -2963,7 +2982,14 @@
     .nav-btn.nav-core.active { color: var(--gold); }
     .nav-core .nav-dot { position: absolute; top: -26px; right: calc(50% - 30px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e0794a; color: var(--on-gold); font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; }
 
-    /* Home: Promises | Behavior Modes on one line */
+    .inb-l { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin: 0 0 6px; padding: 0 4px; border: none; background: none; color: var(--muted); font-family: inherit; font-size: 0.84rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .inb-l span { flex: 1; }
+    .inb-l b { color: var(--i-navy); }
+    .inb-l i { font-style: normal; color: var(--gold); font-weight: 800; }
+    body.fm-simple .inb-l { display: none; }
+    .home-switch .seg-btn { padding-left: 2px; padding-right: 2px; min-height: 48px; white-space: nowrap; }
+    .home-switch .seg-count { margin-left: 3px; }
+    /* Home: Promises | Intention | Automate on one line */
     .seg.seg2 { grid-template-columns: 1fr 1fr; }
     .seg.seg2 .seg-btn { font-size: 0.84rem; padding: 10px 4px; }
     .seg.seg3 { grid-template-columns: repeat(3, 1fr); }
@@ -4304,9 +4330,10 @@
         <div id="sectorSwitchContainer"></div>
         <div id="yesterdayReminderContainer"></div>
         <div id="todayCardContainer"></div>
-        <!-- Habit Builder: Behavior Modes and Inbox sit beside Promises on the same switch (Tahsin, Dec 21, 2026) -->
+        <!-- Habit Builder: Promises | Intention | Automate on one switch, Inbox as a line under the list (Tahsin, Dec 30, 2026) -->
         <div id="homeModesSlot" class="hidden"><div id="bmBox"></div></div>
         <div id="homeInboxSlot" class="hidden"><div id="ciBox"></div></div>
+        <div id="homeInboxLine"></div>
         <div id="bmStripContainer"></div>
         <div id="shrinkContainer"></div>
         <div id="neverMissBannerContainer"></div>
@@ -4375,7 +4402,7 @@
         <div id="planCardContainer"></div>
       </section>
 
-      <!-- অন্যান্য › ⚖️ Behavior Modes -->
+      <!-- অন্যান্য › Intention and Automate (now on Today) -->
       <section id="tab-modes" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
       </section>
@@ -4546,7 +4573,7 @@
             <p style="margin-top:0;"><strong>1. Mark every promise, every day.</strong> ✓ or ✗, every day. This is the first promise: open the app for 1 minute and mark. The “Check-in” in the header counts exactly this.</p>
             <p><strong>2. Two ✗ in a row means time to make it smaller.</strong> You have not failed; the task is too big.</p>
             <p><strong>3. Small enough to tick for 40 days.</strong> A promise with a ✗ is not thrown away; it is made smaller.</p>
-            <p><strong>4. 28 ✓ in a row means the promise is complete.</strong> Then make the task a little harder, move it to the Automatic shelf, or bind similar ones into a ritual.</p>
+            <p><strong>4. 28 ✓ in a row means the promise is complete.</strong> Then make the task a little harder, send it to Automate if it runs by itself, or bind similar ones into a ritual.</p>
             <p><strong>5. What should happen without thinking is a 🎯 promise. What needs fresh thought each day is a 🧭 decision.</strong> A promise is about making something automatic, so there is no room for deliberation. A decision holds the right question and mental models, so you do not take the right answer to the wrong question. What you will do today because of a decision goes to 📌 Tasks.</p>
             <p><strong>6. Never below the floor.</strong> 100% commitment is easier than 98%, because a 2% allowance leaves an open question every morning: “Is today that day?” Every promise has a 🛡 floor; above it, do as much as you like. When your mind asks for a pass and you do not give it, that is the biggest progress.</p>
             <div class="quote-bar" style="margin-bottom:0;">One steady question: <strong>Did I keep my word to myself?</strong></div>
@@ -5031,7 +5058,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.7';
+    const PK_BUILD = '2026-12-30.8';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5227,7 +5254,7 @@
         // 🪪 পরিচয় আর 🛡 তলা (নতুন ঘর, পুরনো ডেটায় খালি)
         if (typeof p.identityId !== 'string') p.identityId = '';
         if (typeof p.floor !== 'string') p.floor = '';
-        // ⚖️ Sent to Behavior Modes: moved {b: behavior id, iso, rit}, away [{from, to}] = days it spent there
+        // Sent to Intention or Automate: moved {b: behavior id, iso, rit}, away [{from, to}] = days it spent there
         if (!p.moved || typeof p.moved !== 'object' || !p.archived || typeof p.moved.b !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.moved.iso || '')) p.moved = null;
         if (typeof p.fromB !== 'string') p.fromB = ''; // id of the behavior it came from
         p.away = Array.isArray(p.away) ? p.away.filter(a => a && typeof a.from === 'string' && typeof a.to === 'string') : [];
@@ -5328,6 +5355,7 @@
       migrateLoopState(s);
       migrateProblemState(s);
       migrateBehaviorState(s);
+      migrateAutoState(s);
       migrateCinboxState(s);
       migrateGoalState(s);
       migrateGuideState(s);
@@ -5377,6 +5405,7 @@
     let pendingInboxId = null;
 
     function saveState() {
+      try { autoSync(); } catch (e) { /* — */ }
       let data = '';
       try { data = JSON.stringify(state); localStorage.setItem(STORAGE_KEY, data); } catch (e) {
         // Out of room: drop the weekly automatic copy first, then try again (the app's own data comes first)
@@ -5385,6 +5414,8 @@
     }
 
     function livePromises() { return state.promises.filter(p => !p.archived); }
+    // The ones he practises day by day: those that run by themselves are in ⟳ Automate
+    function dailyPromises() { return livePromises().filter(p => !p.automatic); }
 
     function getActivePromise() {
       const live = livePromises();
@@ -5526,10 +5557,12 @@
       const d = getDiffDays(p.startDate);
       return d > NIGHTS - 1 || (d === NIGHTS - 1 && !!p.nights[NIGHTS - 1].status);
     }
-    function isReviewReady(p) { return isCycleComplete(p) || isGraduatedNow(p); }
+    function isReviewReady(p) { return !p.automatic && (isCycleComplete(p) || isGraduatedNow(p)); }
 
     // 'upcoming' · 'pending' · 'done' · 'review' (৪০ রাত পেরিয়ে গেছে)
+    // 'auto': it runs by itself now (⟳ Automate), so nothing is asked about it day by day
     function getHabitTodayState(p) {
+      if (p.automatic) return 'auto';
       const d = getDiffDays(p.startDate);
       if (d < 0) return 'upcoming';
       if (d > NIGHTS - 1) return 'review';
@@ -5552,7 +5585,7 @@
     function statusOnDate(p, iso) { return fsCounts(p, iso) ? statusOnDateRaw(p, iso) : null; }
     function statusOnDateRaw(p, iso) {
       const s = nightStatusOn(p, iso);
-      return s === '' && p2bAway(p, iso) ? null : s; // ⚖️ unmarked days spent in Behavior Modes are not misses
+      return s === '' && p2bAway(p, iso) ? null : s; // unmarked days spent in Intention or Automate are not misses
     }
     function nightStatusOn(p, iso) {
       const idx = daysBetween(p.startDate, iso);
@@ -5705,6 +5738,11 @@
       return units;
     }
     function getUnits() { return getUnitsOf(state); }
+    // The units shown on Today
+    function getDailyUnits() {
+      return getUnits().map(u => u.type === 'ritual' ? Object.assign({}, u, { members: u.members.filter(p => !p.automatic) }) : u)
+        .filter(u => u.type === 'ritual' ? u.members.length : !u.promise.automatic);
+    }
 
     function flattenUnitsInto(s, units) {
       const out = [];
@@ -5790,7 +5828,7 @@
         p.gradCelebrated = true;
         saveState();
         showCelebration(`${p.title} · Promise complete`, '28 ✓ in a row!',
-          'You have proven this to yourself. In review, make the task a little harder, or move it to the Automatic shelf if it now happens without thinking.');
+          'You have proven this to yourself. In review, make the task a little harder, or send it to Automate if it now happens without thinking.');
         return;
       }
       const pts = getPoints(p);
@@ -6020,7 +6058,9 @@
         if (sec === 'modes') renderModesTab(); else renderCinboxTab();
       }
       pkSync();
-      // Self-Trust is no longer shown (Focus Manager); Behavior Modes and Inbox are on the switch above
+      const cc = ciCounts(), ideas = (cc.new || 0) + (cc.pending || 0);
+      document.getElementById('homeInboxLine').innerHTML = sortMode || sec === 'inbox' ? '' : `<button type="button" class="inb-l" onclick="switchSector('inbox')"><span>📥 Inbox${ideas ? ` · <b>${toBn(ideas)}</b> ${ideas === 1 ? 'idea' : 'ideas'} waiting` : ''}</span><i>›</i></button>`;
+      // Self-Trust is no longer shown (Focus Manager)
       ['repCardContainer', 'bmStripContainer', 'ciStripContainer'].forEach(id => { document.getElementById(id).innerHTML = ''; });
       // Lighter Today (Tahsin, Dec 21, 2026): the Blocker Words note lives in ☰ › Feedback › Blocker Words,
       // the night reminder in ☰ › More › Night Reminder; nothing below the promises any more
@@ -6049,6 +6089,7 @@
     function switchSector(sec) {
       sortMode = false;
       expandedKey = null;
+      if (sec === 'intent' || sec === 'auto') { bmMode = sec; bmDate = ''; sec = 'modes'; }
       currentSector = sec;
       if (PLAN_SECTORS.includes(sec)) {
         planSector = sec;
@@ -6061,20 +6102,22 @@
       renderTodayTab();
     }
 
-    // Habit Builder (home): Promises · Behavior Modes · Inbox, all on one line
+    // Habit Builder (home), his three tabs (Dec 30, 2026): Promises | Intention | Automate.
+    // A promise is practised; when it needs no conscious energy it goes to Automate. What should always stay conscious lives in Intention.
+    // Inbox is one quiet line under the list. (Inside the code, Intention and Automate are still sector 'modes' with bmMode.)
     function renderSectorSwitch() {
       const hc = getHabitTodayCounts();
       const bmLeft = fdCounts().bmLeft;
-      const cc = ciCounts();
+      const at = currentSector === 'modes' ? bmMode : currentSector;
       const btn = (key, label, count) => `
-        <button type="button" class="seg-btn ${currentSector === key ? 'active' : ''}" onclick="switchSector('${key}')">
-          ${label} <span class="seg-count ${count ? '' : 'zero'}">${toBn(count)}</span>
+        <button type="button" class="seg-btn ${at === key ? 'active' : ''}" onclick="switchSector('${key}')">
+          ${label}${count === null ? '' : ` <span class="seg-count ${count ? '' : 'zero'}">${toBn(count)}</span>`}
         </button>`;
       document.getElementById('sectorSwitchContainer').innerHTML = `
         <div class="seg seg3 home-switch">
-          ${btn('habit', '🎯 Promises', hc.pending)}
-          ${btn('modes', '⚖️ Behavior Modes', bmLeft)}
-          ${btn('inbox', '📥 Inbox', (cc.new || 0) + (cc.pending || 0))}
+          ${btn('habit', 'Promises', hc.pending)}
+          ${btn('intent', 'Intention', bmLeft)}
+          ${btn('auto', 'Automate', null)}
         </div>
       `;
     }
@@ -6173,7 +6216,7 @@
       const cardEl = document.getElementById('todayCardContainer');
       const nightEl = document.getElementById('nightQuestionContainer');
       const remEl = document.getElementById('homeReminderContainer');
-      const live = livePromises();
+      const live = dailyPromises();
       const multi = live.length > 1;
 
       // 🤝 প্রাণকেন্দ্র এখন নিজের পাতায় (renderCorePage); আজকের পাতায় এক লাইন, renderTodayTab বসায়
@@ -6227,13 +6270,13 @@
       // রিভিউর ডাক: টানা ২৮ ✓ পূর্ণ বা ৪০ রাত শেষ
       const reviewHtml = sortMode ? '' : live.filter(isReviewReady).map(p => `
         <div class="grad-strip">
-          <span>${isGraduatedNow(p) ? `🎉 <strong>${esc(p.title)}</strong>: 28 ✓ in a row! Make it harder or move it to the Automatic shelf.` : `🔁 <strong>${esc(p.title)}</strong>: 40 nights done (${toBn(keptCount(p))}/40 ✓). Review and start a new run.`}</span>
+          <span>${isGraduatedNow(p) ? `🎉 <strong>${esc(p.title)}</strong>: 28 ✓ in a row! Has it become automatic? Then it can go to Automate.` : `🔁 <strong>${esc(p.title)}</strong>: 40 nights done (${toBn(keptCount(p))}/40 ✓). Review and start a new run.`}</span>
           <button type="button" class="yesterday-btn" onclick="openCycleModal('${p.id}')">Review</button>
         </div>
       `).join('');
 
       const openIdeas = state.ideas.filter(x => x.status === 'open').length;
-      const units = getUnits();
+      const units = getDailyUnits();
       let html = reviewHtml + `
         <div class="list-toolbar">
           <div class="toolbar-title">Day Design<div class="field-sub" style="font-size:0.75rem;">${sortMode ? 'Press and hold, then drag to reorder' : 'Mark each ✓ or ✗ · press and hold to reorder'}</div></div>
@@ -6269,6 +6312,7 @@
           }
         });
 
+        if (!units.length) html += fmEmpty('What will you practise next?', 'One small thing, every day, until it needs no conscious energy. Then it moves to Automate.', 'Read 2 pages after Fajr', { e: '🌱', b: '＋ Make a promise', fn: 'openAddPromiseModal()' });
         if (pendingUnits.length) {
           html += `<div class="section-label">Pending ·${toBn(pendingCount)}</div>`;
           html += pendingUnits.map(renderUnit).join('');
@@ -8194,7 +8238,7 @@
       const planSub = pe.lost ? 'Nothing was written for today. “Save” puts this plan back.'
         : d > 0 && d < NIGHTS ? 'Counts from today. Past nights stay as they were.' : 'When, where, what and how much.';
       const body = `
-        ${p.archived ? p2bBtn(p) : ''}
+        ${p.archived || p.automatic ? p2bBtn(p) : ''}
         <div class="ed-sec">
           <label class="field-label">Short name of the promise</label>
           ${inp('title', 'e.g. Phone away')}
@@ -8210,7 +8254,7 @@
           ${ta('rules', 'e.g. ✓ if the phone stays in another room. ✗ if it comes to bed.')}
         </div>
         <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${pe.more ? 'open' : ''} ontoggle="if (pe) pe.more = this.open; this.querySelectorAll('textarea.dz-ans').forEach(autoGrow)">
-          <summary><span>More<small>Floor, if-then, problem, identity, Pull, start date, ritual, Behavior Modes, archive</small></span></summary>
+          <summary><span>More<small>Floor, if-then, problem, identity, Pull, start date, ritual, Automate or Intention, archive</small></span></summary>
           <div class="collapse-body">
         <div class="ed-sec">
           <label class="field-label">When ___, then ___ <span class="field-sub">(optional)</span></label>
@@ -8249,7 +8293,7 @@
             ${state.rituals.map(r => `<option value="${r.id}" ${v.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('')}
           </select>
         </div>
-        ${p.archived ? '' : p2bBtn(p)}
+        ${p.archived || p.automatic ? '' : p2bBtn(p)}
         ${!p.archived ? jrEditBtn('p', p.id) + fsEditBtn('p', p.id) : ''}
         ${livePromises().length > 1 && !p.archived ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archivePromiseFromEdit()">🗄 Archive this promise (history is kept)</button>` : ''}
           </div>
@@ -10325,7 +10369,7 @@
       }
       const L = topicLinks(t);
       const rows = [];
-      L.promises.forEach(p => rows.push(`<div class="bridge-row">🎯 <strong>${esc(p.title)}</strong> <small>${p2bLive(p) ? '(Now in Behavior Modes)' : p.archived ? '(Archived)' : `· Streak ${toBn(getStreak(p))}/28`}${everGraduated(p) ? ' · ✓ Proven' : ''}</small></div>`));
+      L.promises.forEach(p => rows.push(`<div class="bridge-row">🎯 <strong>${esc(p.title)}</strong> <small>${p2bLive(p) ? `(Now in ${p2bWhere(p)})` : p.archived ? '(Archived)' : `· Streak ${toBn(getStreak(p))}/28`}${everGraduated(p) ? ' · ✓ Proven' : ''}</small></div>`));
       L.decisions.forEach(d => rows.push(`<div class="bridge-row">🧭 <strong>${esc(d.title)}</strong> <small>· ${toBn(Object.keys(d.doneLog).filter(k => d.doneLog[k]).length)} days decided${d.archived ? ' (Archived)' : ''}</small></div>`));
       L.tasks.forEach(k => rows.push(`<div class="bridge-row">📌 <strong>${esc(k.title)}</strong> <small>· ${k.doneOn ? '✓ Done' : (k.archived ? 'Archived' : 'Pending')}</small></div>`));
       L.models.forEach(m => rows.push(`<div class="bridge-row">${m.e} <strong>${esc(m.n)}</strong> <small>· Model · used ${toBn(mmUses(m.id))} times${m.archived ? ' (Archived)' : ''}</small></div>`));
@@ -10868,7 +10912,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('rankingBox').innerHTML = `
         <div class="kicker">🏆 Ranking</div>
         <h2 class="card-title" style="margin-bottom:4px;">Which commitment stands where</h2>
-        <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">The ones at the top are candidates to make harder or move to the Automatic shelf.</p>
+        <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">The ones at the top are candidates to make harder or send to Automate.</p>
         ${ranked.map((p, i) => {
           const kept = keptCount(p);
           const stage = getStage(p);
@@ -10881,7 +10925,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           else if (best >= 7) flag = `<span class="flag flag-up">🌿 Settling in</span>`;
           else flag = `<span class="flag flag-wait">Building the base</span>`;
           let action;
-          if (isReviewReady(p)) action = `<button type="button" class="tool-btn gold" onclick="openCycleModal('${p.id}')">🔁 Review</button>`;
+          if (p.automatic) action = `<button type="button" class="tool-btn" onclick="switchSector('auto')">⟳ Runs by itself</button>`;
+          else if (isReviewReady(p)) action = `<button type="button" class="tool-btn gold" onclick="openCycleModal('${p.id}')">🔁 Review</button>`;
           else if (d < 0) action = `<span style="font-size:0.75rem; color:var(--muted);">Starts ${formatDateBn(p.startDate)}</span>`;
           else action = `<span style="font-size:0.75rem; color:var(--muted);">${toBn(GOAL - getStreak(p))} more ✓ to 28 in a row</span>`;
           return `
@@ -11030,26 +11075,20 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <button type="button" class="pr-edit" onclick="cycleEdit()">✎ Edit</button>
         </div>
         <div class="${grad ? 'card-kept-msg' : 'card-nmt-gentle'}" style="margin-top:0;">
-          ${grad ? '🏆 Proven to yourself. Now make it a bit harder, or if it happens without thinking, move it to the Automatic shelf.' : '🤍 No 28 in a row, and that is fine. Make it smaller and start a new 40 nights.'}
+          ${grad ? '🏆 Proven to yourself. If it now happens without thinking, it can go to Automate. If not, make it a bit harder and keep practising.' : '🤍 No 28 in a row, and that is fine. Make it smaller and start a new 40 nights.'}
         </div>
       `;
-      document.getElementById('cycleAutoBox').innerHTML = grad ? `
+      document.getElementById('cycleAutoBox').innerHTML = jrWorship(p.title) ? '' : `
         <div class="card-soft">
-          <div class="kicker">⚙️ Has this become automatic?</div>
-          <label class="check-row"><input type="checkbox" id="autoQ1" /><span>It happens without thinking</span></label>
-          <label class="check-row"><input type="checkbox" id="autoQ2" /><span>Skipping it feels uncomfortable</span></label>
-          <label class="check-row" style="margin-bottom:0;"><input type="checkbox" id="autoQ3" /><span>I do not need to remind myself</span></label>
-        </div>` : '';
+          <div class="kicker">⟳ Has this become automatic?</div>
+          <label class="check-row"><input type="checkbox" id="autoQ1" onchange="cyButtons()" /><span>It happens without thinking</span></label>
+          <label class="check-row"><input type="checkbox" id="autoQ2" onchange="cyButtons()" /><span>Skipping it feels uncomfortable</span></label>
+          <label class="check-row" style="margin-bottom:0;"><input type="checkbox" id="autoQ3" onchange="cyButtons()" /><span>I do not need to remind myself</span></label>
+          <div class="hint-line" style="margin:8px 0 0;">Three times yes, and it can go to Automate. Otherwise it stays a promise a little longer.</div>
+        </div>`;
       cycleProbV = null;
       document.getElementById('cycleProbBox').innerHTML = renderCycleProb(p);
-      document.getElementById('cycleButtons').innerHTML = grad ? `
-        <button type="button" class="btn btn-gold" style="margin-bottom:8px;" onclick="confirmNewCycle('up')">↑ A bit harder, new 40 nights</button>
-        <button type="button" class="btn btn-navy" style="margin-bottom:8px;" onclick="confirmNewCycle('auto')">⚙️ Move to Automatic shelf</button>
-        <button type="button" class="btn btn-outline" style="margin-bottom:8px;" onclick="confirmNewCycle('same')">↺ Same again, 40 more nights</button>
-      ` : `
-        <button type="button" class="btn btn-gold" style="margin-bottom:8px;" onclick="confirmNewCycle('same')">✂️ Smaller, new 40 nights</button>
-      `;
-      document.getElementById('cycleButtons').insertAdjacentHTML('beforeend', p2bBtn(p));
+      cyButtons();
       const last = p.nights[Math.min(Math.max(getDiffDays(p.startDate), 0), NIGHTS - 1)];
       const fallback = getIncomingPromise(p, Math.min(Math.max(getDiffDays(p.startDate), 0), NIGHTS - 1));
       document.getElementById('cycleRules').value = p.rules || '';
@@ -11058,6 +11097,19 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('cycleWhat').value = last.nextWhat || fallback.what;
       ['cycleRules', 'cycleWhen', 'cycleWhere', 'cycleWhat'].forEach(k => { const e = document.getElementById(k), v = e.value; e.defaultValue = v; e.value = v; });
       document.getElementById('cycleModal').classList.add('open');
+    }
+
+    // The next step of the review. Three yes: Automate comes first. It is never sent by itself
+    function cyAuto() { return ['autoQ1', 'autoQ2', 'autoQ3'].every(id => (document.getElementById(id) || {}).checked); }
+    function cyButtons() {
+      const p = findPromise(cycleModalPid);
+      if (!p) return;
+      const grad = isGraduatedNow(p), auto = cyAuto();
+      const btn = (cls, fn, t) => `<button type="button" class="btn ${cls}" style="margin-bottom:8px;" onclick="${fn}">${t}</button>`;
+      document.getElementById('cycleButtons').innerHTML = (auto ? btn('btn-gold', "confirmNewCycle('auto')", '⟳ Send to Automate') : '')
+        + (grad ? btn(auto ? 'btn-outline' : 'btn-gold', "confirmNewCycle('up')", '↑ A bit harder, new 40 nights') + btn('btn-outline', "confirmNewCycle('same')", '↺ Same again, 40 more nights')
+          : btn(auto ? 'btn-outline' : 'btn-gold', "confirmNewCycle('same')", '✂️ Smaller, new 40 nights'))
+        + p2bBtn(p);
     }
 
     // ✎ Edit from the review: the same editor. Anything typed in the review goes along, unsaved until “Save”
@@ -11075,10 +11127,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function confirmNewCycle(mode) {
       const p = findPromise(cycleModalPid);
       if (!p) return;
-      if (mode === 'auto') {
-        const yes = ['autoQ1', 'autoQ2', 'autoQ3'].filter(id => document.getElementById(id) && document.getElementById(id).checked).length;
-        if (yes < 2) { showToast('Automatic only if at least two answers are “Yes”. Otherwise, another round.'); return; }
-      }
+      if (mode === 'auto' && !cyAuto()) { showToast('It goes to Automate when all three answers are yes.'); return; }
+      const snap = JSON.stringify(state);
       const today = getLocalTodayISO();
       const d = getDiffDays(p.startDate);
       const curIdx = Math.min(Math.max(d, 0), NIGHTS - 1);
@@ -11095,6 +11145,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           probSolvedNow = true;
         }
       }
+      const plan = p2bPlan(p);
       // আগের যাত্রার হিসাব ইতিহাসে জমা থাকে — কিছুই হারায় না
       p.history.push({
         prob: p.problemId || '',
@@ -11109,8 +11160,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         nights: p.nights.map(n => ({ s: n.status, m: n.missing, b: n.blocker, w: n.nextWhat, r: !!n.resisted }))
       });
       if (mode === 'up') p.level += 1;
-      if (mode === 'auto') p.automatic = true;
-      const startToday = d >= NIGHTS || !p.nights[curIdx].status;
+      if (mode === 'auto') { p.automatic = true; p.stop = ''; }
+      const startToday = mode === 'auto' || d >= NIGHTS || !p.nights[curIdx].status;
       p.startDate = startToday ? today : addDaysISO(today, 1);
       p.nights = Array.from({ length: NIGHTS }, (_, i) => blankNight(i));
       p.celebratedMilestones = [];
@@ -11120,15 +11171,22 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       p.setup.firstWhen = document.getElementById('cycleWhen').value.trim();
       p.setup.firstWhere = document.getElementById('cycleWhere').value.trim();
       p.setup.firstWhat = document.getElementById('cycleWhat').value.trim();
+      if (mode === 'auto' && !p.setup.firstWhen && !p.setup.firstWhere && !p.setup.firstWhat) Object.assign(p.setup, { firstWhen: plan.when, firstWhere: plan.where, firstWhat: plan.what });
       saveState();
       closeModal('cycleModal');
       expandedKey = null;
       renderAll();
       if (mode !== 'same' || probSolvedNow) launchConfetti();
       const when = formatDateBn(p.startDate);
+      if (mode === 'auto') {
+        switchSector('auto');
+        document.getElementById('sectorSwitchContainer').scrollIntoView({ block: 'start' });
+        fmShowUndo('⟳ Now in Automate', snap);
+        return;
+      }
       showToast((probSolvedNow ? `🧩 “${px.name}”: solved! ` : '') + (mode === 'up' ? `Level ${toBn(p.level)} begins! New 40 nights from ${when}.`
-        : mode === 'auto' ? `⚙️ “${p.title}” is now automatic. Daily marks continue.`
         : `New 40 nights from ${when}.`));
+
     }
 
     /* ================= TAB 5: সেটিংস ================= */
@@ -11148,7 +11206,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <div class="pl-main" onclick="openPromiseEdit('${item.id}')">
               ${problemKick(item)}
               <div class="pl-title">${toBn(idx + 1)}. ${getStage(item).icon} ${esc(item.title)}</div>
-              <div class="pl-meta">Started: ${formatDateBn(item.startDate)} · Streak ${toBn(getStreak(item))}/28 · ${toBn(getPoints(item))} points</div>
+              <div class="pl-meta">${item.automatic ? '⟳ Runs by itself · in Automate' : `Started: ${formatDateBn(item.startDate)} · Streak ${toBn(getStreak(item))}/28 · ${toBn(getPoints(item))} points`}</div>
               ${saved ? `<span class="pl-active" style="color:var(--green);">✓ Saved</span>`
                 : active ? `<span class="pl-active">● Shown on the 40 Nights page</span>`
                 : `<button type="button" class="pl-switch" onclick="event.stopPropagation(); switchActivePromise('${item.id}')">Show on 40 Nights</button>`}
@@ -11172,7 +11230,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="kicker" style="margin-top:14px;">🗄 Archive (${toBn(archived.length)})</div>
         ${archived.map(a => `
           <div class="promise-list-item">
-            <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--i-navy);">${esc(a.title)}</div><div style="font-size:0.75rem; color:var(--muted);">${toBn(keptCount(a))} ✓ · ${p2bLive(a) ? 'Now in ⚖️ Behavior Modes' : 'History kept'}</div></div>
+            <div style="min-width:0;"><div style="font-weight:800; font-size:0.86rem; color:var(--i-navy);">${esc(a.title)}</div><div style="font-size:0.75rem; color:var(--muted);">${toBn(keptCount(a))} ✓ · ${p2bLive(a) ? `Now in ${p2bWhere(a)}` : 'History kept'}</div></div>
             <button type="button" class="btn btn-outline btn-sm" style="width:auto; flex-shrink:0;" onclick="restorePromise('${a.id}')">Restore</button>
           </div>`).join('')}
       ` : '';
@@ -11421,7 +11479,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     const FACULTIES = [
       { k: 'habit', e: '🌱', t: 'Habit Builder', s: 'Promises, behaviors and ideas, kept daily', items: [
         { sector: 'habit', e: '🎯', t: 'Promises', s: 'Today’s promises, ✓ or ✗ on each' },
-        { sector: 'modes', e: '⚖️', t: 'Behavior Modes', s: 'AUTOMATE and INTENTION, separate marks' },
+        { sector: 'intent', e: '◉', t: 'Intention', s: 'What should always stay conscious' },
+        { sector: 'auto', e: '⟳', t: 'Automate', s: 'What now runs by itself' },
         { sector: 'inbox', e: '📥', t: 'Inbox', s: 'Ideas you might add to your Day Design' },
         { k: 'ritual', e: '🔗', t: 'Rituals', s: 'Bundle similar promises together' },
         { k: 'atol', e: '🛡', t: 'Unshakeable', s: '100% vs 98%, a floor for every promise' },
@@ -11452,7 +11511,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
         { k: 'nights', e: '📅', t: '40 Nights', s: 'Nights 1 to 40, milestones and report card' },
-        { k: 'auto', e: '⚙️', t: 'Automatic', s: 'How much of life now runs on its own' },
         { k: 'rank', e: '🏆', t: 'Ranking', s: 'Which commitment stands where' },
         { k: 'thread', e: '🧵', t: 'One Thread', s: 'Where each thought got linked' }
       ] }
@@ -11474,7 +11532,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     const PLAN_SECTORS = ['task', 'recurring', 'learn'];
     let homeSector = 'habit', planSector = 'task', pkFromDrawer = false;
     let currentFaculty = 'habit';
-    const STRENGTH_PAGES = ['strength', 'auto', 'rank', 'ritual', 'atol', 'thread'];
+    const STRENGTH_PAGES = ['strength', 'rank', 'ritual', 'atol', 'thread'];
     const SETTINGS_PAGES = ['settings', 'close', 'reminder', 'solve'];
     function isMorePage(tab) { return MORE_KEYS.includes(tab); }
 
@@ -11494,7 +11552,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     function switchTab(tab, btn, fromHistory) {
-      // Behavior Modes and Inbox now live on Today (Habit Builder); old links still land there
+      // Intention, Automate and Inbox live on Today (Habit Builder); old links still land there
+      if (tab === 'auto') { bmMode = 'auto'; bmDate = ''; tab = 'modes'; } // the old Automatic page is the Automate tab now
       if (tab === 'modes' || tab === 'cinbox') { homeSector = tab === 'modes' ? 'modes' : 'inbox'; tab = 'today'; }
       if (!document.getElementById(`tab-${tab}`)) tab = 'today';
       if (tab === 'plan') { if (!PLAN_SECTORS.includes(currentSector)) currentSector = planSector; planSector = currentSector; }
@@ -11908,7 +11967,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const isIn = kind === 'rec' ? isRecTask : kind === 'dec' ? isLeapDecision : (t => t.kind === kind);
         fillSlots(state.tasks, t => isIn(t) && !t.archived, keys.map(k => k.slice(2)));
       } else if (sl.startsWith('bm:')) {
-        // Behavior Modes: same-mode list re-ordered, then order = position
+        // Intention or Automate: the list re-ordered, then order = position
         const mode = sl.slice(3);
         const all = state.behaviors.filter(b => b.mode === mode).sort((a, b) => a.order - b.order);
         const ids = keys.map(k => k.slice(2));
@@ -12017,8 +12076,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function fdCounts() {
       const t = getLocalTodayISO();
       const hc = getHabitTodayCounts();
-      const a = bmDayStats('auto', t), n = bmDayStats('intent', t);
-      return { total: hc.active + a.total + n.total, done: hc.done + a.done + n.done, bmLeft: (a.total - a.marked) + (n.total - n.marked) };
+      const n = bmDayStats('intent', t); // Automate has no daily mark
+      return { total: hc.active + n.total, done: hc.done + n.done, bmLeft: n.total - n.marked };
     }
     function planCounts() {
       const today = getLocalTodayISO();
@@ -12509,7 +12568,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return state.tasks.filter(t => t.kind === 'task' && !t.archived && !t.doneOn && t.date && t.date < today);
     }
     function brokenWithoutNext() {
-      return livePromises().filter(p => {
+      return dailyPromises().filter(p => {
         const d = getDiffDays(p.startDate);
         if (d < 0 || d > NIGHTS - 1) return false;
         const n = p.nights[d];
@@ -13791,8 +13850,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'task', e: '📌', n: 'Task' },
       { k: 'rec', e: '🔁', n: 'Recurring task' },
       { k: 'dec', e: '🧭', n: 'Decision' },
-      { k: 'intent', e: '◉', n: 'Intention behavior' },
-      { k: 'auto', e: '⟳', n: 'Automate behavior' }
+      { k: 'intent', e: '◉', n: 'Intention' },
+      { k: 'auto', e: '⟳', n: 'Automate' }
     ];
     const PB_RETURN_MODALS = ['mmLibModal', 'addPromiseModal', 'taskModal', 'decModal', 'decSessionModal', 'bmModal', 'promiseEditModal'];
     let pbReturnId = null;
@@ -14022,10 +14081,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pbStatus(r) {
       const it = r.item;
       const today = getLocalTodayISO();
-      if (it.archived) return { t: r.k === 'promise' && it.moved ? '⚖️ Moved to Behavior Modes · history kept' : r.k === 'bm' && b2pLive(it) ? '🎯 Moved to Promises · history kept' : '🗄 Archived · kept in its own module', due: false, done: false, cls: 'off' };
+      if (it.archived) return { t: r.k === 'promise' && it.moved ? `Moved to ${p2bWhere(it)} · history kept` : r.k === 'bm' && b2pLive(it) ? '🎯 Moved to Promises · history kept' : '🗄 Archived · kept in its own module', due: false, done: false, cls: 'off' };
       if (r.k === 'promise') {
         const tried = wasTried(it) ? ' · Tested' : '';
-        if (it.automatic) return { t: `⚙️ Automatic · ${toBn(totalKept(it))} ✓ total`, due: false, done: false, cls: 'ok' };
+        if (it.automatic) return { t: `⟳ In Automate · ${toBn(totalKept(it))} ✓ total`, due: false, done: false, cls: it.stop ? 'warn' : 'ok' };
         const st = getHabitTodayState(it);
         const base = `${toBn(getStreak(it))}/28 in a row · ${toBn(totalKept(it))} ✓ total${tried}`;
         if (st === 'upcoming') return { t: `Starts ${formatDateBn(it.startDate)}`, due: false, done: false, cls: '' };
@@ -14049,6 +14108,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const t = (due ? (done ? 'Done today ✓' : 'Pending today') : `Not today · ${daysLabel(it.days)}`) + (stk ? ` · streak ${toBn(stk)}` : '');
         return { t, due, done, cls: due && done ? 'ok' : '', tick: due && r.cat === 'rec', decide: due && r.cat === 'dec' && !done };
       }
+      if (it.mode !== 'intent') return { t: it.stop ? `Stopped on ${formatDateBn(it.stop)}` : '⟳ Runs by itself', due: false, done: false, cls: it.stop ? 'warn' : 'ok' };
       const e = bmEntry(it, today);
       const stk = bmStreak(it);
       const M = BM[it.mode] || BM.auto;
@@ -14173,7 +14233,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const panel = document.getElementById('problemPanel');
       if (pb.isNew) {
         keepScroll(panel, () => {
-          panel.innerHTML = sheetHead('🧩 New problem', 'Which problem will you solve?', 'One problem, many paths, one place. Write the problem first, then link promises, tasks, decisions or behaviors.', 'pbClose()') + `
+          panel.innerHTML = sheetHead('🧩 New problem', 'Which problem will you solve?', 'One problem, many paths, one place. Write the problem first, then link promises, tasks, decisions, or something from Intention or Automate.', 'pbClose()') + `
             <div class="sheet-body">${pbEditFields()}</div>
             <div class="pe-status" id="pbStatus"></div>
             <div class="sheet-foot">
@@ -14252,7 +14312,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${pb.showArch ? reflArch.map(r => `<div class="pbw-refl off"><span>${formatDateBn(r.iso)}</span><p>${esc(r.text)}</p><button type="button" class="pbw-refl-x" onclick="pbArchRefl('${r.id}', false)" aria-label="Restore">↺</button></div>`).join('') : ''}
         </div>
         <button type="button" class="btn btn-outline btn-sm pbw-arch ${pb.archArmed ? 'armed' : ''}" onclick="archiveProblem()">${pb.archArmed ? '⚠️ Sure? Tap again' : '🗄 Archive this problem'}</button>
-        <div class="hint-line pbw-arch-note">Archiving does not delete or change any linked promise, task, decision or behavior. You can restore it later.</div>`;
+        <div class="hint-line pbw-arch-note">Archiving does not delete or change anything linked to it. You can restore it later.</div>`;
       keepScroll(panel, () => {
         panel.innerHTML = sheetHead('🧩 Problem Workspace', esc(x.name), '', 'pbClose()') + `
           <div class="sheet-body">${body}</div>
@@ -14480,7 +14540,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         }
       });
       state.behaviors.filter(b => !b.archived).forEach(b => push('bm', b, b.mode === 'intent' ? 'intent' : 'auto',
-        b.mode === 'intent' ? (b.intention ? `Intention: ${b.intention}` : 'INTENTION') : (b.trigger ? `Trigger: ${b.trigger}` : 'AUTOMATE')));
+        b.mode === 'intent' ? (b.intention ? `Intention: ${b.intention}` : 'Intention') : (b.trigger ? `Trigger: ${b.trigger}` : 'Automate')));
       return out;
     }
     function renderPbAdd(reset) {
@@ -14590,7 +14650,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="card prob-card">
           <div class="kicker">🧩 Problem Workspace</div>
           <h2 class="card-title" style="margin-bottom:4px;">One problem, many paths, one place</h2>
-          <p class="atol-p">Each problem is a workspace: link 🎯 promises, 📌 tasks, 🔁 recurring tasks, 🧭 decisions and ◉ ⟳ behaviors to attack it together. <b>Keeping your word but the problem is not moving? Change the solution, not yourself.</b></p>
+          <p class="atol-p">Each problem is a workspace: link 🎯 promises, 📌 tasks, 🔁 recurring tasks, 🧭 decisions and what is in ◉ Intention or ⟳ Automate to attack it together. <b>Keeping your word but the problem is not moving? Change the solution, not yourself.</b></p>
           <div class="idn-stats" style="margin:10px 0;">
             <div class="idn-stat"><b>${toBn(open.length)}</b><span>Active</span></div>
             <div class="idn-stat"><b>${toBn(solved.length)}</b><span>Resolved</span></div>
@@ -14658,7 +14718,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             </div>
           </div>
           ${live.length ? `<button type="button" class="pbx-new" onclick="openNewProblem()">＋ New problem</button>`
-            : fmEmpty('What is in your way?', 'Name a problem in a few words. Then link promises, tasks, decisions and behaviors to it, and watch it shrink.', 'Sleep · Phone at night', { night: true, e: '🧩', b: '＋ Name your first problem', fn: 'openNewProblem()' })}
+            : fmEmpty('What is in your way?', 'Name a problem in a few words. Then link promises, tasks and decisions to it, and watch it shrink.', 'Sleep · Phone at night', { night: true, e: '🧩', b: '＋ Name your first problem', fn: 'openNewProblem()' })}
           ${open.length ? sec('Active', open.length) + open.map(card).join('') : ''}
           ${paused.length ? sec('Paused', paused.length) + paused.map(card).join('') : ''}
           ${unnamed.length ? sec(`Promises without a problem`, unnamed.length) + unnamed.map(p => `<button type="button" class="pbx-un" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><b>Name it →</b></button>`).join('') : ''}
@@ -14708,9 +14768,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* =====================================================================
-       ◐ Behavior Modes (Tahsin, 20 December 2026)
+       ◉ Intention and ⟳ Automate (Tahsin, 20 December 2026; until Dec 30, 2026 together called Behavior Modes)
        Core idea: automate what should be automatic. Keep intention where awareness matters.
-       • ⟳ AUTOMATE: behavior + trigger + default action. Mark: done / not done.
+       • ⟳ AUTOMATE: behavior + trigger + default action. No daily mark since Dec 30, 2026: see “Automate” below.
        • ◉ INTENTION: behavior + today’s intention + practice cue. Mark: practiced / did not, plus optional reflection.
        A separate feature from promises (🎯) and decisions (🧭); nothing there changes.
        Data (new fields, empty in old data):
@@ -14721,10 +14781,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Deleting archives, never deletes; history stays and can be restored.
        ===================================================================== */
     const BM = {
-      auto: { name: 'AUTOMATE', sub: 'Happens without thinking', ico: '⟳', yes: '✓ Done', no: '✗ Not done', unit: 'done' },
-      intent: { name: 'INTENTION', sub: 'Practiced consciously', ico: '◉', yes: '✓ Practiced', no: '✗ Did not', unit: 'practiced' }
+      auto: { name: 'Automate', sub: 'Happens without thinking', ico: '⟳', yes: '✓ Done', no: '✗ Not done', unit: 'done' },
+      intent: { name: 'Intention', sub: 'Practiced consciously', ico: '◉', yes: '✓ Practiced', no: '✗ Did not', unit: 'practiced' }
     };
-    let bmMode = 'auto';
+    let bmMode = 'intent';
     let bmDate = '';
     let bmCalMonth = '';
     let bmEditId = null;
@@ -14781,52 +14841,112 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function findBehavior(id) { return state.behaviors.find(b => b.id === id) || null; }
 
-    /* ---------- আজকের রাত: এক লাইনের ঢোকার পথ ---------- */
-    function renderBmStrip() {
-      const el = document.getElementById('bmStripContainer');
-      if (!el) return;
-      const t = getLocalTodayISO();
-      const a = bmDayStats('auto', t), n = bmDayStats('intent', t);
-      const part = (m, st) => st.total
-        ? `<span class="bm-strip-m ${st.done === st.total ? 'full' : ''}">${BM[m].ico} ${toBn(st.done)}/${toBn(st.total)}</span>` : '';
-      el.innerHTML = `
-        <button type="button" class="bm-strip" onclick="switchTab('modes')">
-          <span class="bm-strip-t">⚖️ Behavior Modes</span>
-          ${a.total || n.total ? part('auto', a) + part('intent', n) : '<span class="bm-strip-hint">Get started</span>'}
-          <span class="bm-strip-go">›</span>
-        </button>`;
+    /* =====================================================================
+       ⟳ Automate (Tahsin, Dec 30, 2026): mastery, what he does without conscious energy.
+       The path: practised as a 🎯 promise → when it needs no conscious energy, it goes to Automate → if it stops, one tap back.
+       No daily mark: a tick every day would cost the very energy it frees. Once a week the look back asks
+       “Still running by itself?”, everything is taken as yes, and he taps only what stopped.
+       Two kinds of items stand here as one list, and nothing is converted or copied:
+         · behaviors with mode 'auto'   · promises with p.automatic (the old Automatic shelf), still promises with their whole history
+       Old daily marks stay saved and can be read under the list.
+       Data, on both kinds: runs [{from, to ''}] = the days it ran by itself · stop = the day he said it stopped, or '' ·
+         quiet = it was here before this change and had not been marked for two weeks, so nothing is assumed until he says so
+         state.auto = { from: the day the daily mark ended, week: week start he last answered for }
+       ===================================================================== */
+    // (runs inside migrateState: keep it free of this module's variables)
+    function migrateAutoState(s) {
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v), day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+      const today = getLocalTodayISO(), first = !isObj(s.auto) || !day(s.auto.from), since = addDaysISO(today, -14);
+      if (first) s.auto = { from: today, week: goalWeekStart(today) };
+      s.auto.week = day(s.auto.week);
+      const fix = (x, on, used) => {
+        x.runs = Array.isArray(x.runs) ? x.runs.filter(r => isObj(r) && day(r.from)).map(r => ({ from: r.from, to: day(r.to) })) : [];
+        x.stop = day(x.stop);
+        x.quiet = !!x.quiet;
+        if (!first || !on || x.runs.length) return;
+        if (used()) x.runs = [{ from: today, to: '' }]; else x.quiet = true;
+      };
+      s.behaviors.forEach(b => fix(b, b.mode === 'auto' && !b.archived, () => b.created >= since || Object.keys(b.log).some(d => d >= since && b.log[d].s)));
+      s.promises.forEach(p => fix(p, p.automatic && !p.archived, () => p.startDate >= since || p.nights.some((n, i) => n.status && addDaysISO(p.startDate, i) >= since)));
+    }
+    function autoIs(x) { return !x.archived && (x.mode ? x.mode === 'auto' : !!x.automatic); }
+    // Opens and closes the days it ran by itself. Runs before every save, so no way in or out of Automate can miss it
+    function autoSync() {
+      if (!state || !state.auto) return;
+      const today = getLocalTodayISO();
+      state.behaviors.concat(state.promises).forEach(x => {
+        const runs = x.runs || (x.runs = []), last = runs[runs.length - 1], open = last && !last.to, on = autoIs(x);
+        if (!on && (x.stop || x.quiet)) { x.stop = ''; x.quiet = false; }
+        const want = on && !x.stop && !x.quiet;
+        if (want && !open) { if (last && last.to === today) last.to = ''; else runs.push({ from: today, to: '' }); }
+        if (!want && open) { if (last.from === today) runs.pop(); else last.to = today; }
+      });
+    }
+    // It ran by itself on that day, and the day is over. Today is not counted before it has happened
+    function autoRan(x, iso) {
+      if (!x.runs || !x.runs.length || iso >= getLocalTodayISO()) return false;
+      if (x.mode ? bmEntry(x, iso).s : nightStatusOn(x, iso)) return false; // a mark of his own says it better
+      return x.runs.some(r => iso >= r.from && (!r.to || iso < r.to));
+    }
+    function autoItems() {
+      return state.behaviors.filter(b => autoIs(b)).sort((a, b) => a.order - b.order).map(x => ({ k: 'b', x, t: x.name }))
+        .concat(state.promises.filter(p => autoIs(p)).map(x => ({ k: 'p', x, t: x.title })));
+    }
+    function autoFind(k, id) { return k === 'p' ? findPromise(id) : findBehavior(id); }
+    function autoNotYet() {
+      bmReadForm();
+      const d = bmDraft, ci = bmCinboxId, lk = lkFrom, g = vfPull(d.goalId);
+      closeModal('bmModal');
+      openAddPromiseModal({ Title: d.name, When: d.trigger, What: d.action, _goal: g ? g.id : '', _ci: ci || null, _lk: lk || null });
+    }
+    // It stopped, or it runs after all. The rest of the list is taken as still running
+    function autoStop(k, id) {
+      const x = autoFind(k, id);
+      if (!x) return;
+      x.stop = x.stop ? '' : getLocalTodayISO();
+      x.quiet = false;
+      saveState();
+      buzz([10]);
+      renderAll();
+    }
+    // One tap back to a promise. The same promise when it was one, with its whole history
+    function autoBack(k, id) {
+      const x = autoFind(k, id), today = getLocalTodayISO(), snap = JSON.stringify(state);
+      if (!x) return;
+      let p = null;
+      if (k === 'p') {
+        if (!p2bLeave()) return;
+        p = x;
+        if (p.startDate < today) (p.away = p.away || []).push({ from: p.startDate, to: today });
+        p.automatic = false;
+        p.stop = '';
+        fsRestartPromise(p, today);
+      } else {
+        const live = b2pLive(x), old = state.promises.find(q => q.moved && q.moved.b === x.id) || b2pTwins(x).filter(q => !p2bLive(q)).pop();
+        if (live) { x.archived = true; x.archivedISO = today; p = live; }
+        else if (old) { p2bBack(old.id, x.id); p = findPromise(old.id); if (isReviewReady(p)) fsRestartPromise(p, today); }
+        else { b2pDraft = { bid: x.id, name: x.name, when: x.trigger, where: '', what: x.action, goalId: x.goalId || '' }; b2pSave(); p = b2pLive(x); }
+      }
+      const h = p && p.history[p.history.length - 1];
+      if (h && h.reset === today) delete h.reset; // a round that ended, not a fresh start
+      normalizeOrderOf(state);
+      saveState();
+      renderAll();
+      fmShowUndo('🎯 Back in your promises', snap);
     }
 
-    /* ---------- ◐ পাতা ---------- */
+    /* ---------- the two tabs: ◉ Intention, ⟳ Automate ---------- */
     function renderModesTab() {
       const box = document.getElementById('bmBox');
       if (!box) return;
+      if (currentTab === 'today' && currentSector === 'modes') renderSectorSwitch();
       const today = getLocalTodayISO();
       if (bmDate && bmDate >= today) bmDate = '';
-      const iso = bmViewISO();
+      const iso = bmViewISO(), auto = bmMode === 'auto';
       const d = parseISO(iso);
       const dateLine = bmDate
         ? `<div class="bm-dateline past">📅 Viewing ${formatDateBn(iso)} (${BN_DAYS[d.getDay()]}) <button type="button" onclick="bmPickDate('')">Back to today</button></div>`
-        : `<div class="bm-dateline">Today · ${formatDateBn(iso)}, ${BN_DAYS[d.getDay()]}</div>`;
-
-      const modeBtn = m => {
-        const st = bmDayStats(m, iso);
-        const pct = st.total ? Math.round(st.done * 100 / st.total) : 0;
-        return `
-          <button type="button" class="bm-mode ${bmMode === m ? 'on' : ''} bm-${m}" onclick="bmSetMode('${m}')">
-            <span class="bm-mode-ico">${BM[m].ico}</span>
-            <span class="bm-mode-name">${BM[m].name}</span>
-            <span class="bm-mode-sub">${BM[m].sub}</span>
-            <span class="bm-mode-count">${st.total ? `${toBn(st.done)}/${toBn(st.total)} ${BM[m].unit}` : 'None yet'}</span>
-            <span class="bm-bar"><i style="width:${pct}%"></i></span>
-          </button>`;
-      };
-
-      const list = bmListOn(bmMode, iso);
-      const items = list.length ? list.map(b => bmItemHtml(b, iso)).join('') : (bmMode === 'auto'
-        ? fmEmpty('What should happen the same way every day?', 'Pick a trigger and one action, so it needs no decision.', 'After waking up → I will not check my phone', { e: '⟳', b: bmDate ? '' : '＋ New AUTOMATE behavior', fn: `openBmEdit('', 'auto')` })
-        : fmEmpty('Where is attention needed?', 'Something you want to do consciously, with one intention for today.', 'Khushu in salah · be a little more present', { e: '◉', b: bmDate ? '' : '＋ New INTENTION behavior', fn: `openBmEdit('', 'intent')` }));
-
+        : auto ? '' : `<div class="bm-dateline">Today · ${formatDateBn(iso)}, ${BN_DAYS[d.getDay()]}</div>`;
       const archived = state.behaviors.filter(b => b.mode === bmMode && b.archived);
       const archHtml = archived.length ? `
         <details class="bm-arch">
@@ -14837,19 +14957,58 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               <button type="button" class="btn btn-sm btn-outline" onclick="bmRestore('${b.id}')">Restore</button>
             </div>`).join('')}
         </details>` : '';
-
-      box.innerHTML = `
+      const hero = (motto, count) => `
         <div class="bm-hero">
-          <div class="bm-kicker">⚖️ BEHAVIOR MODES</div>
-          <div class="bm-motto">Automate what should be automatic.<br/>Keep intention where awareness matters.</div>
+          <div class="bm-kicker">${BM[bmMode].ico} ${BM[bmMode].name.toUpperCase()}${count ? `<span>${count}</span>` : ''}</div>
+          <div class="bm-motto">${motto}</div>
           ${dateLine}
-          <div class="bm-modes">${modeBtn('auto')}${modeBtn('intent')}</div>
-        </div>
-        <div class="bm-list pk-sort-list" data-sl="bm:${bmMode}">${items}</div>
-        ${bmDate || !list.length ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', '${bmMode}')">＋ New ${BM[bmMode].name} behavior</button>`}
+        </div>`;
+
+      if (auto) {
+        const items = autoItems(), run = items.filter(i => !i.x.stop).length, marks = state.behaviors.some(b => b.mode === 'auto' && Object.values(b.log).some(e => e.s));
+        const list = bmDate ? bmListOn('auto', iso).map(b => autoOldHtml(b, iso)).join('') || '<div class="hint-line">Nothing was here on that day.</div>'
+          : items.length ? items.slice().sort((a, b) => !!b.x.stop - !!a.x.stop).map(autoItemHtml).join('')
+          : fmEmpty('Nothing runs by itself yet', 'Practise something as a promise. When it needs no conscious energy, it comes here and frees that energy for your next decision.', '', { e: '⟳', b: 'See your promises', fn: `switchSector('habit')` });
+        box.innerHTML = hero('What runs by itself leaves your energy free for the next big decision.', run ? `${toBn(run)} ${run === 1 ? 'runs' : 'run'} by ${run === 1 ? 'itself' : 'themselves'}` : '') + `
+          <div class="bm-list pk-sort-list" data-sl="bm:auto">${list}</div>
+          ${bmDate ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', 'auto')">＋ Something that already runs by itself</button>`}
+          ${marks ? `<details class="bm-arch au-old" ${bmDate || autoOldOpen ? 'open' : ''} ontoggle="autoOldOpen = this.open"><summary>Old daily marks</summary>${bmCalendarHtml()}</details>` : ''}
+          ${archHtml}`;
+        return;
+      }
+
+      const list = bmListOn('intent', iso), st = bmDayStats('intent', iso);
+      const items = list.length ? list.map(b => bmItemHtml(b, iso)).join('')
+        : fmEmpty('Where is attention needed?', 'Something you want to do consciously, with one intention for today.', 'Khushu in salah · be a little more present', { e: '◉', b: bmDate ? '' : '＋ New intention', fn: `openBmEdit('', 'intent')` });
+      box.innerHTML = hero('Some things should never run by themselves. Give them your full attention.', st.total ? `${toBn(st.done)}/${toBn(st.total)} practiced` : '') + `
+        <div class="bm-list pk-sort-list" data-sl="bm:intent">${items}</div>
+        ${bmDate || !list.length ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', 'intent')">＋ New intention</button>`}
         ${bmCalendarHtml()}
         ${archHtml}`;
       box.querySelectorAll('textarea.bm-note').forEach(bmGrow);
+    }
+    let autoOldOpen = false;
+    function autoItemHtml(i) {
+      const x = i.x, p = i.k === 'p' ? x : null, plan = p ? p2bPlan(p) : null, at = p ? [plan.when, plan.where].filter(Boolean).join(' · ') : x.trigger, does = p ? plan.what : x.action;
+      const run = (x.runs || []).filter(r => !r.to).pop(), from = p || state.promises.find(q => q.moved && q.moved.b === x.id), kept = from ? totalKept(from) : 0;
+      const foot = x.stop ? `Stopped on ${formatDateBn(x.stop)}` : [run && run.from > state.auto.from ? `By itself since ${formatDateBn(run.from)}` : '', kept ? `practised ${toBn(kept)} ✓ as a promise` : ''].filter(Boolean).join(' · ');
+      return `
+        <div class="bm-item ${p ? '' : 'pk-sortable'} bm-auto ${x.stop ? 'au-stop' : ''}" ${p ? '' : `data-sk="b:${x.id}"`}>
+          <div class="bm-open" onclick="${p ? `openPromiseEdit('${p.id}')` : `openBmEdit('${x.id}')`}">
+          <div class="bm-item-top">
+            <div class="bm-item-name"><span class="bm-ico">⟳</span>${pullDot(x.goalId)}${esc(i.t)}</div>
+            <button type="button" class="bm-edit" aria-label="Edit">✎</button>
+          </div>
+          ${at || does ? `<div class="bm-line">${[at, does].filter(Boolean).map(esc).join(' → ')}</div>` : ''}
+          ${foot ? `<div class="au-ft">${foot}</div>` : ''}
+          </div>
+          ${x.stop ? `<div class="bm-marks"><button type="button" class="bm-mk y on" onclick="autoBack('${i.k}', '${x.id}')">🎯 Back to promises</button><button type="button" class="bm-mk" onclick="autoStop('${i.k}', '${x.id}')">It runs again</button></div>` : ''}
+        </div>`;
+    }
+    // A day from when Automate still had a daily mark: to read, not to change
+    function autoOldHtml(b, iso) {
+      const s = bmEntry(b, iso).s;
+      return `<div class="bm-item bm-auto"><div class="bm-item-name"><span class="bm-ico">⟳</span>${esc(b.name)}</div><div class="au-ft">${s === 'y' ? '✓ Done that day' : s === 'n' ? '✗ Not done that day' : autoRan(b, iso) ? 'Ran by itself' : 'No mark'}</div></div>`;
     }
 
     function bmItemHtml(b, iso) {
@@ -14915,18 +15074,18 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="bm-cal">
           <div class="bm-cal-head">
             <button type="button" onclick="bmShiftMonth(-1)" aria-label="Previous month">‹</button>
-            <span>${BM[bmMode].ico} History · ${BN_MONTHS[m - 1]} ${toBn(y)}</span>
+            <span>${bmMode === 'auto' ? 'Old daily marks' : `${BM[bmMode].ico} History`} · ${BN_MONTHS[m - 1]} ${toBn(y)}</span>
             <button type="button" onclick="bmShiftMonth(1)" ${canNext ? '' : 'disabled'} aria-label="Next month">›</button>
           </div>
           <div class="bm-cal-grid">
             ${WEEK_ORDER.map(w => `<span class="bm-cw">${BN_DAYS[w]}</span>`).join('')}
             ${cells.join('')}
           </div>
-          <div class="bm-legend"><span><i class="full"></i>All</span><span><i class="part"></i>Some</span><span><i class="miss"></i>Missed</span><span>Tap a day to mark it</span></div>
+          <div class="bm-legend"><span><i class="full"></i>All</span><span><i class="part"></i>Some</span><span><i class="miss"></i>Missed</span><span>Tap a day to ${bmMode === 'auto' ? 'see' : 'mark'} it</span></div>
         </div>`;
     }
 
-    function bmSetMode(m) { bmMode = m === 'intent' ? 'intent' : 'auto'; renderModesTab(); }
+    function bmSetMode(m) { switchSector(m === 'intent' ? 'intent' : 'auto'); }
     function bmPickDate(iso) {
       bmDate = !iso || iso >= getLocalTodayISO() ? '' : iso;
       renderModesTab();
@@ -15014,7 +15173,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
                 <textarea class="bmn-text grow" maxlength="${BM_NOTE_MAX}" oninput="bmNotesEdit('${iso}', this)" onchange="bmNotesEdit('${iso}', this, true)">${esc(e.note)}</textarea>
                 <div class="bmn-mm">${(() => { const nm = bmNoteModelName(b.id, iso); return nm ? `<span>🧠 In “${esc(nm.length > 30 ? nm.slice(0, 29) + '…' : nm)}”</span>` : ''; })()}<button type="button" onclick="bmNoteToModel('${iso}')">🧠 ${bmNoteModelName(b.id, iso) ? 'Add to another' : 'Add to a model'}</button></div>
               </div>`;
-          }).join('') : fmEmpty('No reflection notes yet', `After you mark ${M.yes}, write one under the behavior.`, '', { e: '📝', b: 'Go to today’s behaviors', fn: `closeModal('bmNotesModal'); switchTab('modes')` })}
+          }).join('') : fmEmpty('No reflection notes yet', `After you mark ${M.yes}, write one under it.`, '', { e: '📝', b: 'Go to today', fn: `closeModal('bmNotesModal'); switchTab('modes')` })}
         </div>
         <div class="sheet-foot">
           <button type="button" class="btn btn-gold" onclick="closeModal('bmNotesModal')">Done</button>
@@ -15032,7 +15191,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* ---------- ⏱ Intention timer (Tahsin, 24 Dec 2026) ----------
-       Intention behaviors are done consciously, so each gets a small daily timer (default 1 min) or a stopwatch.
+       What is in Intention is done consciously, so each gets a small daily timer (default 1 min) or a stopwatch.
        Automated ones have none. The time is added to that day's log[iso].sec. state.bmRun keeps a running one,
        so closing the app does not lose it. It never marks Practiced by itself. */
     const BM_SW_CAP = 3600; // a forgotten stopwatch stops itself after an hour
@@ -15167,18 +15326,18 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="sheet-head">
           <div class="sheet-grip"></div>
           <button type="button" class="sheet-close" onclick="closeModal('bmModal')" aria-label="Close">✕</button>
-          <div class="sheet-kicker">⚖️ BEHAVIOR MODES</div>
-          <div class="sheet-title">${bmEditId ? 'Edit behavior' : bmFromPid ? 'Send to Behavior Modes' : 'New behavior'}</div>
-          <div class="sheet-why">${auto ? 'What should happen without thinking: one trigger, one default action.' : 'Where attention is needed: one daily intention, one cue.'}</div>
+          <div class="sheet-kicker">${M.ico} ${M.name.toUpperCase()}</div>
+          <div class="sheet-title">${bmEditId ? esc(fmCut(bmDraft.name, 80)) || 'Edit' : bmFromPid ? `Send to ${M.name}` : auto ? 'What already runs by itself?' : 'What should stay conscious?'}</div>
+          <div class="sheet-why">${auto ? 'It happens without conscious energy: one trigger, one default action.' : 'Where attention is always needed: one daily intention, one cue.'}</div>
         </div>
         <div class="sheet-body">
           ${bmEditId ? b2pBtn(findBehavior(bmEditId)) : ''}
           <div class="card">
             <div class="seg bm-seg">
-              <button type="button" class="seg-btn ${auto ? 'active' : ''}" onclick="bmEditSwitch('auto')">${BM.auto.ico} AUTOMATE</button>
-              <button type="button" class="seg-btn ${auto ? '' : 'active'}" onclick="bmEditSwitch('intent')">${BM.intent.ico} INTENTION</button>
+              <button type="button" class="seg-btn ${auto ? 'active' : ''}" onclick="bmEditSwitch('auto')">${BM.auto.ico} Automate</button>
+              <button type="button" class="seg-btn ${auto ? '' : 'active'}" onclick="bmEditSwitch('intent')">${BM.intent.ico} Intention</button>
             </div>
-            ${f('bmfName', 'Behavior', bmDraft.name, auto ? 'e.g. Not checking the phone in the morning' : 'e.g. More khushu in salah')}
+            ${f('bmfName', 'In a few words', bmDraft.name, auto ? 'e.g. Not checking the phone in the morning' : 'e.g. More khushu in salah')}
             ${auto
               ? f('bmfA', 'Trigger <span class="field-sub">· when</span>', bmDraft.trigger, 'e.g. After waking up') +
                 f('bmfB', 'Default action <span class="field-sub">· what happens then</span>', bmDraft.action, 'e.g. I will not check my phone')
@@ -15186,7 +15345,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
                 f('bmfB', 'Practice cue <span class="field-sub">· when you will remember</span>', bmDraft.cue, 'e.g. Pause for a moment at the takbir')}
             ${auto ? '' : `<label class="field-label" for="bmfTimer">Daily timer <span class="field-sub">· for the conscious practice</span></label><select id="bmfTimer">${[1, 2, 3, 5, 10, 0].map(m => `<option value="${m}" ${bmDraft.tmin === m ? 'selected' : ''}>${m ? m + ' min' : 'Stopwatch (count up)'}</option>`).join('')}</select>`}
             ${goalPickerHtml('bmfGoal', bmDraft.goalId, '')}
-            <p class="hint-line" style="margin:${state.goals.length ? '10px' : '0'} 0 0;">Mark: <strong>${M.yes}</strong> / <strong>${M.no}</strong>${auto ? '' : ' · plus optional reflection'}</p>
+            <p class="hint-line" style="margin:${state.goals.length ? '10px' : '0'} 0 0;">${auto ? 'No daily mark. Once a week the app asks if it still runs by itself.' : `Mark each day: <strong>${M.yes}</strong> / <strong>${M.no}</strong> · plus optional reflection`}</p>
+            ${auto && !bmEditId && !bmFromPid ? `<button type="button" class="mini-link" style="margin-top:6px; min-height:48px;" onclick="autoNotYet()">Not automatic yet? Start it as a promise ›</button>` : ''}
           </div>
           ${bmFromPid ? p2bNote(findPromise(bmFromPid)) : ''}
           ${bmEditId ? jrEditBtn('b', bmEditId) : ''}
@@ -15199,7 +15359,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function bmSave() {
       bmReadForm();
-      if (!bmDraft.name) { showToast('Enter a behavior name'); document.getElementById('bmfName')?.focus(); return; }
+      if (!bmDraft.name) { showToast('Write it in a few words'); document.getElementById('bmfName')?.focus(); return; }
       let b = bmEditId ? findBehavior(bmEditId) : null;
       const src = !b && bmFromPid ? findPromise(bmFromPid) : null;
       if (src && !p2bCan(src)) return;
@@ -15228,7 +15388,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (fromCi || src || tied) renderAll();
       if (tied) { fmShowUndo(`${BM[b.mode].ico} Added to ${BM[b.mode].name}`, tied); return; }
       if (src) { fmShowUndo(`Sent to ${BM[b.mode].ico} ${BM[b.mode].name}`, snap); return; }
-      showToast(fromCi ? '✓ Committed: added as a ⚖️ behavior' : bmEditId ? 'Changes saved' : 'New behavior added');
+      showToast(fromCi ? `✓ Committed: added to ${BM[b.mode].name}` : bmEditId ? 'Changes saved' : `Added to ${BM[b.mode].name}`);
     }
     function bmArchive(id) {
       const b = findBehavior(id);
@@ -15251,16 +15411,17 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       showToast('Active again');
     }
 
-    /* ---------- 🎯 → ⚖️ Send a promise to Behavior Modes (Tahsin, 30 Dec 2026) ----------
-       Any promise can move: open it and tap “Send to Behavior Modes”, then choose AUTOMATE or INTENTION.
+    /* ---------- 🎯 → ⟳ ◉ Send a promise to Automate or Intention (Tahsin, 30 Dec 2026) ----------
+       Any promise can move: open it and tap “Send to Automate or Intention”.
        It is a move: the promise is archived with every ✓ and ✗, and a behavior with its name, plan, Pull,
        problems, path setting and today’s mark takes its place. promise.moved and behavior.fromP tie the two.
        Going back (Undo, the button on the behavior, or Restore) archives the behavior and brings its marks to the promise.
        Days spent there and left unmarked are not misses (promise.away). */
     function p2bAway(p, iso) {
-      return (!!p.moved && iso >= p.moved.iso) || (p.away || []).some(a => iso >= a.from && iso < a.to);
+      return (!!p.moved && iso >= p.moved.iso) || (p.automatic && iso >= p.startDate) || (p.away || []).some(a => iso >= a.from && iso < a.to);
     }
     // The active behavior this promise became, or null
+    function p2bWhere(p) { const b = p && p.moved && findBehavior(p.moved.b); return b ? BM[b.mode].name : 'Automate or Intention'; }
     function p2bLive(p) { const b = p && p.moved && findBehavior(p.moved.b); return b && !b.archived ? b : null; }
     // The same practice marked in both places on one day is one move, not two
     function p2bSame(b, iso) { return b2pTwins(b).some(p => nightStatusOn(p, iso) === 'kept'); }
@@ -15286,10 +15447,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return false;
     }
     function p2bBtn(p, style) {
-      const btn = (fn, t, s) => `<button type="button" class="fs-edit" ${style ? `style="${style}"` : ''} onclick="${fn}"><span>⚖️</span><span><b>${t}</b><small>${s}</small></span></button>`;
+      const btn = (fn, t, s, ico) => `<button type="button" class="fs-edit" ${style ? `style="${style}"` : ''} onclick="${fn}"><span>${ico || '⟳'}</span><span><b>${t}</b><small>${s}</small></span></button>`;
+      if (p.automatic && !p.archived) return btn(`autoBack('p', '${p.id}')`, 'Back to promises', `It runs by itself in Automate${totalKept(p) ? `, with ${toBn(totalKept(p))} ✓ in its history` : ''}. If it stopped, practise it again: a new 40 nights starts today.`, '🎯');
       if (p.archived) {
         const b = p2bLive(p);
-        return b ? btn(`p2bShow('${b.id}')`, 'Now in Behavior Modes', `${BM[b.mode].ico} ${BM[b.mode].name}: “${esc(fmCut(b.name, 40))}”. Tap to open it.`) : '';
+        return b ? btn(`p2bShow('${b.id}')`, `Now in ${BM[b.mode].name}`, `“${esc(fmCut(b.name, 40))}”. Tap to open it.`, BM[b.mode].ico) : '';
       }
       const home = p.fromB && findBehavior(p.fromB);
       if (home && home.archived) {
@@ -15297,8 +15459,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         return btn(`b2pBack('${p.id}', '${home.id}')`, `Send back to ${BM[home.mode].name}`, livePromises().length > 1
           ? `It came from there${c.y + c.n ? ` with ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗, all saved` : ''}. Your marks here go back with it.` : 'Add another promise first; the app needs at least one.');
       }
-      return btn(`p2bOpen('${p.id}')`, 'Send to Behavior Modes', livePromises().length > 1
-        ? 'As AUTOMATE or INTENTION. Its ✓ and ✗ stay saved.' : 'Add another promise first; the app needs at least one.');
+      return btn(`p2bOpen('${p.id}')`, 'Send to Automate or Intention', livePromises().length > 1
+        ? 'It runs by itself now, or should always stay conscious. Its ✓ and ✗ stay saved.' : 'Add another promise first; the app needs at least one.');
     }
     // Leaves the promise sheets without the jump back to the Problem workspace; that comes when the next sheet closes
     function p2bLeave() {
@@ -15326,10 +15488,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="ed-sec">
             <div class="ed-sec-title">What happens to the promise</div>
             <ul class="fs-list" style="margin-top:8px;">
-              <li>It leaves your promises, and you mark it here from now on.${st ? ` Today’s ${st === 'kept' ? '✓' : '✗'} comes along.` : ''}</li>
+              <li>It leaves your promises${bmEditMode === 'auto' ? '. No daily mark any more; once a week the app asks if it still runs' : ', and you mark it here from now on'}.${st ? ` Today’s ${st === 'kept' ? '✓' : '✗'} comes along.` : ''}</li>
               <li class="keep">${c.y + c.n ? `Its ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗ stay saved.` : 'Everything you wrote in it stays saved.'} The move is not a miss.</li>
-              ${idn && !idn.archived ? `<li class="tip">Its past votes for ${idn.emoji} ${esc(idn.name)} stay. Behaviors do not vote, so new ones stop.</li>` : ''}
-              <li class="tip">To bring it back later: tap the behavior › Make it a promise again.</li>
+              ${idn && !idn.archived ? `<li class="tip">Its past votes for ${idn.emoji} ${esc(idn.name)} stay. Nothing here votes, so new ones stop.</li>` : ''}
+              <li class="tip">To bring it back later: tap it, then Make it a promise again.</li>
             </ul>
           </div>`;
     }
@@ -15346,7 +15508,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       expandedKey = null;
       normalizeOrderOf(state);
     }
-    // Used by restorePromise: the marks made in Behavior Modes come home with it
+    // Used by restorePromise: the marks made in Intention or Automate come home with it
     function p2bReturn(p) {
       const today = getLocalTodayISO(), m = p.moved, b = findBehavior(m.b);
       if (b) {
@@ -15381,7 +15543,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       fmShowUndo('Back in your promises', snap);
     }
 
-    /* ---------- ⚖️ → 🎯 Send a behavior to Promises (Tahsin, 30 Dec 2026) ----------
+    /* ---------- ◉ ⟳ → 🎯 Send it to Promises (Tahsin, 30 Dec 2026) ----------
        The same move the other way: tap the behavior, then “Send to Promises”. A new promise starts its 40 nights
        today with the same name, plan, Pull, problems, path setting and today’s mark; the behavior is archived with
        every mark, reflection and timer minute. promise.fromB ties the two. One that came from a promise goes back
@@ -15435,9 +15597,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             ${goalPickerHtml('b2p_goalId', d.goalId, 'b2pDraft.goalId = this.value')}
           </div>
           <div class="ed-sec">
-            <div class="ed-sec-title">What happens to the behavior</div>
+            <div class="ed-sec-title">What happens to it here</div>
             <ul class="fs-list" style="margin-top:8px;">
-              <li>It leaves Behavior Modes, and its 40 nights start today.${st ? ` Today’s ${st === 'y' ? '✓' : '✗'} comes along.` : ''}</li>
+              <li>It leaves ${BM[b.mode].name}, and its 40 nights start today.${st ? ` Today’s ${st === 'y' ? '✓' : '✗'} comes along.` : ''}</li>
               <li class="keep">${c.y + c.n ? `Its ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗ stay saved` : 'Everything in it stays saved'}${notes ? `, with ${toBn(notes)} ${notes === 1 ? 'reflection' : 'reflections'}` : ''}. The streak of 28 starts new.</li>
               ${b.mode === 'intent' ? '<li class="tip">A promise has no daily timer or awareness score.</li>' : ''}
               <li class="tip">To bring it back later: open the promise › Send back to ${BM[b.mode].name}.</li>
@@ -15627,15 +15789,16 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pullLinkCount(g) { const L = goalLinks(g); return L.p.length + L.b.length + L.t.length + L.d.length + L.x.length; }
 
     /* ---------- Where attention went: one "move" = a kept promise, a behavior done, a task done,
-       a Leap Decision made, or work on a problem (a check, a reflection or solving it) that day ---------- */
+       a Leap Decision made, or work on a problem (a check, a reflection or solving it) that day.
+       What runs by itself in ⟳ Automate counts one a day too, for days that are over (autoRan), as its daily ✓ did before ---------- */
     function pullMovesByDay(iso) {
       const by = {};
       let none = 0;
       if (!fsDayCounts(iso)) return { by, none };
       // ↺ a Pull that was started fresh does not count its moves from before that day
       const add = gid => { const g = gid && findGoal(gid); if (g && !fsCounts(g, iso)) return; if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++; };
-      state.promises.forEach(p => { if (statusOnDateRaw(p, iso) === 'kept') add(p.goalId); });
-      state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y' && !p2bSame(b, iso)) add(b.goalId); });
+      state.promises.forEach(p => { if (statusOnDateRaw(p, iso) === 'kept' || autoRan(p, iso)) add(p.goalId); });
+      state.behaviors.forEach(b => { if ((bmEntry(b, iso).s === 'y' || autoRan(b, iso)) && !p2bSame(b, iso)) add(b.goalId); });
       state.tasks.forEach(t => { const m = taskMove(t, iso); if (m !== null) add(m); });
       state.problems.forEach(x => {
         if ((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) add(x.goalId);
@@ -15715,7 +15878,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         ...L.d.map(t => `🚀 ${esc(t.title)}`),
         ...L.x.map(x => `🧩 ${esc(x.name)}`)
       ];
-      if (!parts.length) return '<span>Nothing tied to it yet. Tap to tie promises, behaviors, decisions or problems.</span>';
+      if (!parts.length) return '<span>Nothing tied to it yet. Tap to tie promises, decisions or problems.</span>';
       const shown = parts.slice(0, 3).join(' · ');
       return `<b>Fed by</b> ${shown}${parts.length > 3 ? ` · +${toBn(parts.length - 3)} more` : ''}`;
     }
@@ -16096,7 +16259,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         mom = `
           <div class="gl-mom">
             <b>${toBn(wk.total)}</b>
-            <span>${pullMovesWord(wk.total)} in the last 7 days${r ? ` · ranked #${toBn(r)}` : ''}.<br/>A kept promise, a behavior done, a decision, a task under a decision or work on a problem each count as one. Loose tasks are not counted.</span>
+            <span>${pullMovesWord(wk.total)} in the last 7 days${r ? ` · ranked #${toBn(r)}` : ''}.<br/>A kept promise, an intention practised, something that runs by itself, a decision, a task under a decision or work on a problem each count as one. Loose tasks are not counted.</span>
           </div>`;
       }
       const body = `
@@ -16130,7 +16293,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="ed-sec-title">🔗 What feeds this Pull?</div>
           <div class="ed-sec-sub">Each item serves one Pull. Tasks are not tied one by one: a task under a decision takes the decision’s Pull.</div>
           ${proms.length ? `<div class="gl-ed-group">🎯 Promises</div>${proms.map(p => row('p', p.id, `${getStage(p).icon} ${esc(p.title)}`, p.goalId)).join('')}` : ''}
-          ${behs.length ? `<div class="gl-ed-group">⚖️ Behavior Modes</div>${behs.map(b => row('b', b.id, `${BM[b.mode].ico} ${esc(b.name)}`, b.goalId)).join('')}` : ''}
+          ${behs.length ? `<div class="gl-ed-group">◉ Intention and ⟳ Automate</div>${behs.map(b => row('b', b.id, `${BM[b.mode].ico} ${esc(b.name)}`, b.goalId)).join('')}` : ''}
           ${tasks.length ? `<div class="gl-ed-group">◆ Decisions of the day${tasks.some(t => !t.vit) ? ', and tasks tied before' : ''}</div>${tasks.map(t => row('t', t.id, `${t.vit ? '◆' : t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${decs.length ? `<div class="gl-ed-group">🚀 Leap Decisions</div>${decs.map(t => row('d', t.id, `🚀 ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${probs.length ? `<div class="gl-ed-group">🧩 Problems</div>${probs.map(x => row('x', x.id, `🧩 ${esc(x.name)}`, x.goalId)).join('')}` : ''}
@@ -16346,7 +16509,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Core idea: an idea is not a promise. Capture → think → commit or discard.
        Capture freely. Commit selectively. Keep your promises.
        Separate from ⚡ capture (state.inbox): ⚡ holds open loops to clear the mind; 📥 holds
-       possible commitments, which become a 🎯 promise or ⚖️ behavior only after careful review.
+       possible commitments, which become a 🎯 promise, or something in ◉ Intention or ⟳ Automate, only after careful review.
        Data (new fields, empty in old data):
          cinbox[] {id, title, notes, cat, created, at, status:'new'|'pending'|'later'|'committed'|'discarded',
                    prev, reflect{why, real, align, willing, conflict}, reviewedISO, decidedISO, gateISO,
@@ -16661,13 +16824,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="sheet-body">
             <div class="ci-gate-lbl">Take it on as?</div>
             ${opt('promise', '🎯', 'Promise', '✓ or ✗ every night, tracked over 40 nights')}
-            ${opt('behavior', '⚖️', 'Behavior (Behavior Mode)', 'AUTOMATE or INTENTION')}
+            ${opt('behavior', '◉', 'Intention or Automate', 'Always conscious, or already by itself')}
             ${ciRv.kind === 'behavior' ? `
               <div class="seg ci-seg">
-                <button type="button" class="seg-btn ${ciRv.bmode === 'auto' ? 'active' : ''}" onclick="ciGateBmode('auto')">${BM.auto.ico} AUTOMATE</button>
-                <button type="button" class="seg-btn ${ciRv.bmode === 'intent' ? 'active' : ''}" onclick="ciGateBmode('intent')">${BM.intent.ico} INTENTION</button>
+                <button type="button" class="seg-btn ${ciRv.bmode === 'auto' ? 'active' : ''}" onclick="ciGateBmode('auto')">${BM.auto.ico} Automate</button>
+                <button type="button" class="seg-btn ${ciRv.bmode === 'intent' ? 'active' : ''}" onclick="ciGateBmode('intent')">${BM.intent.ico} Intention</button>
               </div>` : ''}
-            ${ciRv.kind === 'promise' && !slot.canAdd ? `<div class="ci-warn">No room for a new promise right now. You can move it to “Later”, or take it on as a behavior.</div>` : ''}
+            ${ciRv.kind === 'promise' && !slot.canAdd ? `<div class="ci-warn">No room for a new promise right now. You can move it to “Later”, or take it on in Intention.</div>` : ''}
             <label class="ci-gate">
               <input type="checkbox" id="ciGateOk" ${ciRv.ok ? 'checked' : ''} onchange="ciGateTick(this.checked)" />
               <span><b>${CI_GATE_EN}</b></span>
@@ -16700,7 +16863,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>`;
       }
       const linkLine = x.status === 'committed' && x.link
-        ? `<div class="ci-link big">→ Taken on as ${x.link.kind === 'promise' ? '🎯 Promise' : '⚖️ Behavior'}${x.link.kind === 'promise' && (findPromise(x.link.id) || {}).moved ? ', now a ⚖️ Behavior' : x.link.kind === 'behavior' && (findBehavior(x.link.id) || {}).archived && b2pLive(findBehavior(x.link.id)) ? ', now a 🎯 Promise' : ''} · ${formatDateBn(x.decidedISO || x.created)}</div>` : '';
+        ? `<div class="ci-link big">→ Taken on as ${x.link.kind === 'promise' ? '🎯 Promise' : ciBmName(findBehavior(x.link.id))}${x.link.kind === 'promise' && (findPromise(x.link.id) || {}).moved ? `, now in ${p2bWhere(findPromise(x.link.id))}` : x.link.kind === 'behavior' && (findBehavior(x.link.id) || {}).archived && b2pLive(findBehavior(x.link.id)) ? ', now a 🎯 Promise' : ''} · ${formatDateBn(x.decidedISO || x.created)}</div>` : '';
       panel.innerHTML = head(`📥 COMMITMENT INBOX · ${st.e} ${st.n}`, 'Think it through', `Captured: ${formatDateBn(x.created)}. An idea is not a promise.`) + `
         <div class="sheet-body">
           ${linkLine}
@@ -16712,7 +16875,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <details class="ci-reflect" ${closed ? '' : 'open'}>
             <summary>🪞 Think it through <small>· optional · <span id="ciRc">${toBn(ciReflectCount(x))}</span>/5</small></summary>
             ${prompts}
-            <div class="ci-now">Active now: ${toBn(live)} promises · ${toBn(liveB)} behaviors</div>
+            <div class="ci-now">Active now: ${toBn(live)} promises · ${toBn(liveB)} in Intention and Automate</div>
           </details>
         </div>
         ${foot}`;
@@ -16720,6 +16883,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (nb) nb.scrollTop = keep;
     }
 
+    function ciBmName(b) { return b ? `${BM[b.mode].ico} ${BM[b.mode].name}` : 'Intention or Automate'; }
     function ciStartCommit() {
       if (!ciRv) return;
       const x = findCi(ciRv.id);
@@ -17472,7 +17636,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       add('Tools', '◎', 'Your Path', 'Stages, weekly quest, boss battle, comeback score', `switchTab('journey')`);
       add('Tools', '🧭', 'Focus Loop', 'How to use the app, step by step', `switchTab('guide')`);
       add('Tools', '▦', 'What the app shows', 'Simple, My stage or Everything, in Settings', `switchTab('settings')`);
-      state.promises.forEach(p => add('Promises', '🎯', p.title, p2bLive(p) ? 'Now in Behavior Modes' : p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
+      state.promises.forEach(p => add('Promises', '🎯', p.title, p2bLive(p) ? 'Now in ' + p2bWhere(p) : p.automatic && !p.archived ? 'Runs by itself, in Automate' : p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
       state.tasks.forEach(t => {
         const dec = isLeapDecision(t);
         add(dec ? 'Leap Decisions' : 'Tasks', dec ? '🚀' : t.kind === 'recurring' ? '🔁' : '📌', t.title, [t.notes, t.archived ? 'archived' : t.kind === 'task' && t.doneOn ? 'done' : ''].filter(Boolean).join(' · '),
@@ -17484,7 +17648,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       state.inbox.forEach(x => add('Open loops', '⚡', x.text.split('\n')[0], x.status === 'open' ? 'Open loop' : 'closed', `openCapture()`, x.status !== 'open'));
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
-      (state.behaviors || []).forEach(b => add('Behavior Modes', '⚖️', b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
+      (state.behaviors || []).forEach(b => add(BM[b.mode].name, BM[b.mode].ico, b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
       state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
       return out;
     }
@@ -19791,9 +19955,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function uxArchItems() {
       const out = [];
       const add = (type, e, key, title, fn, when) => out.push({ type, e, key, title: title || 'Untitled', fn, when: when || '' });
-      (state.promises || []).filter(p => p.archived).forEach(p => add(p2bLive(p) ? 'Promise, now in Behavior Modes' : 'Promise', '🎯', 'p:' + p.id, p.title, `restorePromise('${p.id}')`));
+      (state.promises || []).filter(p => p.archived).forEach(p => add(p2bLive(p) ? 'Promise, now in ' + p2bWhere(p) : 'Promise', '🎯', 'p:' + p.id, p.title, `restorePromise('${p.id}')`));
       (state.goals || []).filter(g => g.archived).forEach(g => add(isUninvited(g) ? 'Uninvited Pull' : 'Pull', '🧲', 'g:' + g.id, g.title, `goalRestore('${g.id}')`, g.archivedISO));
-      (state.behaviors || []).filter(b => b.archived).forEach(b => add(b2pLive(b) ? 'Behavior Mode, now a promise' : 'Behavior Mode', '⚖️', 'b:' + b.id, b.name || b.title, `bmRestore('${b.id}')`, b.archivedISO));
+      (state.behaviors || []).filter(b => b.archived).forEach(b => add(BM[b.mode].name + (b2pLive(b) ? ', now a promise' : ''), BM[b.mode].ico, 'b:' + b.id, b.name || b.title, `bmRestore('${b.id}')`, b.archivedISO));
       (state.tasks || []).filter(t => t.archived).forEach(t => add(isLeapDecision(t) ? 'Leap Decision' : isRecTask(t) ? 'Recurring task' : 'Task', isLeapDecision(t) ? '🚀' : '📌', 't:' + t.id, t.title, `restoreTask('${t.id}')`));
       (state.problems || []).filter(x => x.archived).forEach(x => add('Problem', '🧩', 'x:' + x.id, x.name, `restoreProblem('${x.id}')`));
       (state.identities || []).filter(x => x.archived).forEach(x => add('Identity', '🪪', 'i:' + x.id, x.name, `restoreIdentity('${x.id}')`));
@@ -20248,7 +20412,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!Array.isArray(g.hide.keys)) g.hide.keys = [];
     }
 
-    // Is a promise or Behavior Mode tied to the #1 Pull?
+    // Is a promise, an intention or something automatic tied to the #1 Pull?
     function guideTopFed() {
       const top = activeGoals()[0];
       if (!top) return false;
@@ -20261,7 +20425,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         auto: () => activeGoals().length > 0 },
       { id: 's_un', ph: 'setup', t: 'Name your uninvited Pulls', d: 'Name what takes your attention without being chosen: Phone, Scrolling, News. Naming them is how you start to notice them.', where: 'Identity › Uninvited Pulls',
         auto: () => uninvitedPulls().length > 0 },
-      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises or Behavior Modes to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
+      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
         auto: guideTopFed },
 
       { id: 'd_vital', ph: 'day', when: 'Morning', opt: true, t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
@@ -20902,8 +21066,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (g && (!jrScored(g) || (!raw && !fsCounts(g, iso)))) return;
         if (g && !isUninvited(g)) by[g.id] = (by[g.id] || 0) + 1; else none++;
       };
-      state.promises.forEach(p => { if (jrScored(p) && statusOnDateRaw(p, iso) === 'kept') add(p.goalId); });
-      state.behaviors.forEach(b => { if (b.log && b.log[iso] && b.log[iso].s === 'y' && jrScored(b) && !p2bSame(b, iso)) add(b.goalId); });
+      state.promises.forEach(p => { if (jrScored(p) && (statusOnDateRaw(p, iso) === 'kept' || autoRan(p, iso))) add(p.goalId); });
+      state.behaviors.forEach(b => { if ((bmEntry(b, iso).s === 'y' || autoRan(b, iso)) && jrScored(b) && !p2bSame(b, iso)) add(b.goalId); });
       state.tasks.forEach(t => { const m = taskMove(t, iso); if (m !== null && jrScored(t)) add(m); });
       state.problems.forEach(x => { if (((x.checks || []).some(c => c.iso === iso) || (x.reflections || []).some(r => r.iso === iso) || (x.solvedLog || []).includes(iso)) && jrScored(x)) add(x.goalId); });
       fmMovesInto(iso, add);
@@ -20964,7 +21128,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         jrNights(p, (iso, s, b, m) => { if (s) seen.add(iso); if (s === 'kept') kept.push(iso); if (String(b).trim() || m) cause++; });
         const ks = new Set(kept);
         kept.forEach(iso => { if (!ks.has(addDaysISO(iso, -1))) { let n = 1; while (ks.has(addDaysISO(iso, n))) n++; if (n >= 14) run14 = true; } });
-        if (p.automatic || everGraduated(p)) grad++;
+        if (p.automatic || everGraduated(p) || (p2bLive(p) || {}).mode === 'auto') grad++;
       });
       state.behaviors.filter(jrScored).forEach(b => Object.keys(b.log).forEach(iso => { if (b.log[iso].s) seen.add(iso); }));
       state.goals.filter(g => isUninvited(g) && jrScored(g)).forEach(g => Object.keys(g.hits).forEach(iso => { seen.add(iso); pulls.add(iso); }));
@@ -21010,7 +21174,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         mk('Give one Pull half of a week, 4 times', 'Full weeks in which your top Pull got at least half of all your moves.', jrFullWeeks('half'), 4, `switchTab('weekrep')`),
         mk('Finish 15 deep blocks', '45 minutes or more on one Pull, with the focus timer.', state.fm.focus.log.filter(x => x.min >= 45 && jrScored(findGoal(x.gid))).length, 15, 'openFocus()'),
         mk('Bring one boss into order', 'Hold your plan until an uninvited Pull no longer leads you.', state.jr.wins.length, 1, `jrGo('jrBoss')`),
-        mk('Make one promise your own', '28 ✓ in a row, or moved to the Automatic shelf.', F.grad, 1, `switchTab('nights')`)
+        mk('Make one promise your own', '28 ✓ in a row, or sent to Automate.', F.grad, 1, `switchTab('nights')`)
       ];
     }
     function jrReady() { return state.jr.stage <= 4 && jrProofs(state.jr.stage).every(p => p.ok); }
@@ -21154,7 +21318,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (k === 'hours') return Math.round(days.reduce((a, d) => a + fm2SpentHours(id, d), 0) * 10) / 10;
       if (k === 'look') return count(d => fmHoursLogged(d) >= 3);
       if (k === 'close') return count(d => !!((state.shutdown || {}).log || {})[d]);
-      if (k === 'keep') { const p = findPromise(id), b = p && p.moved && findBehavior(p.moved.b); return p ? count(d => statusOnDateRaw(p, d) === 'kept' || (!!b && bmEntry(b, d).s === 'y')) : 0; }
+      if (k === 'keep') { const p = findPromise(id), b = p && p.moved && findBehavior(p.moved.b); return p ? count(d => statusOnDateRaw(p, d) === 'kept' || autoRan(p, d) || (!!b && (bmEntry(b, d).s === 'y' || autoRan(b, d)))) : 0; }
       if (k === 'holds') { const H = jrHoldDays(id, start); return days.reduce((a, d) => a + (H[d] || 0), 0); }
       return state.fm.focus.log.filter(x => x.gid === id && days.includes(x.iso) && x.min >= (k === 'deep' ? 45 : 15)).length;
     }
@@ -21577,7 +21741,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             ${sec('g', 'Pulls', activeGoals())}
             ${sec('g', 'Uninvited Pulls', uninvitedPulls())}
             ${sec('p', 'Promises', livePromises())}
-            ${sec('b', 'Behavior Modes', state.behaviors.filter(b => !b.archived))}
+            ${sec('b', 'Intention and Automate', state.behaviors.filter(b => !b.archived))}
             ${sec('t', 'Recurring tasks and Leap Decisions', state.tasks.filter(t => !t.archived && t.kind === 'recurring'))}
           </div>
           <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-gold" onclick="closeModal('jrModal')">Done</button></div>`;
@@ -21670,7 +21834,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
          · every one of the 27 parts is in ☰ (its stage, its rhythm, “All other tools”) and in Search
          · a tucked-away tool with something due today shows by itself, in ☰ and on Today
          · “Keep” holds any tool in view, in ☰ and on Today
-         · Behavior Modes stay on Today while there is a behavior to mark; a running timer keeps its own bar
+         · Promises, Intention and Automate are always on Today; a running timer keeps its own bar
        With Your Path off there is no stage: the loop, the week and the kept tools show.
        state.sv = { view:'stage'|'all', pins:[part ids], seen: the stage whose tools were introduced (0 = never) }; Simple stays in state.fm.simple
        ===================================================================== */
@@ -21691,7 +21855,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { q: 'Can I give all of myself to one?', tools: [
         { id: 'deep', part: 'openFocus', e: '⏱', t: 'Deep Focus', s: '45 minutes, one Pull' },
         { id: 'lmap', e: '✺', t: 'Living map', s: 'See your dots gather' },
-        { id: 'auto', e: '⚙️', t: 'Automatic', s: 'What now runs by itself' }] }
+        { id: 'auto', e: '⟳', t: 'Automate', s: 'What now runs by itself' }] }
     ];
     const SV_WEEK = ['pullrev', 'inbox', 'weekrep', 'story'];
     const SV_WEEK_S = { pullrev: 'Thursday or Friday', inbox: 'After the review: decide on ideas', weekrep: 'The week on one page', story: 'First days of the month' };
@@ -21699,7 +21863,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     const SV_NEED = {
       task: 'There is a one-time job to do',
       problems: 'The same obstacle comes back a third time',
-      modes: 'You want to practise one behavior on purpose',
       decj: 'A decision cannot be undone',
       recurring: 'One choice could change your work many times over',
       openMMLibrary: 'An insight of yours keeps returning',
@@ -21709,9 +21872,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       close: 'You want to choose what counts as progress',
       settings: 'A promise needs adding, editing or archiving'
     };
-    const SV_OLD = [['map', 1], ['hourlog', 2], ['words', 2], ['openFocus', 3], ['auto', 4]];
+    const SV_OLD = [['map', 1], ['hourlog', 2], ['words', 2], ['openFocus', 3]];
     const SV_REST = ['rank', 'nights', 'thread'];
-    const SV_HERE = { habit: 'On Today', strength: 'In the bottom bar', openCapture: 'The ⚡ button' };
+    const SV_HERE = { habit: 'On Today', intent: 'On Today, beside Promises', auto: 'On Today, beside Promises', strength: 'In the bottom bar', openCapture: 'The ⚡ button' };
 
     // (runs inside migrateState, before this module's constants exist: keep it free of them)
     function migrateSvState(s) {
@@ -21719,7 +21882,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (fresh) s.sv = {};
       const v = s.sv;
       v.view = v.view === 'all' ? 'all' : 'stage';
-      v.pins = Array.isArray(v.pins) ? v.pins.filter((x, i, a) => typeof x === 'string' && a.indexOf(x) === i) : [];
+      v.pins = Array.isArray(v.pins) ? v.pins.map(x => x === 'modes' ? 'intent' : x).filter((x, i, a) => typeof x === 'string' && a.indexOf(x) === i) : [];
       v.seen = Math.max(0, Math.min(5, parseInt(v.seen, 10) || 0));
       // “New” used to mark parts unlocked by days of use; now it marks what a new stage brought
       if (fresh) s.ux.newDots = [];
@@ -21768,13 +21931,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (id === 'decj') return fm3Due().length + fm3Checks().length;
       if (id === 'openMMLibrary') return mmPredDue().length;
       if (id === 'problems') return liveProblems().filter(pbNeedsCheck).length;
-      if (id === 'modes') return fdCounts().bmLeft;
+      if (id === 'intent') return fdCounts().bmLeft;
       if (id === 'inbox') { const x = ciCounts(); return (x.new || 0) + (x.pending || 0); }
       return 0;
     }
-    // Problems has its own count in the bottom bar and Behavior Modes sit on Today; Simple hides both
+    // Problems has its own count in the bottom bar and Intention sits on Today; Simple hides both
     function svDue() {
-      const ids = svView() === 'simple' ? ['task', 'recurring', 'decj', 'openMMLibrary', 'modes', 'problems'] : ['task', 'recurring', 'decj', 'openMMLibrary'];
+      const ids = svView() === 'simple' ? ['task', 'recurring', 'decj', 'openMMLibrary', 'intent', 'problems'] : ['task', 'recurring', 'decj', 'openMMLibrary'];
       return ids.map(id => ({ id, n: svDueN(id) })).filter(x => x.n);
     }
     // What the week or the month asks for now
@@ -21783,7 +21946,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const wk = goalWeekStart(today);
       if (activeGoals().length > 1 && last < wk && (wd === 4 || wd === 5 || (last && last < addDaysISO(today, -7)))) out.push('pullrev');
       if ((wd === 4 || wd === 5) && svDueN('inbox')) out.push('inbox');
-      if ((wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) || lkDue().length) out.push('weekrep');
+      if ((wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) || lkLeft().dec || lkLeft().auto) out.push('weekrep');
       if (parseISO(today).getDate() <= 3 && fm2StoryCard()) out.push('story');
       return out;
     }
@@ -21923,7 +22086,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         ${svOtherOpen ? `<div class="sv-box in">
           <div class="sv-g">When this happens, open that</div>${needs.map(other).join('')}
           <div class="sv-g">${n ? 'From other stages' : 'From the four stages'}</div>${old.map(x => `<div class="sv-o">${row(x[0], { s: x[0] === 'openFocus' ? 'Stages 3 and 4' : `Stage ${toBn(x[1])} · ${JR[x[1] - 1].n}` })}${svKeepBtn(x[0])}</div>`).join('')}
-          <div class="sv-g">Always on your screen</div>${Object.keys(SV_HERE).map(id => `<div class="sv-o">${row(id, { s: SV_HERE[id] })}</div>`).join('')}
+          <div class="sv-g">Always on your screen</div>${Object.keys(SV_HERE).filter(id => !svInStage(id)).map(id => `<div class="sv-o">${row(id, { s: SV_HERE[id] })}</div>`).join('')}
           <div class="sv-g">Fine to ignore</div>${SV_REST.map(other).join('')}
         </div>` : ''}
         ${util}
@@ -21936,13 +22099,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* ---------- Today ---------- */
-    // The switch on Today: Promises always; Behavior Modes while there is one to mark; Inbox on review days or when kept
-    function svHideSector(sec) {
-      if (svView() !== 'stage' || sec === currentSector || svPinned(sec)) return false;
-      if (sec === 'modes') return !state.behaviors.some(b => !b.archived);
-      if (sec === 'inbox') return !svWeekDue().includes('inbox');
-      return false;
-    }
+    // The switch on Today always holds its three tabs, so the path from a promise to Automate stays in sight
+    function svHideSector() { return false; }
     // The last band: this stage's three tools, then what is due or kept, then Day Close and the way to the rest
     function svBand() {
       const n = svStage(), chip = (id, k) => { const i = svItem(id); return `<button type="button" class="sv-chip" onclick="svAct('${id}')">${i.e} ${i.t}${k ? `<i>${toBn(k)}</i>` : ''}</button>`; };
@@ -22296,7 +22454,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        ◆ The weekly look back at finished decisions (Tahsin, Dec 30, 2026): the app counted moves and never asked about results.
        Once a week, one tap for each finished decision: big result or small. In a few weeks it shows where his 20% is.
        Then the wheel turns: a big one can become a promise (practise it until it runs by itself), or go straight to
-       AUTOMATE when it already does. The decision itself is never changed; it only remembers what came of it.
+       Automate when it already does. The decision itself is never changed; it only remembers what came of it.
        What is asked: decisions ticked in Today's Vital Few, and ticked outputs of 🚀 Leap Decisions. Plain tasks are not.
        The same words more than once in a week are one row. Worship, and anything tied to it, is never asked about.
        Where: in the Weekly Report (last week, or this week so far), and one card on Today from Saturday until it is
@@ -22371,6 +22529,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const all = early.concat(lkItems(start, end)), ok = all.filter(x => !lkSacred(x));
       return { start, end, rows: lkRows(ok), left: all.length - ok.length };
     }
+    // What the weekly look back still holds: decisions to judge, and whether Automate was looked at this week
+    function lkLeft() {
+      const wk = goalWeekStart(getLocalTodayISO()), dec = lkDue().length;
+      return { dec, auto: state.setupCompleted && state.look.hide !== wk && state.auto.week < wk ? autoItems().filter(i => !i.x.stop).length : 0 };
+    }
     function lkDue() {
       const L = state.look, wk = goalWeekStart(getLocalTodayISO());
       return !state.setupCompleted || L.hide === wk || L.last >= addDaysISO(wk, -1) ? [] : lkWeek(-1).rows.filter(r => !r.v);
@@ -22378,11 +22541,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* ---------- the card on Today, and the way there ---------- */
     function lkCard() {
-      const n = lkDue().length;
-      if (!n) return '';
+      const n = lkLeft();
+      if (!n.dec && !n.auto) return '';
       return `
           <div class="fm-card lk-c">
-            <button type="button" class="fm-card-m" onclick="lkGo()"><b>◆ Which decision brought a big result?</b><small>${toBn(n)} finished last week · one tap each</small></button>
+            <button type="button" class="fm-card-m" onclick="lkGo()"><b>◆ ${n.dec ? 'Which decision brought a big result?' : 'Your weekly look back'}</b><small>${[n.dec ? `${toBn(n.dec)} finished last week` : '', n.auto ? `${toBn(n.auto)} in Automate` : ''].filter(Boolean).join(' · ')} · one minute</small></button>
             <button type="button" class="fm-card-b" onclick="lkGo()">Look</button>
             <button type="button" class="fm-x" onclick="lkHide()" aria-label="Hide for this week">✕</button>
           </div>`;
@@ -22397,6 +22560,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function lkSkip() {
       const snap = JSON.stringify(state);
       state.look.last = addDaysISO(goalWeekStart(getLocalTodayISO()), -1);
+      state.auto.week = goalWeekStart(getLocalTodayISO());
       saveState();
       renderAll();
       fmShowUndo('Skipped for this week', snap);
@@ -22419,7 +22583,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const W = lkWeek(fmRepOff), n = W.rows.length, open = W.rows.filter(r => !r.v).length, now = fmRepOff === 0;
       const left = W.left ? '<div class="lk-n" style="margin:6px 0 0;">Worship, and what is tied to it, is not asked about here.</div>' : '';
       const head = '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
-      if (!n) return `<div class="lk" id="lkBox">${head}${fmEmpty(now ? 'No finished decision to look at yet' : 'No finished decision to look at in this week', 'What you tick in Today’s Vital Few and in Leap Decisions comes here.', '', { e: '◆' })}${left}</div>`;
+      const auto = lkAutoHtml();
+      if (!n) return `<div class="lk" id="lkBox">${head}${fmEmpty(now ? 'No finished decision to look at yet' : 'No finished decision to look at in this week', 'What you tick in Today’s Vital Few and in Leap Decisions comes here.', '', { e: '◆' })}${left}${auto}</div>`;
       const made = lkMade(), top = lkAll || n <= LK_TOP + 1 ? W.rows : W.rows.slice(0, LK_TOP);
       const skip = fmRepOff === -1 && open && state.look.last < W.end;
       return `<div class="lk" id="lkBox">${head}
@@ -22427,8 +22592,25 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${top.map(r => lkRowHtml(r, made)).join('')}
           ${top.length < n ? `<button type="button" class="f3-more" onclick="lkAll=true; renderWeekRep();">Show ${toBn(n - top.length)} more ▾</button>` : ''}
           ${n - open ? `<div class="lk-sum" aria-live="polite">${lkCommon(W)}</div>` : ''}
-          ${skip ? `<button type="button" class="f3-more" onclick="lkSkip()">Skip ${open === n ? 'this week' : 'the rest'}</button>` : ''}${left}
+          ${skip ? `<button type="button" class="f3-more" onclick="lkSkip()">Skip ${open === n ? 'this week' : 'the rest'}</button>` : ''}${left}${auto}
         </div>`;
+    }
+    // ⟳ Automate, once a week: all of it is taken as still running; he taps only what stopped
+    function lkAutoHtml() {
+      const items = fmRepOff === -1 ? autoItems() : [], wk = goalWeekStart(getLocalTodayISO()), due = state.auto.week < wk, off = items.some(i => i.x.stop);
+      if (!items.length) return '';
+      return `<div class="fm-rep-h">⟳ Still running by itself?</div>
+          ${due ? '<div class="lk-n">Tap only what stopped. The rest is taken as yes.</div>' : ''}
+          ${items.map(i => `<div class="lk-a ${i.x.stop ? 'off' : ''}"><b>${esc(i.t)}${i.x.stop ? '<small>Stopped. It can be practised again.</small>' : ''}</b>${i.x.stop ? `<button type="button" onclick="autoStop('${i.k}', '${i.x.id}')">It still runs</button><button type="button" class="go" onclick="autoBack('${i.k}', '${i.x.id}')">🎯 Back to promises</button>` : `<button type="button" onclick="autoStop('${i.k}', '${i.x.id}')">Stopped</button>`}</div>`).join('')}
+          ${due ? `<button type="button" class="btn btn-gold lk-all" onclick="lkAutoOk()">✓ ${off ? 'The rest still runs' : items.length === 1 ? 'Yes, it does' : 'Yes, all of them'}</button>` : '<div class="lk-n" style="margin:8px 0 0;">✓ Looked at this week.</div>'}`;
+    }
+    function lkAutoOk() {
+      state.auto.week = goalWeekStart(getLocalTodayISO());
+      autoItems().forEach(i => { if (!i.x.stop) i.x.quiet = false; });
+      saveState();
+      buzz([10]);
+      renderAll();
+      showToast('✓ Good. That energy is free for your next big decision.');
     }
     // What most of the big ones share, from what is already in the data. Counts only
     function lkCommon(W) {
@@ -22480,7 +22662,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('lkPanel').innerHTML = sheetHead('◆ BIG RESULT', 'Make it repeatable', esc(r.text), "closeModal('lkModal')") + `
         <div class="sheet-body">
           <button type="button" class="lk-opt first" onclick="lkSend('${key}', 'p')"><i>🎯</i><span><b>Make it a promise</b><small>Do a small part of it every day. What you practise becomes automatic.</small></span></button>
-          <button type="button" class="lk-opt" onclick="lkSend('${key}', 'b')"><i>⟳</i><span><b>Already automatic</b><small>You do it without thinking. It goes to AUTOMATE.</small></span></button>
+          <button type="button" class="lk-opt" onclick="lkSend('${key}', 'b')"><i>⟳</i><span><b>Already automatic</b><small>You do it without thinking. It goes to Automate.</small></span></button>
           <p class="hint-line" style="margin:4px 2px 0;">Nothing is added until you save it on the next page. The decision stays as it is.</p>
         </div>
         <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-outline" onclick="closeModal('lkModal')">Cancel</button></div>`;
