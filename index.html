@@ -481,6 +481,14 @@
     }
 
     .prev-line { margin-bottom: 4px; }
+    /* ✎ Edit right on the promise (Tahsin, Dec 30, 2026) */
+    .prev-promise-box.has-edit { display: flex; align-items: center; gap: 10px; }
+    .prev-promise-box.has-edit > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .pr-edit { flex-shrink: 0; min-width: 72px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--gold); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+    .pr-edit:active { transform: scale(0.96); }
+    .pe-more > summary { min-height: 52px; gap: 10px; }
+    .pe-more > summary small { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .pe-more > .collapse-body { padding: 12px 10px 4px; }
     .prev-line:last-child { margin-bottom: 0; }
     .prev-line strong { color: var(--i-navy); margin-right: 4px; }
 
@@ -4992,7 +5000,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.4';
+    const PK_BUILD = '2026-12-30.5';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -6291,8 +6299,8 @@
 
       if (st === 'upcoming') {
         meta = `Starts ${formatDateBn(p.startDate)}`;
-        right = `<span class="tier-chip">🔒</span>`;
-        headClick = `showToast('This promise starts on ${formatDateBn(p.startDate)}')`;
+        right = `<span class="tier-chip">✎ Edit</span>`;
+        headClick = `openPromiseEdit('${p.id}')`;
         const inc = getIncomingPromise(p, 0);
         if (inc.what || inc.when) sub = `📝 ${esc([inc.when, inc.what].filter(Boolean).join(' · '))}`;
       } else if (st === 'review') {
@@ -6404,13 +6412,15 @@
         saveState();
       }
       renderAll();
-      if (expandedKey) scrollToRow(id);
+      if (expandedKey) scrollToRow(id, true);
     }
 
-    function scrollToRow(id) {
+    // fromTop: a card taller than the screen shows its top, where the plan and ✎ Edit are
+    function scrollToRow(id, fromTop) {
       setTimeout(() => {
         const el = document.getElementById('row-' + id);
-        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const tall = fromTop && el && el.offsetHeight > window.innerHeight * 0.8;
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: tall ? 'start' : 'center' });
       }, 80);
     }
 
@@ -6501,12 +6511,14 @@
       const dateInfo = getNightDateInfo(p.startDate, activeIdx);
       const incoming = getIncomingPromise(p, activeIdx);
       const hasIncoming = incoming.when || incoming.where || incoming.what;
-      const incomingHtml = hasIncoming ? `
-        <div class="prev-promise-box">
+      const incomingHtml = `
+        <div class="prev-promise-box has-edit">
+          <div>${hasIncoming ? '' : 'No plan written for today.'}
           ${incoming.when ? `<div class="prev-line"><strong>When:</strong> ${esc(incoming.when)}</div>` : ''}
           ${incoming.where ? `<div class="prev-line"><strong>Where:</strong> ${esc(incoming.where)}</div>` : ''}
-          ${incoming.what ? `<div class="prev-line"><strong>Action:</strong> ${esc(incoming.what)}</div>` : ''}
-        </div>` : '';
+          ${incoming.what ? `<div class="prev-line"><strong>Action:</strong> ${esc(incoming.what)}</div>` : ''}</div>
+          <button type="button" class="pr-edit" onclick="openPromiseEdit('${p.id}')">✎ Edit</button>
+        </div>`;
       const hasMultiWords = (nightObj.blocker || '').trim().includes(' ');
 
       return `
@@ -8091,18 +8103,44 @@
     let plFlashId = null;
     let plFlashTimer = null;
 
+    /* The plan (when, where, what) of today sits in the night before it; setup.first* is only night 1.
+       So the editor reads and writes the plan that is in force today, and leaves every earlier night alone. */
+    function pePlanNow(p) {
+      const d = getDiffDays(p.startDate), has = x => !!(x.when || x.where || x.what);
+      if (d >= NIGHTS) {
+        const n = p.nights[NIGHTS - 1], next = { when: (n.nextWhen || '').trim(), where: (n.nextWhere || '').trim(), what: (n.nextWhat || '').trim() };
+        return { plan: has(next) ? next : p2bPlan(p), lost: false };
+      }
+      const inc = getIncomingPromise(p, d);
+      if (has(inc)) return { plan: inc, lost: false };
+      // A night left unmarked drops the plan from Today: offer the newest one he wrote
+      const old = p2bPlan(p);
+      return { plan: old, lost: !p.archived && has(old) };
+    }
+    function pePlanWrite(p, plan, old) {
+      const d = getDiffDays(p.startDate), F = [['when', 'nextWhen'], ['where', 'nextWhere'], ['what', 'nextWhat']];
+      if (d <= 0) { p.setup.firstWhen = plan.when; p.setup.firstWhere = plan.where; p.setup.firstWhat = plan.what; }
+      else F.forEach(([k, nk]) => { p.nights[Math.min(d, NIGHTS) - 1][nk] = plan[k]; });
+      if (d < 0 || d >= NIGHTS) return;
+      // Tomorrow follows, unless he wrote something different for it
+      const n = p.nights[d], empty = F.every(([, nk]) => !(n[nk] || '').trim());
+      if (empty) { if (n.status) F.forEach(([k, nk]) => { n[nk] = plan[k]; }); }
+      else F.forEach(([k, nk]) => { if ((n[nk] || '').trim() === old[k]) n[nk] = plan[k]; });
+    }
+
     function openPromiseEdit(id, focus) {
       const p = findPromise(id);
       if (!p) return;
+      const now = pePlanNow(p);
       const v = {
         title: p.title || '', rules: p.rules || '', ifThen: p.ifThen || '',
-        when: p.setup.firstWhen || '', where: p.setup.firstWhere || '', what: p.setup.firstWhat || '',
+        when: now.plan.when, where: now.plan.where, what: now.plan.what,
         startDate: p.startDate || getLocalTodayISO(), ritualId: p.ritualId || '',
         problem: p.problem || '', solution: p.solution || '',
         floor: p.floor || '', identityId: p.identityId || '', goalId: p.goalId || '',
         probName: (findProblem(p.problemId) || {}).name || ''
       };
-      pe = { id, v, orig: JSON.stringify(v), armed: false };
+      pe = { id, v, orig: JSON.stringify(v), armed: false, plan: now.plan, lost: now.lost, more: !!focus && !['title', 'when', 'where', 'what', 'rules'].includes(focus) };
       document.getElementById('promiseEditModal').classList.add('open');
       renderPromiseEdit();
       if (focus) setTimeout(() => {
@@ -8119,20 +8157,29 @@
       const inp = (k, ph) => `<input type="text" id="pe-${k}" value="${esc(v[k])}" oninput="peSet('${k}', this.value)" placeholder="${ph}" />`;
       const ta = (k, ph) => `<textarea id="pe-${k}" class="dz-ans" oninput="peSet('${k}', this.value); autoGrow(this)" placeholder="${ph}">${esc(v[k])}</textarea>`;
       const curProb = findProblem(p.problemId);
+      const d = getDiffDays(p.startDate);
+      const planSub = pe.lost ? 'Nothing was written for today. “Save” puts this plan back.'
+        : d > 0 && d < NIGHTS ? 'Counts from today. Past nights stay as they were.' : 'When, where, what and how much.';
       const body = `
-        ${p2bBtn(p)}
-        <div class="ed-sec prob-sec">
-          <div class="ed-sec-title">🧩 Which problem is this for?</div>
-          <div class="ed-sec-sub">In a few words. Keeping a promise and shrinking a problem are different things; you will see both.</div>
-          ${renderProbPicker('pe-probName', v.probName, "peSet('probName', this.value)", p.id)}
-          ${!v.probName && p.problem ? `<div class="hint-line" style="margin:2px 0 0;">Earlier you wrote: “${esc(p.problem)}”. Give it a 2-3 word name.</div>` : ''}
-          ${curProb && !curProb.archived ? `<button type="button" class="mini-link" style="margin-top:4px;" onclick="peOpenProblem('${curProb.id}')">🧩 Open the “${esc(curProb.name)}” workspace →</button>` : ''}
-        </div>
+        ${p.archived ? p2bBtn(p) : ''}
         <div class="ed-sec">
           <label class="field-label">Short name of the promise</label>
           ${inp('title', 'e.g. Phone away')}
+          <div class="ed-sec-title" style="margin-top:4px;">✏️ Plan</div>
+          <div class="ed-sec-sub">${planSub}</div>
+          <label class="field-label">When?</label>
+          ${inp('when', 'e.g. At 11 PM')}
+          <label class="field-label">Where?</label>
+          ${inp('where', 'e.g. Outside the bedroom')}
+          <label class="field-label">What and how much?</label>
+          ${inp('what', 'e.g. Charge the phone in another room')}
           <label class="field-label">When to mark ✓</label>
           ${ta('rules', 'e.g. ✓ if the phone stays in another room. ✗ if it comes to bed.')}
+        </div>
+        <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${pe.more ? 'open' : ''} ontoggle="if (pe) pe.more = this.open; this.querySelectorAll('textarea.dz-ans').forEach(autoGrow)">
+          <summary><span>More<small>Floor, if-then, problem, identity, Pull, start date, ritual, Behavior Modes, archive</small></span></summary>
+          <div class="collapse-body">
+        <div class="ed-sec">
           <label class="field-label">When ___, then ___ <span class="field-sub">(optional)</span></label>
           ${inp('ifThen', 'e.g. When the urge comes, I will turn on focus mode')}
         </div>
@@ -8145,15 +8192,19 @@
           ${liveIdentities().length ? '' : `<div class="hint-line" style="margin:6px 0 0;">No identity yet. <button type="button" class="mini-link" onclick="openIdentity()">🪪 Set your identity →</button></div>`}
           ${goalPickerHtml('pe-goalId', v.goalId, "peSet('goalId', this.value)")}
         </div>
+        <div class="ed-sec prob-sec">
+          <div class="ed-sec-title">🧩 Which problem is this for?</div>
+          <div class="ed-sec-sub">In a few words. Keeping a promise and shrinking a problem are different things; you will see both.</div>
+          ${renderProbPicker('pe-probName', v.probName, "peSet('probName', this.value)", p.id)}
+          ${!v.probName && p.problem ? `<div class="hint-line" style="margin:2px 0 0;">Earlier you wrote: “${esc(p.problem)}”. Give it a 2-3 word name.</div>` : ''}
+          ${curProb && !curProb.archived ? `<button type="button" class="mini-link" style="margin-top:4px;" onclick="peOpenProblem('${curProb.id}')">🧩 Open the “${esc(curProb.name)}” workspace →</button>` : ''}
+        </div>
         <div class="ed-sec">
-          <div class="ed-sec-title">✏️ Plan</div>
-          <div class="ed-sec-sub">When, where, what and how much.</div>
-          <label class="field-label">When?</label>
-          ${inp('when', 'e.g. At 11 PM')}
-          <label class="field-label">Where?</label>
-          ${inp('where', 'e.g. Outside the bedroom')}
-          <label class="field-label">What and how much?</label>
-          ${inp('what', 'e.g. Charge the phone in another room')}
+          <div class="ed-sec-title">📝 Problem details</div>
+          <label class="field-label">Describe the problem</label>
+          ${inp('problem', 'e.g. Time slips away on the phone at night')}
+          <label class="field-label">Possible solution</label>
+          ${inp('solution', 'e.g. Keep the phone away before sleep')}
         </div>
         <div class="ed-sec">
           <label class="field-label">First night (start date)</label>
@@ -8165,17 +8216,11 @@
             ${state.rituals.map(r => `<option value="${r.id}" ${v.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('')}
           </select>
         </div>
-        <details class="settings-collapse" style="margin-bottom:12px;">
-          <summary>📝 Problem details and possible solution</summary>
-          <div class="collapse-body">
-            <label class="field-label">Describe the problem</label>
-            ${inp('problem', 'e.g. Time slips away on the phone at night')}
-            <label class="field-label">Possible solution</label>
-            ${inp('solution', 'e.g. Keep the phone away before sleep')}
-          </div>
-        </details>
+        ${p.archived ? '' : p2bBtn(p)}
         ${!p.archived ? jrEditBtn('p', p.id) + fsEditBtn('p', p.id) : ''}
         ${livePromises().length > 1 && !p.archived ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archivePromiseFromEdit()">🗄 Archive this promise (history is kept)</button>` : ''}
+          </div>
+        </details>
       `;
       document.getElementById('promiseEditPanel').innerHTML = `
         <div class="sheet-head">
@@ -8215,10 +8260,10 @@
       const btn = document.getElementById('peCancelBtn');
       if (!el || !pe) return;
       const d = peDirty();
-      el.className = 'pe-status ' + (d ? 'dirty' : 'clean');
+      el.className = 'pe-status ' + (d || pe.lost ? 'dirty' : 'clean');
       el.textContent = pe.armed
         ? '⚠️ Your changes will be discarded. Tap again to discard, or “Save” to keep them.'
-        : d ? '● Changes not saved yet' : '✓ Nothing changed';
+        : d ? '● Changes not saved yet' : pe.lost ? '● “Save” puts this plan back on Today' : '✓ Nothing changed';
       if (btn) {
         btn.textContent = pe.armed ? 'Discard' : 'Cancel';
         btn.classList.toggle('armed', pe.armed);
@@ -8236,7 +8281,7 @@
       if (!pe) return;
       const p = findPromise(pe.id);
       if (!p) return;
-      if (!peDirty()) { closeModal('promiseEditModal'); pe = null; showToast('Nothing changed.'); return; }
+      if (!peDirty() && !pe.lost) { closeModal('promiseEditModal'); pe = null; showToast('Nothing changed.'); return; }
       const v = pe.v;
       const title = v.title.trim();
       if (!title) { showToast('Give the promise a name.'); const el = document.getElementById('pe-title'); if (el) el.focus(); return; }
@@ -8244,10 +8289,10 @@
       p.title = title;
       p.rules = v.rules;
       p.ifThen = v.ifThen.trim();
-      p.setup.firstWhen = v.when.trim();
-      p.setup.firstWhere = v.where.trim();
-      p.setup.firstWhat = v.what.trim();
+      const oldStart = p.startDate;
       if (/^\d{4}-\d{2}-\d{2}$/.test(v.startDate)) p.startDate = v.startDate;
+      const plan = { when: v.when.trim(), where: v.where.trim(), what: v.what.trim() };
+      if (pe.lost || p.startDate !== oldStart || ['when', 'where', 'what'].some(k => plan[k] !== pe.plan[k])) pePlanWrite(p, plan, pe.plan);
       p.ritualId = v.ritualId;
       p.problem = v.problem.trim();
       p.solution = v.solution.trim();
