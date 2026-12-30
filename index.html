@@ -3365,10 +3365,26 @@
     .fm-qd { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .fm-qd button { display: flex; align-items: center; gap: 9px; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 10px 11px; font-family: inherit; cursor: pointer; color: var(--text); min-height: 58px; }
     .fm-qd button:active { background: var(--gold-soft); }
-    .fm-qd button:last-child { grid-column: 1 / -1; }
+    .fm-qdec { grid-column: 1 / -1; display: flex; background: var(--card); border: 1.5px solid var(--gold); border-radius: 13px; overflow: hidden; }
+    .fm-qdec button { flex: 1 1 54%; min-width: 0; border: none; border-radius: 0; background: none; }
+    .fm-qdec .fm-qe { color: var(--gold); }
+    .fm-qdec select { flex: 1 1 46%; min-width: 0; min-height: 48px; margin: 0; padding: 0 10px; border: none; border-left: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 600; text-overflow: ellipsis; }
+    .fm-qdec select option, .fm-qdec select optgroup { background: var(--card); color: var(--text); }
     .fm-qe { font-size: 1.25rem; flex-shrink: 0; }
     .fm-qd b { display: block; font-size: 0.86rem; color: var(--i-navy); }
     .fm-qd small { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.3; }
+    /* Keyboard open on a small phone: all seven places stay in sight */
+    #fmQuickPanel { max-height: 94vh; }
+    @media (max-height: 640px) {
+      #fmQuickPanel { max-height: 100vh; }
+      #fmQuickPanel .sheet-grip, #fmQuickPanel .sheet-title, #fmQuickPanel .fm-chl, #fmQuickPanel .fm-qd small { display: none; }
+      #fmQuickPanel .sheet-head { padding: 13px 18px; }
+      #fmQuickPanel .sheet-close { top: 6px; }
+      #fmQuickPanel .sheet-body { padding: 8px 12px 6px; }
+      #fmQuickPanel .cap-input { min-height: 48px; max-height: 76px; padding: 9px 12px; margin-bottom: 8px; line-height: 1.45; overflow-y: auto; }
+      #fmQuickPanel .fm-qd { gap: 6px; }
+      #fmQuickPanel .fm-qd button { min-height: 48px; padding: 4px 11px; }
+    }
     /* Choice chips (Hour Log, focus) */
     .fm-chl { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.6px; color: var(--gold); text-transform: uppercase; margin: 10px 2px 6px; }
     .fm-chg { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -4727,6 +4743,7 @@
     <div class="modal-panel">
       <div class="kicker">A new 40-night journey</div>
       <h3 style="margin:0 0 10px; color:var(--i-navy);">New promise</h3>
+      <div id="newPFrom"></div>
       <label class="field-label">First night (start date)</label>
       <input type="date" id="newPDate" />
       <div id="newPPromiseForm"></div>
@@ -5074,7 +5091,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.9';
+    const PK_BUILD = '2026-12-30.91'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5295,6 +5312,7 @@
           t.models = Array.isArray(t.models) ? t.models.filter(m => typeof m === 'string' && m) : [];
           t.outCount = Math.max(0, Math.min(5, parseInt(t.outCount, 10) || 0));
           if (typeof t.why !== 'string') t.why = '';
+          if (typeof t.tpl !== 'string') t.tpl = '';
           if (typeof t.autoTask !== 'boolean') t.autoTask = true;
           if (!t.log || typeof t.log !== 'object' || Array.isArray(t.log)) t.log = {};
           // Dec 21, 2026: recurring tasks (no questions or models) live under Tasks; the rest are Leap Decisions
@@ -7651,7 +7669,8 @@
         dz = {
           id, answers: t.questions.map(q => (D.qa && D.qa[q]) || ''),
           lens: Object.assign({}, D.lens || {}), extra: (D.extra || []).filter(mmGet),
-          outputs: (D.outputs || []).map(o => ({ text: o.text || '', taskId: o.taskId || '', done: !!o.done, id: o.id || '' })),
+          // renamed on Today since this draft: the newer name wins
+          outputs: (D.outputs || []).map(o => { const tk = o.taskId && o.tt ? findTask(o.taskId) : null; return { text: tk && tk.title !== o.tt ? tk.title : o.text || '', taskId: o.taskId || '', done: !!o.done, id: o.id || '' }; }),
           note: D.note || ''
         };
       } else {
@@ -7666,6 +7685,12 @@
           note: L ? L.note : ''
         };
       }
+      // Moves he already put on today with ＋ Add › Decision take their places
+      if (!L) vfMovesIn(t).forEach(k => {
+        if (dz.outputs.some(o => o.taskId === k.id)) return;
+        const free = dz.outputs.findIndex(o => !o.text.trim() && !o.taskId), o = { text: k.title, taskId: k.id, done: !!k.doneOn, id: '' };
+        if (free < 0) dz.outputs.push(o); else dz.outputs[free] = o;
+      });
       while (dz.outputs.length < minSlots) dz.outputs.push({ text: '', taskId: '', done: false });
       dz.openLens = new Set(Object.keys(dz.lens).filter(k => dz.lens[k]));
       dz.pickOpen = false;
@@ -7826,7 +7851,7 @@
       t.questions.forEach((q, i) => { if ((dz.answers[i] || '').trim()) qa[q] = dz.answers[i]; });
       t.draft = {
         iso: getLocalTodayISO(), qa, lens: Object.assign({}, dz.lens), extra: [...dz.extra],
-        outputs: dz.outputs.map(o => ({ text: o.text, taskId: o.taskId, done: !!o.done, id: o.id || '' })), note: dz.note
+        outputs: dz.outputs.map(o => ({ text: o.text, taskId: o.taskId, done: !!o.done, id: o.id || '', tt: (findTask(o.taskId) || {}).title || '' })), note: dz.note
       };
       saveState();
     }
@@ -7917,7 +7942,7 @@
       const keep = new Set();
       const fresh = [];
       filled.forEach(o => {
-        if (!t.autoTask) { o.taskId = ''; return; }
+        if (!t.autoTask && !(findTask(o.taskId) || {}).vit) { o.taskId = ''; return; } // one that came from ＋ Add is a task already
         let tk = o.taskId ? findTask(o.taskId) : null;
         if (tk) {
           tk.title = o.text;
@@ -8159,6 +8184,7 @@
         srcTopics: [...de.srcTopics]
       };
       const wasEdit = !!de.id;
+      if (!wasEdit) data.tpl = de.tpl || ''; // so ＋ Add › Decision knows his 3 Moves by whatever name he gives it
       if (!wasEdit) data.srcAt = Object.fromEntries(de.srcTopics.map(x => [x, getLocalTodayISO()]));
       if (!wasEdit && de.ideaId) {
         const x = state.ideas.find(i => i.id === de.ideaId);
@@ -11364,6 +11390,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       lkFrom = (prefill && prefill._lk) || null;
       document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP');
       resetPromiseForm('newP', prefill);
+      // From ＋ Add: the name sits further down, so say on top that his words came along
+      document.getElementById('newPFrom').innerHTML = prefill && prefill._q ? `<div class="hint-line" style="margin:0 0 12px;">“${esc(fmCut(prefill.Title, 60))}” is its name, in step 3.</div>` : '';
       document.getElementById('newPDate').value = getLocalTodayISO();
       document.getElementById('newPRitual').innerHTML =
         `<option value="">— Separate commitment —</option>` +
@@ -11382,6 +11410,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       np.ritualId = document.getElementById('newPRitual').value || '';
       np.goalId = validGoalId((document.getElementById('newPGoal') || {}).value || '');
       state.promises.push(np);
+      fmHeld = '';
       normalizeOrderOf(state);
       if (pendingIdeaId) {
         const x = state.ideas.find(i => i.id === pendingIdeaId);
@@ -17581,9 +17610,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     /* =====================================================================
        ＋ Quick capture: type once, then choose where it goes
        ===================================================================== */
-    let fmQ = '';
+    let fmQ = '', fmQAim = '', fmHeld = ''; // fmHeld: words taken to the promise form; if it closes unsaved, ＋ has them again
     function openQuick() {
-      fmQ = '';
+      fmQ = fmHeld;
+      fmQAim = fmHeld = '';
       document.getElementById('fmQuickModal').classList.add('open');
       renderQuick();
       setTimeout(() => { const el = document.getElementById('fmQuickInput'); if (el) el.focus(); }, 220);
@@ -17592,6 +17622,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const panel = document.getElementById('fmQuickPanel');
       if (!panel) return;
       const dest = [
+        { k: 'decision', e: '◆', t: 'Decision', s: 'One of today’s few' },
+        { k: 'promise', e: '🎯', t: 'Promise', s: 'A small thing, every day' },
         { k: 'inbox', e: '📥', t: 'Inbox', s: 'An idea to decide on later' },
         { k: 'task', e: '📌', t: 'Task', s: 'Something to do today' },
         { k: 'problem', e: '🧩', t: 'Problem', s: 'Something in your way' },
@@ -17600,9 +17632,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       ];
       panel.innerHTML = sheetHead('＋ QUICK CAPTURE', 'Write it, then choose where it goes', '', "closeModal('fmQuickModal')") + `
         <div class="sheet-body">
-          <textarea id="fmQuickInput" class="cap-input grow" maxlength="400" placeholder="Type anything: an idea, a task, a problem, what pulled you…" oninput="fmQ=this.value; autoGrow(this)">${esc(fmQ)}</textarea>
+          <textarea id="fmQuickInput" class="cap-input grow" maxlength="400" placeholder="Type anything: a decision, a promise, a task, an idea…" oninput="fmQ=this.value; autoGrow(this)">${esc(fmQ)}</textarea>
           <div class="fm-chl" style="margin-top:4px;">Where does it go?</div>
-          <div class="fm-qd">${dest.map(d => `<button type="button" onclick="fmQuickTo('${d.k}')"><span class="fm-qe">${d.e}</span><span><b>${d.t}</b><small>${d.s}</small></span></button>`).join('')}</div>
+          <div class="fm-qd">${dest.map(d => {
+            const b = `<button type="button" onclick="fmQuickTo('${d.k}')"><span class="fm-qe">${d.e}</span><span><b>${d.t}</b><small>${d.s}</small></span></button>`;
+            return d.k !== 'decision' ? b : `<div class="fm-qdec">${b}${aimAny() ? `<select id="fmQuickAim" aria-label="What is this decision for? Optional" onchange="fmQAim=this.value">${aimOptions(fmQAim, 'What is this for?')}</select>` : ''}</div>`;
+          }).join('')}</div>
         </div>`;
       const ta = document.getElementById('fmQuickInput');
       if (ta) autoGrow(ta);
@@ -17610,10 +17645,19 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function fmQuickTo(k) {
       const el = document.getElementById('fmQuickInput');
       const text = ((el && el.value) || fmQ || '').trim();
-      if (!text) { showToast('Write one line first.'); if (el) el.focus(); return; }
+      if (!text && k !== 'promise') { showToast('Write one line first.'); if (el) el.focus(); return; }
       const today = getLocalTodayISO();
       const first = text.split('\n')[0].trim();
+      const more = text.includes('\n') ? text.slice(text.indexOf('\n') + 1).trim() : '';
       let msg = '';
+      if (k === 'promise') { // its own form; nothing is made until he saves there
+        fmQ = '';
+        closeModal('fmQuickModal');
+        openAddPromiseModal(text ? { Title: first, Problem: more.replace(/\s*\n\s*/g, ' '), _q: true } : null);
+        fmHeld = text;
+        return;
+      }
+      if (k === 'decision') { vfQuick(first.slice(0, 200), (first.slice(200) + '\n' + more).trim(), fmQAim); return; }
       if (k === 'inbox') {
         ciAdd({ title: first.slice(0, 160), notes: text.includes('\n') ? text.slice(text.indexOf('\n') + 1) : '', from: 'quick' });
         msg = '📥 In the Inbox. Decide on it in the weekly review.';
@@ -22288,7 +22332,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function vfPull(gid) { const g = gid && findGoal(gid); return g && !g.archived && !isUninvited(g) ? g : null; }
     // What this decision is for. One that came out of a 🚀 Leap Decision answers with that decision's answer
-    function vfAimOf(x) { return x.d ? (x.t && x.t.goalId ? 'g:' + x.t.goalId : aimOf(x.d)) : aimOf(x.t); }
+    function vfOwnAim(t) { return t && t.aim && aimHolds(t, t.aim) ? t.aim : ''; }
+    function vfAimOf(x) { return x.d ? vfOwnAim(x.t) || (x.t && x.t.goalId ? 'g:' + x.t.goalId : aimOf(x.d)) : aimOf(x.t); }
     function vfRow(x, i, now) {
       const plan = vfTasks(x.ref), done = plan.filter(t => t.doneOn).length, next = now && plan.find(t => !t.doneOn), open = vfPlan === x.key;
       const sub = [aimText(vfAimOf(x)), x.d ? `🚀 ${esc(fmCut(x.d.title, 34))}` : ''].filter(Boolean).join(' · ');
@@ -22381,16 +22426,57 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       renderAll();
       showToast(n > VF_TOP ? `That makes ${toBn(n)}. Which 3 would bring most of the result?` : 'Decided ✓ Now, how will you do it?');
     }
-    function vfWrite() {
-      const text = state.vital.draft.trim(), today = getLocalTodayISO(), i = document.getElementById('vfInput');
-      if (!text) { showToast('Write one decision. One line is enough.'); if (i) i.focus(); return; }
-      // The same words as an open task: use that task, no second copy
-      const same = x => x.kind === 'task' && !x.archived && !x.doneOn && (x.date || '') <= today && x.title.trim().toLowerCase() === text.toLowerCase();
+    // The same words as an open task: use that task, no second copy
+    function vfTaskFor(text) {
+      const today = getLocalTodayISO(), same = x => x.kind === 'task' && !x.archived && !x.doneOn && (x.date || '') <= today && x.title.trim().toLowerCase() === text.toLowerCase();
       let t = state.tasks.find(same);
       if (!t) {
         t = { id: newId('t_'), kind: 'task', title: text, notes: '', time: '', date: today, days: [...ALL_DAYS], startDate: today, doneLog: {}, doneOn: '', archived: false, decId: '', identityId: '', goalId: '', srcTopics: [] };
         state.tasks.push(t);
       }
+      return t;
+    }
+    /* ---------- ＋ Add › Decision (Tahsin, Dec 30, 2026): one of today's few from any page ----------
+       If a 🚀 3 Moves decision is on for today and has a free place, it becomes one of its moves (task.decId, and an output once
+       that decision is made); otherwise a Vital Few decision as on the card. One task either way, so it can never show twice.
+       A 3 Moves not decided yet stays undecided: its questions still wait, and the move sits in its place when he opens it. */
+    const VF_MOVES = /3\s*moves|৩\s*মুভ/i, VF_MOVES_Q = ['Which 3 tasks would make today a success, even if nothing else gets done?', 'কোন ৩টা কাজ হলে আজকের দিনটা সফল বলব, বাকি সব না হলেও?'];
+    function vfIsMoves(t) { return isLeapDecision(t) && (t.tpl ? t.tpl === 'moves' : VF_MOVES.test(t.title) || t.questions.some(q => VF_MOVES_Q.includes(q))); }
+    function vfMovesIn(d) { const today = getLocalTodayISO(); return state.tasks.filter(t => t.kind === 'task' && t.decId === d.id && t.vit === today && t.date === today && !t.archived); }
+    function vfMovesFree() {
+      const today = getLocalTodayISO();
+      return state.tasks.find(d => {
+        if (d.archived || !vfIsMoves(d) || !(d.log[today] || isRecurringDueToday(d))) return false;
+        const typed = d.draft && d.draft.iso === today ? (d.draft.outputs || []).filter(o => !o.taskId && (o.text || '').trim()).length : 0;
+        return (d.log[today] ? d.log[today].outputs.length : vfMovesIn(d).length + typed) < (d.outCount || VF_TOP);
+      });
+    }
+    function vfQuick(text, notes, aim) {
+      const snap = JSON.stringify(state), was = vfItems().findIndex(x => !x.done && x.text.trim().toLowerCase() === text.toLowerCase());
+      fmQ = '';
+      closeModal('fmQuickModal');
+      if (was >= 0) { showToast(`Already there: #${toBn(was + 1)} in Today’s Vital Few.`); return; }
+      const t = vfTaskFor(text), d = vfMovesFree(), today = getLocalTodayISO();
+      if (notes) t.notes = [t.notes, notes].filter(Boolean).join('\n');
+      vfPut(t);
+      if (d && !t.vitOf && (!t.decId || t.decId === d.id)) {
+        t.decId = d.id;
+        if (!aimOf(t)) { t.goalId = d.goalId || ''; t.identityId = d.identityId || ''; }
+        const L = d.log[today];
+        if (L && !L.outputs.some(o => o.taskId === t.id)) L.outputs.push({ text: t.title, taskId: t.id, done: false });
+      }
+      if (aim) aimSet(t, aim);
+      saveState();
+      buzz([12]);
+      vfRender(true);
+      renderAll();
+      const n = vfItems().length;
+      fmShowUndo(n > VF_TOP ? `◆ That makes ${toBn(n)}. Which 3 matter most?` : `◆ #${toBn(n)} in Today’s Vital Few`, snap);
+    }
+    function vfWrite() {
+      const text = state.vital.draft.trim(), i = document.getElementById('vfInput');
+      if (!text) { showToast('Write one decision. One line is enough.'); if (i) i.focus(); return; }
+      const t = vfTaskFor(text);
       vfPut(t);
       if (vfAim) aimSet(t, vfAim);
       state.vital.draft = '';
@@ -22445,7 +22531,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="sheet-body">
           <label class="field-label" for="vfEdit">The decision</label>
           <input type="text" id="vfEdit" maxlength="200" value="${esc(x.text)}" oninput="vfS.text=this.value" />
-          ${x.t && (!x.d || (x.t.goalId && x.t.goalId !== x.d.goalId)) ? aimPickerHtml('vfEditAim', vfS.aim, 'vfS.aim=this.value', x.t) : ''}
+          ${x.t && (!x.d || vfOwnAim(x.t) || (x.t.goalId && x.t.goalId !== x.d.goalId)) ? aimPickerHtml('vfEditAim', vfS.aim, 'vfS.aim=this.value', x.t) : ''}
           <div class="vf-acts">
             ${at > 0 ? `<button type="button" onclick="vfFirst('${key}')">▲ Make it #1</button>` : ''}
             ${x.done ? '' : `<button type="button" onclick="closeModal('vfModal'); openFocus('${g ? g.id : ''}')">⏱ Focus on it now</button>`}
@@ -22542,7 +22628,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const add = (key, day, text, t, d) => {
         if (!text || !day || day < from || day > to || !fsDayCounts(day) || seen.has(key)) return;
         seen.add(key);
-        const h = lkHold(key), w = h && h.won, aim = d && !(t && t.goalId) ? aimOf(d) : aimOf(t);
+        const h = lkHold(key), w = h && h.won, aim = d && !(t && (t.goalId || vfOwnAim(t))) ? aimOf(d) : aimOf(t);
         out.push({ key, day, text, t, d, aim, gid: (t && taskPull(t)) || (d && d.goalId) || '', v: w && w.d === day ? w.v : '', at: (w && w.at) || '' });
       };
       state.tasks.forEach(d => {
