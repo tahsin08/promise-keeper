@@ -5000,7 +5000,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.5';
+    const PK_BUILD = '2026-12-30.6';
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -10991,9 +10991,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('cycleKicker').textContent = `🔁 Review · Level ${toBn(p.level)}`;
       document.getElementById('cycleTitle').textContent = grad ? `${p.title}: 28 ✓ in a row complete` : `${p.title}: 40 nights done`;
       document.getElementById('cycleStats').innerHTML = `
-        <div class="prev-promise-box">
-          <div class="prev-line"><strong>Kept my word:</strong> ${toBn(kept)} nights · Best streak ${toBn(getBestStreak(p))}</div>
-          ${topM ? `<div class="prev-line"><strong>Most often missing:</strong> ${MISSING_TYPES[topM.key].short} (${toBn(topM.count)} times)</div>` : ''}
+        <div class="prev-promise-box has-edit">
+          <div><div class="prev-line"><strong>Kept my word:</strong> ${toBn(kept)} nights · Best streak ${toBn(getBestStreak(p))}</div>
+          ${topM ? `<div class="prev-line"><strong>Most often missing:</strong> ${MISSING_TYPES[topM.key].short} (${toBn(topM.count)} times)</div>` : ''}</div>
+          <button type="button" class="pr-edit" onclick="cycleEdit()">✎ Edit</button>
         </div>
         <div class="${grad ? 'card-kept-msg' : 'card-nmt-gentle'}" style="margin-top:0;">
           ${grad ? '🏆 Proven to yourself. Now make it a bit harder, or if it happens without thinking, move it to the Automatic shelf.' : '🤍 No 28 in a row, and that is fine. Make it smaller and start a new 40 nights.'}
@@ -11022,7 +11023,20 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('cycleWhen').value = last.nextWhen || fallback.when;
       document.getElementById('cycleWhere').value = last.nextWhere || fallback.where;
       document.getElementById('cycleWhat').value = last.nextWhat || fallback.what;
+      ['cycleRules', 'cycleWhen', 'cycleWhere', 'cycleWhat'].forEach(k => { const e = document.getElementById(k), v = e.value; e.defaultValue = v; e.value = v; });
       document.getElementById('cycleModal').classList.add('open');
+    }
+
+    // ✎ Edit from the review: the same editor. Anything typed in the review goes along, unsaved until “Save”
+    function cycleEdit() {
+      const id = cycleModalPid, F = { rules: 'cycleRules', when: 'cycleWhen', where: 'cycleWhere', what: 'cycleWhat' };
+      const box = k => document.getElementById(F[k]);
+      const typed = Object.keys(F).filter(k => box(k).value !== box(k).defaultValue).map(k => [k, box(k).value]);
+      closeModal('cycleModal');
+      openPromiseEdit(id);
+      if (!pe || !typed.length) return;
+      typed.forEach(([k, v]) => { pe.v[k] = v; });
+      renderPromiseEdit();
     }
 
     function confirmNewCycle(mode) {
