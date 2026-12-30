@@ -3526,7 +3526,6 @@
     .fm-ck-x { position: absolute !important; top: calc(14px + env(safe-area-inset-top)) !important; right: 14px !important; background: rgba(255, 255, 255, 0.08) !important; color: #cfd7e6 !important; }
     .fm-ck-k { font-size: 0.75rem; letter-spacing: 1.6px; font-weight: 800; color: #d4a648; margin-top: 24px; }
     .fm-ck-q { font-size: 1.75rem; line-height: 1.2; font-weight: 800; color: #fff; margin: 10px 0 18px; letter-spacing: -0.2px; }
-    .fm-ck-q.sm { font-size: 1.15rem; margin: 20px 0 10px; }
     .fm-ck-soft { font-size: 0.84rem; color: #f3d68f; background: rgba(212, 166, 72, 0.1); border: 1px solid rgba(212, 166, 72, 0.3); border-radius: 12px; padding: 9px 12px; margin: -6px 0 14px; line-height: 1.45; }
     .fm-ck-soft a { color: #ffe39e; }
     .fm-ck-g { display: flex; flex-direction: column; gap: 8px; }
@@ -3535,21 +3534,16 @@
     .fm-ck-b:active { background: rgba(255, 255, 255, 0.14); }
     .fm-ck-b i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); }
     .fm-ck-b.u i { border-radius: 3px; transform: rotate(45deg); width: 11px; height: 11px; }
-    .fm-ck-b.on { border-color: #d4a648; background: rgba(212, 166, 72, 0.16); }
     .fm-ck-g.sm .fm-ck-b { width: auto; padding: 9px 13px; font-size: 0.86rem; font-weight: 600; border-radius: 999px; gap: 7px; color: #dfe5f0; }
     .fm-ck-g.sm .fm-ck-b i { width: 9px; height: 9px; }
     .fm-ck-g.sm .fm-ck-b.u i { width: 8px; height: 8px; }
     .fm-ck-l { font-size: 0.75rem; letter-spacing: 1.2px; font-weight: 800; color: #8f9bb3; margin: 18px 0 8px; text-transform: uppercase; }
     .fm-ck-skip { margin-top: auto; padding-top: 22px; background: none; border: none; color: #aeb8cc; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: center; }
-    .fm-ck-r { font-size: 1.25rem; line-height: 1.45; color: #fff; margin: 14px 0 14px; padding-left: 14px; border-left: 4px solid var(--c); }
-    .fm-ck-r b { color: #ffe39e; }
-    .fm-ck-dots { display: flex; gap: 6px; flex-wrap: wrap; }
-    .fm-ck-dots span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; color: #8f9bb3; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 4px 9px; }
-    .fm-ck-dots span i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #8f9bb3; }
-    .fm-ck-dots span.on { color: #ffe39e; border-color: rgba(212, 166, 72, 0.45); }
-    .fm-ck-dots span.on i { background: #d4a648; border-color: #d4a648; }
     /* Undo bar (same look as the Inbox one) */
     .fm-undo { z-index: 3001; }
+    .fm-undo.two { max-width: 560px; width: calc(100% - 32px); justify-content: space-between; }
+    .fm-undo.two span { flex: 1; min-width: 0; white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+    .fm-undo.two button { min-height: 48px; flex-shrink: 0; }
     /* Simple mode: only Pulls, Today and Promises */
     body.fm-simple #sectorSwitchContainer, body.fm-simple #pullMapContainer, body.fm-simple #nextStepContainer, body.fm-simple #fmTodayContainer,
     body.fm-simple .nav-btn[data-tab="problems"] { display: none !important; }
@@ -5091,7 +5085,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-30.91'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-30.92'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -17014,7 +17008,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Nothing old is removed; every new field comes in through migrateFmState.
        state.fm = {
          simple, dark, dayStart (first hour the Hour Log asks about),
-         check: {on, times[5] 'HH:MM'} (One Tap Check after each of the five prayers),
+         check: {on, times[5] 'HH:MM', skip: 'iso|0-4' (the prayer time he skipped)} (One Tap Check after each of the five prayers),
          checks: {iso: [{at, k, id}]},
          hours: {iso: {H: {k, id, note, at}}}   k: 'g' chosen Pull · 'u' uninvited Pull · 'f' fixed (sleep, prayer…) · 'o' other
          focus: {run: null | {gid, start, min}, log: [{id, gid, iso, start, min}]},
@@ -17056,6 +17050,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       f.check.on = f.check.on !== false;
       if (!Array.isArray(f.check.times) || f.check.times.length !== 5) f.check.times = FM_PRAYER_DEF.slice();
       f.check.times = f.check.times.map((t, i) => (typeof t === 'string' && FM_HM.test(t) ? t : FM_PRAYER_DEF[i]));
+      if (typeof f.check.skip !== 'string') f.check.skip = '';
       if (!isObj(f.checks)) f.checks = {};
       Object.keys(f.checks).forEach(iso => {
         if (!FM_ISO.test(iso) || !Array.isArray(f.checks[iso])) { delete f.checks[iso]; return; }
@@ -17380,6 +17375,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* =====================================================================
        ◉ One Tap Check: “What is pulling you right now?” after each of the five prayers
+       One question, one tap, then Today (Tahsin, Dec 30, 2026: it asked for the Pull twice). It opens by itself once in each
+       prayer time: an answer or a skip both settle it until the next prayer. It only notes what is true now;
+       Today's Pull keeps following his first decision, and is changed on its own card on Today.
        ===================================================================== */
     let fmCk = null;
     let fmLastAutoCheck = 0;
@@ -17396,6 +17394,15 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       fmChecks(iso).forEach(c => { const w = fmWindowAt(c.at); if (w >= 0) s.add(w); });
       return s;
     }
+    // The prayer time a moment belongs to: 'iso|0-4'. The hours before Fajr still belong to last night's Isha
+    function fmCheckSlot(at) {
+      const iso = toISO(new Date(at)), w = fmWindowAt(at);
+      return w < 0 ? `${addDaysISO(iso, -1)}|4` : `${iso}|${w}`;
+    }
+    function fmCheckSettled() {
+      const today = getLocalTodayISO(), slot = fmCheckSlot(Date.now());
+      return fmChecks(today).concat(fmChecks(addDaysISO(today, -1))).some(c => fmCheckSlot(c.at) === slot);
+    }
     function fmShouldAutoCheck() {
       const f = state.fm;
       if (!f.check.on || !state.setupCompleted || !state.guide.walked) return false;
@@ -17403,7 +17410,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (pkTopModal() || isOpen('facDrawer')) return false;
       const list = fmChecks(getLocalTodayISO());
       const last = list.length ? list[list.length - 1].at : 0;
-      return Date.now() - last > 45 * 60 * 1000;
+      // answered shortly before a new prayer time began: do not ask again right away
+      if (last && Date.now() - last < 45 * 60 * 1000) return false;
+      return f.check.skip !== fmCheckSlot(Date.now()) && !fmCheckSettled();
     }
     function fmMaybeCheck() {
       if (Date.now() - fmLastAutoCheck < 60 * 1000) return;
@@ -17415,63 +17424,40 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const iso = getLocalTodayISO();
       const w = fmWindowOf(fmMinsNow());
       const done = fmWindowsDone(iso);
-      fmCk = { step: 1, auto: !!auto, w, missedPrev: w > 0 && !done.has(w) && !done.has(w - 1) && fmChecks(iso).length > 0 };
+      fmCk = { auto: !!auto, w, missedPrev: w > 0 && !done.has(w) && !done.has(w - 1) && fmChecks(iso).length > 0 };
       document.getElementById('fmCheckModal').classList.add('open');
       renderCheck();
     }
-    function fmCheckClose() { closeModal('fmCheckModal'); fmCk = null; if (currentTab !== 'today') switchTab('today'); else renderAll(); }
+    function fmCheckToToday() { closeModal('fmCheckModal'); fmCk = null; if (currentTab !== 'today') switchTab('today'); else renderAll(); }
+    function fmCheckClose() {
+      state.fm.check.skip = fmCheckSlot(Date.now()); // skipped: not asked again until the next prayer
+      saveState();
+      fmCheckToToday();
+    }
     function renderCheck() {
       const panel = document.getElementById('fmCheckPanel');
       if (!panel || !fmCk) return;
-      const iso = getLocalTodayISO();
       const w = fmCk.w;
       const label = w >= 0 ? `After ${FM_PRAYERS[w]}` : 'Before Fajr';
-      if (fmCk.step === 1) {
-        const ch = fmChoices();
-        const btn = c => `<button type="button" class="fm-ck-b ${c.k}" style="--c:${c.c}" onclick="fmCheckPick('${c.k}', '${c.id}')">${c.e ? `<span class="fm-che">${c.e}</span>` : '<i></i>'}<span>${esc(c.t)}</span></button>`;
-        const g = ch.filter(c => c.k === 'g'), u = ch.filter(c => c.k === 'u'), f = ch.filter(c => c.k === 'f' && c.id !== 'sleep');
-        panel.innerHTML = `
-          <div class="fm-ck">
-            <button type="button" class="sheet-close fm-ck-x" onclick="fmCheckClose()" aria-label="Skip">✕</button>
-            <div class="fm-ck-k">◉ ONE TAP CHECK · ${label.toUpperCase()}</div>
-            <div class="fm-ck-q">What is pulling you right now?</div>
-            ${fmCk.missedPrev ? `<div class="fm-ck-soft">The last check passed by. Never miss twice: this one brings you back.</div>` : ''}
-            ${g.length ? `<div class="fm-ck-g">${g.map(btn).join('')}</div>` : `<div class="fm-ck-soft">Name and rank your Pulls first, then this check takes one tap. <a href="#" onclick="fmCheckClose(); openGoalsSection(); return false;">Name your Pulls</a></div>`}
-            ${u.length ? `<div class="fm-ck-l">Uninvited</div><div class="fm-ck-g sm">${u.map(btn).join('')}</div>` : ''}
-            <div class="fm-ck-l">Daily life</div>
-            <div class="fm-ck-g sm">${f.map(btn).join('')}</div>
-            <button type="button" class="fm-ck-skip" onclick="fmCheckClose()">Skip · go to Today</button>
-          </div>`;
-        return;
-      }
-      // Step 2: one reflecting line, then the next Pull
-      const list = fmChecks(iso);
-      const lastC = list[list.length - 1];
-      const info = fmInfo(lastC);
-      const doneW = fmWindowsDone(iso).size;
-      let line;
-      if (lastC.k === 'g') {
-        const same = list.filter(c => c.k === 'g' && c.id === lastC.id).length;
-        line = `Today ${toBn(same)} of ${toBn(list.length)} ${list.length === 1 ? 'check was' : 'checks were'} on <b>${esc(info.t)}</b>.`;
-      } else if (lastC.k === 'u') {
-        line = `<b>${esc(info.t)}</b> is pulling you. Seeing it is the first step to ordering it.`;
-      } else line = `Noted: <b>${esc(info.t)}</b>.`;
-      const nextName = w >= 0 && w < 4 ? FM_PRAYERS[w + 1] : w < 0 ? 'Fajr' : 'you sleep';
-      const tp = pullToday();
-      const g = activeGoals();
+      const ch = fmChoices();
+      const btn = c => `<button type="button" class="fm-ck-b ${c.k}" style="--c:${c.c}" onclick="fmCheckPick('${c.k}', '${c.id}')">${c.e ? `<span class="fm-che">${c.e}</span>` : '<i></i>'}<span>${esc(c.t)}</span></button>`;
+      const g = ch.filter(c => c.k === 'g'), u = ch.filter(c => c.k === 'u'), f = ch.filter(c => c.k === 'f' && c.id !== 'sleep');
       panel.innerHTML = `
         <div class="fm-ck">
-          <button type="button" class="sheet-close fm-ck-x" onclick="fmCheckClose()" aria-label="Close">✕</button>
-          <div class="fm-ck-k">◉ ONE TAP CHECK · ${toBn(doneW)} OF 5 TODAY</div>
-          <div class="fm-ck-r" style="--c:${info.c}">${line}</div>
-          <div class="fm-ck-dots">${FM_PRAYERS.map((p, i) => `<span class="${fmWindowsDone(iso).has(i) ? 'on' : ''}"><i></i>${p}</span>`).join('')}</div>
-          ${g.length ? `
-            <div class="fm-ck-q sm">Which Pull until ${w >= 4 ? 'you sleep' : nextName}?</div>
-            <div class="fm-ck-g">${g.map(x => `<button type="button" class="fm-ck-b g ${tp && tp.g.id === x.id ? 'on' : ''}" style="--c:${pullColor(x)}" onclick="fmCheckNext('${x.id}')"><i></i><span>${esc(x.title)}</span></button>`).join('')}</div>` : ''}
-          <button type="button" class="fm-ck-skip" onclick="fmCheckClose()">${g.length ? 'Keep it as it is' : 'Go to Today'}</button>
+          <button type="button" class="sheet-close fm-ck-x" onclick="fmCheckClose()" aria-label="Skip">✕</button>
+          <div class="fm-ck-k">◉ ONE TAP CHECK · ${label.toUpperCase()}</div>
+          <div class="fm-ck-q">What is pulling you right now?</div>
+          ${fmCk.missedPrev ? `<div class="fm-ck-soft">The last check passed by. Never miss twice: this one brings you back.</div>` : ''}
+          ${g.length ? `<div class="fm-ck-g">${g.map(btn).join('')}</div>` : `<div class="fm-ck-soft">Name and rank your Pulls first, then this check takes one tap. <a href="#" onclick="fmCheckClose(); openGoalsSection(); return false;">Name your Pulls</a></div>`}
+          ${u.length ? `<div class="fm-ck-l">Uninvited</div><div class="fm-ck-g sm">${u.map(btn).join('')}</div>` : ''}
+          <div class="fm-ck-l">Daily life</div>
+          <div class="fm-ck-g sm">${f.map(btn).join('')}</div>
+          <button type="button" class="fm-ck-skip" onclick="fmCheckClose()">Skip · go to Today</button>
         </div>`;
     }
+    // One tap notes it and lands on Today. Nothing is asked after it: the line at the bottom only tells, with Undo beside it
     function fmCheckPick(k, id) {
+      if (!fmCk) return; // a second quick tap on the same screen
       const iso = getLocalTodayISO();
       const now = Date.now();
       (state.fm.checks[iso] = state.fm.checks[iso] || []).push({ at: now, k, id });
@@ -17484,18 +17470,22 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       Object.keys(state.fm.checks).forEach(d => { if (d < cut) delete state.fm.checks[d]; });
       saveState();
       buzz([12]);
-      fmCk.step = 2;
-      renderCheck();
-      renderAll();
+      fmCheckToToday();
+      fmShowUndo(fmCheckLine(k, id), null, () => {
+        const list = fmChecks(iso).filter(c => c.at !== now);
+        if (list.length) state.fm.checks[iso] = list; else delete state.fm.checks[iso];
+        const h = fmHourGet(iso, H);
+        if (h && h.at === now) fmHourSet(iso, H, prev);
+        saveState();
+        openCheck(); // the wrong one was tapped: the same question again, once
+      });
     }
-    function fmCheckNext(id) {
-      const g = findGoal(id);
-      closeModal('fmCheckModal');
-      fmCk = null;
-      if (currentTab !== 'today') switchTab('today');
-      const tp = pullToday();
-      if (g && !(tp && (tp.picked || tp.vital) && tp.g.id === id)) pullSetToday(id);
-      else { renderAll(); showToast(`◉ ${g ? fmCut(g.title, 30) : 'Today’s Pull'} until the next check`); }
+    function fmCheckLine(k, id) {
+      const t = fmCut(fmInfo({ k, id }).t, 26), tp = pullToday(), g = findGoal(id);
+      if (k === 'g' && tp) return tp.g.id === id ? `◉ ${t} noted. It is Today’s Pull.` : `◉ ${t} noted. Today’s Pull is ${fmCut(tp.g.title, 26)}.`;
+      if (k === 'u' && g && g.ifThen) return `◉ ${t} noted. Your plan: ${fmCut(g.ifThen, 60)}`;
+      if (k === 'u' && tp) return `◉ ${t} noted. Now back to ${fmCut(tp.g.title, 26)}.`;
+      return `◉ ${t} noted.`;
     }
 
     /* =====================================================================
@@ -17937,7 +17927,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const today = getLocalTodayISO();
       const out = [];
       const un = fmUnlogged(today);
-      if (un.length && state.fm.hourHide !== today) {
+      // With the One Tap Check on, that one question is enough: the hours wait in the Hour Log, unless he keeps that tool in view
+      if (un.length && state.fm.hourHide !== today && (!state.fm.check.on || svPinned('hourlog'))) {
         const shown = un.slice(-6);
         out.push(`
           <div class="fm-hs">
@@ -17991,7 +17982,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="kicker">✦ Display & focus</div>
           ${svSettingsHtml()}
           ${fmToggleRow('fmDarkT', 'Dark mode', 'Easier on the eyes at night.', f.dark, 'fmSetDark')}
-          ${fmToggleRow('fmCheckT', 'One Tap Check', 'When you open the app: “What is pulling you right now?” Best after each of the five prayers.', f.check.on, 'fmSetCheck')}
+          ${fmToggleRow('fmCheckT', 'One Tap Check', 'When you open the app: “What is pulling you right now?” One tap, once after each of the five prayers.', f.check.on, 'fmSetCheck')}
           ${f.check.on ? `
             <div class="fm-pt">${FM_PRAYERS.map((p, i) => `<label><span>${p}</span><input type="time" value="${f.check.times[i]}" onchange="fmSetPrayer(${i}, this.value)" /></label>`).join('')}</div>
             <div class="hint-line" style="margin:2px 0 8px;">Set these near your prayer times, so each check knows which prayer it follows.</div>` : ''}
@@ -18021,13 +18012,16 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        ↺ Undo: five seconds to take back an archive or a move
        ===================================================================== */
     let fmUndoT = null;
-    function fmShowUndo(label, snap) {
+    // snap: the whole state to go back to · back: takes back only this one step, so nothing marked in between is lost
+    function fmShowUndo(label, snap, back) {
       const bar = document.getElementById('fmUndo');
       if (!bar) return;
       bar.querySelector('span').textContent = label;
+      bar.classList.toggle('two', !!back);
       bar.querySelector('button').onclick = () => {
         bar.classList.remove('show');
         clearTimeout(fmUndoT);
+        if (back) { back(); return; }
         try {
           state = migrateState(JSON.parse(snap));
           saveState();
@@ -18146,7 +18140,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* =====================================================================
        ↪ 1. If-Then plans: a pre-decided answer for each uninvited Pull,
-       shown right after ＋1, ⚡, quick capture or a One Tap Check names it
+       shown right after ＋1, ⚡ or quick capture names it (a One Tap Check only shows the plan in its line)
        ===================================================================== */
     let fm2If = null;
     function fm2IfStats(gid, days) {
@@ -18244,7 +18238,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       renderAll();
       showToast(`↪ Plan saved. It shows each time ${fmCut(g.title, 20)} pulls you.`);
     }
-    // Hooks: after ＋1, ⚡ chips, quick capture, a One Tap Check and logging the current hour on an uninvited Pull
+    // Hooks: after ＋1, ⚡ chips, quick capture and logging the current hour on an uninvited Pull
     function fm2Wrap(name, fn) {
       const orig = window[name];
       if (typeof orig !== 'function' || orig.fm2Wrapped) return;
@@ -18273,11 +18267,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const g = state.goals.find(x => isUninvited(x) && (x.hits[iso] || 0) > (before[x.id] || 0));
         if (g) setTimeout(() => fm2AfterPull(g.id), 120);
       }
-      return r;
-    });
-    fm2Wrap('fmCheckPick', function (orig, args) {
-      const r = orig.apply(this, args);
-      if (args[0] === 'u') fm2AfterPull(args[1]);
       return r;
     });
     fm2Wrap('fmHourPick', function (orig, args) {
@@ -19617,13 +19606,13 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (hit && !doneHere && !(nowLogged && nowLogged.k === 'g')) out.push({
           key: 'focus:' + hit.H, k: 'focus', pri: 24,
           t: hit.H === H ? 'This is one of your best focus hours' : `One of your best focus hours starts soon · ${fmHourLabel(hit.H)}`,
-          why: `On ${toBn(hit.days)} of the last 28 days, ${fmHourLabel(hit.H)} went to a chosen Pull. Today’s Pull: “${fmCut(tp.g.title, 30)}”.`,
+          why: `On ${toBn(hit.days)} of the last 28 days, ${fmHourLabel(hit.H)} went to a chosen Pull. Give it to Today’s Pull.`,
           label: 'Start 25 min', run: () => openFocus(tp.g.id)
         });
         else if (!best.length && H >= 15 && H < 21 && !state.fm.focus.log.some(x => x.iso === today) && !Object.values(state.fm.hours[today] || {}).some(e => e.k === 'g' && e.id === tp.g.id)) out.push({
           key: 'focus:day', k: 'focus', pri: 50,
           t: 'No focus block yet today',
-          why: `“${fmCut(tp.g.title, 30)}” is Today’s Pull. 25 quiet minutes is enough to move it. Log a few days in the Hour Log and I’ll learn your best hours.`,
+          why: 'It only takes 25 quiet minutes to move Today’s Pull. Log a few days in the Hour Log and I’ll learn your best hours.',
           label: 'Start 25 min', run: () => openFocus(tp.g.id)
         });
       }
@@ -20528,9 +20517,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         auto: () => state.cinbox.some(x => x.created === getLocalTodayISO()) },
       { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the problem down once and work it in one place, instead of carrying it in your head.', where: 'Problems',
         auto: () => false },
-      { id: 'd_check', ph: 'day', when: 'During the day', opt: true, t: 'One Tap Check after each prayer', d: 'After each of the five prayers, open the app and tap what is pulling you right now. Then pick the Pull until the next prayer.', where: 'Opens by itself · ☰ › Catch',
+      { id: 'd_check', ph: 'day', when: 'During the day', opt: true, t: 'One Tap Check after each prayer', d: 'After each of the five prayers, open the app and tap what is pulling you right now. One tap, and you are on Today.', where: 'Opens by itself · ☰ › Catch',
         auto: () => fmChecks(getLocalTodayISO()).length > 0 },
-      { id: 'd_hours', ph: 'day', when: 'During the day', opt: true, t: 'Log your hours', d: 'One tap for each hour that has passed. Empty hours show at the top of Today; a phone alarm every hour helps.', where: 'Today › hours not logged',
+      { id: 'd_hours', ph: 'day', when: 'During the day', opt: true, t: 'Log your hours', d: 'One tap for each hour that has passed. The One Tap Check fills its own hour; a phone alarm every hour helps with the rest.', where: '☰ › Hour Log',
         auto: () => fmHoursLogged(getLocalTodayISO()) > 0 && !fmUnlogged(getLocalTodayISO()).length },
       { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, name your progress, then rest.', where: '☰ › Close, or Today',
         auto: () => !!(state.shutdown && state.shutdown.log && state.shutdown.log[getLocalTodayISO()]) },
