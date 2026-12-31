@@ -2771,6 +2771,9 @@
     .gl-star.on { color: var(--gold); }
     .gl-star:active { background: var(--gold-soft); }
     .gl-why { font-size: 0.79rem; color: var(--muted); line-height: 1.5; margin: 3px 0 0; overflow-wrap: anywhere; }
+    .gl-goal { font-size: 0.86rem; font-weight: 600; color: var(--text); line-height: 1.5; margin-top: 8px; overflow-wrap: anywhere; }
+    .gl-goal b { color: var(--i-8a6416); font-weight: 800; margin-right: 3px; }
+    .gl-goal .gl-pill { display: table; margin-top: 5px; }
     .gl-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .gl-pill { font-size: 0.75rem; font-weight: 700; color: var(--i-5a4512); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
     .gl-pill.navy { color: #fff; background: var(--s-navy); }
@@ -4439,7 +4442,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.9'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.91'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -14120,8 +14123,10 @@
          never archived by the app, so the figures of past days do not change; ☰ › Recently archived shows them (pullOldHtml).
        • Today's Pull: one Pull for singular focus; falls back to #1.
        • Pulls Review (Feedback): which Pull got more or less than its rank, with one-tap re-ranking.
+       • Goal (Tahsin, Dec 31, 2026): one optional line inside a Pull, field g.milestone, with g.target as its date. A Pull is where
+         energy goes and does not finish (salah, family: left empty); a goal is where he wants to get there by when, then the next one.
        Data: the Goals store is kept as the Pulls store, so nothing is lost and every old link still works.
-         goals[] {id, title, why, target, status:'active'|'achieved', achievedISO, archived, archivedISO, created, order,
+         goals[] {id, title, why, milestone, target, status:'active'|'achieved', achievedISO, archived, archivedISO, created, order,
                   kind:'chosen'|'uninvited', hits{iso:n}}
          goalFocus {id, since} (kept, no longer used) · pullDay {iso, id} · pullReview {lastISO, log[{iso, order[]}]}
          promise.goalId · behavior.goalId · task.goalId (all tasks) · problem.goalId
@@ -14133,7 +14138,7 @@
       s.goals = s.goals.filter(g => isObj(g) && typeof g.title === 'string' && g.title.trim());
       s.goals.forEach((g, i) => {
         if (!g.id) g.id = newId('g_');
-        ['why', 'target', 'achievedISO', 'archivedISO'].forEach(k => { if (typeof g[k] !== 'string') g[k] = ''; });
+        ['why', 'milestone', 'target', 'achievedISO', 'archivedISO'].forEach(k => { if (typeof g[k] !== 'string') g[k] = ''; });
         if (g.target && !/^\d{4}-\d{2}-\d{2}$/.test(g.target)) g.target = '';
         if (g.status !== 'achieved') g.status = 'active';
         g.archived = !!g.archived;
@@ -14541,10 +14546,11 @@
               <span class="pk-handle sm" aria-label="Drag to reorder" onclick="event.stopPropagation()">⠿</span>
             </div>
             ${g.why ? `<div class="gl-why">${esc(g.why)}</div>` : ''}
+            ${g.milestone ? `<div class="gl-goal"><b>Goal</b> ${esc(g.milestone)}${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}</div>` : ''}
             <div class="gl-meta">
               ${isF ? '<span class="gl-pill navy">◉ Today</span>' : ''}
               ${row && row.delta > 0 ? '<span class="gl-pill up">▲ More than its rank</span>' : row && row.delta < 0 ? '<span class="gl-pill late">▼ Less than its rank</span>' : ''}
-              ${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}
+              ${dt && !g.milestone ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}
               <span class="gl-pill ${wk.total ? 'ok' : 'dim'}">${toBn(wk.total)} ${pullMovesWord(wk.total)} · ${toBn(share)}% · 7 days</span>
               ${nLinks ? `<span class="gl-pill dim">🔗 ${toBn(nLinks)} tied</span>` : ''}
             </div>
@@ -14598,14 +14604,14 @@
       if (isUninvited(g)) { pullOldGo(); return; }
       const tp = pullToday();
       ge = g
-        ? { id: g.id, title: g.title, why: g.why, target: g.target, status: g.status, color: g.color || '',
+        ? { id: g.id, title: g.title, why: g.why, milestone: g.milestone || '', target: g.target, status: g.status, color: g.color || '',
             focus: !!(tp && tp.picked && tp.g.id === g.id),
             p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
             b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
             t: state.tasks.filter(t => t.goalId === g.id && pullTie(t)).map(t => t.id),
             d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id),
             x: state.problems.filter(x => x.goalId === g.id && !x.archived).map(x => x.id) }
-        : { id: null, title: '', why: '', target: '', status: 'active', focus: false, color: fmFreeColor(), p: [], b: [], t: [], d: [], x: [] };
+        : { id: null, title: '', why: '', milestone: '', target: '', status: 'active', focus: false, color: fmFreeColor(), p: [], b: [], t: [], d: [], x: [] };
       document.getElementById('goalModal').classList.add('open');
       renderGoalEditor(true);
       if (!g) setTimeout(() => document.getElementById('glfTitle')?.focus(), 250);
@@ -14645,7 +14651,9 @@
           <input type="text" id="glfTitle" maxlength="160" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. AMC · Family · My book · Health" />
           <label class="field-label" for="glfWhy">Why it deserves your attention <span class="field-sub">(optional)</span></label>
           <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. So the ideas I teach live beyond the class">${esc(ge.why)}</textarea>
-          <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional, for a Pull that ends)</span></label>
+          <label class="field-label" for="glfGoal">Goal <span class="field-sub">(optional, where you want to get in this Pull)</span></label>
+          <input type="text" id="glfGoal" maxlength="160" style="min-height:48px;" value="${esc(ge.milestone)}" oninput="ge.milestone=this.value" placeholder="e.g. 7 classes done" />
+          <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional, by when)</span></label>
           <input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" style="margin-bottom:0;" />
           <label class="field-label">Colour <span class="field-sub">(its dot on everything tied to it)</span></label>
           <div class="fm-sws">${PULL_COLORS.concat(FM_EXTRA_COLORS).map(c => `<button type="button" class="${(ge.color || '').toLowerCase() === c.toLowerCase() ? 'on' : ''}" style="background:${pullShade(c)}" onclick="ge.color='${c}'; renderGoalEditor();" aria-label="Colour"></button>`).join('')}</div>
@@ -14698,6 +14706,7 @@
       }
       g.title = title;
       g.why = (ge.why || '').trim();
+      g.milestone = (ge.milestone || '').trim();
       g.ifThen = g.ifThen || '';
       if (/^#[0-9a-f]{6}$/i.test(ge.color || '')) g.color = ge.color;
       const wasWon = g.status === 'achieved';
@@ -16046,7 +16055,7 @@
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add(BM[b.mode].name, BM[b.mode].ico, b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
-      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Kept from before' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived || isUninvited(g)));
+      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Kept from before' : 'Pull', g.milestone, g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived || isUninvited(g)));
       return out;
     }
     function fmSearchResults() {
@@ -18312,6 +18321,7 @@
           <div class="um-qa">
             <div><b>Why keep both?</b><span>Problems show only what is wrong. Your family is not a problem, but it needs your energy. Pulls show if it gets its share.</span></div>
             <div><b>What about phone and scrolling?</b><span>You would not rank them as important, so they are not Pulls. Write what goes wrong as a Problem: “I scroll in bed”.</span></div>
+            <div><b>What about a goal, like “Run 5 km”?</b><span>Nothing is wrong there, so it is not a Problem. Write it as the Goal inside its Pull, with a date. When you reach it, write the next one. The Pull stays.</span></div>
           </div>
         </div>
 
