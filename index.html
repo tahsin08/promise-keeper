@@ -3021,6 +3021,8 @@
     .pbx-sec i { font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--gold-bright); }
     .pbx-card { position: relative; display: block; width: 100%; text-align: left; font-family: inherit; cursor: pointer; color: inherit; margin-bottom: 10px; padding: 15px 16px 14px 18px; border-radius: 18px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.09); overflow: hidden; }
     .pbx-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #f3c65f, #b8892c); }
+    .pbx-card.pk-lifted { background: var(--p-navy-3); }
+    .pbx-hint { margin: -4px 4px 10px; font-size: 0.75rem; line-height: 1.5; color: #8f9db7; }
     .pbx-card.paused::before { background: #5f6d87; }
     .pbx-card.solved::before { background: linear-gradient(180deg, #7fd3a6, #34a56f); }
     .pbx-card:active { background: rgba(212, 166, 72, 0.08); }
@@ -5082,7 +5084,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.2'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.3'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -8464,7 +8466,7 @@
       const p = findPromise(id);
       if (!p || p.archived) return;
       pmId = id;
-      const on = pmProblems(p), rest = liveProblems().filter(x => x.status === 'open' && !on.includes(x)).reverse();
+      const on = pmProblems(p), rest = liveProblems().filter(x => x.status === 'open' && !on.includes(x));
       const chip = (x, y) => `<button type="button" class="pm-chip ${y ? 'on' : ''}" aria-pressed="${y}" onclick="pmToggle('${x.id}')">${y ? '✓' : '🧩'} ${esc(x.name)}</button>`;
       const act = (fn, ico, t, sub) => `<button type="button" class="fs-edit" onclick="${fn}"><span>${ico}</span><span><b>${t}</b><small>${sub}</small></span></button>`;
       document.getElementById('pmPanel').innerHTML = `
@@ -11781,6 +11783,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        • In sort mode: grabbing the ⠿ handle starts the drag, as does a short press anywhere on the row.
        • In normal lists: a short press on a ritual/task/decision opens sort mode and picks that item up.
        • A promise on Today waits, lifted: move and it is picked up to reorder, let go and its sheet opens (openPromiseMenu).
+       • A problem on the Problems page (Dec 31, 2026): hold a card, then drag; the order is his priority, top first.
+         It is the order of state.problems, so every list to pick a problem from follows it.
        • Saving works as before: order of state.promises and state.tasks (rituals stay together). */
     const PK_LP_MS = 380;
     let pkPress = null, pkDrag = null, pkHold = null, pkSuppressClickUntil = 0, pkLastTouch = 0;
@@ -11795,7 +11799,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
       const t = e.target;
       if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
-      if (currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan' && currentTab !== 'strength') return;
+      if (currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan' && currentTab !== 'strength' && currentTab !== 'problems') return;
       const sortItem = t.closest('.pk-sortable');
       const lp = sortItem ? null : t.closest('[data-lp]');
       if (!sortItem && !lp) return;
@@ -12105,6 +12109,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const ids = keys.map(k => k.slice(2));
         if (!fillSlots(all, b => ids.includes(b.id), ids)) return;
         all.forEach((b, i) => { b.order = i; });
+      } else if (sl === 'pb:active' || sl === 'pb:paused') {
+        const paused = sl === 'pb:paused';
+        fillSlots(state.problems, x => !x.archived && x.status === 'open' && x.paused === paused, keys.map(k => k.slice(2)));
       } else if (sl === 'goals') {
         // ◎ Goals: active goals re-ordered, then order = position (achieved and archived keep theirs after)
         const ids = keys.map(k => k.slice(2));
@@ -14093,7 +14100,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     // ফর্ম আর এডিট শিটে: খাতার সমস্যা এক ট্যাপে, নতুন হলে লিখে
     function renderProbPicker(inputId, val, onInput, selfPid) {
-      const open = liveProblems().filter(x => x.status === 'open').slice().reverse().slice(0, 10);
+      const open = liveProblems().filter(x => x.status === 'open').slice(0, 10); // his order: top priority first
       const chips = open.map(x => `<button type="button" class="prob-pick" data-pid="${x.id}" onclick="pickProbInto('${inputId}', '${x.id}')">🧩 ${esc(x.name)}</button>`).join('');
       return `
         ${chips ? `<div class="prob-picks" id="${inputId}Picks">${chips}</div>` : ''}
@@ -14789,7 +14796,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const pct = st === 'solved' ? 100 : pg.pct;
         const next = st === 'active' ? problemReading(x).t.replace(/<[^>]+>/g, '') : '';
         return `
-          <button type="button" class="pbx-card ${st}" onclick="openProblem('${x.id}')">
+          <button type="button" class="pbx-card ${st} ${st === 'solved' ? '' : 'pk-sortable'}" data-sk="x:${x.id}" onclick="openProblem('${x.id}')">
             <span class="pbx-top"><span class="pbx-name">${pullDot(x.goalId)}${esc(x.name)}</span>${pill}</span>
             ${x.outcome ? `<span class="pbx-out"><em>Goal</em>${esc(x.outcome)}</span>` : ''}
             <span class="pbx-bar"><span style="width:${pct}%"></span></span>
@@ -14797,6 +14804,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             ${next ? `<span class="pbx-next">→ ${next}</span>` : ''}
           </button>`;
       };
+      const sorted = (l, k) => `${l.length > 1 && k === 'active' ? '<div class="pbx-hint">Hold a card and drag it. Most important on top.</div>' : ''}<div class="pk-sort-list" data-sl="pb:${k}">${l.map(card).join('')}</div>`;
       const sec = (label, n) => `<div class="pbx-sec"><span>${label}</span><i>${toBn(n)}</i></div>`;
       box.innerHTML = `
         <div class="pbx">
@@ -14812,8 +14820,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>
           ${live.length ? `<button type="button" class="pbx-new" onclick="openNewProblem()">＋ New problem</button>`
             : fmEmpty('What is in your way?', 'Name a problem in a few words. Then link promises, tasks and decisions to it, and watch it shrink.', 'Sleep · Phone at night', { night: true, e: '🧩', b: '＋ Name your first problem', fn: 'openNewProblem()' })}
-          ${open.length ? sec('Active', open.length) + open.map(card).join('') : ''}
-          ${paused.length ? sec('Paused', paused.length) + paused.map(card).join('') : ''}
+          ${open.length ? sec('Active', open.length) + sorted(open, 'active') : ''}
+          ${paused.length ? sec('Paused', paused.length) + sorted(paused, 'paused') : ''}
           ${unnamed.length ? sec(`Promises without a problem`, unnamed.length) + unnamed.map(p => `<button type="button" class="pbx-un" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><b>Name it →</b></button>`).join('') : ''}
           ${solved.length ? sec('Solved', solved.length) + solved.map(card).join('') : ''}
           ${arch.length ? `<div class="pbx-arch">🗄 Archived · tap to restore<br/>${arch.map(x => `<button type="button" onclick="restoreProblem('${x.id}')">${esc(x.name)} ↺</button>`).join('')}</div>` : ''}
