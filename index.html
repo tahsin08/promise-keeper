@@ -2793,6 +2793,29 @@
     .gp-c b { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
     .gp-c .gl-pill { display: table; margin-top: 5px; }
     .gp-c b.no { font-weight: 600; color: var(--muted); }
+    .gp-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+    .gp-a:empty { display: none; }
+    .gp-a button { min-height: 48px; padding: 0 16px; border: 1.5px solid var(--s-gold); border-radius: 13px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .gp-d { display: block; margin-top: 7px; }
+    .gp-d > span { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: 0.86rem; font-weight: 600; color: var(--text); line-height: 1.45; }
+    .gp-d > span > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .gp-d i { flex-shrink: 0; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--green-bg); color: var(--green); font-style: normal; font-size: 0.75rem; font-weight: 800; }
+    .gp-d em { display: block; font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .gp-c .gp-d small, .gp-c .gp-r small.d { font-weight: 600; color: var(--muted); }
+    .gp-r summary { min-height: 48px; margin-top: -14px; display: flex; align-items: center; font-size: 0.84rem; font-weight: 800; color: var(--i-navy); cursor: pointer; list-style: none; }
+    .gp-r summary::-webkit-details-marker { display: none; }
+    .gp-c .gp-r .gp-n { top: 4px; border-color: var(--green); background: var(--green-bg); color: transparent; }
+    .gp-was { margin: 0 0 7px; font-size: 0.8rem; font-weight: 700; color: var(--green); line-height: 1.45; overflow-wrap: anywhere; }
+    .gp-k { margin: 12px 0 14px; padding: 14px; border: 1.5px solid var(--s-gold); border-radius: 16px; background: var(--s-fffdf7); }
+    .gp-k h4 { margin: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.3px; color: var(--i-8a6416); overflow-wrap: anywhere; }
+    .gp-k .q { margin: 13px 0 5px; font-size: 0.88rem; font-weight: 800; color: var(--i-navy); line-height: 1.4; }
+    .gp-k h4 + .q { margin-top: 6px; }
+    .gp-k p { margin: 0; font-size: 0.98rem; font-weight: 700; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+    .gp-k p.d { font-size: 0.9rem; font-weight: 600; }
+    .gp-k p.ok { margin-top: 6px; color: var(--green); }
+    .gp-k textarea.dz-ans { min-height: 48px; margin: 0 0 8px; }
+    .gp-k .btn.btn-gold { min-height: 48px; }
+    .gp-k .lk-m { margin-top: 14px; }
     .np-pull { min-height: 48px; margin-bottom: 14px; padding: 12px 14px; border-radius: 13px; background: var(--gold-soft); color: var(--text); font-size: 0.88rem; line-height: 1.5; overflow-wrap: anywhere; }
     .np-pull span { color: var(--muted); }
     .gl-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
@@ -4468,7 +4491,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.92'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.93'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -14116,7 +14139,7 @@
        • Goal path (Tahsin, Dec 31, 2026): four optional lines inside a Pull, see “🎯 The goal path” below. A Pull is where energy goes
          and does not finish (salah, family: left empty); a goal is where he wants to get there.
        Data: the Goals store is kept as the Pulls store, so nothing is lost and every old link still works.
-         goals[] {id, title, why, far, milestone, target, wk{text, start}, status:'active'|'achieved', achievedISO, archived, archivedISO,
+         goals[] {id, title, why, far, milestone, target, wk{text, start}, done[{text, iso}], reached[{text, target, iso, done[]}], fit, status:'active'|'achieved', achievedISO, archived, archivedISO,
                   created, order, kind:'chosen'|'uninvited', hits{iso:n}}
          goalFocus {id, since} (kept, no longer used) · pullDay {iso, id} · pullReview {lastISO, log[{iso, order[]}]}
          promise.goalId · behavior.goalId · task.goalId (all tasks) · problem.goalId
@@ -14131,6 +14154,10 @@
         ['why', 'far', 'milestone', 'target', 'achievedISO', 'archivedISO'].forEach(k => { if (typeof g[k] !== 'string') g[k] = ''; });
         if (!isObj(g.wk)) g.wk = {};
         if (typeof g.wk.text !== 'string') g.wk.text = '';
+        const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '', list = l => (Array.isArray(l) ? l : []).filter(x => isObj(x) && typeof x.text === 'string' && x.text).map(x => Object.assign(x, { iso: day(x.iso) }));
+        g.done = list(g.done);
+        g.reached = list(g.reached).map(x => Object.assign(x, { target: day(x.target), done: list(x.done) }));
+        g.fit = day(g.fit);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(g.wk.start || '')) g.wk.start = g.wk.text ? goalWeekStart(getLocalTodayISO()) : '';
         if (g.target && !/^\d{4}-\d{2}-\d{2}$/.test(g.target)) g.target = '';
         if (g.status !== 'achieved') g.status = 'active';
@@ -14698,6 +14725,7 @@
       g.title = title;
       g.why = (ge.why || '').trim();
       gpWrite(g, ge);
+      gpUndoOff();
       g.ifThen = g.ifThen || '';
       if (/^#[0-9a-f]{6}$/i.test(ge.color || '')) g.color = ge.color;
       const wasWon = g.status === 'achieved';
@@ -14760,6 +14788,10 @@
                                               takes about two months, so it is not made new every week
        Today shows one path, the highest ranked Pull that has one, as one line in Today's Vital Few, over the decisions.
        No score, no percentage, no red mark: an unfinished week only goes on.
+       How it moves: a week's result that is done goes to g.done (“Done so far”, it only grows); a reached milestone takes that list
+         with it into g.reached and leaves its place empty for the next one. Three questions, once a week, at the top of the weekly
+         look back: is last week's work done, what is the one result of this week, does the daily change still fit (g.fit = the week
+         he last said yes). On Today the line itself asks “Is it done?” once the week is over, and leads there.
        ===================================================================== */
     function gpHas(g) { return !!(g.far || g.milestone || g.wk.text); }
     function gpTop() { return activeGoals().find(gpHas) || null; }
@@ -14783,14 +14815,14 @@
       const today = getLocalTodayISO(), g = findGoal(ge.id), all = livePromises(), on = all.filter(p => ge.p.includes(p.id));
       const by = gpBy(g && g.wk.text && !gpLate(g) ? g.wk.start : gpWeekFor(today));
       const ta = (k, id, ph) => `<textarea id="${id}" class="dz-ans" rows="1" maxlength="200" oninput="ge.${k}=this.value; autoGrow(this)" placeholder="${ph}">${esc(ge[k])}</textarea>`;
-      const step = (n, name, ask, html, id, cls) => `<div class="gp-s ${cls || ''}"><span class="gp-n">${toBn(n)}</span><label class="gp-l" ${id ? `for="${id}"` : ''}>${name} <span>· ${ask}</span></label>${html}</div>`;
+      const step = (n, name, ask, html, id, cls) => `<div class="gp-s ${cls || ''}" ${n === 3 ? 'id="gpWeek"' : n === 4 ? 'id="gpDay"' : ''}><span class="gp-n">${toBn(n)}</span><label class="gp-l" ${id ? `for="${id}"` : ''}>${name} <span>· ${ask}</span></label>${html}</div>`;
       const other = p => { const o = p.goalId && p.goalId !== ge.id ? findGoal(p.goalId) : null; return o && !o.archived ? ` <span style="color:var(--muted); font-size:0.75rem;">(now in 🧲 ${esc(fmCut(o.title, 22))})</span>` : ''; };
       return `
         <div class="ed-sec" id="gpSec">
           <div class="ed-sec-title">🎯 Goal path <span class="field-sub">(optional)</span></div>
           <div class="ed-sec-sub">From the goal down to your day. Leave 1, 2 and 3 empty for what never ends, like Salah or family.</div>
           ${step(1, 'Goal', 'where do I want to get?', ta('far', 'glfFar', 'e.g. Run 10 km without stopping'), 'glfFar')}
-          ${step(2, 'Next milestone', 'only the next one', ta('milestone', 'glfGoal', 'e.g. Run 5 km') + `<div class="gp-by"><label for="glfTarget">By when</label><input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" /></div>`, 'glfGoal')}
+          ${step(2, 'Next milestone', 'only the next one', (g && !g.milestone && g.reached.length ? `<div class="gp-was">🏁 Reached: ${esc(g.reached[g.reached.length - 1].text)}</div>` : '') + ta('milestone', 'glfGoal', 'e.g. Run 5 km') + `<div class="gp-by"><label for="glfTarget">By when</label><input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" /></div>`, 'glfGoal')}
           ${step(3, 'This week', `one result by ${by}`, ta('wk', 'glfWk', 'e.g. Run 2 km three times'), 'glfWk', 'on')}
           ${step(4, 'Every day', 'what changes in my day?', `
             ${on.map(p => `<div class="gp-p">🎯 ${esc(p.title)}</div>`).join('')}
@@ -14813,21 +14845,116 @@
       const row = (name, html, cls) => `<div class="gp-s ${cls || ''}"><span class="gp-n"></span><small>${name}</small>${html}</div>`;
       return `<div class="gp-c">
           ${g.far ? row('Goal', `<b>${esc(g.far)}</b>`) : ''}
-          ${g.milestone ? row('Next milestone', `<b>${esc(g.milestone)}</b>${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}`) : row('Next milestone', '<b class="no">Not written yet</b>')}
-          ${row(g.wk.text ? gpLate(g) ? 'From last week' : `This week · by ${gpBy(g.wk.start)}` : 'This week', g.wk.text ? `<b>${esc(g.wk.text)}</b>` : '<b class="no">Not written yet</b>', 'on')}
+          ${gpReachedHtml(g)}
+          ${g.milestone ? row('Next milestone', `<b>${esc(g.milestone)}</b>${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}${gpDoneHtml(g.done, 3)}<span class="gp-a">${gpBtn(`gpReach('${g.id}')`, '🏁 Reached')}</span>`) : row('Next milestone', `<b class="no">Not written yet</b>${gpDoneHtml(g.done, 3)}`)}
+          ${row(g.wk.text ? gpLate(g) ? 'From last week' : `This week · by ${gpBy(g.wk.start)}` : 'This week', g.wk.text ? `<b>${esc(g.wk.text)}</b><span class="gp-a">${gpBtn(`gpDone('${g.id}')`, '✓ Done')}${gpLate(g) ? gpBtn(`gpCarry('${g.id}')`, 'Carry it on') : ''}</span>` : '<b class="no">Not written yet</b>', 'on')}
           ${row('Every day', days.length ? `${days.slice(0, 2).map(p => `<b>${esc(p.title)}</b>`).join('')}${days.length > 2 ? `<b class="no">+${toBn(days.length - 2)} more</b>` : ''}` : '<b class="no">No promise yet</b>')}
         </div>`;
     }
     // One line at the head of Today's Vital Few
+    function gpFrom(g) { return addDaysISO(g.wk.start, 7) === goalWeekStart(getLocalTodayISO()) ? 'From last week' : `From the week of ${formatDateBn(g.wk.start)}`; }
     function gpTodayHtml() {
       const g = gpTop();
       if (!g) return '';
       const w = g.wk.text;
-      return `<button type="button" class="gp-now" onclick="gpGo('${g.id}')"><small>🎯 ${w ? gpLate(g) ? 'From last week' : `This week · by ${gpBy(g.wk.start)}` : g.milestone ? 'Next milestone' : 'Goal'}</small><b>${esc(w || g.milestone || g.far)}</b>${w ? '' : '<em>Write this week’s one result ›</em>'}</button>`;
+      return `<button type="button" class="gp-now" onclick="${gpLate(g) ? 'lkGo()' : `gpGo('${g.id}')`}"><small>🎯 ${w ? gpLate(g) ? gpFrom(g) : `This week · by ${gpBy(g.wk.start)}` : g.milestone ? 'Next milestone' : 'Goal'}</small><b>${esc(w || g.milestone || g.far)}</b>${w ? gpLate(g) ? '<em>Is it done? ›</em>' : '' : '<em>Write this week’s one result ›</em>'}</button>`;
     }
     function gpGo(id, field) {
       openGoal(id);
       setTimeout(() => { const s = document.getElementById(field || 'gpSec'), b = document.querySelector('#goalPanel .sheet-body'); if (s && b) b.scrollTop += s.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }, 60);
+    }
+    function gpBtn(fn, t) { return `<button type="button" onclick="event.stopPropagation(); ${fn}">${t}</button>`; }
+    function gpDoneHtml(list, top) {
+      const n = list.length, l = list.slice(-(top || n)).reverse();
+      return n ? `<span class="gp-d">${top ? '<em>Done so far</em>' : ''}${l.map(x => `<span><i>✓</i><span>${esc(x.text)}</span>${x.iso ? `<small>${formatDateBn(x.iso)}</small>` : ''}</span>`).join('')}${n > l.length ? `<em>+${toBn(n - l.length)} before these</em>` : ''}</span>` : '';
+    }
+    function gpReachedHtml(g) {
+      const n = g.reached.length;
+      return n ? `<details class="gp-s gp-r" ${g.milestone ? '' : 'open'} onclick="event.stopPropagation()"><summary><span class="gp-n">✓</span>🏁 Reached (${toBn(n)})</summary>
+          ${g.reached.slice().reverse().map((m, i) => `<b>${esc(m.text)}</b><small class="d">${m.iso ? formatDateBn(m.iso) : ''}</small>${gpDoneHtml(m.done)}${!g.milestone && !i ? `<span class="gp-a">${gpBtn(`gpNotYet('${g.id}')`, '↺ Not reached yet')}</span>` : ''}`).join('')}</details>` : '';
+    }
+    function gpClose(g) { g.done.push({ text: g.wk.text, iso: getLocalTodayISO() }); g.wk = { text: '', start: '' }; }
+    function gpDone(id) {
+      const g = findGoal(id);
+      if (!g || !g.wk.text) return;
+      const snap = JSON.stringify(state);
+      gpClose(g);
+      saveState();
+      buzz([10]);
+      renderAll();
+      fmShowUndo('✓ Done. It is in “Done so far”', snap);
+    }
+    function gpCarry(id) {
+      const g = findGoal(id);
+      if (!g || !g.wk.text) return;
+      const snap = JSON.stringify(state);
+      g.wk.start = gpWeekFor(getLocalTodayISO());
+      saveState();
+      renderAll();
+      fmShowUndo(`It goes on, by ${gpBy(g.wk.start)}`, snap);
+    }
+    let gpDraft = ''; // half written in the look back: another tap there must not lose it
+    function gpUndoOff() { document.getElementById('fmUndo').classList.remove('show'); } // an older Undo must not take back what he wrote after it
+    function gpAsk(id) {
+      const g = findGoal(id), el = document.getElementById('gpWkIn'), t = gpLine(el && el.value);
+      if (!g) return;
+      if (!t) { if (el) el.focus(); showToast('Write it in one line first.'); return; }
+      gpSetWeek(g, t);
+      gpDraft = '';
+      gpUndoOff();
+      saveState();
+      buzz([10]);
+      renderAll();
+      showToast(`🎯 On Today until ${gpBy(g.wk.start)}`);
+    }
+    function gpFit(id, ok) {
+      const g = findGoal(id);
+      if (!g) return;
+      g.fit = goalWeekStart(getLocalTodayISO());
+      saveState();
+      renderAll();
+      if (!ok) { gpGo(id, 'gpDay'); ge.pick = true; renderGoalEditor(); }
+    }
+    // The milestone and what was done for it move together; the week it was reached in closes with it
+    function gpReach(id) {
+      const g = findGoal(id);
+      if (!g || !g.milestone) return;
+      const snap = JSON.stringify(state);
+      if (g.wk.text) gpClose(g);
+      g.reached.push({ text: g.milestone, target: g.target, iso: getLocalTodayISO(), done: g.done });
+      Object.assign(g, { milestone: '', target: '', done: [] });
+      saveState();
+      buzz([15, 40, 15]);
+      renderAll();
+      gpGo(id);
+      fmShowUndo('🏁 Reached', snap);
+    }
+    function gpNotYet(id) {
+      const g = findGoal(id), m = g && !g.milestone && g.reached.pop();
+      if (!m) return;
+      Object.assign(g, { milestone: m.text, target: g.target || m.target, done: m.done.concat(g.done) });
+      gpUndoOff();
+      saveState();
+      renderAll();
+      showToast('↺ It is the next milestone again');
+    }
+    // The three questions of the week, at the top of the weekly look back
+    function gpLookHtml() {
+      const g = fmRepOff >= -1 ? gpTop() : null;
+      if (!g) return '';
+      const today = getLocalTodayISO(), wk = goalWeekStart(today), late = gpLate(g), w = g.wk.text, last = g.done[g.done.length - 1], days = gpDaily(g), next = gpWeekFor(today);
+      return `<div class="gp-k" id="gpLook">
+          <h4>🎯 ${esc(g.title)}</h4>
+          ${w ? `<div class="q">${late ? `${gpFrom(g)}: is it done?` : `This week’s one result · by ${gpBy(g.wk.start)}`}</div><p>${esc(w)}</p>
+            <div class="lk-b">${gpBtn(`gpDone('${g.id}')`, '✓ Done')}${late ? gpBtn(`gpCarry('${g.id}')`, 'Carry it on') : gpBtn(`gpGo('${g.id}', 'gpWeek')`, 'Change it')}</div>`
+          : `${last && last.iso === today ? `<p class="ok">✓ ${esc(last.text)}</p>` : ''}<div class="q">What is the one result of ${next > wk ? 'the week ahead' : 'this week'}?</div>
+            <textarea id="gpWkIn" class="dz-ans" rows="1" maxlength="200" oninput="gpDraft = this.value; autoGrow(this)" aria-label="This week’s one result" placeholder="One line, done by ${gpBy(next)}">${esc(gpDraft)}</textarea>
+            <button type="button" class="btn btn-gold btn-sm" onclick="gpAsk('${g.id}')">Save</button>`}
+          <div class="q">Every day: does it still fit?</div>
+          ${days.length ? `<p class="d">${days.slice(0, 3).map(p => esc(p.title)).join('<br/>')}</p>${g.fit === wk ? '<div class="lk-n" style="margin:4px 0 0;">✓ It stays. Keep it the same until the milestone.</div>' : `<div class="lk-b">${gpBtn(`gpFit('${g.id}', true)`, 'Keep it')}${gpBtn(`gpFit('${g.id}', false)`, 'Change it')}</div>`}`
+          : `<div class="lk-b" style="grid-template-columns:1fr;">${gpBtn(`gpFit('${g.id}', false)`, 'Choose a promise for it ›')}</div>`}
+          <button type="button" class="lk-m ok" onclick="${g.milestone ? `gpReach('${g.id}')` : `gpGo('${g.id}')`}"><span>${g.milestone ? `🏁 Reached “${esc(fmCut(g.milestone, 60))}”?` : 'Write the next milestone'}</span><i>›</i></button>
+        </div>`;
     }
     // What had only an Identity until Dec 31, 2026 needs a Pull once, or it counts as “Not tied to a Pull”. Gone when none is left
     function gpNoPullHtml() {
@@ -18164,8 +18291,8 @@
       { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, beside your ranking. ▲ is more than its rank, ▼ is less.', where: 'Today › Attention Map',
         auto: () => false },
 
-      { id: 'w_look', ph: 'week', t: 'Which decisions brought a big result?', d: 'Mark each decision Big or Small. Turn a big one into a promise, so it happens again.', where: '☰ › Weekly Report',
-        auto: () => (state.look.last || '') >= addDaysISO(goalWeekStart(getLocalTodayISO()), -1) && !lkDue().length },
+      { id: 'w_look', ph: 'week', t: 'Look back, then set the week', d: 'Say if last week’s work is done and write this week’s one result. Then mark each decision Big or Small, and turn a big one into a promise.', where: '☰ › Weekly Report',
+        auto: () => (state.look.last || '') >= addDaysISO(goalWeekStart(getLocalTodayISO()), -1) && !lkDue().length && !lkLeft().goal },
       { id: 'w_rev', ph: 'week', t: 'Review and re-rank your Pulls', d: 'Compare where attention went with your ranking. Move a Pull up or down, or keep the ranking.', where: '☰ › Pulls Review',
         auto: () => (state.pullReview.lastISO || '') >= goalWeekStart(getLocalTodayISO()) },
       { id: 'w_inbox', ph: 'week', t: 'Empty the Inbox', d: 'Turn the ideas worth keeping into promises or tasks; set the rest aside.', where: '☰ › Inbox',
@@ -18404,7 +18531,7 @@
           <div class="um-qa">
             <div><b>Why keep both?</b><span>Problems show only what is wrong. Your family is not a problem, but it needs your energy. Pulls show if it gets its share.</span></div>
             <div><b>What about phone and scrolling?</b><span>You would not rank them as important, so they are not Pulls. Write what goes wrong as a Problem: “I scroll in bed”.</span></div>
-            <div><b>What about a goal, like “Run 5 km”?</b><span>Nothing is wrong there, so it is not a Problem. Open its Pull and fill the Goal path: the goal, the next milestone, this week’s one result, and the promise that changes your day. This week’s result then stands over your decisions on Today.</span></div>
+            <div><b>What about a goal, like “Run 5 km”?</b><span>Nothing is wrong there, so it is not a Problem. Open its Pull and fill the Goal path: the goal, the next milestone, this week’s one result, and the promise that changes your day. This week’s result then stands over your decisions on Today. On Saturday you say if it is done. When the milestone is reached, tap 🏁 and write the next one.</span></div>
           </div>
         </div>
 
@@ -18430,7 +18557,7 @@
 
         <div class="um-sec" id="um-week">
           <h3>Every week: look back twice</h3>
-          ${umStep('w_look', '1', { when: 'Saturday', name: 'Find your big results', text: 'Mark each decision Big or Small. Turn a big one into a promise, so it happens again.', go: 'Weekly Report' })}
+          ${umStep('w_look', '1', { when: 'Saturday', name: 'Look back, then set the week', text: 'With a goal: is last week’s work done, what is this week’s one result, does your daily promise still fit? Then mark each decision Big or Small, and turn a big one into a promise.', go: 'Weekly Report' })}
           ${umStep('w_rev', '2', { when: 'Thursday or Friday', name: 'Compare your ranking',
             text: 'See your ranking beside where your energy really went.',
             pic: `<div class="um-pic um-gap" role="img" aria-label="Example: Family is ranked first but came third"><small>Your ranking</small><small>Your week</small><div><span class="hi">1 Family</span><span>2 Health</span><span>3 Work</span></div><svg viewBox="0 0 56 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17L56 95" stroke="var(--s-gold)" stroke-width="3"/><path d="M0 56L56 56M0 95L56 17" stroke="var(--l-d9c9a0)" stroke-width="2"/></svg><div><span>1 Work</span><span>2 Health</span><span class="hi">3 Family</span></div></div>`,
@@ -18897,7 +19024,7 @@
       const wk = goalWeekStart(today);
       if (activeGoals().length > 1 && last < wk && (wd === 4 || wd === 5 || (last && last < addDaysISO(today, -7)))) out.push('pullrev');
       if ((wd === 4 || wd === 5) && svDueN('inbox')) out.push('inbox');
-      if ((wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) || lkLeft().dec || lkLeft().auto) out.push('weekrep');
+      if ((wd === 6 && state.fm.repSeen !== wk && state.goals.some(g => !g.archived)) || lkLeft().dec || lkLeft().auto || lkLeft().goal) out.push('weekrep');
       if (parseISO(today).getDate() <= 3 && fm2StoryCard()) out.push('story');
       return out;
     }
@@ -19446,7 +19573,7 @@
     // What the weekly look back still holds: decisions to judge, and whether Automate was looked at this week
     function lkLeft() {
       const wk = goalWeekStart(getLocalTodayISO()), dec = lkDue().length;
-      return { dec, auto: state.setupCompleted && state.look.hide !== wk && state.auto.week < wk ? autoItems().filter(i => !i.x.stop).length : 0 };
+      return { dec, goal: state.look.hide !== wk && !!gpTop() && gpLate(gpTop()), auto: state.setupCompleted && state.look.hide !== wk && state.auto.week < wk ? autoItems().filter(i => !i.x.stop).length : 0 };
     }
     function lkDue() {
       const L = state.look, wk = goalWeekStart(getLocalTodayISO());
@@ -19456,10 +19583,10 @@
     /* ---------- the card on Today, and the way there ---------- */
     function lkCard() {
       const n = lkLeft();
-      if (!n.dec && !n.auto) return '';
+      if (!n.dec && !n.auto) return ''; // last week's work asks from its own line over Today's Vital Few
       return `
           <div class="fm-card lk-c">
-            <button type="button" class="fm-card-m" onclick="lkGo()"><b>◆ ${n.dec ? 'Which decision brought a big result?' : 'Your weekly look back'}</b><small>${[n.dec ? `${toBn(n.dec)} finished last week` : '', n.auto ? `${toBn(n.auto)} in Automate` : ''].filter(Boolean).join(' · ')} · one minute</small></button>
+            <button type="button" class="fm-card-m" onclick="lkGo()"><b>${n.dec ? '◆ Which decision brought a big result?' : '◆ Your weekly look back'}</b><small>${[n.dec ? `${toBn(n.dec)} finished last week` : '', n.auto ? `${toBn(n.auto)} in Automate` : ''].filter(Boolean).join(' · ')} · one minute</small></button>
             <button type="button" class="fm-card-b" onclick="lkGo()">Look</button>
             <button type="button" class="fm-x" onclick="lkHide()" aria-label="Hide for this week">✕</button>
           </div>`;
@@ -19496,7 +19623,7 @@
     function lkHtml() {
       const W = lkWeek(fmRepOff), n = W.rows.length, open = W.rows.filter(r => !r.v).length, now = fmRepOff === 0;
       const left = W.left ? '<div class="lk-n" style="margin:6px 0 0;">Worship, and what is tied to it, is not asked about here.</div>' : '';
-      const head = enWeekHtml(W.start, W.end) + '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
+      const head = gpLookHtml() + enWeekHtml(W.start, W.end) + '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
       const auto = lkAutoHtml();
       if (!n) return `<div class="lk" id="lkBox">${head}${fmEmpty(now ? 'No finished decision to look at yet' : 'No finished decision to look at in this week', 'What you tick in Today’s Vital Few and in Leap Decisions comes here.', '', { e: '◆' })}${left}${auto}</div>`;
       const made = lkMade(), top = lkAll || n <= LK_TOP + 1 ? W.rows : W.rows.slice(0, LK_TOP);
