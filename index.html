@@ -3139,6 +3139,15 @@
     .gl-more-row span { flex: 1; min-width: 0; font-size: 0.84rem; font-weight: 700; color: var(--i-navy); overflow-wrap: anywhere; }
     .gl-more-row small { display: block; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
     .gl-more-row .btn { width: auto; flex-shrink: 0; }
+    /* What used to be uninvited Pulls: a read-only record in Recently archived */
+    .ux-ar.pu-old { display: block; padding: 0 12px; }
+    .pu-old summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 0; cursor: pointer; list-style: none; }
+    .pu-old summary::-webkit-details-marker { display: none; }
+    .pu-old summary i { font-style: normal; color: var(--muted); }
+    .pu-old[open] summary i { transform: rotate(180deg); }
+    .pu-old p, .pu-old ul { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+    .pu-old ul { padding-left: 18px; }
+    .pu-old .ux-ar-b { width: 100%; min-height: 48px; margin: 4px 0 12px; }
     .gl-line { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: var(--card); border: 1px solid var(--l-e3cf9e); border-left: 4px solid var(--gold); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; box-shadow: var(--shadow); color: var(--text); }
     .gl-line-k { flex-shrink: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
     .gl-line-t { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 800; color: var(--i-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3156,7 +3165,7 @@
     .gl-mom b { font-size: 1.4rem; color: var(--i-navy); line-height: 1; }
     .gl-mom span { font-size: 0.78rem; color: var(--i-5a4512); line-height: 1.4; }
     .goal-pick-lbl { display: block; }
-    /* 🧲 Pulls (Tahsin, Dec 21, 2026): ranked Pulls, Today's Pull, Attention Map, uninvited Pulls, weekly review */
+    /* 🧲 Pulls (Tahsin, Dec 21, 2026): ranked Pulls, Today's Pull, Attention Map, weekly review */
     .pl-line { border-left-color: var(--pc, var(--gold)); }
     .pl-line .gl-line-k { color: var(--pc, var(--gold)); }
     .pl-card { border-left-color: var(--pc, var(--gold)); }
@@ -3205,30 +3214,6 @@
     .pp-name { flex: 1; min-width: 0; font-size: 0.9rem; font-weight: 800; color: var(--i-navy); overflow-wrap: anywhere; }
     .pp-name small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
     .pp-mark { flex-shrink: 0; font-size: 0.82rem; font-weight: 800; color: var(--gold); }
-    .pu-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 12px 10px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .pu-k { font-size: 0.75rem; font-weight: 800; letter-spacing: 1.3px; color: var(--red); }
-    .pu-s { font-size: 0.76rem; color: var(--muted); line-height: 1.45; margin: 3px 0 8px; }
-    .pu-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--l-f0ead9); padding: 7px 0; }
-    .pu-main { flex: 1; min-width: 0; font-family: inherit; text-align: left; background: none; border: none; padding: 0; cursor: pointer; color: inherit; }
-    .pu-main b { display: block; font-size: 0.86rem; color: var(--i-navy); overflow-wrap: anywhere; }
-    .pu-main small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
-    .pu-plus { flex-shrink: 0; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; border-radius: 10px; padding: 8px 12px; border: 1px solid var(--l-f0c9c9); background: var(--red-bg); color: var(--red); }
-    .pu-plus:active { transform: scale(0.96); }
-    .pu-plus.soft { border-color: var(--border); background: var(--s-f7f3e8); color: var(--i-navy); }
-    .pu-add { display: block; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: none; border: 1px dashed var(--l-e1c5c5); border-radius: 12px; padding: 9px 12px; margin-top: 6px; font-size: 0.8rem; font-weight: 800; color: var(--red); }
-    .pu-add span { font-weight: 600; color: var(--muted); }
-    .pu-cap { margin: 4px 0 12px; }
-    .pu-cap-t { font-size: 0.75rem; font-weight: 800; color: var(--muted); letter-spacing: 0.3px; margin-bottom: 6px; }
-    .pu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pu-chip { font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 6px 12px; border: 1px solid var(--l-f0c9c9); background: var(--red-bg); color: var(--red); }
-    .pu-chip b { margin-left: 3px; }
-    .pu-chip.add { background: var(--card); border-style: dashed; color: var(--muted); border-color: var(--border); }
-    .pu-today { display: flex; align-items: center; gap: 12px; background: var(--red-bg); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
-    .pu-today > div { flex: 1; text-align: center; }
-    .pu-today b { display: block; font-size: 1.6rem; color: var(--red); line-height: 1.1; }
-    .pu-today span { font-size: 0.75rem; color: var(--i-7a4040); }
-    .pu-today button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--l-f0c9c9); background: var(--card); color: var(--red); font-size: 1.2rem; font-weight: 800; cursor: pointer; font-family: inherit; }
-    .pu-today button.plus { background: var(--s-red); color: #fff; border-color: var(--red); }
     .pr-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 18px 16px 16px; margin-bottom: 12px; background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.3); box-shadow: 0 12px 28px rgba(15, 29, 54, 0.16); }
     .pr-range { font-size: 0.78rem; color: #aebbd2; margin-top: 4px; }
     .pr-stats { display: flex; gap: 8px; }
@@ -3252,10 +3237,6 @@
     .pr-none { font-size: 0.76rem; color: var(--muted); background: var(--s-f7f3e8); border-radius: 10px; padding: 8px 10px; margin-top: 6px; line-height: 1.45; }
     .pr-foot { display: flex; gap: 8px; margin-top: 12px; }
     .pr-foot .btn { flex: 1; }
-    .pr-un { display: flex; justify-content: space-between; gap: 10px; font-size: 0.84rem; padding: 7px 0; border-top: 1px solid var(--l-f0ead9); }
-    .pr-un:first-of-type { border-top: none; }
-    .pr-un span { color: var(--i-navy); font-weight: 700; overflow-wrap: anywhere; }
-    .pr-un b { color: var(--red); }
     /* 🧭 Focus Loop: next-step line on Today, guide page, first-run walkthrough (Tahsin, Dec 21, 2026) */
     .nx-line { display: flex; align-items: stretch; gap: 0; margin-bottom: 10px; background: var(--p-navy); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
     .nx-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; background: none; border: none; color: #fff; font-family: inherit; text-align: left; padding: 10px 4px 10px 13px; cursor: pointer; }
@@ -3367,6 +3348,7 @@
     /* Quick capture sheet */
     .fm-qd { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .fm-qd button { display: flex; align-items: center; gap: 9px; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 10px 11px; font-family: inherit; cursor: pointer; color: var(--text); min-height: 58px; }
+    .fm-qd > button:last-child { grid-column: 1 / -1; }
     .fm-qd button:active { background: var(--gold-soft); }
     .fm-qdec { grid-column: 1 / -1; display: flex; background: var(--card); border: 1.5px solid var(--gold); border-radius: 13px; overflow: hidden; }
     .fm-qdec button { flex: 1 1 54%; min-width: 0; border: none; border-radius: 0; background: none; }
@@ -3394,7 +3376,6 @@
     .fm-chb { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 8px 13px 8px 10px; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--i-navy); cursor: pointer; }
     .fm-chb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .fm-chb i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
-    .fm-chb.u i { border-radius: 2px; transform: rotate(45deg); width: 8px; height: 8px; }
     .fm-chb.on { border-color: var(--c); box-shadow: 0 0 0 2px var(--c) inset; background: var(--gold-soft); }
     .fm-chb.f, .fm-chb.o { font-weight: 600; color: var(--text); }
     .fm-che { font-size: 0.95rem; line-height: 1; }
@@ -3536,10 +3517,8 @@
     .fm-ck-b { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 15px; padding: 15px 16px; font-family: inherit; font-size: 1.02rem; font-weight: 700; color: #fff; cursor: pointer; transition: background 0.15s; }
     .fm-ck-b:active { background: rgba(255, 255, 255, 0.14); }
     .fm-ck-b i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); }
-    .fm-ck-b.u i { border-radius: 3px; transform: rotate(45deg); width: 11px; height: 11px; }
     .fm-ck-g.sm .fm-ck-b { width: auto; padding: 9px 13px; font-size: 0.86rem; font-weight: 600; border-radius: 999px; gap: 7px; color: #dfe5f0; }
     .fm-ck-g.sm .fm-ck-b i { width: 9px; height: 9px; }
-    .fm-ck-g.sm .fm-ck-b.u i { width: 8px; height: 8px; }
     .fm-ck-l { font-size: 0.75rem; letter-spacing: 1.2px; font-weight: 800; color: #8f9bb3; margin: 18px 0 8px; text-transform: uppercase; }
     .fm-ck-skip { margin-top: auto; padding-top: 22px; background: none; border: none; color: #aeb8cc; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: center; }
     /* Undo bar (same look as the Inbox one) */
@@ -3560,48 +3539,7 @@
     .pm-row.over .pm-n { color: var(--red); }
     .pm-row.over .pm-track { box-shadow: inset 0 0 0 1px rgba(181, 58, 58, 0.55); background: var(--s-f8e6e3); }
     .pm-over { display: block; margin-top: 4px; font-size: 0.75rem; font-weight: 800; color: var(--red); font-style: normal; }
-    .pu-lim { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--l-f0ead9); padding: 8px 0 2px; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
-    .pu-lim select { width: auto !important; margin: 0 !important; padding: 5px 8px !important; font-size: 0.78rem !important; }
-    .pu-main small .f2-tag { color: var(--i-8a5a1c); font-weight: 700; }
-    .pu-main small .f2-tag.over { color: var(--red); }
-    /* If-Then plan card */
-    .modal-bg.f2-if-bg { z-index: 260; }
-    .f2-if-panel { padding: 0 !important; overflow: hidden; }
-    .f2-if { position: relative; padding: 22px 20px 18px; }
-    .f2-if-x { position: absolute !important; top: 12px !important; right: 12px !important; }
-    .f2-if-k { font-size: 0.75rem; letter-spacing: 1.5px; font-weight: 800; color: var(--gold); }
-    .f2-if-q { font-size: 1.25rem; font-weight: 800; color: var(--i-navy); margin: 6px 34px 12px 0; line-height: 1.25; overflow-wrap: anywhere; }
-    .f2-if-q span { font-size: 0.78rem; font-weight: 700; color: var(--red); background: var(--s-f8e6e3); border-radius: 999px; padding: 2px 8px; vertical-align: middle; white-space: nowrap; }
-    .f2-if-plan { background: var(--s-fbf6ea); border: 1px solid var(--l-ecdcb5); border-left: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; font-size: 1.02rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
-    .f2-if-plan small { display: block; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
-    .f2-if-plan b { color: var(--i-navy); }
-    .f2-if-back { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); margin: 10px 2px 0; }
-    .f2-if-back i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
-    .f2-if-back b { color: var(--i-navy); }
-    .f2-if-acts { display: flex; gap: 8px; margin-top: 14px; }
-    .f2-if-acts .btn { flex: 1; margin: 0; }
-    .f2-if-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 0.75rem; color: var(--muted); }
-    .f2-if-foot button { background: none; border: none; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: var(--i-navy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; flex-shrink: 0; }
-    .f2-if-why { font-size: 0.84rem; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
-    .f2-if-pre, .f2-pre { font-size: 0.88rem; color: var(--text); margin: 4px 0 6px; overflow-wrap: anywhere; }
-    .f2-if-pre b, .f2-pre b { color: var(--i-navy); }
-    .f2-ideas { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
-    .f2-ideas button { font-family: inherit; font-size: 0.75rem; font-weight: 600; color: var(--i-navy); background: var(--s-f4efe3); border: 1px solid var(--l-e7dcc4); border-radius: 999px; padding: 5px 10px; cursor: pointer; text-align: left; }
-    .f2-ideas button:active { background: var(--s-ece3cf); }
-    .f2-ifst { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
-    /* Drift Forecast */
-    .f2-drift { border-left: 3px solid var(--red); }
-    .f2-drift .fm-card-m small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .f2-dr-s { font-size: 0.8rem; color: var(--muted); margin: -2px 0 10px; line-height: 1.4; }
-    .f2-dr-r { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid var(--l-f0ead9); }
-    .f2-dr-h { width: 52px; flex-shrink: 0; font-size: 0.8rem; font-weight: 800; color: var(--red); }
-    .f2-dr-n { flex: 1 1 40%; min-width: 0; }
-    .f2-dr-n b { display: block; font-size: 0.84rem; color: var(--i-navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .f2-dr-n small { display: block; font-size: 0.75rem; color: var(--muted); }
-    .f2-dr-bar { flex: 1 1 30%; height: 6px; background: var(--s-f1ece0); border-radius: 4px; overflow: hidden; }
-    .f2-dr-bar i { display: block; height: 100%; background: repeating-linear-gradient(135deg, #d77a7a 0 4px, #c25e5e 4px 8px); }
-    .f2-dr-p { width: 36px; text-align: right; font-size: 0.78rem; font-weight: 800; color: var(--i-navy); }
-    .f2-dr-ok { font-size: 0.86rem; color: var(--i-2f6b4f); background: var(--s-e9f4ed); border-radius: 12px; padding: 10px 12px; line-height: 1.45; }
     /* Deep Focus */
     .modal-bg.f2-deep-bg { padding: 0; align-items: stretch; justify-content: stretch; background: #0b1528; z-index: 250; }
     .f2-deep { position: relative; width: 100%; max-width: 560px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: calc(24px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 30%, rgba(243, 198, 95, 0.12), transparent 55%), linear-gradient(170deg, #0b1528 0%, #0f1d36 60%, #13264a 100%); color: #e8ecf4; animation: pkFade 0.3s ease; overflow-y: auto; }
@@ -3889,8 +3827,6 @@
     .sheet-close, .fd-close { width: 44px !important; height: 44px !important; }
     .sheet-close { top: 8px !important; right: 8px !important; }
     .q-btn { min-width: 48px; min-height: 48px; }
-    .pu-plus { min-width: 56px; min-height: 48px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-    .pu-plus small { font-size: 0.75rem; font-weight: 700; line-height: 1; opacity: 0.85; }
     .nav-btn { min-height: 52px; font-size: 0.75rem; }
     .seg-btn { min-height: 48px; }
     .mini-link { min-height: 40px; }
@@ -4030,7 +3966,7 @@
     .vz-go .vz-b { animation: vzUp 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms); }
     .vz-go .vz.dense .vz-b { animation-delay: calc(var(--i) * 14ms); }
     .vz-go .vz-b > b { animation: vzIn 0.3s 0.5s both; }
-    .vz-go .fm-rep-bar i, .vz-go .pm-track i, .vz-go .f2-dr-bar i, .vz-go .f3-cal-r i { transform-origin: 0 50%; animation: vzWide 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .vz-go .fm-rep-bar i, .vz-go .pm-track i, .vz-go .f3-cal-r i { transform-origin: 0 50%; animation: vzWide 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
     @media (prefers-reduced-motion: reduce) { .vz-go * { animation: none !important; } }
     /* ---------- ◎ Your Path (Dec 24, 2026): see “◎ Your Path” in the script ---------- */
     .jr-line { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'k r' 't r' 'b b'; column-gap: 10px; align-items: center; width: 100%; min-height: 52px; margin-top: 6px; padding: 8px 12px 9px 14px; border: none; border-top: 1px solid rgba(255, 255, 255, 0.1); background: none; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
@@ -4041,7 +3977,6 @@
     .jr-bar { display: block; height: 5px; border-radius: 99px; background: var(--s-ece6d6); overflow: hidden; }
     .jr-bar.big { height: 10px; margin: 2px 0 10px; }
     .jr-bar i { display: block; height: 100%; border-radius: 99px; background: var(--gold-bright); transition: width 0.5s ease; }
-    .jr-bar.boss i { background: var(--vz-u); }
     .jr-bar.back i { background: var(--vz-g); }
     .jr-hero { background: linear-gradient(160deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #fff; border: 1px solid rgba(212, 166, 72, 0.35); border-radius: 20px; padding: 18px 16px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .jr-hero-t { font-size: 1.6rem; font-weight: 800; line-height: 1.2; margin-top: 5px; }
@@ -4083,8 +4018,6 @@
     .jr-pf-m .jr-bar { margin-top: 7px; }
     .jr-pf-n { font-size: 0.84rem; font-weight: 800; color: var(--i-navy); font-variant-numeric: tabular-nums; }
     .jr-c > .jr-pf + .btn { margin-top: 10px; }
-    .jr-plan { background: var(--gold-soft); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 0.86rem; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
-    .jr-plan small { display: block; font-size: 0.75rem; font-weight: 800; color: var(--i-6e5214); }
     .jr-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
     .jr-dots span { min-width: 42px; padding: 5px 6px; border-radius: 10px; text-align: center; font-size: 0.9rem; font-weight: 800; line-height: 1.15; background: var(--s-ece6d6); color: var(--text); }
     .jr-dots small { display: block; font-size: 0.75rem; font-weight: 600; }
@@ -4338,7 +4271,7 @@
         <div class="ux-band ux-now" id="uxBandNow">
           <!-- ◆ Today's Vital Few: the decisions made today, first thing on opening (Tahsin, Dec 30, 2026) -->
           <div id="vfBox"></div>
-          <!-- ✦ Situational cards: decide-by, drift, unlogged hours, reports, backup (most urgent first, at most 3) -->
+          <!-- ✦ Situational cards: decide-by, unlogged hours, reports, backup (most urgent first, at most 3) -->
           <div id="fmTodayContainer"></div>
           <!-- Today's Pull and the rest of the cards: folded by Show less, back with Show more. The choice stays (ux.less) -->
           <div id="uxFold">
@@ -4654,7 +4587,7 @@
         <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
         <div id="fsBox"></div>
       </section>
-      <!-- ◎ Your Path (Tahsin, Dec 24, 2026): stages, weekly quest, boss battle, comeback score -->
+      <!-- ◎ Your Path (Tahsin, Dec 24, 2026): stages, weekly quest, comeback score -->
       <section id="tab-journey" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
         <div id="jrBox"></div>
@@ -5027,12 +4960,9 @@
   <div class="modal-bg fm-check-bg" id="fmCheckModal">
     <div class="fm-check-panel" id="fmCheckPanel"></div>
   </div>
-  <!-- ✦ If-Then plan and Deep Focus (Dec 22, 2026) -->
+  <!-- ✦ Deep Focus (Dec 22, 2026) -->
   <div class="modal-bg f2-deep-bg" id="fm2DeepModal">
     <div class="f2-deep" id="fm2DeepPanel"></div>
-  </div>
-  <div class="modal-bg f2-if-bg" id="fm2IfModal">
-    <div class="modal-panel f2-if-panel" id="fm2IfPanel"></div>
   </div>
   <!-- 🚪 Decided / Later / What actually happened? -->
   <div class="modal-bg sheet-bg" id="fm3Modal">
@@ -5057,7 +4987,7 @@
   <div class="modal-bg sheet-bg" id="fsModal">
     <div class="modal-panel sheet" id="fsPanel"></div>
   </div>
-  <!-- ◎ Your Path: what is scored, and choosing a boss (Dec 24, 2026) -->
+  <!-- ◎ Your Path: what is scored (Dec 24, 2026) -->
   <div class="modal-bg sheet-bg" id="jrModal">
     <div class="modal-panel sheet" id="jrPanel"></div>
   </div>
@@ -5084,7 +5014,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.3'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.4'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -12319,7 +12249,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </button>
         ${jrOn() ? `<button type="button" class="fd-guide" onclick="fdGo('journey')">
           <span class="fd-ico">◎</span>
-          <span><b>Your Path${state.jr.stage > 4 ? ' · The summit' : ` · Stage ${toBn(state.jr.stage)}, ${JR[state.jr.stage - 1].n}`}</b><small>${jrReady() ? 'The next stage is open' : 'Quest, boss battle and comebacks'}</small></span>
+          <span><b>Your Path${state.jr.stage > 4 ? ' · The summit' : ` · Stage ${toBn(state.jr.stage)}, ${JR[state.jr.stage - 1].n}`}</b><small>${jrReady() ? 'The next stage is open' : 'Quest and comebacks'}</small></span>
           <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
         </button>` : ''}
         <div class="fd-label">All tools</div>
@@ -12751,7 +12681,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="sheet-body">
           <textarea id="capInput" class="cap-input grow" placeholder="A task, a worry, an insight, something to tell someone…" oninput="capDraft=this.value; autoGrow(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); saveCapture();}">${esc(capDraft)}</textarea>
           <div class="cap-hint">One thing at a time. Press “Park it” to save, then the next.</div>
-          ${pullCaptureChips()}
           ${list.length ? `
             <div class="cap-list-title">Parked · ${toBn(list.length)} · hold one, or tap Send, to give it a place</div>
             ${list.map(x => `
@@ -15762,7 +15691,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        • A Pull holds attention; it never owns it. You rank your chosen Pulls (#1 should get the most).
        • Every promise, behavior, decision and problem can serve one Pull; tasks take the Pull of their decision (Dec 30, 2026).
        • The Attention Map on Today shows where attention actually went, next to your ranking.
-       • Uninvited Pulls (phone, scrolling…) and ⚡ open loops are counted apart: attention nobody chose.
+       • ⚡ open loops are counted apart: attention nobody chose.
+       • Uninvited Pulls (phone, scrolling…) are gone since Dec 31, 2026 (Tahsin): many of them were problems, so it was hard to
+         tell which was which. What pulls him and should not goes to 🧩 Problems. Old ones stay in goals[] with kind 'uninvited',
+         never archived by the app, so the figures of past days do not change; ☰ › Recently archived shows them (pullOldHtml).
        • Today's Pull: one Pull for singular focus; falls back to #1.
        • Pulls Review (Feedback): which Pull got more or less than its rank, with one-tap re-ranking.
        Data: the Goals store is kept as the Pulls store, so nothing is lost and every old link still works.
@@ -15820,7 +15752,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function goalsBy(fn) { return state.goals.filter(fn).sort((a, b) => a.order - b.order); }
     // Chosen, active Pulls in rank order (#1 first)
     function activeGoals() { return goalsBy(g => !g.archived && g.status === 'active' && !isUninvited(g)); }
+    // Only for the record: marks made before Dec 31, 2026 still count in the days they were made
     function uninvitedPulls() { return goalsBy(g => !g.archived && isUninvited(g)); }
+    // What to call attention that went to no Pull and no move: open loops, or “elsewhere” when old marks are in it
+    function pullElse(total, loops) { return total > loops ? 'elsewhere' : loops === 1 ? 'open loop' : 'open loops'; }
+    function pullElseName(A) { return A.uninv > A.loops ? 'Elsewhere' : '⚡ Open loops'; }
     function pullRank(g) { return activeGoals().findIndex(x => x.id === g.id) + 1; }
     // Dark mode: the Pull keeps its own hue, only lighter, so it is easy to see on a dark card
     const PULL_DARK = { '#0f1d36': '#86a8ee', '#2f7d78': '#2fa198', '#7a4b8a': '#b973cf', '#3c6ea8': '#3a78c2' };
@@ -15962,7 +15898,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const days = [];
       for (let off = 6; off >= 0; off--) {
         const iso = addDaysISO(today, -off);
-        days.push(iso < g.created || !fsCounts(g, iso) ? null : isUninvited(g) ? (g.hits[iso] || 0) : goalMovesOn(g, iso));
+        days.push(iso < g.created || !fsCounts(g, iso) ? null : goalMovesOn(g, iso));
       }
       return { days, total: days.reduce((a, v) => a + (v || 0), 0) };
     }
@@ -16019,10 +15955,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function pullBarHtml(A, cls) {
       const seg = (n, color, title, extra) => n ? `<i style="flex:${n}; background:${color};" title="${esc(title)}" class="${extra || ''}"></i>` : '';
       if (!A.total) return `<div class="pm-bar ${cls || ''} empty"><i style="flex:1;"></i></div>`;
-      return `<div class="pm-bar ${cls || ''}">${A.rows.map(r => seg(r.n, pullColor(r.g), r.g.title)).join('')}${seg(A.none, PULL_NONE_COLOR, 'No Pull')}${seg(A.uninv, '', 'Uninvited', 'un')}</div>`;
+      return `<div class="pm-bar ${cls || ''}">${A.rows.map(r => seg(r.n, pullColor(r.g), r.g.title)).join('')}${seg(A.none, PULL_NONE_COLOR, 'No Pull')}${seg(A.uninv, '', pullElseName(A), 'un')}</div>`;
     }
     function pullVerdict(A) {
-      if (!A.chosen) return A.uninv ? 'Only uninvited Pulls so far. Do one move for your #1.' : 'Nothing counted yet. Keep a promise or finish a decision to see where attention goes.';
+      if (!A.chosen) return A.uninv ? 'No move on a Pull yet. Do one for your #1.' : 'Nothing counted yet. Keep a promise or finish a decision to see where attention goes.';
       const up = A.rows.filter(r => r.delta > 0).sort((a, b) => b.delta - a.delta)[0];
       const dn = A.rows.filter(r => r.delta < 0).sort((a, b) => a.delta - b.delta)[0];
       if (!up && !dn) return '✓ Attention follows your ranking.';
@@ -16032,7 +15968,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function renderPullMap() {
       const el = document.getElementById('pullMapContainer');
       if (!el) return;
-      if (sortMode || !state.goals.some(g => !g.archived)) { el.innerHTML = ''; return; }
+      if (sortMode || !state.goals.some(g => !g.archived && !isUninvited(g))) { el.innerHTML = ''; return; }
       const A = pullAttention(pullMapWin);
       const tp = pullToday();
       const tpRow = tp && A.rows.find(r => r.g.id === tp.g.id);
@@ -16045,14 +15981,15 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <span class="pm-n">${toBn(r.n)}</span>
           <span class="pm-sig ${r.delta > 0 ? 'up' : r.delta < 0 ? 'dn' : ''}">${r.delta > 0 ? '▲' : r.delta < 0 ? '▼' : A.chosen ? '•' : ''}</span>
         </div>`).join('');
-      const unHtml = `
-        <div class="pm-row un ${(fm2UnLimit(A) || {}).over || A.unRows.some(u => (fm2Budget(u.g, A.days) || {}).over) ? 'over' : ''}">
+      const old = A.unRows.filter(u => u.n).sort((a, b) => b.n - a.n).slice(0, 2).map(u => u.g.title).join(', ');
+      const unHtml = A.uninv ? `
+        <div class="pm-row un">
           <span class="pm-rank un">!</span>
-          <span class="pm-name">Uninvited${A.unRows.filter(u => u.n).length ? ` · ${esc(A.unRows.filter(u => u.n).sort((a, b) => b.n - a.n).slice(0, 2).map(u => u.g.title).join(', '))}` : ''}${A.loops ? ` · ⚡ ${toBn(A.loops)}` : ''}</span>
+          <span class="pm-name">${pullElseName(A)}${old ? ` · ${esc(old)}${A.loops ? ` · ⚡ ${toBn(A.loops)}` : ''}` : ''}</span>
           <span class="pm-track"><i class="un" style="width:${pullShare(A.uninv, Math.max(1, ...A.rows.map(x => x.n), A.uninv))}%"></i></span>
-          ${fm2UnLimit(A) ? `<span class="pm-bud ${fm2UnLimit(A).over ? 'over' : ''}">${toBn(A.uninv)}/${toBn(fm2UnLimit(A).cap)}×</span>` : ''}<span class="pm-n">${toBn(A.uninv)}</span>
+          <span class="pm-n">${toBn(A.uninv)}</span>
           <span class="pm-sig"></span>
-        </div>`;
+        </div>` : '';
       el.innerHTML = `
         <div class="pm-card ${pullMapOpen ? 'open' : ''}">
           <div class="pm-head">
@@ -16074,7 +16011,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               ${unHtml}
               <div class="pm-acts">
                 <button type="button" onclick="openGoalsSection()">🧲 Pulls</button>
-                <button type="button" onclick="openCapture()">⚡ Log a pull</button>
+                <button type="button" onclick="openCapture()">⚡ Open loop</button>
                 <button type="button" onclick="openFocus()">⏱ Focus</button>
                 <button type="button" onclick="switchTab('hourlog')">🕐 Hours</button>
                 <button type="button" onclick="switchTab('weekrep')">📊 Weekly</button>
@@ -16140,33 +16077,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function goalSetFocus(id) { pullSetToday(id); }
 
-    /* ---------- Uninvited Pulls: log a pull in one tap ---------- */
-    function pullHit(id, d) {
-      const g = findGoal(id);
-      if (!g || !isUninvited(g) || g.archived) return;
-      const iso = getLocalTodayISO();
-      const n = Math.max(0, (g.hits[iso] || 0) + (d < 0 ? -1 : 1));
-      if (n) g.hits[iso] = n; else delete g.hits[iso];
-      saveState();
-      if (d >= 0) buzz([10]);
-      renderAll();
-      if (isOpen('captureModal')) renderCapture();
-      if (isOpen('goalModal') && ge && ge.id === id) renderGoalEditor();
-      if (d >= 0) showToast(`Noted · ${g.title} pulled you ${toBn(n)}× today`);
-    }
-    function pullCaptureChips() {
-      const iso = getLocalTodayISO();
-      const un = uninvitedPulls();
-      return `
-        <div class="pu-cap">
-          <div class="pu-cap-t">Pulled away? Tap what pulled you</div>
-          <div class="pu-chips">
-            ${un.map(g => `<button type="button" class="pu-chip" onclick="pullHit('${g.id}', 1)">${esc(g.title)}${g.hits[iso] ? ` <b>${toBn(g.hits[iso])}</b>` : ''}</button>`).join('')}
-            <button type="button" class="pu-chip add" onclick="openGoal(null, 'uninvited')">＋ Name one</button>
-          </div>
-        </div>`;
-    }
-
     /* ---------- Identity page: the Pulls section at the very top ---------- */
     function renderGoalsSection() {
       const box = document.getElementById('goalsBox');
@@ -16219,31 +16129,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <div class="gl-links">${goalLinkLine(g)}</div>
           </div>`;
       }).join('');
-      const un = uninvitedPulls();
-      const loopsToday = state.inbox.filter(x => x.iso === today).length;
-      const loopsWeek = W.loops;
-      const unHtml = `
-        <div class="pu-box" id="unPullSec">
-          <div class="pu-head">
-            <div><div class="pu-k">UNINVITED PULLS</div><div class="pu-s">What takes your attention without being chosen. Tap ＋1 each time it pulls you.</div></div>
-          </div>
-          ${un.map(g => {
-            const wk = goalWeek(g);
-            return `
-              <div class="pu-row">
-                <button type="button" class="pu-main" onclick="openGoal('${g.id}')"><b>${esc(g.title)}</b><small>${toBn(g.hits[today] || 0)}${g.budget ? `/${toBn(g.budget)}` : ''} today · ${toBn(wk.total)} in 7 days${g.ifThen ? ' · <span class="f2-tag">↪ plan set</span>' : ' · <span class="f2-tag">＋ make a plan</span>'}${jrBossTag(g)}</small></button>
-                <button type="button" class="pu-plus" onclick="pullHit('${g.id}', 1)" aria-label="It pulled me">＋1<small>Pulled me</small></button>
-              </div>`;
-          }).join('')}
-          <div class="pu-row loops">
-            <button type="button" class="pu-main" onclick="openCapture()"><b>⚡ Open loops</b><small>${toBn(loopsToday)} today · ${toBn(loopsWeek)} in 7 days · thoughts that came uninvited</small></button>
-            <button type="button" class="pu-plus soft" onclick="openCapture()" aria-label="Park a thought">⚡<small>Park</small></button>
-          </div>
-          ${un.length ? `<div class="pu-lim"><span>Daily limit for all uninvited</span><select onchange="fm2SetUnLimit(this.value)">${fm2BudOptions(FM2_BUD_X, state.fm.unLimit || 0, 'x')}</select></div>` : ''}
-          <button type="button" class="pu-add" onclick="openGoal(null, 'uninvited')">＋ Name an uninvited Pull <span>(e.g. Phone, Scrolling, News)</span></button>
-        </div>`;
       const won = goalsBy(g => !g.archived && !isUninvited(g) && g.status === 'achieved').sort((a, b) => (b.achievedISO || '').localeCompare(a.achievedISO || ''));
-      const arch = goalsBy(g => g.archived);
+      const arch = goalsBy(g => g.archived && !isUninvited(g));
       const wkStart = goalWeekStart(today);
       const reviewed = (state.pullReview.lastISO || '') >= wkStart;
       box.innerHTML = `
@@ -16260,7 +16147,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${act.length ? `
             <div class="pl-cap">Ranked · long-press ⠿ to reorder · ◉ = Today’s Pull</div>
             <div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : fmEmpty('Start with three to five Pulls', 'Put the one that deserves the most attention at #1, then tie your promises, decisions and problems to them.', 'Deen · AMC · Family · My book · Health', { e: '🧲', b: '＋ Name your #1 Pull', fn: 'openGoal()' })}
-          ${unHtml}
           ${won.length ? `
             <details class="gl-more">
               <summary>🏁 Completed (${toBn(won.length)})</summary>
@@ -16275,7 +16161,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
               <summary>🗄 Archived Pulls (${toBn(arch.length)})</summary>
               ${arch.map(g => `
                 <div class="gl-more-row">
-                  <span>${esc(g.title)}<small>${isUninvited(g) ? 'Uninvited · ' : ''}${g.archivedISO ? formatDateBn(g.archivedISO) + ' · ' : ''}links kept</small></span>
+                  <span>${esc(g.title)}<small>${g.archivedISO ? formatDateBn(g.archivedISO) + ' · ' : ''}links kept</small></span>
                   <button type="button" class="btn btn-outline btn-sm" onclick="goalRestore('${g.id}')">Restore</button>
                 </div>`).join('')}
             </details>` : ''}
@@ -16283,19 +16169,20 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* ---------- Pull sheet: write, edit, tie items ---------- */
-    function openGoal(id, kind) {
+    function openGoal(id) {
       const g = id ? findGoal(id) : null;
       if (id && !g) return;
+      if (isUninvited(g)) { pullOldGo(); return; }
       const tp = pullToday();
       ge = g
-        ? { id: g.id, kind: g.kind, title: g.title, why: g.why, target: g.target, status: g.status, color: g.color || '', ifThen: g.ifThen || '', budget: g.budget || 0,
+        ? { id: g.id, title: g.title, why: g.why, target: g.target, status: g.status, color: g.color || '', budget: g.budget || 0,
             focus: !!(tp && tp.picked && tp.g.id === g.id),
             p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
             b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
             t: state.tasks.filter(t => t.goalId === g.id && pullTie(t)).map(t => t.id),
             d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id),
             x: state.problems.filter(x => x.goalId === g.id && !x.archived).map(x => x.id) }
-        : { id: null, kind: kind === 'uninvited' ? 'uninvited' : 'chosen', title: '', why: '', target: '', status: 'active', focus: false, color: fmFreeColor(), ifThen: '', budget: 0, p: [], b: [], t: [], d: [], x: [] };
+        : { id: null, title: '', why: '', target: '', status: 'active', focus: false, color: fmFreeColor(), budget: 0, p: [], b: [], t: [], d: [], x: [] };
       document.getElementById('goalModal').classList.add('open');
       renderGoalEditor(true);
       if (!g) setTimeout(() => document.getElementById('glfTitle')?.focus(), 250);
@@ -16307,47 +16194,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const panel = document.getElementById('goalPanel');
       const g = ge.id ? findGoal(ge.id) : null;
       const isNew = !g;
-      const un = ge.kind === 'uninvited';
-      if (un) {
-        const iso = getLocalTodayISO();
-        const wk = g ? goalWeek(g) : null;
-        const body = `
-          ${g ? `
-            <div class="pu-today">
-              <button type="button" onclick="pullHit('${g.id}', -1)" aria-label="One less">−</button>
-              <div><b>${toBn(g.hits[iso] || 0)}</b><span>times today · ${toBn(wk.total)} in 7 days</span></div>
-              <button type="button" class="plus" onclick="pullHit('${g.id}', 1)" aria-label="It pulled me">＋</button>
-            </div>
-            <div class="gl-dots" style="margin:-4px 0 14px;">${wk.days.map(v => `<i class="${v >= 3 ? 'on2' : v ? 'on' : ''}"></i>`).join('')}</div>` : ''}
-          <div class="ed-sec">
-            <label class="field-label" for="glfTitle">What pulls you?</label>
-            <input type="text" id="glfTitle" maxlength="60" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. Phone · Scrolling · News · Other people’s urgency" />
-            <label class="field-label" for="glfWhy">When does it pull you? <span class="field-sub">(optional)</span></label>
-            <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. Right after Fajr, and whenever a task feels hard">${esc(ge.why)}</textarea>
-            <div class="hint-line" style="margin:6px 0 0;">Uninvited Pulls are counted apart from your ranked Pulls. Log them from here, from the Pulls page, or from ⚡.</div>
-          </div>
-          <div class="ed-sec">
-            <div class="ed-sec-title">↪ If-Then plan</div>
-            <div class="ed-sec-sub">Decide now what you will do the next time it pulls you. It shows right after you tap ＋1 or ⚡.</div>
-            <div class="f2-pre">When <b>${esc(ge.title || 'it')}</b> pulls me, I will…</div>
-            <textarea id="glfIf" class="dz-ans" maxlength="200" oninput="ge.ifThen=this.value; autoGrow(this)" placeholder="${esc(FM2_IF_IDEAS[0])}">${esc(ge.ifThen || '')}</textarea>
-            <div class="f2-ideas">${FM2_IF_IDEAS.map((t, i) => `<button type="button" onclick="ge.title=document.getElementById('glfTitle').value; ge.ifThen=FM2_IF_IDEAS[${i}]; renderGoalEditor();">${esc(t)}</button>`).join('')}</div>
-            ${g && fm2IfStats(g.id, 30).all ? `<div class="f2-ifst">Plan followed ${toBn(fm2IfStats(g.id, 30).did)} of ${toBn(fm2IfStats(g.id, 30).all)} times in 30 days</div>` : ''}
-            <label class="field-label" for="glfBud">Daily limit <span class="field-sub">(optional · over it shows red on the Attention Map)</span></label>
-            <select id="glfBud" onchange="ge.budget=+this.value" style="margin-bottom:0;">${fm2BudOptions(FM2_BUD_X, ge.budget || 0, 'x')}</select>
-          </div>
-          ${!isNew ? jrEditBtn('g', g.id) + fsEditBtn('g', g.id) : ''}
-          ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive (its count is kept)</button>` : ''}`;
-        keepScroll(panel, () => {
-          panel.innerHTML = sheetHead('🧲 UNINVITED PULL', isNew ? 'Name an uninvited Pull' : esc(g.title), 'Something that takes your attention without being chosen. Naming it is the first step to ordering it.', "closeModal('goalModal')") + `
-            <div class="sheet-body">${body}</div>
-            <div class="sheet-foot">
-              <button type="button" class="btn btn-outline" onclick="closeModal('goalModal')">Cancel</button>
-              <button type="button" class="btn btn-gold" onclick="goalSave()">Save</button>
-            </div>`;
-        }, reset);
-        return;
-      }
       const other = gid => { const o = gid && gid !== ge.id ? findGoal(gid) : null; return o && !o.archived ? ` <span style="color:var(--muted); font-size:0.75rem;">(now in 🧲 ${esc(o.title.length > 22 ? o.title.slice(0, 22) + '…' : o.title)})</span>` : ''; };
       const row = (kind, id, label, gid) => `
         <label class="check-row" style="margin-bottom:6px;">
@@ -16381,7 +16227,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <label class="field-label">Colour <span class="field-sub">(its dot on everything tied to it)</span></label>
           <div class="fm-sws">${PULL_COLORS.concat(FM_EXTRA_COLORS).map(c => `<button type="button" class="${(ge.color || '').toLowerCase() === c.toLowerCase() ? 'on' : ''}" style="background:${pullShade(c)}" onclick="ge.color='${c}'; renderGoalEditor();" aria-label="Colour"></button>`).join('')}</div>
           <label class="field-label" for="glfBud">Daily budget <span class="field-sub">(optional · hours you plan to give it)</span></label>
-          <select id="glfBud" onchange="ge.budget=+this.value" style="margin-bottom:0;">${fm2BudOptions(FM2_BUD_H, ge.budget || 0, 'h')}</select>
+          <select id="glfBud" onchange="ge.budget=+this.value" style="margin-bottom:0;">${fm2BudOptions(FM2_BUD_H, ge.budget || 0)}</select>
           <div class="hint-line" style="margin:6px 0 0;">Counted from the Hour Log and focus sessions. Over budget shows red on the Attention Map.</div>
           ${g ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="closeModal('goalModal'); openFocus('${g.id}');">⏱ Start a focus timer on this Pull</button>` : ''}
         </div>
@@ -16424,28 +16270,17 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const today = getLocalTodayISO();
       let g = findGoal(ge.id);
       const isNew = !g;
-      const un = ge.kind === 'uninvited';
       if (!g) {
         g = { id: newId('g_'), created: today, archived: false, archivedISO: '', achievedISO: '', target: '', status: 'active',
-              kind: un ? 'uninvited' : 'chosen', hits: {},
+              kind: 'chosen', hits: {},
               order: state.goals.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
         state.goals.push(g);
       }
       g.title = title;
       g.why = (ge.why || '').trim();
-      g.ifThen = un ? String(ge.ifThen || '').trim().replace(/\.$/, '').slice(0, 200) : (g.ifThen || '');
-      g.budget = Math.max(0, parseFloat(ge.budget) || 0);
-      g.budget = un ? Math.min(99, Math.round(g.budget)) : Math.min(16, Math.round(g.budget * 2) / 2);
-      if (!un && /^#[0-9a-f]{6}$/i.test(ge.color || '')) g.color = ge.color;
-      if (un) {
-        saveState();
-        closeModal('goalModal');
-        ge = null;
-        renderAll();
-        if (isOpen('captureModal')) renderCapture();
-        showToast(isNew ? '🧲 Named. Tap ＋1 each time it pulls you.' : 'Saved');
-        return;
-      }
+      g.ifThen = g.ifThen || '';
+      g.budget = Math.min(16, Math.round(Math.max(0, parseFloat(ge.budget) || 0) * 2) / 2);
+      if (/^#[0-9a-f]{6}$/i.test(ge.color || '')) g.color = ge.color;
       const wasWon = g.status === 'achieved';
       g.target = /^\d{4}-\d{2}-\d{2}$/.test(ge.target || '') ? ge.target : '';
       g.status = ge.status === 'achieved' ? 'achieved' : 'active';
@@ -16528,14 +16363,45 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       renderAll();
       showToast('✓ Ranking kept. Now guard it this week.');
     }
-    function pullProblemFor(id) {
-      const g = findGoal(id);
-      if (!g) return;
-      const r = ensureProblem(g.title, g.why || 'An uninvited Pull on my attention');
+    /* ---------- What used to be an uninvited Pull (until Dec 31, 2026): kept as a record, read only ---------- */
+    function pullOldGo() {
+      switchTab('archived');
+      setTimeout(() => { const el = document.getElementById('pullOldSec'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+    }
+    function pullOldProblem(id) {
+      const g = findGoal(id), r = g && ensureProblem(g.title, g.why || '');
       if (!r) return;
       saveState();
       renderAll();
       openProblem(r.x.id);
+    }
+    function pullOldHtml() {
+      const list = goalsBy(isUninvited);
+      if (!list.length) return '';
+      const H = state.fm.hours, wins = state.jr.wins;
+      return `
+        <div class="ux-ar-h" id="pullOldSec">Uninvited Pulls, kept from before</div>
+        <div class="hint-line" style="margin:0 2px 8px;">The app no longer uses these. What pulls you and should not is a Problem now. Your marks and plans are kept, and past days still count them.</div>
+        <div class="ux-ar-list">${list.map(g => {
+          const days = Object.keys(g.hits).sort(), n = days.reduce((a, d) => a + g.hits[d], 0);
+          const hrs = Object.keys(H).reduce((a, d) => a + Object.values(H[d]).filter(e => e.k === 'u' && e.id === g.id).length, 0);
+          const st = fm2IfStats(g.id), won = wins.filter(w => w.gid === g.id);
+          const facts = [
+            n ? `Marked ${toBn(n)}× on ${toBn(days.length)} ${days.length === 1 ? 'day' : 'days'}, ${days.length > 1 ? `${formatDateBn(days[0])} to ${formatDateBn(days[days.length - 1])}` : formatDateBn(days[0])}` : '',
+            hrs ? `${toBn(hrs)} ${hrs === 1 ? 'hour' : 'hours'} in the Hour Log` : '',
+            st.all ? `Plan followed ${toBn(st.did)} of ${toBn(st.all)} times` : '',
+            g.budget ? `Daily limit: ${toBn(g.budget)}×` : '',
+            won.length ? `Brought into order on ${won.map(w => formatDateBn(w.end)).join(', ')}` : ''
+          ].filter(Boolean);
+          return `
+          <details class="ux-ar pu-old">
+            <summary><span class="ux-ar-m"><b>${esc(fmCut(g.title, 70))}</b><small>${n ? `${toBn(n)}×` : 'No marks'}${g.ifThen ? ' · plan written' : ''}</small></span><i aria-hidden="true">▾</i></summary>
+            ${g.why ? `<p>${esc(g.why)}</p>` : ''}
+            ${g.ifThen ? `<p>When ${esc(g.title)} pulls me, I will <b>${esc(g.ifThen)}</b>.</p>` : ''}
+            ${facts.length ? `<ul>${facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+            <button type="button" class="ux-ar-b" onclick="pullOldProblem('${g.id}')">🧩 Work on it as a problem</button>
+          </details>`;
+        }).join('')}</div>`;
     }
     function renderPullReview() {
       const box = document.getElementById('pullRevBox');
@@ -16572,8 +16438,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             ${act ? `<div class="pr-acts">${act}</div>` : ''}
           </div>`;
       };
-      const unSorted = [...A.unRows].sort((a, b) => b.n - a.n);
-      const worst = unSorted[0] && unSorted[0].n ? unSorted[0] : null;
+      const old = A.unRows.filter(u => u.n).sort((a, b) => b.n - a.n).map(u => `${esc(u.g.title)} ${toBn(u.n)}×`);
       box.innerHTML = `
         <div class="pr-hero">
           <div class="gl-kicker">📊 PULLS REVIEW · LAST 7 DAYS</div>
@@ -16582,7 +16447,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="pr-stats">
             <div><b>${toBn(chosenPct)}%</b><span>to ranked Pulls</span></div>
             <div><b>${toBn(topPct)}%</b><span>to #1${top ? ` · ${esc(top.g.title.length > 14 ? top.g.title.slice(0, 14) + '…' : top.g.title)}` : ''}</span></div>
-            <div><b>${toBn(unPct)}%</b><span>uninvited</span></div>
+            <div><b>${toBn(unPct)}%</b><span>${pullElse(A.uninv, A.loops)}</span></div>
           </div>
           <div class="pr-note">${!A.total ? 'Nothing counted yet this week.' : !misfit.length && A.chosen ? '✓ This week your attention followed your ranking. Keep it.' : misfit.length ? `${toBn(misfit.length)} ${misfit.length === 1 ? 'Pull' : 'Pulls'} did not get the attention their rank asks for.` : 'Tie your items to Pulls to see them here.'}${reviewed ? ' · Reviewed this week ✓' : ''}</div>
         </div>
@@ -16590,21 +16455,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="kicker">Your ranking vs. where attention went</div>
           ${A.rows.length ? A.rows.map(rowHtml).join('') : fmEmpty('No ranked Pulls yet', 'Name and rank what deserves your attention, and this review shows what got it.', 'Deen · AMC · Family', { e: '🧲', b: '＋ Name a Pull', fn: 'openGoal()' })}
           ${A.none ? `<div class="pr-none">${toBn(A.none)} ${pullMovesWord(A.none)} went to items not tied to any Pull. Tie them so the map tells the truth.</div>` : ''}
+          ${A.uninv ? `<div class="pr-none">${old.length ? `Elsewhere: ${old.join(', ')}${A.loops ? `, ⚡ open loops ${toBn(A.loops)}` : ''}.` : `⚡ ${toBn(A.loops)} open ${A.loops === 1 ? 'loop was' : 'loops were'} parked.`}</div>` : ''}
           ${A.chosen && misfit.length ? `
             <div class="pr-foot">
               <button type="button" class="btn btn-outline btn-sm" onclick="pullKeepOrder()">Keep my ranking</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="pullApplySuggested()">Re-rank by attention</button>
             </div>` : A.chosen && !reviewed ? `<div class="pr-foot"><button type="button" class="btn btn-gold btn-sm" onclick="pullKeepOrder()">✓ Mark this week reviewed</button></div>` : ''}
-        </div>
-        <div class="card pr-card">
-          <div class="kicker">Uninvited Pulls this week</div>
-          ${unSorted.map(u => `
-            <div class="pr-un"><span>${esc(u.g.title)}</span><b>${toBn(u.n)}×</b></div>`).join('')}
-          <div class="pr-un"><span>⚡ Open loops</span><b>${toBn(A.loops)}</b></div>
-          ${worst ? `
-            <div class="pr-say dn" style="margin-top:8px;">The biggest uninvited Pull was <b>${esc(worst.g.title)}</b> (${toBn(worst.n)}×). Order it: give it a set time, or work on it as a problem.</div>
-            <div class="pr-acts"><button type="button" class="pr-btn" onclick="pullProblemFor('${worst.g.id}')">🧩 Work on it as a problem</button></div>` : ''}
-          <button type="button" class="pu-add" onclick="openGoal(null, 'uninvited')">＋ Name an uninvited Pull</button>
         </div>
         <div class="card pg-note" style="font-size:0.83rem;">
           <div class="quote-bar" style="margin:0;">Ranking is a promise about attention. The review shows whether you kept it. Move a Pull only when the new place is true, not to make the chart look tidy.</div>
@@ -17072,12 +16928,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
          simple, dark, dayStart (first hour the Hour Log asks about),
          check: {on, times[5] 'HH:MM', skip: 'iso|0-4' (the prayer time he skipped)} (One Tap Check after each of the five prayers),
          checks: {iso: [{at, k, id}]},
-         hours: {iso: {H: {k, id, note, at}}}   k: 'g' chosen Pull · 'u' uninvited Pull · 'f' fixed (sleep, prayer…) · 'o' other
+         hours: {iso: {H: {k, id, note, at}}}   k: 'g' Pull · 'f' fixed (sleep, prayer…) · 'o' other · 'u' only in hours from before Dec 31, 2026 (uninvited Pulls)
          focus: {run: null | {gid, start, min}, log: [{id, gid, iso, start, min}]},
          backup: {autoISO, fileISO, hideWeek}, repSeen (week start), hourHide (iso) }
        goal.color: each Pull keeps its own colour (first set from its rank colour, changeable in the Pull sheet).
-       Attention Map: a logged hour on a Pull and a finished focus session each count as one move;
-       an hour logged on an uninvited Pull counts with the uninvited Pulls.
+       Attention Map: a logged hour on a Pull and a finished focus session each count as one move.
        ===================================================================== */
     const FM_FIXED = [
       { id: 'sleep', e: '😴', t: 'Sleep', c: '#c4cbd8' },
@@ -17180,7 +17035,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function fmChoices() {
       const out = [];
       activeGoals().forEach(g => out.push({ k: 'g', id: g.id, t: g.title, c: pullColor(g) }));
-      uninvitedPulls().forEach(g => out.push({ k: 'u', id: g.id, t: g.title, c: FM_UN_COLOR }));
       FM_FIXED.forEach(x => out.push({ k: 'f', id: x.id, t: x.t, e: x.e, c: x.c }));
       return out;
     }
@@ -17189,7 +17043,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (e.k === 'g' || e.k === 'u') {
         const g = findGoal(e.id);
         if (e.k === 'g') return { t: g ? g.title : 'A Pull', c: g ? pullColor(g) : '#8a8f99', cls: 'g' };
-        return { t: g ? g.title : 'Uninvited', c: FM_UN_COLOR, cls: 'u' };
+        return { t: g ? g.title : 'Other', c: FM_UN_COLOR, cls: 'u' };
       }
       if (e.k === 'f') { const x = FM_FIXED.find(f => f.id === e.id) || FM_FIXED[3]; return { t: x.t, e: x.e, c: x.c, cls: 'f' }; }
       return { t: e.note ? fmCut(e.note, 24) : 'Other', c: FM_OTHER_COLOR, cls: 'o' };
@@ -17273,7 +17127,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         return `<button type="button" class="fm-chb ${c.k} ${on ? 'on' : ''}" style="--c:${c.c}" onclick="fmHourPick('${c.k}', '${c.id}')">${c.e ? `<span class="fm-che">${c.e}</span>` : '<i></i>'}<span>${esc(c.t)}</span></button>`;
       };
       const ch = fmChoices();
-      const g = ch.filter(c => c.k === 'g'), u = ch.filter(c => c.k === 'u'), f = ch.filter(c => c.k === 'f');
+      const g = ch.filter(c => c.k === 'g'), f = ch.filter(c => c.k === 'f');
       panel.innerHTML = sheetHead('🕐 HOUR LOG', `${fmHourLabel(H)} to ${fmHourLabel(H + 1)}`, `${iso === today ? 'Today' : formatDateBn(iso)} · What took this hour? One tap. ${un.length ? `${toBn(un.length)} more ${un.length === 1 ? 'hour' : 'hours'} to fill.` : ''}`, "closeModal('fmHourModal')") + `
         <div class="sheet-body">
           <div class="fm-hnav">
@@ -17283,7 +17137,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>
           <input type="text" id="fmHourNote" class="fm-hnote" maxlength="80" value="${esc(fmHr.note)}" oninput="fmHr.note=this.value" placeholder="One line, if you like (optional)" />
           ${g.length ? `<div class="fm-chl">🧲 Your Pulls</div><div class="fm-chg">${g.map(btn).join('')}</div>` : `<div class="fm-chl">🧲 Your Pulls</div><div class="hint-line" style="margin:0 0 8px;">No ranked Pulls yet. <a href="#" onclick="closeModal('fmHourModal'); openGoalsSection(); return false;">Name your Pulls</a> to log hours on them.</div>`}
-          ${u.length ? `<div class="fm-chl">⚠️ Uninvited</div><div class="fm-chg">${u.map(btn).join('')}</div>` : ''}
           <div class="fm-chl">Daily life</div>
           <div class="fm-chg">${f.map(btn).join('')}${btn({ k: 'o', id: 'other', t: 'Other', c: FM_OTHER_COLOR })}</div>
           ${cur ? `<button type="button" class="mini-link" style="margin-top:10px;" onclick="fmHourClear()">Clear this hour</button>` : ''}
@@ -17371,7 +17224,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         : `<div class="en-n">${t ? `No decision was written today. Today’s Pull: <b>${esc(fmCut(t.g.title, 40))}</b>` : 'No decision was written today.'}</div>`;
       const w = A.rows.filter(r => r.n).sort((a, b) => b.n - a.n).map(r => [pullColor(r.g), r.g.title, r.n]);
       if (A.none) w.push([PULL_NONE_COLOR, 'No Pull', A.none]);
-      if (A.uninv) w.push(['', 'Uninvited', A.uninv]);
+      if (A.uninv) w.push(['', pullElseName(A), A.uninv]);
       const went = w.length
         ? `${pullBarHtml(A)}<div class="en-w">${w.map(x => `<span><i class="${x[0] ? '' : 'un'}" ${x[0] ? `style="background:${x[0]}"` : ''}></i>${esc(fmCut(x[1], 22))} <b>${toBn(x[2])}</b></span>`).join('')}</div>`
         : '<div class="en-n">Nothing counted yet. Marks, decisions, hours and focus time count.</div>';
@@ -17424,7 +17277,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <b>${iso === today ? 'Today' : formatDateBn(iso)}</b>
             <button type="button" onclick="fmHlShift(1)" ${iso === today ? 'disabled' : ''} aria-label="Next day">›</button>
           </div>
-          ${logged ? '' : fmEmpty('One minute each hour', 'Log what took each hour, in one tap. At night you see where your time and attention went.', '10 AM · AMC, 11 AM · Phone, 12 PM · Prayer', { e: '🕐', b: iso === today ? 'Log this hour' : 'Fill this day', fn: `openHour('${iso}')` })}
+          ${logged ? '' : fmEmpty('One minute each hour', 'Log what took each hour, in one tap. At night you see where your time and attention went.', '10 AM · AMC, 11 AM · Family, 12 PM · Prayer', { e: '🕐', b: iso === today ? 'Log this hour' : 'Fill this day', fn: `openHour('${iso}')` })}
           ${fmTimelineHtml(iso)}
           ${fmLegendHtml(iso, 8)}
           <div class="fm-hrs">${rows.join('')}</div>
@@ -17503,7 +17356,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const label = w >= 0 ? `After ${FM_PRAYERS[w]}` : 'Before Fajr';
       const ch = fmChoices();
       const btn = c => `<button type="button" class="fm-ck-b ${c.k}" style="--c:${c.c}" onclick="fmCheckPick('${c.k}', '${c.id}')">${c.e ? `<span class="fm-che">${c.e}</span>` : '<i></i>'}<span>${esc(c.t)}</span></button>`;
-      const g = ch.filter(c => c.k === 'g'), u = ch.filter(c => c.k === 'u'), f = ch.filter(c => c.k === 'f' && c.id !== 'sleep');
+      const g = ch.filter(c => c.k === 'g'), f = ch.filter(c => c.k === 'f' && c.id !== 'sleep');
       panel.innerHTML = `
         <div class="fm-ck">
           <button type="button" class="sheet-close fm-ck-x" onclick="fmCheckClose()" aria-label="Skip">✕</button>
@@ -17511,9 +17364,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="fm-ck-q">What is pulling you right now?</div>
           ${fmCk.missedPrev ? `<div class="fm-ck-soft">The last check passed by. Never miss twice: this one brings you back.</div>` : ''}
           ${g.length ? `<div class="fm-ck-g">${g.map(btn).join('')}</div>` : `<div class="fm-ck-soft">Name and rank your Pulls first, then this check takes one tap. <a href="#" onclick="fmCheckClose(); openGoalsSection(); return false;">Name your Pulls</a></div>`}
-          ${u.length ? `<div class="fm-ck-l">Uninvited</div><div class="fm-ck-g sm">${u.map(btn).join('')}</div>` : ''}
           <div class="fm-ck-l">Daily life</div>
-          <div class="fm-ck-g sm">${f.map(btn).join('')}</div>
+          <div class="fm-ck-g sm">${f.map(btn).join('')}${btn({ k: 'o', id: 'other', t: 'Other', c: FM_OTHER_COLOR })}</div>
           <button type="button" class="fm-ck-skip" onclick="fmCheckClose()">Skip · go to Today</button>
         </div>`;
     }
@@ -17543,10 +17395,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       });
     }
     function fmCheckLine(k, id) {
-      const t = fmCut(fmInfo({ k, id }).t, 26), tp = pullToday(), g = findGoal(id);
+      const t = fmCut(fmInfo({ k, id }).t, 26), tp = pullToday();
       if (k === 'g' && tp) return tp.g.id === id ? `◉ ${t} noted. It is Today’s Pull.` : `◉ ${t} noted. Today’s Pull is ${fmCut(tp.g.title, 26)}.`;
-      if (k === 'u' && g && g.ifThen) return `◉ ${t} noted. Your plan: ${fmCut(g.ifThen, 60)}`;
-      if (k === 'u' && tp) return `◉ ${t} noted. Now back to ${fmCut(tp.g.title, 26)}.`;
+      if (k === 'o' && tp) return `◉ ${t} noted. Now back to ${fmCut(tp.g.title, 26)}.`;
       return `◉ ${t} noted.`;
     }
 
@@ -17679,8 +17530,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { k: 'inbox', e: '📥', t: 'Inbox', s: 'An idea to decide on later' },
         { k: 'task', e: '📌', t: 'Task', s: 'Something to do today' },
         { k: 'problem', e: '🧩', t: 'Problem', s: 'Something in your way' },
-        { k: 'loop', e: '⚡', t: 'Open loop', s: 'On your mind, gets a place tonight' },
-        { k: 'uninvited', e: '🧲', t: 'Uninvited Pull', s: 'It pulled you, ＋1' }
+        { k: 'loop', e: '⚡', t: 'Open loop', s: 'On your mind, gets a place tonight' }
       ];
       panel.innerHTML = sheetHead('＋ QUICK CAPTURE', 'Write it, then choose where it goes', '', "closeModal('fmQuickModal')") + `
         <div class="sheet-body">
@@ -17726,17 +17576,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       } else if (k === 'loop') {
         state.inbox.push({ id: newId('ib_'), text, at: Date.now(), iso: today, status: 'open', link: null, dest: '', closedISO: '' });
         msg = '⚡ Out of your head. It gets a place tonight.';
-      } else if (k === 'uninvited') {
-        const nm = first.slice(0, 60);
-        let g = state.goals.find(x => isUninvited(x) && x.title.trim().toLowerCase() === nm.toLowerCase());
-        if (!g) {
-          g = { id: newId('g_'), title: nm, why: '', target: '', status: 'active', achievedISO: '', archived: false, archivedISO: '',
-            created: today, kind: 'uninvited', hits: {}, color: '', order: state.goals.reduce((mx, x) => Math.max(mx, x.order || 0), -1) + 1 };
-          state.goals.push(g);
-        }
-        g.archived = false;
-        g.hits[today] = (g.hits[today] || 0) + 1;
-        msg = `🧲 ${fmCut(g.title, 24)} pulled you ${toBn(g.hits[today])}× today`;
       }
       saveState();
       fmQ = '';
@@ -17773,7 +17612,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const add = (grp, e, t, sub, fn, arch) => out.push({ grp, e, t: String(t || ''), sub: String(sub || ''), fn, arch: !!arch });
       // every tool of the app, also those the Stage view tucks away
       svSearchItems().forEach(x => add('Tools', x.e, x.t, x.s, `svAct('${x.id}')`));
-      add('Tools', '◎', 'Your Path', 'Stages, weekly quest, boss battle, comeback score', `switchTab('journey')`);
+      add('Tools', '◎', 'Your Path', 'Stages, weekly quest, comeback score', `switchTab('journey')`);
       add('Tools', '🧭', 'Focus Loop', 'How to use the app, step by step', `switchTab('guide')`);
       add('Tools', '▦', 'What the app shows', 'Simple, My stage or Everything, in Settings', `switchTab('settings')`);
       state.promises.forEach(p => add('Promises', '🎯', p.title, p2bLive(p) ? 'Now in ' + p2bWhere(p) : p.automatic && !p.archived ? 'Runs by itself, in Automate' : p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
@@ -17789,7 +17628,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add(BM[b.mode].name, BM[b.mode].ico, b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
-      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Uninvited Pull' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived));
+      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Kept from before' : 'Pull', g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived || isUninvited(g)));
       return out;
     }
     function fmSearchResults() {
@@ -17814,7 +17653,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* =====================================================================
-       📊 Weekly report (one page, every Saturday): attention per Pull, top uninvited Pull, promises kept
+       📊 Weekly report (one page, every Saturday): attention per Pull, promises kept
        ===================================================================== */
     let fmRepOff = -1;
     function fmWeekISOs(start) { return Array.from({ length: 7 }, (_, i) => addDaysISO(start, i)); }
@@ -17857,7 +17696,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!R.total) verdict = 'No moves counted this week yet. A kept promise, a decision done, a logged hour or a focus session each count.';
       else if (first && top && top.g.id === first.g.id) verdict = `✓ Your #1, <b>${esc(first.g.title)}</b>, got the most attention: ${toBn(pullShare(first.n, R.total))}% of your moves.`;
       else if (first && top) verdict = `<b>${esc(top.g.title)}</b> got the most attention, but <b>${esc(first.g.title)}</b> is your #1. Re-rank, or give #1 more next week.`;
-      const topUn = R.unRows[0];
+      const old = R.unRows.map(r => `<b>${esc(r.g.title)}</b> ${toBn(r.n)}×`);
       const pct = R.marked ? Math.round(R.kept * 100 / R.marked) : 0;
       box.innerHTML = `
         <div class="card fm-rep">
@@ -17879,9 +17718,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             </div>`).join('') : fmEmpty('No ranked Pulls yet', 'Name and rank what deserves your attention, and this page shows how the week matched it.', 'Deen · AMC · Family', { e: '🧲', b: '＋ Name a Pull', fn: 'openGoal()' })}
           ${R.none ? `<div class="hint-line" style="margin-top:6px;">${toBn(R.none)} more ${pullMovesWord(R.none)} were not tied to a Pull.</div>` : ''}
 
-          <div class="fm-rep-h">⚠️ Top uninvited Pull</div>
-          ${topUn ? `<div class="fm-rep-u"><b>${esc(topUn.g.title)}</b> pulled you <b>${toBn(topUn.n)}×</b>${R.unRows[1] ? `, then ${esc(R.unRows[1].g.title)} (${toBn(R.unRows[1].n)}×)` : ''}.${R.loops ? ` Plus ${toBn(R.loops)} ⚡ open loops.` : ''}</div>`
-            : `<div class="fm-rep-u">${R.loops ? `No uninvited Pull logged · ${toBn(R.loops)} ⚡ open loops.` : 'Nothing logged. Tap ＋1 when something pulls you, so next week shows it.'}</div>`}
+          ${old.length || R.loops ? `<div class="fm-rep-h">⚡ ${old.length ? 'Elsewhere' : 'Open loops'}</div>
+          <div class="fm-rep-u">${old.slice(0, 3).concat(R.loops ? `${toBn(R.loops)} open ${R.loops === 1 ? 'loop' : 'loops'} parked` : []).join(' · ')}.</div>` : ''}
 
           <div class="fm-rep-h">🎯 Promises kept</div>
           <div class="fm-rep-k"><b>${toBn(R.kept)}</b> of ${toBn(R.marked)} marks kept${R.marked ? ` · ${toBn(pct)}%` : ''}</div>
@@ -18156,26 +17994,16 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     });
 
     /* =====================================================================
-       ✦ Five advanced features (Tahsin, Dec 22, 2026)
-       1 ↪ If-Then plans on uninvited Pulls · 2 ⚠ Drift Forecast from the Hour Log · 3 Pull budgets on the Attention Map ·
-       4 Deep Focus screen while the timer runs · 5 📖 monthly Attention Story (saveable as a picture)
-       Nothing old is removed. New data, all through migrateFm2State:
-         goal.ifThen   uninvited Pull: "When it pulls me, I will …"
-         goal.budget   chosen Pull: hours a day (0 = none) · uninvited Pull: times a day (0 = none)
-         fm.unLimit    all uninvited Pulls together, times a day (0 = none)
-         fm.ifLog {iso: [{at, gid, r:'did'|'skip'}]} · fm.ifAsk {iso, ids[]} (asks for a plan at most once a day per Pull)
-         fm.driftHide 'iso:H' · fm.storySeen 'YYYY-MM' (month whose story card was seen or hidden)
+       ✦ Advanced features (Tahsin, Dec 22, 2026)
+       Pull budgets on the Attention Map · Deep Focus screen while the timer runs · 📖 monthly Attention Story (saveable as a picture)
+       ↪ If-Then plans and ⚠ Drift Forecast stood on uninvited Pulls and left with them (Dec 31, 2026). A promise has its own If-then line.
+       Data, all through migrateFm2State:
+         goal.budget   hours a day (0 = none)
+         kept from before, no longer written: goal.ifThen, fm.unLimit, fm.ifLog {iso: [{at, gid, r:'did'|'skip'}]}, fm.ifAsk, fm.driftHide
+         fm.storySeen 'YYYY-MM' (month whose story card was seen or hidden)
        Ethical design: every prompt can be closed, nothing blocks, no streak pressure.
        ===================================================================== */
-    const FM2_IF_IDEAS = [
-      'take 3 slow breaths and go back to Today’s Pull',
-      'put the phone in another room for 30 minutes',
-      'park the thought in ⚡ and return to my task',
-      'do 2 minutes of my #1 first',
-      'stand up, drink water, then choose again'
-    ];
     const FM2_BUD_H = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
-    const FM2_BUD_X = [0, 1, 2, 3, 5, 8, 10, 15, 20];
     const FM2_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     function migrateFm2State(s) {
       const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -18200,107 +18028,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function fm2Num(x) { const r = Math.round(x * 10) / 10; return toBn(r % 1 ? r.toFixed(1) : r); }
 
-    /* =====================================================================
-       ↪ 1. If-Then plans: a pre-decided answer for each uninvited Pull,
-       shown right after ＋1, ⚡ or quick capture names it (a One Tap Check only shows the plan in its line)
-       ===================================================================== */
-    let fm2If = null;
-    function fm2IfStats(gid, days) {
-      const today = getLocalTodayISO();
+    // How often an old If-Then plan was followed (the record in Recently archived)
+    function fm2IfStats(gid) {
       let did = 0, all = 0;
-      for (let i = 0; i < days; i++) {
-        (state.fm.ifLog[addDaysISO(today, -i)] || []).forEach(x => { if (x.gid === gid) { all++; if (x.r === 'did') did++; } });
-      }
+      Object.values(state.fm.ifLog).forEach(d => d.forEach(x => { if (x.gid === gid) { all++; if (x.r === 'did') did++; } }));
       return { did, all };
     }
-    function fm2AfterPull(gid) {
-      const g = findGoal(gid);
-      if (!g || !isUninvited(g) || g.archived) return;
-      const today = getLocalTodayISO();
-      if (g.ifThen) fm2If = { gid, mode: 'plan', text: g.ifThen };
-      else {
-        const a = state.fm.ifAsk;
-        if (a.iso === today && a.ids.includes(gid)) return;
-        state.fm.ifAsk = { iso: today, ids: a.iso === today ? a.ids.concat(gid) : [gid] };
-        saveState();
-        fm2If = { gid, mode: 'ask', text: '' };
-      }
-      document.getElementById('fm2IfModal').classList.add('open');
-      fm2RenderIf();
-    }
-    function fm2RenderIf() {
-      const panel = document.getElementById('fm2IfPanel');
-      if (!panel || !fm2If) return;
-      const g = findGoal(fm2If.gid);
-      if (!g) { closeModal('fm2IfModal'); return; }
-      const n = g.hits[getLocalTodayISO()] || 0;
-      const tp = pullToday();
-      const head = `
-        <button type="button" class="sheet-close f2-if-x" onclick="fm2IfClose()" aria-label="Close">✕</button>
-        <div class="f2-if-k">↪ IF-THEN PLAN</div>
-        <div class="f2-if-q">${esc(g.title)} pulled you${n ? ` <span>${toBn(n)}× today</span>` : ''}</div>`;
-      if (fm2If.mode === 'plan') {
-        const st = fm2IfStats(g.id, 7);
-        panel.innerHTML = `
-          <div class="f2-if">
-            ${head}
-            <div class="f2-if-plan"><small>You decided earlier</small>When ${esc(g.title)} pulls me, I will <b>${esc(g.ifThen)}</b>.</div>
-            ${tp ? `<div class="f2-if-back" style="--c:${pullColor(tp.g)}"><i></i>Then back to <b>${esc(tp.g.title)}</b></div>` : ''}
-            <div class="f2-if-acts">
-              <button type="button" class="btn btn-gold" onclick="fm2IfAnswer('did')">✓ Doing it now</button>
-              <button type="button" class="btn btn-outline" onclick="fm2IfAnswer('skip')">Not this time</button>
-            </div>
-            <div class="f2-if-foot">
-              <span>${st.all ? `Followed ${toBn(st.did)} of ${toBn(st.all)} times in 7 days` : 'Each answer is counted, so you can see if the plan works.'}</span>
-              <button type="button" onclick="fm2IfEdit()">Change plan</button>
-            </div>
-          </div>`;
-        return;
-      }
-      panel.innerHTML = `
-        <div class="f2-if">
-          ${head}
-          <div class="f2-if-why">${g.ifThen ? 'Change your plan for next time.' : 'Decide now what you will do the next time it pulls you. A plan made in a calm moment works better than willpower in the moment.'}</div>
-          <div class="f2-if-pre">When <b>${esc(g.title)}</b> pulls me, I will…</div>
-          <textarea id="fm2IfIn" class="dz-ans" maxlength="200" placeholder="${esc(FM2_IF_IDEAS[0])}" oninput="fm2If.text=this.value; autoGrow(this)">${esc(fm2If.text)}</textarea>
-          <div class="f2-ideas">${FM2_IF_IDEAS.map((t, i) => `<button type="button" onclick="fm2If.text=FM2_IF_IDEAS[${i}]; fm2RenderIf();">${esc(t)}</button>`).join('')}</div>
-          <div class="f2-if-acts">
-            <button type="button" class="btn btn-gold" onclick="fm2IfSave()">Save plan ✓</button>
-            <button type="button" class="btn btn-outline" onclick="fm2IfClose()">Later</button>
-          </div>
-        </div>`;
-      const ta = document.getElementById('fm2IfIn');
-      if (ta) autoGrow(ta);
-    }
-    function fm2IfClose() { closeModal('fm2IfModal'); fm2If = null; }
-    function fm2IfEdit() { if (!fm2If) return; fm2If.mode = 'ask'; fm2RenderIf(); }
-    function fm2IfAnswer(r) {
-      if (!fm2If) return;
-      const g = findGoal(fm2If.gid);
-      const iso = getLocalTodayISO();
-      if (g) (state.fm.ifLog[iso] = state.fm.ifLog[iso] || []).push({ at: Date.now(), gid: g.id, r: r === 'did' ? 'did' : 'skip' });
-      saveState();
-      fm2IfClose();
-      renderAll();
-      const tp = pullToday();
-      if (r === 'did') { buzz([12]); showToast(tp ? `↪ Good. Then back to ${fmCut(tp.g.title, 26)}.` : '↪ Good. Plan followed.'); }
-      else showToast('Noted. The plan waits for next time.');
-    }
-    function fm2IfSave() {
-      if (!fm2If) return;
-      const el = document.getElementById('fm2IfIn');
-      const text = ((el && el.value) || fm2If.text || '').trim().replace(/\.$/, '').slice(0, 200);
-      if (!text) { showToast('Write what you will do, in a few words.'); if (el) el.focus(); return; }
-      const g = findGoal(fm2If.gid);
-      if (!g) { fm2IfClose(); return; }
-      g.ifThen = text;
-      saveState();
-      if (isOpen('goalModal') && ge && ge.id === g.id) { ge.ifThen = text; renderGoalEditor(); }
-      fm2IfClose();
-      renderAll();
-      showToast(`↪ Plan saved. It shows each time ${fmCut(g.title, 20)} pulls you.`);
-    }
-    // Hooks: after ＋1, ⚡ chips, quick capture and logging the current hour on an uninvited Pull
     function fm2Wrap(name, fn) {
       const orig = window[name];
       if (typeof orig !== 'function' || orig.fm2Wrapped) return;
@@ -18309,131 +18042,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (orig.fmWrapped) w.fmWrapped = true;
       window[name] = w;
     }
-    function fm2UnHitsToday() {
-      const iso = getLocalTodayISO(), out = {};
-      state.goals.forEach(g => { if (isUninvited(g)) out[g.id] = g.hits[iso] || 0; });
-      return out;
-    }
-    fm2Wrap('pullHit', function (orig, args) {
-      const before = fm2UnHitsToday();
-      const r = orig.apply(this, args);
-      const id = args[0];
-      if (!(args[1] < 0)) { const g = findGoal(id); if (g && (g.hits[getLocalTodayISO()] || 0) > (before[id] || 0)) fm2AfterPull(id); }
-      return r;
-    });
-    fm2Wrap('fmQuickTo', function (orig, args) {
-      const before = args[0] === 'uninvited' ? fm2UnHitsToday() : null;
-      const r = orig.apply(this, args);
-      if (before) {
-        const iso = getLocalTodayISO();
-        const g = state.goals.find(x => isUninvited(x) && (x.hits[iso] || 0) > (before[x.id] || 0));
-        if (g) setTimeout(() => fm2AfterPull(g.id), 120);
-      }
-      return r;
-    });
-    fm2Wrap('fmHourPick', function (orig, args) {
-      const at = fmHr ? { iso: fmHr.iso, H: fmHr.H } : null;
-      const r = orig.apply(this, args);
-      if (args[0] === 'u' && at && at.iso === getLocalTodayISO() && at.H >= new Date().getHours() - 1) setTimeout(() => fm2AfterPull(args[1]), 120);
-      return r;
-    });
-
     /* =====================================================================
-       ⚠ 2. Drift Forecast: the hours when attention most often goes to uninvited Pulls
-       (from the Hour Log of the last four weeks; a day counts when it has at least three logged hours)
-       ===================================================================== */
-    const FM2_DRIFT_NEED = 5;
-    function fm2Drift() {
-      const today = getLocalTodayISO();
-      const per = {};
-      let days = 0;
-      for (let i = 1; i <= 28; i++) {
-        const dIso = addDaysISO(today, -i);
-        if (!fsDayCounts(dIso)) continue;
-        const d = state.fm.hours[dIso];
-        if (!d) continue;
-        const ks = Object.keys(d);
-        if (ks.length < 3) continue;
-        days++;
-        ks.forEach(h => {
-          const e = d[h];
-          const p = per[h] = per[h] || { H: parseInt(h, 10), n: 0, u: 0, by: {} };
-          p.n++;
-          if (e.k === 'u') {
-            const g = findGoal(e.id);
-            if (g && isUninvited(g) && fsCounts(g, dIso)) { p.u++; p.by[g.id] = (p.by[g.id] || 0) + 1; }
-          }
-        });
-      }
-      const hours = Object.values(per)
-        .filter(p => p.u >= 2 && p.u / p.n >= 0.34)
-        .map(p => {
-          const top = Object.keys(p.by).sort((a, b) => p.by[b] - p.by[a])[0];
-          return Object.assign(p, { rate: p.u / p.n, g: findGoal(top) });
-        })
-        .sort((a, b) => b.rate - a.rate || b.u - a.u || a.H - b.H);
-      return { days, ready: days >= FM2_DRIFT_NEED, hours };
-    }
-    // The drift hour that is running now, or starts within 45 minutes
-    function fm2DriftNow() {
-      const D = fm2Drift();
-      if (!D.ready || !D.hours.length) return null;
-      const now = new Date(), H = now.getHours(), M = now.getMinutes();
-      const today = getLocalTodayISO();
-      const cand = D.hours.filter(p => p.H === H || (p.H === (H + 1) % 24 && M >= 15)).sort((a, b) => (a.H === H ? 1 : 0) - (b.H === H ? 1 : 0))[0];
-      if (!cand || state.fm.driftHide === `${today}:${cand.H}`) return null;
-      return Object.assign({ soon: cand.H !== H }, cand);
-    }
-    function fm2DriftCard() {
-      const p = fm2DriftNow();
-      if (!p) return '';
-      const who = p.g ? esc(fmCut(p.g.title, 22)) : 'an uninvited Pull';
-      const plan = p.g && p.g.ifThen ? ` Your plan: ${esc(fmCut(p.g.ifThen, 60))}.` : '';
-      return `
-        <div class="fm-card f2-drift">
-          <button type="button" class="fm-card-m" onclick="fm2DriftOpen()"><b>⚠ Drift ${p.soon ? 'ahead' : 'hour now'} · ${fmHourLabel(p.H)}</b><small>${who} pulled you in this hour on ${toBn(p.u)} of ${toBn(p.n)} logged days.${plan}</small></button>
-          <button type="button" class="fm-card-b" onclick="openFocus()">⏱ Focus</button>
-          <button type="button" class="fm-x" onclick="fm2DriftHide(${p.H})" aria-label="Hide">✕</button>
-        </div>`;
-    }
-    function fm2DriftHide(H) { state.fm.driftHide = `${getLocalTodayISO()}:${H}`; saveState(); renderAll(); }
-    function fm2DriftOpen() {
-      switchTab('hourlog');
-      setTimeout(() => { const el = document.getElementById('f2DriftSec'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
-    }
-    function fm2DriftHtml() {
-      const D = fm2Drift();
-      let body;
-      if (!D.ready) {
-        body = fmEmpty('Not enough logged days yet', `Log at least 3 hours a day on ${toBn(FM2_DRIFT_NEED)} days, and this shows the hours when your attention most often drifts. ${toBn(D.days)} of ${toBn(FM2_DRIFT_NEED)} days so far.`, 'log 9 PM as Phone when the phone took that hour', { e: '⚠️', b: D.days ? 'Log an hour' : '', fn: 'openHour()' });
-      } else if (!D.hours.length) {
-        body = `<div class="f2-dr-ok">✓ No drift hour in the last 4 weeks. No hour went to an uninvited Pull on more than a third of your logged days.</div>`;
-      } else {
-        body = D.hours.slice(0, 6).map(p => `
-          <div class="f2-dr-r">
-            <span class="f2-dr-h">${fmHourLabel(p.H)}</span>
-            <span class="f2-dr-n"><b>${p.g ? esc(p.g.title) : 'Uninvited'}</b><small>${toBn(p.u)} of ${toBn(p.n)} logged days${p.g && p.g.ifThen ? ' · ↪ plan set' : ''}</small></span>
-            <span class="f2-dr-bar"><i style="width:${Math.round(p.rate * 100)}%"></i></span>
-            <span class="f2-dr-p">${toBn(Math.round(p.rate * 100))}%</span>
-          </div>`).join('') + `<div class="hint-line" style="margin:8px 0 0;">Today shows a warning shortly before each of these hours. Make an If-Then plan for the Pull, or start a focus timer just before.</div>`;
-      }
-      return `
-        <div class="card f2-dr" id="f2DriftSec">
-          <div class="kicker">⚠ Drift Forecast</div>
-          <div class="f2-dr-s">When your attention most often drifts, from the last 4 weeks of the Hour Log.</div>
-          ${body}
-        </div>`;
-    }
-    fm2Wrap('renderHourLogPage', function (orig, args) {
-      const r = orig.apply(this, args);
-      const box = document.getElementById('hourLogBox');
-      if (box) box.insertAdjacentHTML('beforeend', fm2DriftHtml());
-      return r;
-    });
-
-    /* =====================================================================
-       3. Pull budgets: hours a day for a chosen Pull, times a day for an uninvited one;
-       the Attention Map shows over-budget in red
+       3. Pull budgets: hours a day for a Pull; the Attention Map shows over-budget in red
        ===================================================================== */
     function fm2SpentHours(gid, iso) {
       const d = state.fm.hours[iso] || {};
@@ -18450,38 +18060,24 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return h + m / 60;
     }
     function fm2Budget(g, days) {
-      if (!g || !(g.budget > 0)) return null;
-      const un = isUninvited(g);
+      if (!g || !(g.budget > 0) || isUninvited(g)) return null;
       const cap = g.budget * days.length;
-      const used = days.reduce((a, iso) => a + (un ? (uninvitedOn(iso).by[g.id] || 0) : fm2SpentHours(g.id, iso)), 0);
-      return { cap, used, over: used > cap + 1e-9, un };
+      const used = days.reduce((a, iso) => a + fm2SpentHours(g.id, iso), 0);
+      return { cap, used, over: used > cap + 1e-9 };
     }
-    function fm2BudTxt(b) { return b.un ? `${toBn(b.used)}/${toBn(b.cap)}×` : `${fm2Num(b.used)}/${fm2Num(b.cap)}h`; }
+    function fm2BudTxt(b) { return `${fm2Num(b.used)}/${fm2Num(b.cap)}h`; }
     function fm2BudTag(g, days) {
       const b = fm2Budget(g, days);
-      return b ? `<span class="pm-bud ${b.over ? 'over' : b.un ? '' : b.used >= b.cap ? 'met' : ''}" title="Budget">${fm2BudTxt(b)}</span>` : '';
-    }
-    function fm2UnLimit(A) {
-      const lim = state.fm.unLimit;
-      return lim > 0 ? { cap: lim * A.days.length, used: A.uninv, over: A.uninv > lim * A.days.length } : null;
+      return b ? `<span class="pm-bud ${b.over ? 'over' : b.used >= b.cap ? 'met' : ''}" title="Budget">${fm2BudTxt(b)}</span>` : '';
     }
     function fm2OverList(A) {
       const out = [];
       A.rows.forEach(r => { const b = fm2Budget(r.g, A.days); if (b && b.over) out.push(`${fmCut(r.g.title, 14)} ${fm2BudTxt(b)}`); });
-      A.unRows.forEach(r => { const b = fm2Budget(r.g, A.days); if (b && b.over) out.push(`${fmCut(r.g.title, 14)} ${fm2BudTxt(b)}`); });
-      const L = fm2UnLimit(A);
-      if (L && L.over) out.push(`All uninvited ${toBn(L.used)}/${toBn(L.cap)}×`);
       return out;
     }
-    function fm2BudOptions(list, sel, unit) {
+    function fm2BudOptions(list, sel) {
       const vals = list.includes(sel) ? list : list.concat(sel).sort((a, b) => a - b);
-      return vals.map(v => `<option value="${v}" ${v === sel ? 'selected' : ''}>${v ? (unit === 'h' ? `${fm2Num(v)} ${v === 1 ? 'hour' : 'hours'} a day` : `${toBn(v)} ${v === 1 ? 'time' : 'times'} a day`) : 'No budget'}</option>`).join('');
-    }
-    function fm2SetUnLimit(v) {
-      state.fm.unLimit = Math.max(0, Math.min(99, parseInt(v, 10) || 0));
-      saveState();
-      renderAll();
-      showToast(state.fm.unLimit ? `Limit for all uninvited Pulls: ${toBn(state.fm.unLimit)} a day` : 'No limit for uninvited Pulls');
+      return vals.map(v => `<option value="${v}" ${v === sel ? 'selected' : ''}>${v ? `${fm2Num(v)} ${v === 1 ? 'hour' : 'hours'} a day` : 'No budget'}</option>`).join('');
     }
 
     /* =====================================================================
@@ -18652,7 +18248,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!S.any) lines.push(`Nothing was counted in ${name} yet.`);
       else {
         lines.push(top ? `In ${name}, most of your attention went to ${top.g.title} (${fm2Pct(top.n, S.total)}% of your moves).` : `In ${name}, no move was tied to a Pull yet.`);
-        if (S.unRows[0]) lines.push(`${S.unRows[0].g.title} was the loudest uninvited Pull (${S.unRows[0].n}×).`);
+        if (S.unRows[0]) lines.push(`${S.unRows[0].g.title} pulled your attention elsewhere ${S.unRows[0].n}×.`);
         if (S.marked) lines.push(`You kept ${fm2Pct(S.kept, S.marked)}% of your promise marks.`);
       }
       const changes = [];
@@ -18663,8 +18259,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           const a = fm2Pct(s1 ? s1.n : 0, S.total), b = fm2Pct(l1 ? l1.n : 0, L.total);
           changes.push({ t: `#1 ${one.title}`, now: `${a}%`, was: `${b}%`, up: a > b, dn: a < b, good: a >= b });
         }
-        const pu = S.days.length ? S.uninv / S.days.length : 0, pl = L.days.length ? L.uninv / L.days.length : 0;
-        changes.push({ t: 'Uninvited pulls a day', now: fm2Num(pu), was: fm2Num(pl), up: pu > pl + 0.05, dn: pu < pl - 0.05, good: pu <= pl });
         if (S.marked || L.marked) { const a = fm2Pct(S.kept, S.marked), b = fm2Pct(L.kept, L.marked); changes.push({ t: 'Promises kept', now: `${a}%`, was: `${b}%`, up: a > b, dn: a < b, good: a >= b }); }
         if (S.focusMin || L.focusMin) changes.push({ t: 'Focus minutes', now: toBn(S.focusMin), was: toBn(L.focusMin), up: S.focusMin > L.focusMin, dn: S.focusMin < L.focusMin, good: S.focusMin >= L.focusMin });
       }
@@ -18714,7 +18308,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${S.any ? `
             <div class="f2-st-nums">
               <div><b>${toBn(S.total)}</b><span>moves on Pulls</span></div>
-              <div><b>${toBn(S.uninv)}</b><span>uninvited</span></div>
+              <div><b>${toBn(S.uninv)}</b><span>${pullElse(S.uninv, S.loops)}</span></div>
               <div><b>${S.marked ? toBn(fm2Pct(S.kept, S.marked)) + '%' : '–'}</b><span>promises kept</span></div>
             </div>
             <div class="fm-rep-h">🧭 Where attention went</div>
@@ -18725,8 +18319,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
                 <span class="fm-rep-bar"><i style="width:${Math.round(r.n * 100 / max)}%; background:${pullColor(r.g)}"></i></span>
                 <span class="fm-rep-p">${toBn(fm2Pct(r.n, S.total))}%</span>
               </div>`).join('') : fmEmpty('No ranked Pulls yet', 'Name and rank your Pulls, and this page shows where each month went.', 'Deen · AMC · Family', { e: '🧲', b: '＋ Name a Pull', fn: 'openGoal()' })}
-            <div class="fm-rep-h">⚠️ Uninvited Pulls</div>
-            <div class="fm-rep-u">${S.unRows.length ? S.unRows.slice(0, 3).map(r => `<b>${esc(r.g.title)}</b> ${toBn(r.n)}×`).join(' · ') : 'None logged.'}${S.loops ? ` · ⚡ ${toBn(S.loops)} open loops` : ''}${S.ifAll ? `<br/>↪ If-Then plans followed ${toBn(S.ifDid)} of ${toBn(S.ifAll)} times (${toBn(ifPct)}%).` : ''}</div>
+            ${S.uninv || S.ifAll ? `<div class="fm-rep-h">⚡ ${S.unRows.length ? 'Elsewhere' : 'Open loops'}</div>
+            <div class="fm-rep-u">${S.unRows.slice(0, 3).map(r => `<b>${esc(r.g.title)}</b> ${toBn(r.n)}×`).concat(S.loops ? `${toBn(S.loops)} open ${S.loops === 1 ? 'loop' : 'loops'} parked` : []).join(' · ')}${S.ifAll ? `${S.uninv ? '<br/>' : ''}↪ If-Then plans followed ${toBn(S.ifDid)} of ${toBn(S.ifAll)} times (${toBn(ifPct)}%).` : ''}</div>` : ''}
             <div class="fm-rep-h">📈 Compared with ${X.prevName}</div>
             ${X.changes.length ? `<div class="f2-st-ch">${X.changes.map(c => `
               <div><span>${esc(c.t)}</span><b class="${c.up || c.dn ? (c.good ? 'g' : 'r') : ''}">${esc(c.now)} ${c.up ? '▲' : c.dn ? '▼' : '='}</b><small>was ${esc(c.was)}</small></div>`).join('')}</div>`
@@ -18739,14 +18333,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             </div>
             <div class="hint-line" style="margin:8px 0 0;">If no picture appears in your Downloads, use the picture shown below (long-press it, or take a screenshot), or “Copy text”.</div>
             <div id="f2StPrev"></div>`
-          : fmEmpty('Nothing counted in this month', 'Keep promises, log hours and tap ＋1 on uninvited Pulls, and the month tells its story here.', '', fm2StOff === 0 ? { e: '📖', b: 'Go to today’s promises', fn: `switchTab('today')` } : { e: '📖', b: 'See this month', fn: 'fm2StorySet(0)' })}
+          : fmEmpty('Nothing counted in this month', 'Keep promises, log hours and finish focus blocks, and the month tells its story here.', '', fm2StOff === 0 ? { e: '📖', b: 'Go to today’s promises', fn: `switchTab('today')` } : { e: '📖', b: 'See this month', fn: 'fm2StorySet(0)' })}
         </div>`;
     }
     function fm2StoryText(X) {
       const S = X.S;
       const out = [`Attention Story · ${X.name} ${S.y}`, '', X.lines.join(' '), ''];
       S.rows.filter(r => r.n).slice(0, 5).forEach((r, i) => out.push(`${i + 1}. ${r.g.title}: ${fm2Pct(r.n, S.total)}% (${r.n} ${pullMovesWord(r.n)})`));
-      if (S.unRows.length) out.push('', 'Uninvited: ' + S.unRows.slice(0, 3).map(r => `${r.g.title} ${r.n}×`).join(', '));
+      if (S.unRows.length) out.push('', 'Elsewhere: ' + S.unRows.slice(0, 3).map(r => `${r.g.title} ${r.n}×`).join(', '));
       if (X.changes.length) out.push('', `Compared with ${X.prevName}: ` + X.changes.map(c => `${c.t} ${c.now} (was ${c.was})`).join(' · '));
       out.push('', `“${PK_QUOTE.text}” ${PK_QUOTE.by}`);
       return out.join('\n');
@@ -18818,7 +18412,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       };
       const bw = (W - 2 * P - 40) / 3;
       box(P, 'moves on Pulls', String(S.total));
-      box(P + bw + 20, 'uninvited', String(S.uninv));
+      box(P + bw + 20, pullElse(S.uninv, S.loops), String(S.uninv));
       box(P + 2 * (bw + 20), 'promises kept', S.marked ? fm2Pct(S.kept, S.marked) + '%' : '–');
       y += 190;
       if (X.changes.length && y < H - 260) {
@@ -18887,8 +18481,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const r = orig.apply(this, args);
       const el = document.getElementById('fmTodayContainer');
       if (el && !sortMode && !state.fm.simple) {
-        const d = fm2DriftCard(), s = fm2StoryCard();
-        if (d) el.insertAdjacentHTML('afterbegin', d);
+        const s = fm2StoryCard();
         if (s) el.insertAdjacentHTML('beforeend', s);
       }
       return r;
@@ -18899,7 +18492,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (isOpen('fm2DeepModal') && !state.fm.focus.run) fm2DeepClose();
       return r;
     });
-    // Refresh the drift line on Today when an hour turns (only if nothing is open)
+    // Refresh Today when an hour turns (only if nothing is open)
     setInterval(() => {
       if (!state || !state.setupCompleted || currentTab !== 'today' || document.querySelector('.modal-bg.open')) return;
       const m = new Date().getMinutes();
@@ -19464,7 +19057,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { k: 'loops', e: '⚡', n: 'Sort open loops', s: 'When thoughts wait in ⚡, offers to sort them with you, one by one.' },
       { k: 'route', e: '✦', n: 'Where a thought goes', s: 'In ⚡, shows the likely place for each parked thought.' },
       { k: 'focus', e: '⏱', n: 'Focus time', s: 'Learns your best focus hours from the Hour Log and offers a focus block then.' },
-      { k: 'ifthen', e: '↪', n: 'If-Then plans', s: 'When an uninvited Pull keeps pulling you, offers to make a plan for it.' },
       { k: 'budget', e: '⏳', n: 'Pull budgets', s: 'When a Pull goes over its daily budget, offers a focus block on Today’s Pull.' },
       { k: 'rank', e: '🧲', n: 'Rank check', s: 'Mid-week, when your #1 Pull is getting much less attention than another.' },
       { k: 'stale', e: '📥', n: 'Waiting ideas', s: 'When ideas have waited over a week in the Commitment Inbox.' }
@@ -19638,18 +19230,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           });
         }
       }
-      // 2 · an uninvited Pull that keeps pulling, with no plan
-      if (asOn('ifthen')) {
-        const days = Array.from({ length: 7 }, (_, i) => addDaysISO(today, -i));
-        const c = uninvitedPulls().filter(g => !(g.ifThen || '').trim()).map(g => ({ g, n: days.reduce((a, d) => a + (g.hits[d] || 0), 0) })).filter(r => r.n >= 3).sort((a, b) => b.n - a.n)[0];
-        if (c) out.push({
-          key: 'ifthen:' + c.g.id, k: 'ifthen', pri: 30,
-          t: `“${fmCut(c.g.title, 24)}” pulled you ${toBn(c.n)} times this week`,
-          why: 'A plan made in a calm moment makes the next pull easier to meet. For example: “If I reach for the phone, then I stand up and drink water.”',
-          label: 'Make a plan', run: () => openGoal(c.g.id)
-        });
-      }
-      // 3 · over a daily budget
+      // 2 · over a daily budget
       if (asOn('budget') && tp && !running) {
         const over = state.goals.filter(g => !g.archived && g.budget > 0 && g.id !== tp.g.id).map(g => ({ g, b: fm2Budget(g, [today]) })).filter(r => r.b && r.b.over)[0];
         if (over) out.push({
@@ -19659,8 +19240,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           label: 'Focus on Today’s Pull', run: () => openFocus(tp.g.id)
         });
       }
-      // 4 · focus time, learned from the Hour Log
-      if (asOn('focus') && tp && !running && !(typeof fm2DriftNow === 'function' && fm2DriftNow())) {
+      // 3 · focus time, learned from the Hour Log
+      if (asOn('focus') && tp && !running) {
         const best = asBestHours();
         const hit = best.find(b => b.H === H || (b.H === (H + 1) % 24 && M >= 40));
         const nowLogged = (state.fm.hours[today] || {})[String(H)];
@@ -19678,7 +19259,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           label: 'Start 25 min', run: () => openFocus(tp.g.id)
         });
       }
-      // 5 · the #1 Pull is behind this week
+      // 4 · the #1 Pull is behind this week
       if (asOn('rank') && typeof fmReport === 'function') {
         const start = goalWeekStart(today), gone = Math.round((parseISO(today) - parseISO(start)) / 86400000);
         if (gone >= 3) {
@@ -19692,7 +19273,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           });
         }
       }
-      // 6 · ideas waiting in the Commitment Inbox
+      // 5 · ideas waiting in the Commitment Inbox
       if (asOn('stale')) {
         const wk = addDaysISO(today, -7);
         const w = state.cinbox.filter(x => (x.status === 'new' || x.status === 'pending') && x.created <= wk).sort((a, b) => (a.created < b.created ? -1 : 1));
@@ -19937,7 +19518,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        2 Today in three bands: Now · Today's commitments · Review; Pull colour as a strip on linked cards
        3 At most 3 situational cards on Today (most urgent first); Show less folds the rest together with Today's Pull (ux.less).
          ☰: each faculty shows up to 5 main parts, the rest under "More"; the utility list is folded
-       4 Text labels beside icons whose meaning is not obvious (＋ Add, ⚡ Open loop, ＋1 Pulled me, 🚪 Paused, ↩ Fast)
+       4 Text labels beside icons whose meaning is not obvious (＋ Add, ⚡ Open loop, 🚪 Paused, ↩ Fast)
        5 Progressive disclosure: since Dec 24 the Stage view decides what shows (see “◎ Stage view”)
        6 One sheet layout: title on top, gold main button bottom right; same words for the same action
        7 ＋ and ⚡ in the bottom-right thumb zone; tap targets at least 48px
@@ -20001,7 +19582,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
 
     /* ---------- 3. Today: at most 3 situational cards, most urgent first ---------- */
     const UX_SIT = [
-      ['.f3-card.due', 1], ['.f2-drift', 2], ['.fm-card.lk-c', 2.5], ['.fm-hs', 3], ['.f3-chk:not(.rv)', 4], ['.f3-chk.rv', 5],
+      ['.f3-card.due', 1], ['.fm-card.lk-c', 2.5], ['.fm-hs', 3], ['.f3-chk:not(.rv)', 4], ['.f3-chk.rv', 5],
       ['.f2-stc', 7], ['.fm-card.rep', 6], ['.fm-card.bk', 8], ['.as-card', 3.5]
     ];
     function uxSitRank(el) {
@@ -20095,7 +19676,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const out = [];
       const add = (type, e, key, title, fn, when) => out.push({ type, e, key, title: title || 'Untitled', fn, when: when || '' });
       (state.promises || []).filter(p => p.archived).forEach(p => add(p2bLive(p) ? 'Promise, now in ' + p2bWhere(p) : 'Promise', '🎯', 'p:' + p.id, p.title, `restorePromise('${p.id}')`));
-      (state.goals || []).filter(g => g.archived).forEach(g => add(isUninvited(g) ? 'Uninvited Pull' : 'Pull', '🧲', 'g:' + g.id, g.title, `goalRestore('${g.id}')`, g.archivedISO));
+      (state.goals || []).filter(g => g.archived && !isUninvited(g)).forEach(g => add('Pull', '🧲', 'g:' + g.id, g.title, `goalRestore('${g.id}')`, g.archivedISO));
       (state.behaviors || []).filter(b => b.archived).forEach(b => add(BM[b.mode].name + (b2pLive(b) ? ', now a promise' : ''), BM[b.mode].ico, 'b:' + b.id, b.name || b.title, `bmRestore('${b.id}')`, b.archivedISO));
       (state.tasks || []).filter(t => t.archived).forEach(t => add(isLeapDecision(t) ? 'Leap Decision' : isRecTask(t) ? 'Recurring task' : 'Task', isLeapDecision(t) ? '🚀' : '📌', 't:' + t.id, t.title, `restoreTask('${t.id}')`));
       (state.problems || []).filter(x => x.archived).forEach(x => add('Problem', '🧩', 'x:' + x.id, x.name, `restoreProblem('${x.id}')`));
@@ -20126,6 +19707,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!box) return;
       const seen = state.ux.archSeen;
       const when = x => x.when || (seen[x.key] && seen[x.key] !== '-' ? seen[x.key] : '');
+      const old = pullOldHtml();
       const all = uxArchItems().sort((a, b) => (when(b) || '').localeCompare(when(a) || ''));
       const q = uxArchQ.trim().toLowerCase();
       const list = q ? all.filter(x => (x.title + ' ' + x.type).toLowerCase().includes(q)) : all;
@@ -20144,10 +19726,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <p>Archived things keep their history. Tap Restore to bring one back where it was.</p>
         </div>
         ${all.length > 6 ? `<input type="search" class="ux-ar-q" placeholder="Find in the archive" value="${esc(uxArchQ)}" oninput="uxArchQ=this.value; uxRenderArchived(); const i=document.querySelector('.ux-ar-q'); if(i){i.focus(); i.setSelectionRange(i.value.length,i.value.length);}" />` : ''}
-        ${!all.length ? fmEmpty('Nothing archived yet', 'When you archive a promise, Pull, task or idea, it waits here and comes back in one tap.', '', { e: '🗄', b: 'Back to Today', fn: `switchTab('today')` }) : ''}
+        ${!all.length && !old ? fmEmpty('Nothing archived yet', 'When you archive a promise, Pull, task or idea, it waits here and comes back in one tap.', '', { e: '🗄', b: 'Back to Today', fn: `switchTab('today')` }) : ''}
         ${rec.length ? `<div class="ux-ar-h">Last 14 days</div><div class="ux-ar-list">${rec.map(row).join('')}</div>` : ''}
         ${older.length ? `<div class="ux-ar-h">${rec.length ? 'Earlier' : 'All archived'}</div><div class="ux-ar-list">${older.map(row).join('')}</div>` : ''}
-        ${q && !list.length ? fmEmpty(`Nothing matches “${esc(fmCut(uxArchQ, 30))}”`, 'Try a shorter word.', '', { k: 'find', b: '✕ Clear the search', fn: `uxArchQ=''; uxRenderArchived()` }) : ''}`;
+        ${q && !list.length ? fmEmpty(`Nothing matches “${esc(fmCut(uxArchQ, 30))}”`, 'Try a shorter word.', '', { k: 'find', b: '✕ Clear the search', fn: `uxArchQ=''; uxRenderArchived()` }) : ''}
+        ${q ? '' : old}`;
     }
 
     /* ---------- Settings: text size, Recently archived ---------- */
@@ -20231,7 +19814,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
          promise reset: the current 40 nights go into history (h.reset), a new 40 nights starts today
            (today's mark, if any, comes along), and only marks from today count in kept %, check-ins and reports.
          remove a promise: archived and not counted anywhere (restore brings it and its count back).
-         Pull reset: its moves, hours, focus minutes and "pulled me" counts count from today.
+         Pull reset: its moves, hours and focus minutes count from today.
          everything: every promise restarts today, and every score counts from today (state.freshFrom).
        What a reset does not touch: identity votes and "held firm" counts (things you did stay done).
        state.resets[] {id, iso, at, kind:'p'|'g'|'rm'|'all', ids[], title, undone:''}
@@ -20356,9 +19939,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const g = findGoal(id);
         title = esc(g.title);
         kind = 'What happened before told you something. It does not have to <b>decide today</b>.';
-        items = (isUninvited(g)
-          ? `<li>Its “pulled me” counts, hours and limit count from today on the Attention Map, reports and Drift Forecast.</li>`
-          : `<li>Its moves, logged hours and focus minutes count from today on the Attention Map, Pulls Review and reports.</li>`) +
+        items = `<li>Its moves, logged hours and focus minutes count from today on the Attention Map, Pulls Review and reports.</li>` +
           keepLi('Your Hour Log and everything you did stay saved. Nothing is deleted.');
       } else {
         title = 'Everything';
@@ -20467,9 +20048,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>`;
       };
       const proms = livePromises();
-      const pulls = activeGoals(), un = uninvitedPulls();
+      const pulls = activeGoals();
       const log = (state.resets || []).slice().sort((a, b) => b.at - a.at);
-      const label = r => r.kind === 'p' ? 'Promise' : r.kind === 'g' ? (isUninvited(findGoal(r.ids[0])) ? 'Uninvited Pull' : 'Pull') : r.kind === 'rm' ? 'Removed promise' : `Everything${r.ids.length ? ` · ${toBn(r.ids.length)} ${r.ids.length === 1 ? 'promise' : 'promises'} restarted` : ''}`;
+      const label = r => r.kind === 'p' ? 'Promise' : r.kind === 'g' ? 'Pull' : r.kind === 'rm' ? 'Removed promise' : `Everything${r.ids.length ? ` · ${toBn(r.ids.length)} ${r.ids.length === 1 ? 'promise' : 'promises'} restarted` : ''}`;
       const logRow = r => {
         const nm = r.kind === 'all' ? 'Everything' : (fsName(r.kind === 'g' ? 'g' : 'p', r.ids[0]) || r.title || 'Untitled');
         return `
@@ -20487,7 +20068,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         </div>
         ${proms.length ? `<div class="ux-ar-h">Promises</div><div class="ux-ar-list">${proms.map(p => row('p', p, getStage(p).icon, `Started ${formatDateBn(p.startDate)}`)).join('')}</div>` : ''}
         ${pulls.length ? `<div class="ux-ar-h">Pulls</div><div class="ux-ar-list">${pulls.map(g => row('g', g, '🧲', `Pull #${toBn(pullRank(g))}`)).join('')}</div>` : ''}
-        ${un.length ? `<div class="ux-ar-h">Uninvited Pulls</div><div class="ux-ar-list">${un.map(g => row('g', g, '🧲', 'Uninvited')).join('')}</div>` : ''}
         <div class="ux-ar-h">Everything at once</div>
         <button type="button" class="btn btn-outline fs-all" onclick="fsOpen('all')">↺ Start everything fresh from today</button>
         ${state.freshFrom ? `<div class="hint-line" style="margin:0 2px 8px;">Everything is counting from ${formatDateBn(state.freshFrom)}.</div>` : ''}
@@ -20526,7 +20106,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     /* =====================================================================
        🧭 Focus Loop: the step-by-step guide (Tahsin, Dec 21, 2026)
        The app had grown complex, so one framework says what to do first and what next:
-       Setup once (3 steps) · Every day (morning, during the day, night) · Every week.
+       Setup once (2 steps) · Every day (morning, during the day, night) · Every week.
        Each step says what to do and opens that exact place. A step counts as done when the data shows it
        (e.g. Today's Pull picked, day closed) or when it is ticked by hand.
        Ticks: setup ticks stay; daily ticks reset each day; weekly ticks reset each week (week starts Saturday).
@@ -20557,13 +20137,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!top) return false;
       return state.promises.some(p => !p.archived && p.goalId === top.id) || (state.behaviors || []).some(b => !b.archived && b.goalId === top.id);
     }
-    function guideHits(iso) { return uninvitedPulls().some(g => (g.hits[iso] || 0) > 0) || state.inbox.some(x => x.iso === iso); }
 
     const GUIDE = [
       { id: 's_rank', ph: 'setup', t: 'Rank your Pulls', d: 'Write the 3 to 5 things that deserve your attention (e.g. Deen, AMC, Family, My book) and put the most important at #1.', where: 'Identity › Pulls',
         auto: () => activeGoals().length > 0 },
-      { id: 's_un', ph: 'setup', t: 'Name your uninvited Pulls', d: 'Name what takes your attention without being chosen: Phone, Scrolling, News. Naming them is how you start to notice them.', where: 'Identity › Uninvited Pulls',
-        auto: () => uninvitedPulls().length > 0 },
       { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
         auto: guideTopFed },
 
@@ -20573,8 +20150,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         auto: () => (state.pullDay || {}).iso === getLocalTodayISO() },
       { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See your 1 to 3 promises and when you will do each. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
         auto: () => getHabitTodayCounts().done > 0 },
-      { id: 'd_slip', ph: 'day', when: 'During the day', opt: true, t: 'Attention slipped? Log it', d: 'When something pulls you away, tap ＋1 on it, or park the thought with ⚡. No judging, only counting.', where: '⚡ button',
-        auto: () => guideHits(getLocalTodayISO()) },
+      { id: 'd_slip', ph: 'day', when: 'During the day', opt: true, t: 'Something on your mind? Park it', d: 'When a thought pulls you away, put it in ⚡ Open loop and go back to what you were doing. It gets a place tonight.', where: '⚡ button',
+        auto: () => state.inbox.some(x => x.iso === getLocalTodayISO()) },
       { id: 'd_idea', ph: 'day', when: 'During the day', opt: true, t: 'New idea? Put it in the Inbox', d: 'Ideas go to the Inbox, not into your day. You decide on them in the weekly review.', where: '＋ Add › Inbox',
         auto: () => state.cinbox.some(x => x.created === getLocalTodayISO()) },
       { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the problem down once and work it in one place, instead of carrying it in your head.', where: 'Problems',
@@ -20643,7 +20220,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const top = activeGoals()[0];
       switch (id) {
         case 's_rank': openGoalsSection(); break;
-        case 's_un': if (currentTab !== 'strength') switchTab('strength'); guideScrollTo('unPullSec', 120); break;
         case 's_feed': if (top) openGoal(top.id); else openGoalsSection(); break;
         case 'd_vital': vfGo(); break;
         case 'd_pick': if (activeGoals().length) openPullPick(); else openGoalsSection(); break;
@@ -20679,7 +20255,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       // The morning step, the Vital Few, asks for itself at the top of Today
       if (h >= 19 || h < 4) {
         if (!guideDone(st('d_close'))) { const r = pick('d_close', 'Tonight', st('d_close')); if (r) return r; }
-        else if (state.goals.some(g => !g.archived) && !guideDone(st('d_map'))) { const r = pick('d_map', 'Tonight', st('d_map')); if (r) return r; }
+        else if (activeGoals().length && !guideDone(st('d_map'))) { const r = pick('d_map', 'Tonight', st('d_map')); if (r) return r; }
       }
       // Weekly: from Thursday to the week's end (Friday), or when the last review is more than a week old
       const wd = now.getDay();
@@ -20968,13 +20544,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         return Object.assign(lab(w, i), { none: v === null, soft: w.off === 0, parts: [{ v: v || 0, c }], top: i === sel && v !== null ? toBn(v) + unit : '', aria: `Week ${wk(w)}: ${v === null ? 'no data' : v + unit}` });
       });
       const kept = w => w.R.marked ? Math.round(w.R.kept * 100 / w.R.marked) : null;
-      const unv = w => w.any && w.counted ? w.un : null;
-      const uMax = Math.max(4, ...ws.map(w => unv(w) || 0));
       const pct = [{ v: 0, t: '0' }, { v: 50, t: '50' }, { v: 100, t: '100%' }];
       const w = ws[sel];
       const r = w && w.R.rows.find(x => x.g.id === g.id);
       const sh = w ? vzShare(w, g) : null;
-      const cell = v => v === null ? 'no data' : v;
       return `
         <div class="card fm-tr">
           ${head}
@@ -20985,14 +20558,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="vz-d wk" aria-live="polite">${w ? `<b>${wk(w)}${w.off === 0 ? ' · so far' : ''}</b>
             <span>${sh === null ? `No data for ${nm} in this week.` : `${toBn(r.n)} of ${toBn(w.R.total)} moves on ${nm} (${toBn(sh)}%).`}</span>
             <span>${w.R.marked ? `${toBn(w.R.kept)} of ${toBn(w.R.marked)} promise marks kept (${toBn(kept(w))}%).` : 'No promise marks.'}</span>
-            <span>${unv(w) === null ? 'Nothing logged on uninvited Pulls.' : `${toBn(w.un)} uninvited${w.R.loops ? `, ${toBn(w.R.loops)} of them ⚡ open loops` : ''}.`}</span>
+            ${w.un ? `<span>${toBn(w.un)} ${pullElse(w.un, w.R.loops)}.</span>` : ''}
             <small>The full report for this week is below ↓</small>` : '<span>Tap a week to see it.</span>'}</div>
           <div class="vz-h">Promises kept</div>
           ${vzCols({ id: 'vzB', small: true, cols: mk(kept, 'var(--vz-g)', '%'), max: 100, ticks: [pct[0], pct[2]], sel, pick: 'vzWeekPick', aria: 'Promises kept, week by week' })}
-          <div class="vz-h">Uninvited pulls</div>
-          ${vzCols({ id: 'vzC', small: true, cols: mk(unv, 'var(--vz-u)', ''), max: uMax, ticks: [{ v: 0, t: '0' }, { v: uMax, t: toBn(uMax) }], sel, pick: 'vzWeekPick', aria: 'Uninvited pulls, week by week' })}
           <div class="vz-f">Tap a week to open it. Dates are the Saturday each week starts. “–” means no data.</div>
-          ${vzTable(['Week from', `On ${nm}`, 'Kept', 'Uninvited'], ws.map(x => { const s = vzShare(x, g), k = kept(x); return [formatDateBn(x.R.start) + (x.off === 0 ? ' (now)' : ''), s === null ? 'no data' : s + '%', k === null ? 'no data' : k + '%', cell(unv(x))]; }))}
+          ${vzTable(['Week from', `On ${nm}`, 'Kept'], ws.map(x => { const s = vzShare(x, g), k = kept(x); return [formatDateBn(x.R.start) + (x.off === 0 ? ' (now)' : ''), s === null ? 'no data' : s + '%', k === null ? 'no data' : k + '%']; }))}
         </div>`;
     }
     uxWrap('renderWeekRep', function (orig, args) {
@@ -21012,16 +20583,16 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const one = activeGoals()[0];
       if (!one || !S.total) return null;
       const days = S.days.map(iso => {
-        const by = pullMovesByDay(iso).by, u = uninvitedOn(iso).total;
+        const by = pullMovesByDay(iso).by, U = uninvitedOn(iso), u = U.total;
         const all = Object.keys(by).reduce((a, k) => a + by[k], 0);
         const any = all + u > 0 || Object.keys(state.fm.hours[iso] || {}).length > 0 || fmChecks(iso).length > 0 || state.promises.some(p => statusOnDate(p, iso));
-        return { iso, a: by[one.id] || 0, b: all - (by[one.id] || 0), u, none: !fsDayCounts(iso) || !any };
+        return { iso, a: by[one.id] || 0, b: all - (by[one.id] || 0), u, el: pullElse(u, U.loops), none: !fsDayCounts(iso) || !any };
       });
       return { one, days, key: S.key };
     }
     function vzStoryLine(i) {
       const d = vzS.days[i], t = d.a + d.b;
-      return vzStep('vzDayPick', i, vzS.days.length, `<b>${formatDateBn(d.iso)}</b><span>${d.none ? 'No data for this day.' : `${toBn(d.a)} on ${esc(fmCut(vzS.one.title, 22))} · ${toBn(d.b)} on other Pulls${t ? ` (${toBn(pullShare(d.a, t))}% on #1)` : ''}${d.u ? ` · ${toBn(d.u)} uninvited` : ''}`}</span>`);
+      return vzStep('vzDayPick', i, vzS.days.length, `<b>${formatDateBn(d.iso)}</b><span>${d.none ? 'No data for this day.' : `${toBn(d.a)} on ${esc(fmCut(vzS.one.title, 22))} · ${toBn(d.b)} on other Pulls${t ? ` (${toBn(pullShare(d.a, t))}% on #1)` : ''}${d.u ? ` · ${toBn(d.u)} ${d.el}` : ''}`}</span>`);
     }
     function vzDayPick(i) { if (!vzS || !vzS.days[i]) return; vzSi = i; vzMark('vzDay', i, vzStoryLine(i)); }
     uxWrap('fm2RenderStory', function (orig, args) {
@@ -21039,11 +20610,12 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         ${vzCols({ id: 'vzDay', dense: true, sel: vzSi, pick: 'vzDayPick', max, ticks: [{ v: 0, t: '0' }, { v: max, t: toBn(max) }], aria: 'Moves on Pulls, day by day',
           cols: D.days.map((d, i) => ({ lab: i === 0 || (i + 1) % 5 === 0 ? toBn(i + 1) : '&nbsp;', none: d.none, parts: [{ v: d.a, c: c1 }, { v: d.b, c: 'var(--vz-o)' }], aria: `${formatDateBn(d.iso)}: ${d.none ? 'no data' : `${d.a} on #1, ${d.b} on other Pulls`}` })) })}
         <div class="vz-d st" id="vzDayD" aria-live="polite">${vzStoryLine(vzSi)}</div>
-        ${vzTable(['Day', '#1', 'Others', 'Uninvited'], D.days.map(d => d.none ? [formatDateBn(d.iso), 'no data', '', ''] : [formatDateBn(d.iso), d.a, d.b, d.u]))}`);
+        ${vzTable(['Day', '#1', 'Others', 'Elsewhere'], D.days.map(d => d.none ? [formatDateBn(d.iso), 'no data', '', ''] : [formatDateBn(d.iso), d.a, d.b, d.u]))}`);
       return r;
     });
 
-    /* ---------- 3. Hour Log: which hours go to your Pulls, and which drift (last 4 weeks, same days as Drift Forecast) ---------- */
+    /* ---------- 3. Hour Log: which hours go to your Pulls (last 4 weeks; a day counts when it has at least three logged hours) ---------- */
+    const VZ_HOUR_DAYS = 5;
     let vzH = null, vzHi = -1;
     function vzHourData() {
       const today = getLocalTodayISO(), per = {};
@@ -21053,21 +20625,20 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         if (!d || !fsDayCounts(iso) || Object.keys(d).length < 3) continue;
         days++;
         Object.keys(d).forEach(h => {
-          const p = per[h] = per[h] || { H: +h, n: 0, g: 0, u: 0 }, e = d[h];
+          const p = per[h] = per[h] || { H: +h, n: 0, g: 0 }, e = d[h];
           p.n++;
           if (e.k === 'g' && fsPullOk(e.id, iso)) p.g++;
-          else if (e.k === 'u') { const g = findGoal(e.id); if (g && isUninvited(g) && fsCounts(g, iso)) p.u++; }
         });
       }
       const hs = Object.values(per).sort((a, b) => a.H - b.H);
-      if (days < FM2_DRIFT_NEED || !hs.length) return null;
+      if (days < VZ_HOUR_DAYS || !hs.length) return null;
       const from = Math.min(state.fm.dayStart, hs[0].H), to = hs[hs.length - 1].H, out = [];
-      for (let H = from; H <= to; H++) out.push(per[H] || { H, n: 0, g: 0, u: 0 });
+      for (let H = from; H <= to; H++) out.push(per[H] || { H, n: 0, g: 0 });
       return { days, hs: out };
     }
     function vzHourLine(i) {
-      const p = vzH.hs[i], o = p.n - p.g - p.u;
-      return vzStep('vzHourPick', i, vzH.hs.length, `<b>${fmHourLabel(p.H)}</b><span>${p.n ? `Logged on ${toBn(p.n)} ${p.n === 1 ? 'day' : 'days'}: ${toBn(p.g)} on your Pulls, ${toBn(p.u)} uninvited${o ? `, ${toBn(o)} daily life or other` : ''}.` : 'Not logged on any day.'}</span>`);
+      const p = vzH.hs[i], o = p.n - p.g;
+      return vzStep('vzHourPick', i, vzH.hs.length, `<b>${fmHourLabel(p.H)}</b><span>${p.n ? `Logged on ${toBn(p.n)} ${p.n === 1 ? 'day' : 'days'}: ${toBn(p.g)} on your Pulls${o ? `, ${toBn(o)} daily life or other` : ''}.` : 'Not logged on any day.'}</span>`);
     }
     function vzHourPick(i) { if (!vzH || !vzH.hs[i]) return; vzHi = i; vzMark('vzHour', i, vzHourLine(i)); }
     function vzHourCard() {
@@ -21079,33 +20650,31 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return `
         <div class="card">
           <div class="kicker">📈 Your hours, last 4 weeks</div>
-          <div class="f2-dr-s">How often each hour went to your Pulls, and how often something uninvited took it. From ${toBn(D.days)} logged days.</div>
-          <div class="vz-lg"><span><i style="background:var(--vz-a)"></i>Your Pulls</span><span><i class="un" style="background:var(--vz-u)"></i>Uninvited</span></div>
+          <div class="f2-dr-s">How often each hour went to your Pulls. From ${toBn(D.days)} logged days.</div>
           ${vzCols({ id: 'vzHour', dense: true, sel: vzHi, pick: 'vzHourPick', max: 100, ticks: [{ v: 0, t: '0' }, { v: 50, t: '50' }, { v: 100, t: '100%' }], aria: 'Share of logged days, hour by hour',
-            cols: D.hs.map((p, i) => ({ lab: p.H % 3 === 0 ? fmHourLabel(p.H).replace(' ', '<br/>') : '&nbsp;', none: !p.n, parts: [{ v: p.n ? p.u * 100 / p.n : 0, c: 'var(--vz-u)' }, { v: p.n ? p.g * 100 / p.n : 0, c: 'var(--vz-a)' }], aria: `${fmHourLabel(p.H)}: ${p.n ? `${p.g} of ${p.n} days on your Pulls, ${p.u} uninvited` : 'no data'}` })) })}
+            cols: D.hs.map((p, i) => ({ lab: p.H % 3 === 0 ? fmHourLabel(p.H).replace(' ', '<br/>') : '&nbsp;', none: !p.n, parts: [{ v: p.n ? p.g * 100 / p.n : 0, c: 'var(--vz-a)' }], aria: `${fmHourLabel(p.H)}: ${p.n ? `${p.g} of ${p.n} days on your Pulls` : 'no data'}` })) })}
           <div class="vz-d st" id="vzHourD" aria-live="polite">${vzHourLine(vzHi)}</div>
-          ${vzTable(['Hour', 'Days logged', 'Pulls', 'Uninvited'], D.hs.map(p => p.n ? [fmHourLabel(p.H), p.n, p.g, p.u] : [fmHourLabel(p.H), 'no data', '', '']))}
+          ${vzTable(['Hour', 'Days logged', 'Pulls'], D.hs.map(p => p.n ? [fmHourLabel(p.H), p.n, p.g] : [fmHourLabel(p.H), 'no data', '']))}
         </div>`;
     }
     uxWrap('renderHourLogPage', function (orig, args) {
       const r = orig.apply(this, args);
-      const sec = document.getElementById('f2DriftSec');
-      if (sec) sec.insertAdjacentHTML('beforebegin', vzHourCard());
+      const box = document.getElementById('hourLogBox');
+      if (box) box.insertAdjacentHTML('beforeend', vzHourCard());
       return r;
     });
 
     pkWatchModals();
     /* =====================================================================
        ◎ Your Path (Tahsin, Dec 24, 2026): the whole journey as one game, toward Singularity of Focus.
-       One journey, five parts that feed each other:
-       1 Path: four stages, See → Understand → Manage → Surrender (his দেখা, বোঝা, পরিচালনা, সমর্পণ). Each has four proofs,
+       One journey, four parts that feed each other:
+       1 Path: four stages, See → Understand → Manage → Surrender (his দেখা, বোঝা, পরিচালনা, সমর্পণ). Each has two to four proofs,
          counted from real days. When all are in, he taps to step up. It never moves him down. First run: placed from history.
        2 Weekly quest: one, sized on his own last weeks. Swap or skip any time; a quest is never needed for a stage.
-       3 Boss battle: the uninvited Pull that pulls most. Only a held If-Then plan makes it weaker (up to 3 a day count).
-         Logging “Pulled me” never makes it stronger and never costs anything.
-       4 Comeback score: how fast he returns after a slip. The best 5 of the last 10 comebacks, shown from 5 on, so one slow
+       3 Comeback score: how fast he returns after a slip. The best 5 of the last 10 comebacks, shown from 5 on, so one slow
          return is not held against him, and slipping more never earns more. Respects Fresh starts.
-       5 Living map (Identity): each dot is one move of the last 14 days; the more goes to the top Pull, the more it gathers to one point.
+       4 Living map (Identity): each dot is one move of the last 14 days; the more goes to the top Pull, the more it gathers to one point.
+       The boss battle left with uninvited Pulls (Dec 31, 2026), and so did the four proofs that needed them; fights and wins stay stored.
        Left out on purpose: coins, leaderboards, points for opening the app, punishment for a lost streak.
        Worship is never scored: salah, Quran, dhikr and similar are found by name (English and Bengali), whatever is tied to such a Pull
        follows it, and “What is scored” lets him switch any item. Those items keep working everywhere else as before.
@@ -21242,18 +20811,18 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const w = Object.keys(state.jr.weeks).filter(s => s < last && state.jr.weeks[s][k]).length;
       return w + (jrWeekOf(last)[k] ? 1 : 0);
     }
-    function jrHoldDays(gid, from, at) {
+    // Held If-Then plans, from before Dec 31, 2026: earlier quests and week reports still tell them
+    function jrHoldDays(gid, from) {
       const out = {};
       Object.keys(state.fm.ifLog).forEach(iso => {
         if (from && iso < from) return;
         const by = {};
-        state.fm.ifLog[iso].forEach(x => { if (x.r === 'did' && (!gid || x.gid === gid) && (!at || (x.at || 0) >= at) && jrScored(findGoal(x.gid))) by[x.gid] = (by[x.gid] || 0) + 1; });
+        state.fm.ifLog[iso].forEach(x => { if (x.r === 'did' && (!gid || x.gid === gid) && jrScored(findGoal(x.gid))) by[x.gid] = (by[x.gid] || 0) + 1; });
         const n = Object.values(by).reduce((a, v) => a + Math.min(3, v), 0);
         if (n) out[iso] = n;
       });
       return out;
     }
-    function jrHolds(gid, from, at) { return Object.values(jrHoldDays(gid, from, at)).reduce((a, v) => a + v, 0); }
 
     /* ---------- 1. the path: proofs from real days ---------- */
     function jrFacts() {
@@ -21281,26 +20850,22 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       state.problems.filter(jrScored).forEach(x => { cause += (x.reflections || []).length; });
       return { seen: seen.size, pulls: pulls.size, focus: focus.size, cause, run14, grad };
     }
-    // Four proofs a stage. have/need are shown as they are; go opens the place where the proof is made
+    // The proofs of a stage. have/need are shown as they are; go opens the place where the proof is made
     function jrProofs(st, F) {
       F = F || jrFacts();
-      const un = state.goals.filter(g => isUninvited(g));
       const mk = (t, d, have, need, go) => ({ t, d, have: Math.min(have, need), need, ok: have >= need, go });
       if (st === 1) return [
         mk('Rank two Pulls', 'What deserves your attention, most important first.', activeGoals().length, 2, 'openGoalsSection()'),
-        mk('Name one uninvited Pull', 'Something that takes your attention without being chosen.', un.length, 1, `openGoal(null, 'uninvited')`),
-        mk('Look at your day on 7 days', 'A mark, a logged hour, a One Tap Check, a ＋1 or a Day Close all count.', F.seen, 7, `switchTab('today')`)
+        mk('Look at your day on 7 days', 'A mark, a logged hour, a One Tap Check or a Day Close all count.', F.seen, 7, `switchTab('today')`)
       ];
       if (st === 2) return [
-        mk('Catch a pull on 7 days', '＋1, an hour logged on an uninvited Pull, or a thought parked in ⚡.', F.pulls, 7, 'openCapture()'),
+        mk('Catch a pull on 7 days', 'When a thought pulls you away, park it in ⚡ Open loop.', F.pulls, 7, 'openCapture()'),
         mk('Name the cause 5 times', 'A blocker word or missing part after a ✗, or a reflection on a problem.', F.cause, 5, `switchTab('words')`),
-        mk('Make one If-Then plan', 'Decide before it pulls you what you will do.', un.filter(g => g.ifThen).length, 1, 'jrPlanGo()'),
         mk('Review your Pulls in 2 weeks', 'Compare where attention went with your ranking.', state.jr.revs.length, 2, `switchTab('pullrev')`)
       ];
       if (st === 3) {
         const C = jrComebacks(), quick = C.all.filter(c => c.days <= 2).length;
         return [
-          mk('Hold your plan 10 times', 'It pulled, and your If-Then plan won. Up to 3 a day count.', jrHolds(), 10, `jrGo('jrBoss')`),
           mk('Lead 3 weeks with your top Pull', 'Full weeks in which it got the most moves of your ranked Pulls.', jrFullWeeks('lead'), 3, `switchTab('weekrep')`),
           mk('Focus on 12 days', 'A 25-minute focus block, or an hour logged on a Pull.', F.focus, 12, 'openFocus()'),
           mk('Come back within 2 days, 3 times', F.run14 && quick < 3 ? 'Already proven: you kept one promise 14 days in a row.' : 'Or keep one promise 14 days in a row.', F.run14 ? 3 : quick, 3, `jrGo('jrBack')`)
@@ -21309,7 +20874,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return [
         mk('Give one Pull half of a week, 4 times', 'Full weeks in which your top Pull got at least half of all your moves.', jrFullWeeks('half'), 4, `switchTab('weekrep')`),
         mk('Finish 15 deep blocks', '45 minutes or more on one Pull, with the focus timer.', state.fm.focus.log.filter(x => x.min >= 45 && jrScored(findGoal(x.gid))).length, 15, 'openFocus()'),
-        mk('Bring one boss into order', 'Hold your plan until an uninvited Pull no longer leads you.', state.jr.wins.length, 1, `jrGo('jrBoss')`),
         mk('Make one promise your own', '28 ✓ in a row, or sent to Automate.', F.grad, 1, `switchTab('nights')`)
       ];
     }
@@ -21330,12 +20894,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (j.stage > 4) showCelebration('Your Path · The summit', JR_TOP.n, `${JR_TOP.d} You proved it with real days.`);
       else showCelebration(`Your Path · Stage ${toBn(j.stage)}`, JR[j.stage - 1].n, `${JR[j.stage - 1].d} You proved the stage before it with real days, and nothing takes it back.${came.length ? ` New for you: ${came.map(t => t.t).join(', ')}.` : ''}`);
     }
-    function jrPlanGo() {
-      const g = uninvitedPulls().find(x => !x.ifThen) || uninvitedPulls()[0];
-      if (g) openGoal(g.id); else openGoal(null, 'uninvited');
-    }
-
-    /* ---------- 4. comebacks ---------- */
+    /* ---------- 3. comebacks ---------- */
     function jrBackPts(d) { return d <= 1 ? 100 : d === 2 ? 80 : d === 3 ? 60 : d <= 5 ? 40 : d <= 7 ? 25 : 10; }
     function jrBackWord(d) { return d <= 1 ? 'the next day' : `in ${toBn(d)} days`; }
     // A slip starts at a ✗, or at an unmarked day after the promise had begun; the comeback is the next ✓
@@ -21375,78 +20934,15 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return { all, last, open: open.sort((a, b) => a.days - b.days), score: best.length >= 5 ? Math.round(best.reduce((a, v) => a + v, 0) / best.length) : null, usual: ds.length ? ds[Math.floor((ds.length - 1) / 2)] : 0, lastSlip: steady };
     }
 
-    /* ---------- 3. the boss ---------- */
-    function jrBossRank() {
-      const days = jrDays(getLocalTodayISO(), 14);
-      const T = jrSum(days, false);
-      return uninvitedPulls().filter(jrScored).map(g => ({ g, n: T.un[g.id] || 0 })).sort((a, b) => b.n - a.n || a.g.order - b.g.order);
-    }
-    function jrFight(gid, back) {
-      const j = state.jr, today = getLocalTodayISO();
-      if (!j.fights[gid]) {
-        const r = jrBossRank().find(x => x.g.id === gid);
-        const before = j.wins.filter(w => w.gid === gid).length;
-        // sized on how often it pulls: about a week and a half of its usual pulls, between 7 and 21
-        const need = Math.max(7, Math.min(21, Math.round((r ? r.n : 0) / 2 * 1.5))) + before * 4;
-        j.fights[gid] = { since: back ? addDaysISO(today, -13) : today, at: back ? 0 : Date.now(), need };
-      }
-      j.boss = gid;
-      j.rest = false;
-      return j.fights[gid];
-    }
-    function jrBoss() {
-      const j = state.jr, g = j.boss && findGoal(j.boss), f = g && j.fights[g.id];
-      if (!g || !f || g.archived || !isUninvited(g) || !jrScored(g)) return null;
-      const holds = Math.min(f.need, jrHolds(g.id, f.since, f.at));
-      return { g, f, holds, left: Math.round(100 * (f.need - holds) / f.need) };
-    }
-    // The hour it most often pulls in: from answered plans and the Hour Log of the last 4 weeks
-    function jrBossHour(gid) {
-      const from = addDaysISO(getLocalTodayISO(), -28), c = {};
-      let n = 0;
-      const add = H => { c[H] = (c[H] || 0) + 1; n++; };
-      Object.keys(state.fm.ifLog).forEach(iso => { if (iso >= from) state.fm.ifLog[iso].forEach(x => { if (x.gid === gid && x.at) add(new Date(x.at).getHours()); }); });
-      Object.keys(state.fm.hours).forEach(iso => { if (iso >= from) Object.keys(state.fm.hours[iso]).forEach(H => { const e = state.fm.hours[iso][H]; if (e.k === 'u' && e.id === gid) add(+H); }); });
-      const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
-      return top !== undefined && c[top] >= 3 && c[top] / n >= 0.3 ? +top : null;
-    }
-    // One tap: it pulled me, and my plan held. The pull is counted as a pull too, so the Attention Map stays true
-    function jrHold(gid) {
-      const g = findGoal(gid), iso = getLocalTodayISO();
-      if (!g || !g.ifThen) return;
-      const snap = JSON.stringify(state);
-      g.hits[iso] = (g.hits[iso] || 0) + 1;
-      (state.fm.ifLog[iso] = state.fm.ifLog[iso] || []).push({ at: Date.now(), gid, r: 'did' });
-      const n = state.fm.ifLog[iso].filter(x => x.gid === gid && x.r === 'did').length;
-      saveState();
-      buzz([12]);
-      renderAll();
-      const B = jrBoss();
-      if (!isOpen('celebrationModal')) showToast(n > 3 ? 'Noted. Three a day count in the battle, so this one rests on your record.' : B && B.g.id === gid ? `Your plan held. ${fmCut(g.title, 20)} is down to ${toBn(B.left)}%.` : 'Your plan held.');
-      fmShowUndo('Plan held · noted', snap);
-    }
-    function jrBossPick(gid) {
-      jrFight(gid, false);
-      saveState();
-      closeModal('jrModal');
-      renderAll();
-      showToast(`Now facing ${fmCut(findGoal(gid).title, 24)}. Earlier battles keep their place.`);
-    }
-    function jrBossTag(g) {
-      if (!jrOn() || state.fm.simple) return '';
-      const B = jrBoss();
-      return B && B.g.id === g.id ? ` · <span class="f2-tag">⚔ boss ${toBn(B.left)}%</span>` : '';
-    }
-
     /* ---------- 2. the weekly quest ---------- */
-    const JR_CAP = { look: 6, close: 6, keep: 7, holds: 10, blocks: 10, deep: 5 };
-    const JR_FIRST = { look: 3, close: 3, keep: 3, holds: 2, blocks: 2, deep: 1, hours: 2 };
-    const JR_DAY = { look: 1, close: 1, keep: 1, holds: 2, blocks: 2, deep: 1 };
+    const JR_CAP = { look: 6, close: 6, keep: 7, blocks: 10, deep: 5 };
+    const JR_FIRST = { look: 3, close: 3, keep: 3, blocks: 2, deep: 1, hours: 2 };
+    const JR_DAY = { look: 1, close: 1, keep: 1, blocks: 2, deep: 1 };
     const JR_ORDER = {
       1: ['look', 'hours', 'close', 'keep', 'blocks'],
-      2: ['hours', 'holds', 'close', 'look', 'keep', 'blocks'],
-      3: ['holds', 'hours', 'keep', 'blocks', 'close', 'look'],
-      4: ['deep', 'hours', 'holds', 'keep', 'close']
+      2: ['hours', 'close', 'look', 'keep', 'blocks'],
+      3: ['hours', 'keep', 'blocks', 'close', 'look'],
+      4: ['deep', 'hours', 'keep', 'close']
     };
     function jrQVal(k, id, start) {
       const today = getLocalTodayISO(), days = fmWeekISOs(start).filter(d => d <= today);
@@ -21466,7 +20962,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const p = k === 'keep' ? findPromise(id) : null;
         const any = k === 'keep' ? p && days.some(d => statusOnDateRaw(p, d))
           : k === 'close' ? days.some(d => ((state.shutdown || {}).log || {})[d])
-          : k === 'holds' ? days.some(d => (state.fm.ifLog[d] || []).some(x => x.gid === id))
           : days.some(d => state.fm.hours[d] || state.fm.focus.log.some(x => x.iso === d));
         if (any) vals.push(jrQVal(k, id, s));
       }
@@ -21494,12 +20989,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       return { k, id: id || '', t: g ? g.title : '', target, base: Math.round(base * 10) / 10 };
     }
     function jrQList(start) {
-      const top = jrTop(), B = jrBoss(), out = [];
+      const top = jrTop(), out = [];
       const prev = state.jr.quests[addDaysISO(start, -7)];
       JR_ORDER[Math.min(4, state.jr.stage)].forEach(k => {
         let ids = [''];
         if (k === 'hours' || k === 'blocks' || k === 'deep') ids = top ? [top.id] : [];
-        if (k === 'holds') ids = B && B.g.ifThen ? [B.g.id] : [];
         if (k === 'keep') ids = livePromises().filter(p => jrScored(p) && !p.automatic && getDiffDays(p.startDate) >= 0 && getDiffDays(p.startDate) <= NIGHTS - 1)
           .map(p => ({ p, b: jrQBase('keep', p.id, start) })).filter(r => r.b < 6.5)
           .sort((a, b) => ((top && b.p.goalId === top.id) - (top && a.p.goalId === top.id)) || a.b - b.b).slice(0, 2).map(r => r.p.id);
@@ -21526,7 +21020,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         blocks: { t: `Finish ${n} focus ${one ? 'block' : 'blocks'} on ${nm}`, u: '', d: `${usual('blocks')} 15 minutes or more each.`, b: '⏱ Focus', go: `openFocus('${q.id}')` },
         deep: { t: `Finish ${n} deep ${one ? 'block' : 'blocks'} on ${nm}`, u: '', d: `${usual('deep blocks')} 45 minutes or more, nothing else open.`, b: '⏱ Focus', go: `openFocus('${q.id}')` },
         keep: { t: `Keep ${nm} on ${n} ${one ? 'day' : 'days'} this week`, u: '', d: usual('days'), b: 'Go to Today', go: `switchTab('today')` },
-        holds: { t: `Let your plan win over ${nm} ${n} ${one ? 'time' : 'times'}`, u: '', d: `${usual('times')} Each time also weakens the boss.`, b: 'See the boss', go: `jrGo('jrBoss')` },
+        holds: { t: `Let your plan win over ${nm} ${n} ${one ? 'time' : 'times'}`, u: '', d: usual('times'), b: '', go: '' }, // only in earlier weeks
         close: { t: `Close the day on ${n} ${one ? 'night' : 'nights'}`, u: '', d: `${usual('nights')} Two minutes each.`, b: '🌙 Day Close', go: 'openNight()' },
         look: { t: `Log 3 or more hours on ${n} ${one ? 'day' : 'days'}`, u: '', d: `${usual('days')} One tap for each hour.`, b: '🕐 Log an hour', go: 'openHour()' }
       };
@@ -21585,19 +21079,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         while (j.stage < 4 && jrProofs(j.stage, F).every(p => p.ok)) j.stage++;
         j.log = [{ to: j.stage, iso: today }];
       }
-      // the boss: the first one is chosen alone; after a win he chooses when to meet the next
-      if (!jrBoss()) {
-        j.boss = '';
-        if (!j.rest) { const r = jrBossRank()[0]; if (r) jrFight(r.g.id, !j.wins.length && !Object.keys(j.fights).length); }
-      }
-      const B = jrBoss();
-      if (B && B.holds >= B.f.need) {
-        j.wins.push({ gid: B.g.id, t: B.g.title, since: B.f.since, end: today, holds: B.f.need, cel: false });
-        delete j.fights[B.g.id];
-        j.boss = '';
-        j.rest = true;
-      }
-      // the quest
+      // the quest (one about an If-Then plan, from before Dec 31, 2026, makes room for another)
+      if ((j.quests[wk] || {}).k === 'holds' && !j.quests[wk].done && !j.quests[wk].skip) delete j.quests[wk];
       if (!j.quests[wk]) { const q = jrQNext(wk, []); if (q) j.quests[wk] = Object.assign(q, { seen: [], skip: false, done: '', cel: false }); }
       const Q = jrQuest();
       if (Q && !Q.skip) {
@@ -21610,14 +21093,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
     function jrCelebrate() {
       if (!jrOn() || state.fm.simple || pkTopModal()) return;
-      const j = state.jr;
-      const w = j.wins.find(x => !x.cel);
-      if (w) {
-        w.cel = true;
-        saveState();
-        showCelebration('Boss battle · Won', `${w.t} is in order`, `Your plan held ${toBn(w.holds)} times. It may still pull, but it no longer leads.`);
-        return;
-      }
       const Q = jrQuest();
       if (Q && !Q.skip && Q.q.done && !Q.q.cel) {
         Q.q.cel = true;
@@ -21672,45 +21147,10 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <div class="jr-qn"><b>${fm2Num(Q.val)}</b><span>of ${fm2Num(Q.q.target)}${Q.u}</span></div>
           ${jrBar(Q.val, Q.q.target, 'big')}
           <p class="jr-p">${Q.q.done ? '✓ Done. The rest of the week is yours.' : Q.d}</p>
-          ${Q.q.done ? '' : `<button type="button" class="btn ${Q.q.k === 'holds' ? 'btn-outline' : 'btn-gold'}" onclick="${Q.go}">${Q.b}</button>
+          ${Q.q.done ? '' : `<button type="button" class="btn btn-gold" onclick="${Q.go}">${Q.b}</button>
           <div class="jr-two"><button type="button" onclick="jrQSwap()">⇄ Another quest</button><button type="button" onclick="jrQSkip()">Skip this week</button></div>`}
           ${pastHtml}
         </div>`;
-    }
-    function jrBossHtml() {
-      const j = state.jr, B = jrBoss(), R = jrBossRank();
-      const won = j.wins.length ? `<details class="jr-det"><summary>Brought into order (${toBn(j.wins.length)})</summary>${j.wins.slice().reverse().map(w => `<div class="jr-past"><span>✓</span><span><b>${esc(w.t)}</b><small>${formatDateBn(w.end)} · your plan held ${toBn(w.holds)} times</small></span></div>`).join('')}</details>` : '';
-      const head = `<div class="jr-h"><span class="kicker">⚔ Boss battle</span></div>`;
-      if (!B) {
-        if (!R.length) return `<div class="card jr-c" id="jrBoss">${head}${fmEmpty('No boss yet', 'Name what takes your attention without being chosen. The strongest one becomes the boss.', 'Phone · Scrolling · News', { e: '⚔', b: '＋ Name an uninvited Pull', fn: `openGoal(null, 'uninvited')` })}${won}</div>`;
-        return `<div class="card jr-c" id="jrBoss">${head}<div class="jr-t">${j.wins.length ? 'The last boss is in order' : 'Choose your boss'}</div><p class="jr-p">Rest as long as you like. When you are ready, meet the next one.</p><button type="button" class="btn btn-gold" onclick="jrBossOpen()">Meet the next boss</button>${won}</div>`;
-      }
-      const n = (R.find(r => r.g.id === B.g.id) || {}).n || 0, H = jrBossHour(B.g.id), t = esc(fmCut(B.g.title, 40));
-      return `<div class="card jr-c" id="jrBoss">${head}
-          <div class="jr-t">${t}</div>
-          <div class="jr-qn"><b>${toBn(B.left)}%</b><span>strength left</span></div>
-          ${jrBar(B.left, 100, 'big boss')}
-          <p class="jr-p">${n ? `It pulled you ${toBn(n)}× in 14 days.` : 'No pull logged in 14 days.'}${H !== null ? ` Most often around ${fmHourLabel(H)}.` : ''} ${toBn(B.f.need - B.holds)} more ${B.f.need - B.holds === 1 ? 'hold' : 'holds'} of your plan and it is in order.</p>
-          ${B.g.ifThen ? `
-          <div class="jr-plan"><small>Your plan</small>When ${t} pulls me, I will <b>${esc(B.g.ifThen)}</b>.</div>
-          <button type="button" class="btn btn-gold" onclick="jrHold('${B.g.id}')">✓ It pulled, my plan held</button>
-          <div class="jr-two"><button type="button" onclick="pullHit('${B.g.id}', 1)">＋1 It pulled me</button><button type="button" onclick="jrBossOpen()">Another boss</button></div>`
-          : `<button type="button" class="btn btn-gold" onclick="fm2If={gid:'${B.g.id}',mode:'ask',text:''}; document.getElementById('fm2IfModal').classList.add('open'); fm2RenderIf();">↪ Make your If-Then plan</button>
-          <p class="jr-p">The plan is what weakens it. Without one, there is nothing to hold.</p>
-          <div class="jr-two"><button type="button" onclick="pullHit('${B.g.id}', 1)">＋1 It pulled me</button><button type="button" onclick="jrBossOpen()">Another boss</button></div>`}
-          <div class="jr-fine">Logging a pull never makes it stronger. Honest counting is how you win.</div>
-          ${won}
-        </div>`;
-    }
-    function jrBossOpen() {
-      const R = jrBossRank(), j = state.jr;
-      document.getElementById('jrPanel').innerHTML = sheetHead('⚔ BOSS BATTLE', 'Who do you face next?', 'Your uninvited Pulls, the strongest of the last 14 days first.', "closeModal('jrModal')") + `
-        <div class="sheet-body">
-          ${R.map(r => { const f = j.fights[r.g.id], h = f ? Math.min(f.need, jrHolds(r.g.id, f.since, f.at)) : 0; return `
-            <button type="button" class="pp-row ${j.boss === r.g.id ? 'on' : ''}" onclick="jrBossPick('${r.g.id}')"><span class="pp-name">${esc(r.g.title)}<small>${r.n ? `${toBn(r.n)}× in 14 days` : 'No pull in 14 days'}${f ? ` · ${toBn(Math.round(100 * (f.need - h) / f.need))}% left` : ''}${r.g.ifThen ? ' · ↪ plan set' : ''}</small></span><span class="pp-mark">${j.boss === r.g.id ? '◉' : '○'}</span></button>`; }).join('') || fmEmpty('No uninvited Pulls yet', 'Name one first.', 'Phone', { e: '⚔', b: '＋ Name one', fn: `closeModal('jrModal'); openGoal(null, 'uninvited')` })}
-        </div>
-        <div class="sheet-foot" style="grid-template-columns:1fr;"><button type="button" class="btn btn-outline" onclick="closeModal('jrModal')">Close</button></div>`;
-      document.getElementById('jrModal').classList.add('open');
     }
     function jrBackHtml() {
       const C = jrComebacks(), today = getLocalTodayISO();
@@ -21737,7 +21177,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const box = document.getElementById('jrBox');
       if (!box) return;
       if (!jrOn()) {
-        box.innerHTML = `<div class="card jr-c"><div class="kicker">◎ Your Path</div>${fmEmpty('Your Path is off', 'The path, quests, boss battle, comeback score and map are hidden. Your progress is kept.', '', { e: '◎', b: 'Turn it on', fn: 'jrSetOn(true)' })}</div>`;
+        box.innerHTML = `<div class="card jr-c"><div class="kicker">◎ Your Path</div>${fmEmpty('Your Path is off', 'The path, quests, comeback score and map are hidden. Your progress is kept.', '', { e: '◎', b: 'Turn it on', fn: 'jrSetOn(true)' })}</div>`;
         return;
       }
       const j = state.jr, st = j.stage, F = jrFacts(), P = st <= 4 ? jrProofs(st, F) : [], ok = P.filter(p => p.ok).length;
@@ -21762,7 +21202,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${came && came.iso === j.placed && j.log.length === 1 && j.placedDays ? `<div class="jr-fine">You start here because the app read your own history: ${toBn(j.placedDays)} ${j.placedDays === 1 ? 'day' : 'days'} on which you looked at your attention.</div>` : ''}
         </div>` : ''}
         ${jrQuestHtml()}
-        ${jrBossHtml()}
         ${jrBackHtml()}
         <button type="button" class="ux-set-arch" onclick="jrMapGo()"><span>✺</span><b>Your living map</b><small>on ${state.fm.simple ? 'Pulls' : 'Identity'}</small><i>›</i></button>
         <details class="card jr-c jr-det all"><summary>All four stages</summary>
@@ -21773,7 +21212,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="jr-fine c">No coins, no leaderboard, nothing for opening the app. Worship is never scored. Turn this off any time in Settings › Your Path.</div>`;
     }
 
-    /* ---------- 5. the living map (Identity) ---------- */
+    /* ---------- 4. the living map (Identity) ---------- */
     let jrMapAt = 0, jrMapFresh = true;
     function jrMapGo() { switchTab('strength'); }
     function jrMapSet(n) { jrMapAt = n; jrMapFresh = true; jrRenderMap(); buzz([8]); }
@@ -21835,7 +21274,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       }
       const rows = activeGoals().filter(g => T.by[g.id]).map(g => ({ t: esc(fmCut(g.title, 24)), n: T.by[g.id], c: `background:${pullColor(g)}` }));
       if (T.none) rows.push({ t: 'Not tied to a Pull', n: T.none, c: 'background:var(--c-none)' });
-      if (T.uninv) rows.push({ t: 'Uninvited', n: T.uninv, c: 'border:2px solid var(--vz-u)' });
+      if (T.uninv) rows.push({ t: pullElseName(T), n: T.uninv, c: 'border:2px solid var(--vz-u)' });
       const skip = first && !jrScored(first) ? `<div class="jr-fine">“${esc(fmCut(first.title, 24))}” is your #1 and is not drawn here, because worship is never measured. The point is your next Pull.</div>` : '';
       el.innerHTML = `<div class="card jr-c ${jrMapFresh ? 'jr-fresh' : ''}" id="jrMap">${head}
           ${D[1].total || D[2].total ? `<div class="jr-win" role="group" aria-label="Which two weeks">${[['Now', 0], ['2 weeks ago', 1], ['4 weeks ago', 2]].map(([t, n]) => `<button type="button" class="${jrMapAt === n ? 'on' : ''}" aria-pressed="${jrMapAt === n}" ${D[n].total ? '' : 'disabled'} onclick="jrMapSet(${n})">${t}</button>`).join('')}</div>` : ''}
@@ -21872,10 +21311,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const panel = document.getElementById('jrPanel');
       const sec = (t, title, list) => list.length ? `<div class="ux-ar-h">${title}</div>${list.map(x => fmToggleRow('jrS_' + x.id, esc(fmCut(jrName(x), 60)), esc(jrWhy(x)), jrScored(x), `jrSetScored.bind(null, '${t}', '${x.id}')`)).join('')}` : '';
       keepScroll(panel, () => {
-        panel.innerHTML = sheetHead('☾ WHAT IS SCORED', 'Worship is never scored', 'So the intention stays clean. Salah, Quran, dhikr and similar are found by name and kept out of the path, quests, boss, comebacks and map. The app can miss one, so check here. In the rest of the app they work as before.', "closeModal('jrModal')") + `
+        panel.innerHTML = sheetHead('☾ WHAT IS SCORED', 'Worship is never scored', 'So the intention stays clean. Salah, Quran, dhikr and similar are found by name and kept out of the path, quests, comebacks and map. The app can miss one, so check here. In the rest of the app they work as before.', "closeModal('jrModal')") + `
           <div class="sheet-body jr-sc">
             ${sec('g', 'Pulls', activeGoals())}
-            ${sec('g', 'Uninvited Pulls', uninvitedPulls())}
             ${sec('p', 'Promises', livePromises())}
             ${sec('b', 'Intention and Automate', state.behaviors.filter(b => !b.archived))}
             ${sec('t', 'Recurring tasks and Leap Decisions', state.tasks.filter(t => !t.archived && t.kind === 'recurring'))}
@@ -21928,11 +21366,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (box && jrOn() && !state.fm.simple && jrComebacks().open.some(o => o.days === 1)) box.insertAdjacentHTML('beforeend', '<div class="jr-nmt">↩ Keep it today and you are back in one day, the fastest comeback there is.</div>');
       return r;
     });
-    jrWrap('fm2IfAnswer', function (orig, args) {
-      const gid = fm2If && fm2If.gid, r = orig.apply(this, args), B = jrOn() && jrBoss();
-      if (args[0] === 'did' && B && B.g.id === gid) { const tp = pullToday(); showToast(`↪ Your plan held. ${fmCut(B.g.title, 18)} is down to ${toBn(B.left)}%.${tp ? ` Now back to ${fmCut(tp.g.title, 20)}.` : ''}`); }
-      return r;
-    });
     jrWrap('renderWeekRep', function (orig, args) {
       const r = orig.apply(this, args), box = document.getElementById('weekRepBox');
       const foot = box && Array.from(box.querySelectorAll('.fm-rep > .btn-row')).pop();
@@ -21952,7 +21385,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (el) el.insertAdjacentHTML('beforeend', `
         <div class="card" id="jrSet">
           <div class="kicker">◎ Your Path</div>
-          ${fmToggleRow('jrOnT', 'Your Path', 'The stages, weekly quest, boss battle, comeback score and living map. Turning it off hides them and keeps your progress. “My stage” then shows the daily loop and the tools you keep.', state.jr.on, 'jrSetOn')}
+          ${fmToggleRow('jrOnT', 'Your Path', 'The stages, weekly quest, comeback score and living map. Turning it off hides them and keeps your progress. “My stage” then shows the daily loop and the tools you keep.', state.jr.on, 'jrSetOn')}
           ${state.jr.on ? `<button type="button" class="ux-set-arch" onclick="switchTab('journey')"><span>◎</span><b>Open Your Path</b><small>${state.jr.stage > 4 ? 'The summit' : `Stage ${toBn(state.jr.stage)}`}</small><i>›</i></button>
           <button type="button" class="ux-set-arch" onclick="jrScoreOpen()"><span>☾</span><b>What is scored</b><small>Worship is kept out</small><i>›</i></button>` : ''}
         </div>`);
@@ -21981,11 +21414,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { id: 'openCheck', e: '◉', t: 'One Tap Check', s: 'What is pulling you now?' },
         { id: 'openNight', e: '🌙', t: 'Day Close', s: 'Two minutes at night' }] },
       { q: 'What pulls me, when and why?', tools: [
-        { id: 'hourlog', e: '🕐', t: 'Hour Log', s: 'Drift Forecast: your risky hours' },
-        { id: 'words', e: '🏷️', t: 'Blocker Words', s: 'What stood in your way' },
-        { id: 'ifthen', e: '↪', t: 'If-Then plan', s: 'One plan for what pulls most' }] },
+        { id: 'hourlog', e: '🕐', t: 'Hour Log', s: 'Which hours go to your Pulls' },
+        { id: 'words', e: '🏷️', t: 'Blocker Words', s: 'What stood in your way' }] },
       { q: 'How do I put it in order?', tools: [
-        { id: 'boss', e: '⚔', t: 'Boss battle', s: 'Hold your plan when it pulls' },
         { id: 'openFocus', e: '⏱', t: 'Focus Timer', s: '25 minutes for your #1' },
         { id: 'back', e: '↩', t: 'Comebacks', s: 'Return fast after a ✗' }] },
       { q: 'Can I give all of myself to one?', tools: [
@@ -22042,12 +21473,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function svAct(id) {
       uxSeen(id);
       if (id === 'map') { pullMapOpen = true; guideSetTick('d_map', true); switchSector('habit'); guideScrollTo('pullMapContainer', 120); }
-      else if (id === 'ifthen') jrPlanGo();
-      else if (id === 'boss') jrGo('jrBoss');
       else if (id === 'back') jrGo('jrBack');
       else if (id === 'lmap') switchTab('strength');
       else if (id === 'deep') { openFocus(); if (!state.fm.focus.run) { fmFoc.min = 45; renderFocus(); } }
-      else if (id === 'drift') fm2DriftOpen();
       else if (id === 'vital') vfGo();
       else { const i = svItem(id); if (i) facAct(i); }
     }
@@ -22170,7 +21598,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     function svSheetRender() {
       const el = document.getElementById('svPanel'), n = svStage(), keep = svShList;
       if (svSh === 'stage' && n) {
-        el.innerHTML = sheetHead(`◎ ${state.jr.stage > 4 ? 'THE SUMMIT' : `STAGE ${toBn(n)} OF 4`} · ${svStageName().toUpperCase()}`, SV_STAGE[n - 1].q, 'Run the daily loop: Pick, Catch, Close. Beside it, use these three tools.', 'svSheetClose()') + `
+        el.innerHTML = sheetHead(`◎ ${state.jr.stage > 4 ? 'THE SUMMIT' : `STAGE ${toBn(n)} OF 4`} · ${svStageName().toUpperCase()}`, SV_STAGE[n - 1].q, 'Run the daily loop: Pick, Catch, Close. Beside it, use these tools.', 'svSheetClose()') + `
           <div class="sheet-body" style="--sv:var(--sv-${n})">
             <div class="sv-list">${svTools().map(t => `<button type="button" class="sv-tr" onclick="closeModal('svModal'); svNoticeDone(); svAct('${t.id}')"><span class="sv-kr-e">${t.e}</span><span class="sv-kr-m"><b>${t.t}</b><small>${t.s}</small></span><i>›</i></button>`).join('')}</div>
             <p class="sv-p">Everything else is in ☰ › <b>All other tools</b>. What is due today still shows here by itself.</p>
@@ -22235,14 +21663,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     /* ---------- Today ---------- */
     // The switch on Today always holds its three tabs, so the path from a promise to Automate stays in sight
     function svHideSector() { return false; }
-    // The last band: this stage's three tools, then what is due or kept, then Day Close and the way to the rest
+    // The last band: this stage's tools, then what is due or kept, then Day Close and the way to the rest
     function svBand() {
       const n = svStage(), chip = (id, k) => { const i = svItem(id); return `<button type="button" class="sv-chip" onclick="svAct('${id}')">${i.e} ${i.t}${k ? `<i>${toBn(k)}</i>` : ''}</button>`; };
       const shown = document.querySelector('#uxBandNow .f3-card, #uxBandNow .f3-chk');
       const due = svDue().filter(x => !svPinned(x.id) && !svInStage(x.id) && !((x.id === 'decj' || x.id === 'openMMLibrary') && shown)), kept = svKept().filter(id => id !== 'map');
       if (svView() === 'simple') return `<div class="sv-two" style="margin-top:0;"><button type="button" onclick="openNight()">🌙 Day Close</button><button type="button" onclick="svOthers()">▦ All other tools</button></div>`;
       return `
-        ${n ? `<div class="sv-tiles ${n === 1 ? 'two' : ''}" style="--sv:var(--sv-${n})">${svTools().filter(t => t.id !== 'map').map(t => `<button type="button" class="ux-rl" onclick="svAct('${t.id}')"><span>${t.e}</span><b>${t.t}</b>${uxDot(t.id)}<small>${t.s}</small></button>`).join('')}</div>` : ''}
+        ${n ? `<div class="sv-tiles ${svTools().length < 3 || n === 1 ? 'two' : ''}" style="--sv:var(--sv-${n})">${svTools().filter(t => t.id !== 'map').map(t => `<button type="button" class="ux-rl" onclick="svAct('${t.id}')"><span>${t.e}</span><b>${t.t}</b>${uxDot(t.id)}<small>${t.s}</small></button>`).join('')}</div>` : ''}
         ${due.length ? `<div class="sv-chips"><em>Due today</em>${due.map(x => chip(x.id, x.n)).join('')}</div>` : ''}
         ${kept.length ? `<div class="sv-chips"><em>Kept</em>${kept.map(id => chip(id, svDueN(id))).join('')}</div>` : ''}
         <div class="sv-two">${n === 1 ? '' : `<button type="button" onclick="openNight()">🌙 Day Close</button>`}<button type="button" onclick="svOthers()">▦ All other tools</button></div>`;
@@ -22260,9 +21688,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const inTools = new Set(ALL_MODULES.map(uxItemId));
       const out = ALL_MODULES.map(i => ({ id: uxItemId(i), e: i.e, t: i.t, s: [SV_NEED[uxItemId(i)], i.s].filter(Boolean).join(' · ') }));
       out.push({ id: 'vital', e: '◆', t: 'Today’s Vital Few', s: 'The decisions you made for today, at the top of Today' });
-      out.push({ id: 'drift', e: '⚠', t: 'Drift Forecast', s: 'Your risky hours, at the end of the Hour Log' });
       SV_STAGE.forEach(x => x.tools.forEach(t => { if (!inTools.has(t.id)) out.push(t); }));
-      return out.filter(x => x.id !== 'openSearch' && (jrOn() || !['boss', 'back', 'lmap'].includes(x.id)));
+      return out.filter(x => x.id !== 'openSearch' && (jrOn() || !['back', 'lmap'].includes(x.id)));
     }
     function svSettingsHtml() {
       const v = svView(), P = state.sv.pins.map(svItem).filter(Boolean);
