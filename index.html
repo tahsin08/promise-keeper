@@ -231,27 +231,7 @@
       flex-shrink: 0;
     }
 
-    .streak-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #ffe39e;
-      white-space: nowrap;
-    }
 
-    .pts-pill {
-      background: rgba(212, 166, 72, 0.2);
-      border: 1px solid var(--gold-bright);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-    }
 
     .container {
       max-width: 520px;
@@ -572,33 +552,9 @@
       display: none;
     }
 
-    /* Idea 2: Mini Week Cards + Pill Badges */
-    .week-mini-card {
-      background: var(--s-fcfaf4);
-      border: 1px solid var(--l-eae2ce);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
 
-    .week-mini-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
 
-    .week-pill-badge {
-      background: var(--s-navy);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
 
-    .week-pts-tag { font-size: 0.75rem; font-weight: 800; color: var(--gold); }
-    .week-pts-tag.pts-500 { color: var(--green); }
 
     .week-cells-7 {
       display: grid;
@@ -606,6 +562,12 @@
       gap: 5px;
     }
 
+    .pn-all { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 0 12px; }
+    .pn-all summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; font-size: 0.86rem; font-weight: 700; color: var(--i-navy); }
+    .pn-all summary small { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .pn-all[open] { padding-bottom: 12px; }
+    .pn-all .week-cells-7 { margin-bottom: 5px; }
+    span.night-cell { cursor: default; }
     .night-cell {
       border: 1.2px solid var(--l-ece5d5);
       background: var(--card);
@@ -633,52 +595,10 @@
     .night-cell.cell-locked { background: var(--s-f6f4ed); opacity: 0.72; }
     .night-cell.cell-locked .n-mark { font-size: 0.75rem; }
 
-    .grid-legend {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 6px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
 
-    /* Milestones */
-    .milestone-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      background: var(--card);
-      opacity: 0.74;
-    }
 
-    .milestone-row.unlocked {
-      opacity: 1;
-      background: var(--green-bg);
-      border-color: var(--l-a9dfc2);
-    }
 
-    .ms-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      flex-shrink: 0;
-      background: var(--card);
-    }
 
-    .milestone-row.unlocked .ms-check {
-      background: var(--s-green);
-      border-color: var(--green);
-      color: #fff;
-    }
 
     /* Words Page */
     .words-grid-2x2 {
@@ -854,13 +774,6 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
-    .report-img-preview {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: block;
-      margin-bottom: 12px;
-    }
 
     /* ================= v6: নতুন ফিচারের স্টাইল ================= */
 
@@ -1104,13 +1017,6 @@
       white-space: nowrap;
       vertical-align: middle;
     }
-    .strength-bar { height: 7px; border-radius: 999px; background: var(--s-eee6d2); overflow: hidden; }
-    .strength-bar > span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--s-gold) 0%, var(--s-green) 100%);
-      border-radius: 999px;
-    }
 
     /* কী মিসিং ছিল? (প্রম্পট · সক্ষমতা · মোটিভেশন) */
     .map-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-bottom: 8px; }
@@ -1250,16 +1156,6 @@
       background: var(--card);
     }
     .rank-row.mastery { border-color: var(--gold); background: linear-gradient(135deg, var(--s-fffaf0) 0%, var(--s-f6ecd2) 100%); }
-    .rank-top { display: flex; align-items: center; gap: 10px; }
-    .rank-pts { text-align: right; flex-shrink: 0; }
-    .rank-pts b { display: block; font-size: 1.05rem; color: var(--gold); line-height: 1.1; }
-    .rank-pts span { font-size: 0.75rem; color: var(--muted); }
-    .rank-stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin: 7px 0 4px; }
-    .rank-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .flag { font-size: 0.75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .flag-master { background: var(--s-gold); color: var(--on-gold); }
-    .flag-up { background: var(--green-bg); color: var(--green); border: 1px solid var(--l-a8dec1); }
-    .flag-wait { background: var(--s-f3efe4); color: var(--i-6b6250); }
 
     /* দেয়াল মিটার */
     .wall-meter { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0 4px; }
@@ -1366,75 +1262,6 @@
       color: var(--i-navy);
       white-space: nowrap;
     }
-    /* ===== প্রাণকেন্দ্র: নিজের কাছে আমার কথার দাম ===== */
-    .rep-hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 22px;
-      padding: 18px 16px 14px;
-      margin-bottom: 14px;
-      color: #fff;
-      background:
-        radial-gradient(circle at 92% -10%, rgba(212, 166, 72, 0.35) 0%, rgba(212, 166, 72, 0) 45%),
-        radial-gradient(circle at -10% 110%, rgba(212, 166, 72, 0.16) 0%, rgba(212, 166, 72, 0) 40%),
-        linear-gradient(155deg, #0f1d36 0%, #172b4d 70%, var(--p-navy-3) 100%);
-      border: 1px solid rgba(212, 166, 72, 0.6);
-      box-shadow: 0 12px 30px rgba(15, 29, 54, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-    .rep-hero::after {
-      content: '';
-      position: absolute;
-      left: 16px; right: 16px; top: 0;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
-    }
-    .rep-hero .rh-kicker {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-    }
-    .rep-hero .rh-title { font-size: 1.05rem; font-weight: 800; margin: 1px 0 12px; color: #fff; }
-    .rh-main { display: flex; align-items: center; gap: 16px; }
-    .rh-ring { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
-    .rh-ring svg { width: 112px; height: 112px; transform: rotate(-90deg); }
-    .rh-ring .rh-num {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .rh-ring .rh-num b { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; }
-    .rh-ring .rh-num span { font-size: 0.75rem; color: var(--gold-bright); font-weight: 700; margin-top: 3px; letter-spacing: 0.4px; }
-    .rh-side { flex: 1; min-width: 0; }
-    .rh-proof { font-size: 0.86rem; color: #e6ebf4; line-height: 1.5; }
-    .rh-proof strong { color: #ffe39e; }
-    .rh-trend {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .rh-trend.up { background: rgba(29, 122, 76, 0.32); color: #a9ecc8; border: 1px solid rgba(127, 211, 168, 0.45); }
-    .rh-trend.down { background: rgba(255, 255, 255, 0.08); color: #f0dfb6; border: 1px solid rgba(240, 223, 182, 0.3); }
-    .rh-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 14px 0 4px; align-items: end; height: 46px; }
-    .rh-week div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; }
-    .rh-week i { display: block; width: 100%; max-width: 22px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, var(--gold-bright), var(--s-gold)); min-height: 3px; }
-    .rh-week i.z { background: rgba(255, 255, 255, 0.14); }
-    .rh-week span { font-size: 0.75rem; color: #aeb9cc; }
-    .rh-week span.t { color: var(--gold-bright); font-weight: 800; }
-    .rh-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .rh-chip {
-      font-size: 0.75rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff; white-space: nowrap;
-    }
-    .rh-foot { font-size: 0.75rem; font-style: italic; color: #cfd7e6; margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(212, 166, 72, 0.35); }
-    .rh-foot b { color: var(--gold-bright); font-style: normal; }
 
     .shrink-card {
       background: var(--red-bg);
@@ -2225,23 +2052,7 @@
     .ls-chips input[type="date"] { width: auto; flex: 1; min-width: 140px; min-height: 48px; margin: 0; }
     .ls-more .link-opt { min-height: 48px; }
 
-    /* হিরো: পরিচয়, গাইরোস্কোপ, চিপ */
-    .rh-idn { margin-top: 14px; display: grid; gap: 8px; }
-    .rh-idn-row {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 15px;
-      padding: 11px 13px 10px;
-      cursor: pointer;
-    }
-    .rh-idn-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .rh-idn-name { font-weight: 800; font-size: 0.95rem; color: #fff; line-height: 1.25; }
-    .rh-idn-name small { display: block; font-size: 0.75rem; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.3px; margin-top: 2px; }
-    .rh-idn-pct { font-weight: 800; font-size: 1.55rem; color: #ffe39e; line-height: 1; }
-    .rh-idn-bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); margin: 8px 0 6px; overflow: hidden; }
-    .rh-idn-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--s-gold), #f3c65f); transition: width 0.4s ease; }
-    .rh-idn-meta { font-size: 0.75rem; color: #aeb9cc; }
-    .rh-idn-meta b { color: #fff; }
+   /* হিরো: পরিচয়, গাইরোস্কোপ { margin-top: 14px; display: grid; gap: 8px; }
     .rh-idn-cta {
       display: flex; gap: 11px; align-items: center;
       width: 100%; margin-top: 14px; padding: 11px 13px;
@@ -2255,50 +2066,13 @@
     .rh-idn-cta .go { margin-left: auto; color: var(--gold-bright); font-weight: 800; font-size: 1.1rem; }
     .rh-idn-cta.light { margin-top: 0; background: var(--gold-soft); border-color: var(--l-d9c48f); color: var(--i-navy); }
     .rh-idn-cta.light small { color: var(--muted); }
-    .rh-gyro {
-      display: block; width: 100%;
-      margin-top: 10px; padding: 10px 13px 11px;
-      border-radius: 15px;
-      background: rgba(212, 166, 72, 0.1);
-      border: 1px solid rgba(212, 166, 72, 0.35);
-      cursor: pointer; text-align: left; font-family: inherit;
-    }
-    .rh-gyro.empty { color: #e6ebf4; font-size: 0.8rem; line-height: 1.55; }
-    .rh-gyro.empty b { color: #ffe39e; }
     .rg-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 5px; letter-spacing: 0.2px; }
     .rg-week { color: #cfd7e6; font-weight: 700; }
     .rg-line { font-size: 0.83rem; color: #e6ebf4; display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; margin-top: 4px; }
     .rg-line i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.35); flex-shrink: 0; margin-top: 3px; font-style: normal; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .rg-line.ok i { background: #7fd3a8; border-color: var(--l-7fd3a8); color: #0f1d36; }
     .rg-line.ok span { color: #c9f0da; }
-    button.rh-chip { font-family: inherit; cursor: pointer; }
-    .rh-chip.warn { border-color: rgba(243, 198, 95, 0.65); color: #ffe39e; background: rgba(212, 166, 72, 0.14); }
-    .rh-chip.ok { color: #a9ecc8; border-color: rgba(127, 211, 168, 0.45); }
 
-    /* 🌙 দিন বন্ধ কার্ড */
-    .night-cta {
-      display: flex; align-items: center; gap: 13px;
-      width: 100%; margin: 8px 0 14px; padding: 15px 15px;
-      border-radius: 20px;
-      border: 1px solid rgba(212, 166, 72, 0.55);
-      color: #fff; text-align: left; font-family: inherit; cursor: pointer;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(212, 166, 72, 0.28), transparent 48%),
-        linear-gradient(155deg, #0f1d36 0%, var(--p-navy-3) 100%);
-      box-shadow: 0 12px 26px rgba(15, 29, 54, 0.24);
-    }
-    .night-cta:active { transform: scale(0.99); }
-    .nc-moon { width: 46px; height: 46px; border-radius: 15px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
-    .nc-main { flex: 1; min-width: 0; display: block; }
-    .nc-kicker { display: block; font-size: 0.75rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.4px; }
-    .nc-title { display: block; font-weight: 800; font-size: 1rem; line-height: 1.3; margin-top: 1px; }
-    .nc-sub { display: block; font-size: 0.76rem; color: #cfd7e6; margin-top: 3px; line-height: 1.45; }
-    .nc-bar { display: flex; gap: 4px; margin-top: 9px; }
-    .nc-bar i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
-    .nc-bar i.on { background: var(--gold-bright); }
-    .nc-arr { font-size: 1.25rem; color: var(--gold-bright); font-weight: 800; flex-shrink: 0; }
-    .night-cta.is-closed { background: linear-gradient(155deg, #12253f 0%, #0b1528 100%); border-color: rgba(127, 211, 168, 0.45); }
-    .night-cta.is-closed .nc-title { color: #c9f0da; }
 
     /* 🌙 রাতের শিট */
     .night-head { background: radial-gradient(circle at 92% -20%, rgba(212, 166, 72, 0.3), transparent 50%), linear-gradient(155deg, #0b1528 0%, #172b4d 100%); }
@@ -2786,13 +2560,7 @@
     .ci-undo.show { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
     .ci-undo button { font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #0b1528; background: var(--gold-bright); border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 
-    /* ◉ Intention and ⟳ Automate: গাঢ় নেভি, সোনালি রেখা */
-    .bm-strip { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .bm-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
-    .bm-strip-m { font-size: 0.8rem; font-weight: 800; color: #dfe5ef; background: rgba(255, 255, 255, 0.07); border-radius: 999px; padding: 3px 10px; }
-    .bm-strip-m.full { color: var(--navy); background: var(--gold-bright); }
-    .bm-strip-hint { font-size: 0.76rem; color: #9fb0cc; }
-    .bm-strip-go { color: var(--gold-bright); font-weight: 800; font-size: 1.1rem; }
+   /* ◉ Intention and ⟳ Automate: গাঢ় নেভি { display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; text-align: left; cursor: pointer; background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #e8ecf4; border: 1px solid rgba(212, 166, 72, 0.28); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
 
     .bm-hero { background: linear-gradient(160deg, #0b1528 0%, var(--p-navy) 55%, var(--p-navy-2) 100%); border: 1px solid rgba(212, 166, 72, 0.25); border-radius: 18px; padding: 16px 14px 14px; color: #e8ecf4; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(15, 29, 54, 0.18); scroll-margin-top: 12px; }
     .bm-kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 1.4px; color: var(--gold-bright); }
@@ -4173,7 +3941,6 @@
         </div>
         <button type="button" class="hdr-search" onclick="openSearch()" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg></button>
         <div class="hero-badges">
-          <div class="streak-pill" id="headerStreak">🗓 Check-in 0 days</div>
           <div class="today-pill" id="headerToday">Today 0/0 ✓</div>
         </div>
       </div>
@@ -4282,40 +4049,6 @@
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
       </section>
 
-      <!-- অন্যান্য › ৪০ রাত -->
-      <section id="tab-nights" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card">
-          <div class="kicker">📅 40 Nights · Goal: 28 ✓ in a row</div>
-          <h2 class="card-title">Nights 1 to 40</h2>
-          <div id="nightsSwitcher"></div>
-          <div id="nightsStrengthLine"></div>
-          <div id="nightsGrid"></div>
-          <div class="grid-legend">
-            Green = ✓ · Red = ✘ · Gold border = tonight · 🔒 = locked
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="kicker">Overall</div>
-          <h3 class="card-title">How far you have come</h3>
-          <div id="milestonesBox"></div>
-          <div class="quote-bar" style="margin-bottom:0;">
-            <strong>However small the number,</strong><br/>
-            <span style="color:var(--gold); font-weight:700;">you built it with your own hands.</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="kicker">🏆 To show your teacher or mentor</div>
-          <h3 class="card-title">40-night report card</h3>
-          <p style="font-size:0.82rem; color:var(--muted); margin-top:-4px;">
-            A report card with points, ✓ streaks and your main blocker.
-          </p>
-          <button type="button" class="btn btn-navy" onclick="openReportCardModal()">📷 View and share report card</button>
-        </div>
-      </section>
-
       <!-- ☰ › 📖 User manual (it took the place of the Focus Loop guide, Dec 31, 2026) -->
       <section id="tab-guide" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
@@ -4352,26 +4085,6 @@
             <span style="color:var(--gold); font-weight:700;">is what your next step works on.</span>
           </div>
         </div>
-      </section>
-
-      <!-- অন্যান্য › অটোমেটিক -->
-      <section id="tab-auto" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card" id="autoCardBox"></div>
-        <div class="card pg-note" style="font-size:0.83rem;">
-            <div class="kicker">💡 How the stages are set</div>
-            <p style="margin-top:0;">🌱 <strong>Conscious effort</strong>: the start; it still takes willpower.<br/>
-            🌿 <strong>Settling in</strong>: 7 ✓ in a row.<br/>
-            🌳 <strong>Almost automatic</strong>: 28 ✓ in a row complete.<br/>
-            ⚙️ <strong>Automatic</strong>: you said in review that it happens without thinking.</p>
-            <div class="quote-bar" style="margin-bottom:0;">Automate the process, not the result. The more you do automatically, the more conscious energy is free for new learning and good decisions.</div>
-          </div>
-      </section>
-
-      <!-- অন্যান্য › পয়েন্ট অনুযায়ী -->
-      <section id="tab-rank" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card" id="rankingBox"></div>
       </section>
 
       <!-- অন্যান্য › অটল -->
@@ -4423,39 +4136,6 @@
               <button type="button" class="btn btn-navy btn-sm" style="white-space:nowrap; width:auto;" onclick="openCalendarReminder(false)">Set in Google Calendar</button>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- অন্যান্য › কী সমাধান করে -->
-      <section id="tab-solve" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card">
-          <div class="kicker">🧩 What It Solves</div>
-          <div id="solveBox"></div>
-        </div>
-      </section>
-
-      <!-- অন্যান্য › ছয়টা নিয়ম -->
-      <section id="tab-rules" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card" style="font-size:0.83rem;">
-            <div class="kicker">📖 Six Rules</div>
-            <p style="margin-top:0;"><strong>1. Mark every promise, every day.</strong> ✓ or ✗, every day. This is the first promise: open the app for 1 minute and mark. The “Check-in” in the header counts exactly this.</p>
-            <p><strong>2. Two ✗ in a row means time to make it smaller.</strong> You have not failed; the task is too big.</p>
-            <p><strong>3. Small enough to tick for 40 days.</strong> A promise with a ✗ is not thrown away; it is made smaller.</p>
-            <p><strong>4. 28 ✓ in a row means the promise is complete.</strong> Then make the task a little harder, send it to Automate if it runs by itself, or bind similar ones into a ritual.</p>
-            <p><strong>5. What should happen without thinking is a 🎯 promise. What needs fresh thought each day is a 🧭 decision.</strong> A promise is about making something automatic, so there is no room for deliberation. A decision holds the right question and mental models, so you do not take the right answer to the wrong question. What you will do today because of a decision goes to 📌 Tasks.</p>
-            <p><strong>6. Never below the floor.</strong> 100% commitment is easier than 98%, because a 2% allowance leaves an open question every morning: “Is today that day?” Every promise has a 🛡 floor; above it, do as much as you like. When your mind asks for a pass and you do not give it, that is the biggest progress.</p>
-            <div class="quote-bar" style="margin-bottom:0;">One steady question: <strong>Did I keep my word to myself?</strong></div>
-        </div>
-      </section>
-
-      <!-- অন্যান্য › পয়েন্ট আর কথার দাম -->
-      <section id="tab-points" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card" style="font-size:0.83rem;">
-            <div class="kicker">💡 How Points Work</div>
-            <p style="margin-top:0;">Each ✓ = 100 points. Points never go down; the maximum is 4000 in 40 nights.</p>
         </div>
       </section>
 
@@ -4554,21 +4234,6 @@
   <!-- 🌙 দিন বন্ধের রুটিন (বটম শিট) — অন্য সব শিটের নিচে থাকে, যেন এখান থেকে খোলা শিট উপরে আসে -->
   <div class="modal-bg sheet-bg" id="nightModal">
     <div class="modal-panel sheet night-sheet" id="nightPanel"></div>
-  </div>
-
-  <!-- Report Card Modal -->
-  <div class="modal-bg" id="reportModal">
-    <div class="modal-panel">
-      <div class="kicker">🏆 Your progress</div>
-      <h3 style="margin:0 0 10px; color:var(--i-navy);">40-night report card</h3>
-      <canvas id="reportCanvas" width="720" height="840" class="hidden"></canvas>
-      <img id="reportPreviewImg" class="report-img-preview" alt="Report Card" />
-      <div class="btn-row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-gold btn-sm" onclick="downloadReportImage()">📥 Download image</button>
-        <button type="button" class="btn btn-navy btn-sm" onclick="copyReportSummaryText()">📋 Copy text</button>
-      </div>
-      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('reportModal')">Close</button>
-    </div>
   </div>
 
   <!-- Add New Promise Modal -->
@@ -4769,8 +4434,8 @@
   <div class="modal-bg" id="celebrationModal">
     <div class="modal-panel" style="text-align:center;">
       <div style="font-size:2.6rem; margin-bottom:4px;">🎉</div>
-      <div class="kicker" id="celebKicker">Milestone reached!</div>
-      <h2 style="margin:4px 0 8px; color:var(--i-navy);" id="celebTitle">500 points!</h2>
+      <div class="kicker" id="celebKicker">Promise complete</div>
+      <h2 style="margin:4px 0 8px; color:var(--i-navy);" id="celebTitle">28 ✓ in a row!</h2>
       <p style="font-size:0.95rem; color:var(--text); margin:0 0 14px;" id="celebDesc"></p>
       <div class="quote-bar" style="text-align:left; margin-bottom:14px;">
         You do what you say. This is the proof.
@@ -4797,7 +4462,7 @@
     <div class="modal-panel">
       <h3 style="margin:0 0 8px; color:var(--red);">Reset all data?</h3>
       <p style="font-size:0.86rem; color:var(--text); margin:0 0 14px;">
-        This erases all your promises, tasks, nightly marks, points and history, and starts again from the setup page. Make a backup copy first.
+        This erases all your promises, tasks, nightly marks and history, and starts again from the setup page. Make a backup copy first.
       </p>
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('resetAllModal')">Cancel</button>
@@ -4916,7 +4581,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.7'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.8'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4948,20 +4613,12 @@
     // যাত্রা ৪০ রাতের; টানা ২৮টা ✓ পড়লে প্রমিস “পূর্ণ”
     const NIGHTS = 40;
     const GOAL = 28;
-    const MAX_PTS = NIGHTS * 100;
     const WEEKS = Math.ceil(NIGHTS / 7);
 
     const QUICK_WORDS = ['Fatigue', 'Phone', 'Laziness', 'Busyness'];
     const BN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const BN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5];
-    const MILESTONES = [
-      { pts: 500, label: '500', text: 'First step. The ✓ kept coming after borrowed enthusiasm ran out.' },
-      { pts: 1000, label: '1000', text: 'Your word is starting to mean something to you again.' },
-      { pts: 2000, label: '2000', text: 'Keeping your word is becoming a habit.' },
-      { pts: 2800, label: '2800', text: 'Twenty-eight ✓ collected.' },
-      { pts: 4000, label: '4000', text: 'Forty nights, not one missed.' }
-    ];
 
     const STAGES = [
       { icon: '🌱', name: 'Conscious effort' },
@@ -5324,14 +4981,7 @@
     }
 
     function keptCount(p) { return p.nights.filter(n => n.status === 'kept').length; }
-    function getPoints(p) { return keptCount(p) * 100; }
 
-    function getWeekPoints(p, w) {
-      let c = 0;
-      const end = Math.min(w * 7 + 7, NIGHTS);
-      for (let i = w * 7; i < end; i++) if (p.nights[i].status === 'kept') c++;
-      return { count: c, pts: c * 100, max: (end - w * 7) * 100 };
-    }
 
     function getNightIdx(p) {
       const d = getDiffDays(p.startDate);
@@ -5393,9 +5043,6 @@
     }
     function everGraduated(p) { return getGraduationCount(p) > 0; }
 
-    function getTotalGraduations() {
-      return state.promises.reduce((s, p) => s + getGraduationCount(p), 0);
-    }
 
     // নতুন প্রমিস যোগে কোনো সীমা নেই
     function getSlotInfo() {
@@ -5477,25 +5124,6 @@
       return { kept, total, pct: total ? Math.round(kept / total * 100) : 0 };
     }
 
-    function getRepWindow(fromOff, toOff) {
-      const today = getLocalTodayISO();
-      let kept = 0, total = 0;
-      for (let off = fromOff; off <= toOff; off++) {
-        const iso = addDaysISO(today, -off);
-        state.promises.forEach(p => {
-          const s = statusOnDate(p, iso);
-          if (s === 'kept') { kept++; total++; }
-          else if (s === 'broken') total++;
-        });
-      }
-      return { kept, total, pct: total ? Math.round(kept / total * 100) : null };
-    }
-
-    function getRepTrend() {
-      const a = getRepWindow(0, 6), b = getRepWindow(7, 13);
-      if (a.pct === null || b.pct === null) return null;
-      return a.pct - b.pct;
-    }
 
     // রুল ১: সেদিনের সব সক্রিয় প্রমিসে দাগ পড়েছে কি না
     function checkinState(iso) {
@@ -5510,17 +5138,6 @@
       return marked === active ? 'done' : 'partial';
     }
 
-    function getCheckinStreak() {
-      const today = getLocalTodayISO();
-      let c = 0;
-      for (let off = 0; off < 1000; off++) {
-        const st = checkinState(addDaysISO(today, -off));
-        if (off === 0 && st !== 'done') continue;
-        if (st === 'done') c++;
-        else break;
-      }
-      return c;
-    }
 
     // রুল ২: টানা দুই ✗
     function getShrinkNeed(p) {
@@ -5680,24 +5297,13 @@
       launchConfetti();
     }
 
-    // টানা ২৮ ✓ হলে উদযাপন; না হলে পয়েন্টের মাইলস্টোন
+    // টানা ২৮ ✓ হলে উদযাপন
     function afterKept(p) {
-      if (isGraduatedNow(p) && !p.gradCelebrated) {
-        p.gradCelebrated = true;
-        saveState();
-        showCelebration(`${p.title} · Promise complete`, '28 ✓ in a row!',
-          'You have proven this to yourself. In review, make the task a little harder, or send it to Automate if it now happens without thinking.');
-        return;
-      }
-      const pts = getPoints(p);
-      for (const m of MILESTONES) {
-        if (pts >= m.pts && !p.celebratedMilestones.includes(m.pts)) {
-          p.celebratedMilestones.push(m.pts);
-          saveState();
-          showCelebration(`${p.title} · Milestone`, `${m.label} points reached!`, m.text);
-          break;
-        }
-      }
+      if (!isGraduatedNow(p) || p.gradCelebrated) return;
+      p.gradCelebrated = true;
+      saveState();
+      showCelebration(`${p.title} · Promise complete`, '28 ✓ in a row!',
+        'You have proven this to yourself. In review, make the task a little harder, or send it to Automate if it now happens without thinking.');
     }
 
     /* ================= প্রমিস ফর্ম (সেটআপ ও নতুন প্রমিস) ================= */
@@ -5831,8 +5437,6 @@
     }
 
     function renderHeader() {
-      const rep = getReputation();
-      document.getElementById('headerStreak').textContent = `🗓 Check-in ${toBn(getCheckinStreak())} days`;
       const c = getHabitTodayCounts();
       const todayEl = document.getElementById('headerToday');
       todayEl.textContent = `Today ${toBn(c.done)}/${toBn(c.active)} marked`;
@@ -5930,23 +5534,6 @@
       document.getElementById('entryNoteContainer').innerHTML = '';
     }
 
-    /* 🤝 প্রাণকেন্দ্র: আজকের পাতায় শুধু এক লাইন, পুরোটা নিজের পাতায় */
-    function renderCoreStrip() {
-      const rep = getReputation();
-      const trend = getRepTrend();
-      const tr = trend === null ? '' : `<span class="bm-strip-m">${trend >= 0 ? '↑' : '↓'} ${toBn(Math.abs(trend))}%</span>`;
-      return `
-        <button type="button" class="bm-strip" onclick="switchTab('core')">
-          <span class="bm-strip-t">🤝 Self-Trust</span>
-          <span class="bm-strip-m ${rep.total && rep.pct === 100 ? 'full' : ''}">Self-Trust ${rep.total ? toBn(rep.pct) + '%' : '—'}</span>
-          ${tr}
-          <span class="bm-strip-go">›</span>
-        </button>`;
-    }
-    function renderCorePage() {
-      const box = document.getElementById('coreBox');
-      if (box) box.innerHTML = renderRepCard();
-    }
 
     function switchSector(sec) {
       sortMode = false;
@@ -6003,63 +5590,6 @@
       pkSync();
     }
 
-    function renderRepCard() {
-      const rep = getReputation();
-      const trend = getRepTrend();
-      const pct = rep.total ? rep.pct : 0;
-      const R = 48, C = 2 * Math.PI * R;
-      const dash = (C * pct / 100).toFixed(1);
-
-      let trendHtml = '';
-      if (trend !== null) {
-        trendHtml = trend >= 0
-          ? `<span class="rh-trend up">↑ ${toBn(trend)}% this week</span>`
-          : `<span class="rh-trend down">${toBn(Math.abs(trend))}% lower this week · make tasks smaller</span>`;
-      }
-
-      // শেষ ৭ দিনের কথা রাখার হার
-      const today = getLocalTodayISO();
-      const week = [];
-      for (let off = 6; off >= 0; off--) {
-        const w = getRepWindow(off, off);
-        week.push({ iso: addDaysISO(today, -off), pct: w.pct });
-      }
-
-      return `
-        <div class="rep-hero">
-          <div class="rh-kicker">🤝 Self-Trust</div>
-          <div class="rh-title">My Self-Trust</div>
-          <div class="rh-main">
-            <div class="rh-ring">
-              <svg viewBox="0 0 112 112" aria-hidden="true">
-                <defs>
-                  <linearGradient id="rhGold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f3c65f" />
-                    <stop offset="100%" stop-color="#b8892c" />
-                  </linearGradient>
-                </defs>
-                <circle cx="56" cy="56" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
-                <circle cx="56" cy="56" r="${R}" fill="none" stroke="url(#rhGold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} ${C.toFixed(1)}" />
-              </svg>
-              <div class="rh-num"><b>${rep.total ? toBn(pct) + '%' : '—'}</b><span>promises kept</span></div>
-            </div>
-            <div class="rh-side">
-              <div class="rh-proof">${rep.total
-                ? `Kept <strong>${toBn(rep.kept)}</strong> of <strong>${toBn(rep.total)}</strong> promises to myself.`
-                : 'This count starts with your first ✓.'}</div>
-              ${trendHtml}
-            </div>
-          </div>
-          <div class="rh-week" aria-hidden="true">
-            ${week.map(x => `<div><i class="${x.pct === null ? 'z' : ''}" style="height:${x.pct === null ? 3 : Math.max(5, Math.round(x.pct / 100 * 32))}px"></i><span class="${x.iso === today ? 't' : ''}">${BN_DAYS[parseISO(x.iso).getDay()]}</span></div>`).join('')}
-          </div>
-          ${renderHeroIdentity()}
-          ${renderHeroGyro()}
-          ${renderHeroChips()}
-          <div class="rh-foot">You do what you say. <b>Every ✓ proves it.</b></div>
-        </div>
-      `;
-    }
 
     function renderAddButton(cls) {
       const slots = getSlotInfo();
@@ -6081,7 +5611,6 @@
       const live = dailyPromises();
       const multi = live.length > 1;
 
-      // 🤝 প্রাণকেন্দ্র এখন নিজের পাতায় (renderCorePage); আজকের পাতায় এক লাইন, renderTodayTab বসায়
 
       // গত রাতের ভুলে যাওয়া হিসাব
       const yList = live.filter(p => {
@@ -6244,13 +5773,13 @@
         const inc = getIncomingPromise(p, 0);
         if (inc.what || inc.when) sub = `📝 ${esc([inc.when, inc.what].filter(Boolean).join(' · '))}`;
       } else if (st === 'review') {
-        meta = `40 nights done · ${toBn(keptCount(p))}/40 ✓ · best streak ${toBn(getBestStreak(p))}`;
+        meta = `40 nights done · ${toBn(keptCount(p))}/40 ✓ · best run ${toBn(getBestStreak(p))}`;
         right = `<button type="button" class="tool-btn gold" onclick="event.stopPropagation(); openCycleModal('${p.id}')">Review</button>`;
         headClick = `openCycleModal('${p.id}')`;
       } else {
         const n = p.nights[d];
         const streak = getStreak(p);
-        meta = `Night ${toBn(d + 1)}/40 · streak ${toBn(streak)}/28 · ${toBn(getPoints(p))} points`;
+        meta = `Night ${toBn(d + 1)}/40 · ${toBn(streak)} of 28 ✓ in a row`;
         const inc = getIncomingPromise(p, d);
         if (inc.what || inc.when) sub = `📝 ${esc([inc.when, inc.what].filter(Boolean).join(' · '))}`;
         if (st === 'pending') {
@@ -6502,6 +6031,7 @@
         <div id="todayNextEvidence">${renderNextEvidence(p, activeIdx, nightObj.nextWhat)}</div>
 
         <button type="button" class="btn btn-gold" onclick="saveTodayNight(${activeIdx})">Save tonight’s check-in</button>
+        ${promiseNightsHtml(p, true)}
         ${p2bBtn(p, 'margin:12px 0 0;')}
       `;
     }
@@ -8164,7 +7694,7 @@
             ${state.rituals.map(r => `<option value="${r.id}" ${v.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('')}
           </select>
         </div>
-        ${p.archived || p.automatic ? '' : p2bBtn(p)}
+        ${p.archived || p.automatic ? promiseNightsHtml(p) : p2bBtn(p)}
         ${!p.archived ? fsEditBtn('p', p.id) : ''}
         ${livePromises().length > 1 && !p.archived ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archivePromiseFromEdit()">🗄 Archive this promise (history is kept)</button>` : ''}
           </div>
@@ -9935,28 +9465,6 @@
       }
     }
 
-    /* ================= 🧩 প্রমিস কিপার কী সমাধান করে ================= */
-    const SOLVE = [
-      ['A promise made in excitement does not last to the next day.', 'One self makes the promise, another keeps it. The app shrinks a decision made in a moment of excitement and sets it in a system that runs without motivation.'],
-      ['No trust in your own word. “Can I really do it?”', 'A daily ✓ or ✗ shows how often you keep your word to yourself. Trust returns through proof, not advice.'],
-      ['Breaking a promise, blaming yourself, then giving up.', '✗ is not a verdict, just an event. It looks at what was missing and makes the promise smaller. It does not throw it away.'],
-      ['Making the same decision fresh every day; the mind gets tired.', 'Effort is the price of open decisions. What can be decided in advance is closed in a promise and slowly made automatic. The mind gets lighter, the heart stays free.'],
-      ['Not sure what to do first.', 'In 🧭 daily decisions, your own questions and mental models pick the most important tasks of the day and send them straight to Tasks.'],
-      ['Slow to decide, yet rushed on big decisions.', '<strong>Builds decision-making skill.</strong> One question: is it reversible? If yes, decide fast (↩); if not, pause and think with questions and models (🚪). It is counted daily, so practice builds skill. The models come from your own learning.'],
-      ['Doing a lot, yet the problem stays the same.', '<strong>Builds problem-solving skill.</strong> Each promise notes, in a few words, which problem it is for (e.g. sleep). Keeping promises and shrinking problems are measured separately. Keeping your promises but the problem will not budge? Change the solution, not yourself. Several attempts on the same problem are kept in the 🧩 Problem Workspace, so you can see which solution actually works.'],
-      ['Reading a lot, little change in life.', '📚 Every insight from Learning lands in a promise, decision, task or model. Stage 4 comes only with proof of applying it in life.'],
-      ['Exciting ideas get lost, or grow big and weigh on you.', '💡 Holds them in the notebook. With a calm mind, makes them small and sends them to the right place.'],
-      ['A thousand tabs open in your head, never shutting down.', '<strong>Closes open loops and clears working memory.</strong> Whatever circles in your head, ⚡ put it down in one tap. At night every loop gets a place and a time. When your own conditions are met, 🌙 shut down the day: your mind gets time off, and a rested brain is the smartest brain.'],
-      ['A pull inside all day; even at night, body and mind never fully rest.', '<strong>Helps steady your nervous system.</strong> When open loops get a place and the day shuts down on your own conditions, your feeling brain understands that work is done for today. Then it truly experiences shutdown and rest. When this happens daily, the body learns that the end of the day means a safe stop. <span class="solve-en">Stabilizes your nervous system by helping your feeling brain experience shutdown and rest.</span>'],
-      ['Doing a lot, but not sure you are moving forward.', 'It has you write <strong>your own definition</strong> of progress, and at night gives a clear verdict against it. It also counts every kept promise as a vote for your 🪪 Identity, so progress becomes visible.'],
-      ['Thoughts come and lie scattered; loops keep growing.', 'It asks you to first 🔗 link a new thought to something older. Once linked, no new loop opens, and you develop an eye for connections between things.'],
-      ['“What if I take just one day off?”', '98% means daily bargaining; 100% closes the question. Every promise has a 🛡 floor, never below it. When the mind asks for a break and you do not give it, that invisible win counts as a double vote.']
-    ];
-    function renderSolveBox() {
-      return `
-        <p class="solve-lead">The goal is not to make you do more. It is to lift the load of open decisions off your mind, so the heart stays free and trust in yourself returns.</p>
-        ${SOLVE.map(([pb, sl]) => `<div class="solve-item"><div class="solve-p">${pb}</div><div class="solve-s">${sl}</div></div>`).join('')}`;
-    }
 
     /* ================= 📚 শেখা (লার্নিং ট্র্যাকার) ================= */
     let learnView = 'overview';
@@ -10184,7 +9692,7 @@
       const ps = topicPromises(t).filter(p => !p.archived);
       const lk = topicLinks(t);
       const liveParts = [];
-      if (ps.length) liveParts.push(`🎯 Streak ${toBn(Math.max(...ps.map(getStreak)))}/28`);
+      if (ps.length) liveParts.push(`🎯 ${toBn(Math.max(...ps.map(getStreak)))}/28 ✓ in a row`);
       if (lk.decisions.some(d => !d.archived)) liveParts.push('🧭 ' + toBn(lk.decisions.filter(d => !d.archived).length));
       if (lk.tasks.some(k => !k.archived)) liveParts.push('📌 ' + toBn(lk.tasks.filter(k => !k.archived).length));
       if (lk.models.some(m => !m.archived)) liveParts.push('🧠 ' + toBn(lk.models.filter(m => !m.archived).length));
@@ -10480,7 +9988,7 @@
       showToast('Session removed.');
     }
 
-    /* ================= TAB 2: ৪০ রাত ================= */
+    /* ================= ৪০ রাত (প্রমিসের ভেতরে) ================= */
     function renderPromiseSwitcher() {
       const live = livePromises();
       if (live.length < 2) return '';
@@ -10490,77 +9998,28 @@
       `).join('')}</div>`;
     }
 
-    function renderNightsTab() {
-      const p = getActivePromise();
+
+    // The 40 nights of one promise, folded inside it (until Dec 31, 2026 they had a page of their own, with points).
+    // tap: a night opens to be corrected; without it the nights are only shown
+    function promiseNightsHtml(p, tap) {
       const diff = getDiffDays(p.startDate);
-      const activeIdx = diff >= 0 ? Math.min(diff, NIGHTS - 1) : -1;
-
-      document.getElementById('nightsSwitcher').innerHTML = renderPromiseSwitcher();
-      const stage = getStage(p);
-      document.getElementById('nightsStrengthLine').innerHTML = `
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:-2px 0 10px;">
-          <strong style="color:var(--i-navy); font-size:0.88rem; margin-right:2px;">${esc(p.title)}</strong>
-          <span class="tier-chip">${stage.icon} ${stage.name}</span>
-          <span class="lvl-chip">Level ${toBn(p.level)}</span>
-          <span class="tier-chip">Streak ${toBn(getStreak(p))}/28 · Best ${toBn(getBestStreak(p))}</span>
-        </div>`;
-
-      let gridHtml = '';
-      for (let w = 0; w < WEEKS; w++) {
-        const wp = getWeekPoints(p, w);
-        const start = w * 7, end = Math.min(start + 7, NIGHTS);
-        let cells = '';
-        for (let idx = start; idx < end; idx++) {
-          const n = p.nights[idx];
-          const locked = idx > diff;
-          let cls = 'night-cell';
-          let mark = '·';
-          if (locked) { cls += ' cell-locked'; mark = '🔒'; }
-          else if (n.status === 'kept') { cls += ' cell-kept'; mark = '✓'; }
-          else if (n.status === 'broken') { cls += ' cell-broken'; mark = n.missing ? '✘' + MISSING_TYPES[n.missing].letter : '✘'; }
-          if (idx === activeIdx) cls += ' cell-today';
-          cells += `
-            <button type="button" class="${cls}" onclick="onGridCellTap(${idx})">
-              <span class="n-num">${toBn(idx + 1)}</span>
-              <span class="n-mark">${mark}</span>
-            </button>`;
-        }
-        gridHtml += `
-          <div class="week-mini-card">
-            <div class="week-mini-head">
-              <span class="week-pill-badge">Nights ${toBn(start + 1)}–${toBn(end)}</span>
-              <span class="week-pts-tag">${toBn(wp.pts)} / ${toBn(wp.max)}</span>
-            </div>
-            <div class="week-cells-7">${cells}</div>
-          </div>`;
+      let weeks = '';
+      for (let start = 0; start < NIGHTS; start += 7) {
+        const cells = p.nights.slice(start, start + 7).map((n, i) => {
+          const idx = start + i, later = idx > diff, st = later ? '' : n.status;
+          const cls = `night-cell${later ? ' cell-locked' : st === 'kept' ? ' cell-kept' : st === 'broken' ? ' cell-broken' : ''}${idx === diff ? ' cell-today' : ''}`;
+          const inner = `<span class="n-num">${toBn(idx + 1)}</span><span class="n-mark">${st === 'kept' ? '✓' : st === 'broken' ? '✗' : '·'}</span>`;
+          const say = `Night ${idx + 1}, ${getNightDateInfo(p.startDate, idx).dateStr}: ${later ? 'not yet' : st === 'kept' ? 'kept' : st === 'broken' ? 'missed' : 'not marked'}`;
+          return tap && !later ? `<button type="button" class="${cls}" aria-label="${say}" onclick="openEditNightFor('${p.id}', ${idx})">${inner}</button>` : `<span class="${cls}" title="${say}">${inner}</span>`;
+        }).join('');
+        weeks += `<div class="week-cells-7">${cells}</div>`;
       }
-      document.getElementById('nightsGrid').innerHTML = gridHtml;
-
-      const totalPts = getPoints(p);
-      document.getElementById('milestonesBox').innerHTML = `
-        <div class="milestone-row ${isGraduatedNow(p) ? 'unlocked' : ''}">
-          <div class="ms-check">${isGraduatedNow(p) ? '✓' : ''}</div>
-          <div style="font-size:0.85rem;"><strong style="color:var(--gold); font-size:0.95rem;">28 ✓ in a row</strong> &nbsp; Promise complete. A new slot opens.</div>
-        </div>
-      ` + MILESTONES.map(m => {
-        const unlocked = totalPts >= m.pts;
-        return `
-          <div class="milestone-row ${unlocked ? 'unlocked' : ''}">
-            <div class="ms-check">${unlocked ? '✓' : ''}</div>
-            <div style="font-size:0.85rem;"><strong style="color:var(--gold); font-size:0.95rem;">${m.label}</strong> &nbsp; ${m.text}</div>
-          </div>`;
-      }).join('');
-    }
-
-    function onGridCellTap(idx) {
-      const p = getActivePromise();
-      const diff = getDiffDays(p.startDate);
-      if (idx > diff) {
-        const info = getNightDateInfo(p.startDate, idx);
-        showToast(`🔒 Night ${toBn(idx + 1)} unlocks on ${info.dateStr}`);
-        return;
-      }
-      openEditNightModal(idx);
+      return `
+        <details class="pn-all">
+          <summary>🗓 All 40 nights <small>${toBn(keptCount(p))} ✓ so far</small></summary>
+          ${weeks}
+          <div class="hint-line">${tap ? 'Tap a night to correct it.' : 'Gold border = today.'}</div>
+        </details>`;
     }
 
     function openEditNightFor(pid, idx) {
@@ -10651,131 +10110,6 @@
       showToast('Night saved!');
     }
 
-    /* রিপোর্ট কার্ড */
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-
-    function getMainBlockerText(p) {
-      const topB = getTopBlocker(p);
-      if (topB) return `${topB.word} (${toBn(topB.count)})`;
-      const topM = getTopMissing(p);
-      if (topM) return `${MISSING_TYPES[topM.key].short} (${toBn(topM.count)})`;
-      return 'None';
-    }
-
-    function openReportCardModal() {
-      const p = getActivePromise();
-      const canvas = document.getElementById('reportCanvas');
-      const ctx = canvas.getContext && canvas.getContext('2d');
-      if (!ctx) { showToast('This browser cannot create the image.'); return; }
-      const W = canvas.width, H = canvas.height;
-      const totalPts = getPoints(p);
-      const keptN = keptCount(p);
-      const rep = getReputation();
-      const userName = (state.userName || '').trim() || 'Focus Manager';
-      const stage = getStage(p);
-
-      ctx.fillStyle = '#f9f6ee'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#0f1d36'; ctx.fillRect(0, 0, W, 190);
-      ctx.fillStyle = '#d4a648'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('FOCUS MANAGER', W / 2, 56);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px sans-serif';
-      ctx.fillText('40-night progress report', W / 2, 114);
-      ctx.fillStyle = '#cfd7e6'; ctx.font = '22px sans-serif';
-      ctx.fillText(`${userName} · Started: ${p.startDate} · Level ${toBn(p.level)}`, W / 2, 156);
-
-      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#d4a648'; ctx.lineWidth = 3;
-      roundRect(ctx, 42, 224, W - 84, 520, 24); ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = '#b8892c'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText(`Commitment · ${stage.name}`, W / 2, 276);
-      ctx.fillStyle = '#0f1d36'; ctx.font = 'bold 32px sans-serif';
-      ctx.fillText(p.title.slice(0, 28), W / 2, 322);
-
-      ctx.fillStyle = '#f5efe0'; roundRect(ctx, 84, 355, W - 168, 120, 18); ctx.fill();
-      ctx.fillStyle = '#b8892c'; ctx.font = 'bold 50px sans-serif';
-      ctx.fillText(`${toBn(totalPts)} / ${toBn(MAX_PTS)}`, W / 2, 420);
-      ctx.fillStyle = '#463f30'; ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('Total points earned', W / 2, 456);
-
-      const boxW = 180, startX = 76;
-      const stats = [
-        { label: 'Kept my word', val: `${toBn(keptN)} nights` },
-        { label: 'Best streak', val: `${toBn(getBestStreak(p))}/28` },
-        { label: 'Main blocker', val: getMainBlockerText(p) }
-      ];
-      stats.forEach((st, idx) => {
-        const bx = startX + idx * (boxW + 14);
-        ctx.fillStyle = '#fcfaf4'; ctx.strokeStyle = '#e6ddc7'; ctx.lineWidth = 2;
-        roundRect(ctx, bx, 502, boxW, 112, 16); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#646b78'; ctx.font = '18px sans-serif';
-        ctx.fillText(st.label, bx + boxW / 2, 542);
-        ctx.fillStyle = '#0f1d36'; ctx.font = 'bold 24px sans-serif';
-        ctx.fillText(st.val.slice(0, 14), bx + boxW / 2, 586);
-      });
-
-      ctx.fillStyle = '#e7f6ee'; roundRect(ctx, 84, 640, W - 168, 72, 14); ctx.fill();
-      ctx.fillStyle = '#1d7a4c'; ctx.font = 'bold 23px sans-serif';
-      ctx.fillText(`Check-in streak: ${toBn(getCheckinStreak())} days`, W / 2, 684);
-
-      ctx.fillStyle = '#463f30'; ctx.font = 'italic 22px sans-serif';
-      ctx.fillText('“You do what you say.”', W / 2, 795);
-
-      document.getElementById('reportPreviewImg').src = canvas.toDataURL('image/png');
-      document.getElementById('reportModal').classList.add('open');
-    }
-
-    function downloadReportImage() {
-      try {
-        const dataUrl = document.getElementById('reportCanvas').toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = 'focus-manager-report.png';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast('Downloading report card! (If it does not, take a screenshot)');
-      } catch (e) {
-        showToast('If the image does not save, take a screenshot of the card.');
-      }
-    }
-
-    function copyReportSummaryText() {
-      const p = getActivePromise();
-      const topB = getTopBlocker(p);
-      const topM = getTopMissing(p);
-      const rep = getReputation();
-      const uName = (state.userName || '').trim() || 'Me';
-      const msg =
-`📌 Focus Manager · 40-night report
-Name: ${uName}
-Promise: ${p.title} (Level ${toBn(p.level)} · ${getStage(p).name})
-Total points: ${toBn(getPoints(p))} / ${toBn(MAX_PTS)}
-Kept my word: ${toBn(keptCount(p))} / 40 nights
-Best streak: ${toBn(getBestStreak(p))} / 28
-Check-in streak: ${toBn(getCheckinStreak())} days
-Main blocker: ${topB ? `${topB.word} (${toBn(topB.count)} times)` : 'None'}
-Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.count)} times)` : 'None'}
-
-“Small promises. Kept promises. The value of your word.”`;
-      try {
-        navigator.clipboard?.writeText(msg);
-        showToast('Report text copied!');
-      } catch (e) {
-        showToast('Could not copy. Download the image or take a screenshot.');
-      }
-    }
 
     /* ================= TAB 3: শব্দের পাতা ================= */
     function renderWordsTab() {
@@ -10845,66 +10179,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('atolBox').innerHTML = renderAtolCard();
       document.getElementById('threadBox').innerHTML = renderThreadCard();
       const live = livePromises();
-      const rep = getReputation();
-      const stageCounts = STAGES.map(st => live.filter(p => getStage(p) === st).length);
-
-      document.getElementById('autoCardBox').innerHTML = `
-        <div class="kicker">⚙️ Automatic · Automaticity, not willpower</div>
-        <h2 class="card-title" style="margin-bottom:6px;">How much of life now runs on its own</h2>
-        <div class="rep-chips" style="margin:0 0 10px;">
-          ${STAGES.map((st, i) => `<span class="rep-chip">${st.icon} ${st.name} ${toBn(stageCounts[i])}</span>`).join('')}
-        </div>
-        <div class="prev-promise-box" style="margin-bottom:10px;">
-          <div class="prev-line"><strong>🗓 Check-in streak:</strong> ${toBn(getCheckinStreak())} days</div>
-          <div class="prev-line"><strong>🏆 28 in a row:</strong> ${toBn(live.filter(everGraduated).length)} promises</div>
-        </div>
-        <div class="quote-bar" style="margin-bottom:0;">Automate the process, not the result. The more that runs on its own, the more conscious energy stays free for new learning and better decisions.</div>
-      `;
-
-      const ranked = [...live].sort((a, b) =>
-        getPoints(b) - getPoints(a) || getBestStreak(b) - getBestStreak(a));
-      document.getElementById('rankingBox').innerHTML = `
-        <div class="kicker">🏆 Ranking</div>
-        <h2 class="card-title" style="margin-bottom:4px;">Which commitment stands where</h2>
-        <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">The ones at the top are candidates to make harder or send to Automate.</p>
-        ${ranked.map((p, i) => {
-          const kept = keptCount(p);
-          const stage = getStage(p);
-          const best = getBestStreak(p);
-          const topM = getTopMissing(p);
-          const d = getDiffDays(p.startDate);
-          let flag;
-          if (p.automatic) flag = `<span class="flag flag-master">⚙️ Automatic</span>`;
-          else if (best >= GOAL) flag = `<span class="flag flag-master">🏆 28 in a row</span>`;
-          else if (best >= 7) flag = `<span class="flag flag-up">🌿 Settling in</span>`;
-          else flag = `<span class="flag flag-wait">Building the base</span>`;
-          let action;
-          if (p.automatic) action = `<button type="button" class="tool-btn" onclick="switchSector('auto')">⟳ Runs by itself</button>`;
-          else if (isReviewReady(p)) action = `<button type="button" class="tool-btn gold" onclick="openCycleModal('${p.id}')">🔁 Review</button>`;
-          else if (d < 0) action = `<span style="font-size:0.75rem; color:var(--muted);">Starts ${formatDateBn(p.startDate)}</span>`;
-          else action = `<span style="font-size:0.75rem; color:var(--muted);">${toBn(GOAL - getStreak(p))} more ✓ to 28 in a row</span>`;
-          return `
-            <div class="rank-row ${best >= GOAL || p.automatic ? 'mastery' : ''}">
-              <div class="rank-top">
-                <div class="order-num">${toBn(i + 1)}</div>
-                <div class="item-left">
-                  <div class="item-title">${stage.icon} ${esc(p.title)}</div>
-                  <div class="item-meta">${stage.name} · Level ${toBn(p.level)}${p.history.filter(h => !h.reset).length ? ` · ${toBn(p.history.filter(h => !h.reset).length)} rounds done` : ''}</div>
-                </div>
-                <div class="rank-pts"><b>${toBn(getPoints(p))}</b><span>/${toBn(MAX_PTS)}</span></div>
-              </div>
-              <div class="strength-bar" style="margin-top:8px;"><span style="width:${Math.round(Math.min(getStreak(p), GOAL) / GOAL * 100)}%;"></span></div>
-              <div class="rank-stats">
-                <span>Streak ${toBn(getStreak(p))}/28</span>
-                <span>Best ${toBn(best)}</span>
-                <span>✓ ${toBn(kept)}/40</span>
-                ${topM ? `<span>Missing: ${MISSING_TYPES[topM.key].short}</span>` : ''}
-              </div>
-              <div class="rank-foot">${flag}${action}</div>
-            </div>`;
-        }).join('')}
-      `;
-
       // রিচুয়াল: যেকোনো প্রমিস দিয়ে
       const graduated = live;
       const ritualsHtml = state.rituals.map(r => {
@@ -11024,7 +10298,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('cycleTitle').textContent = grad ? `${p.title}: 28 ✓ in a row complete` : `${p.title}: 40 nights done`;
       document.getElementById('cycleStats').innerHTML = `
         <div class="prev-promise-box has-edit">
-          <div><div class="prev-line"><strong>Kept my word:</strong> ${toBn(kept)} nights · Best streak ${toBn(getBestStreak(p))}</div>
+          <div><div class="prev-line"><strong>Kept my word:</strong> ${toBn(kept)} nights · Best run ${toBn(getBestStreak(p))} ✓</div>
           ${topM ? `<div class="prev-line"><strong>Most often missing:</strong> ${MISSING_TYPES[topM.key].short} (${toBn(topM.count)} times)</div>` : ''}</div>
           <button type="button" class="pr-edit" onclick="cycleEdit()">✎ Edit</button>
         </div>
@@ -11040,6 +10314,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <label class="check-row" style="margin-bottom:0;"><input type="checkbox" id="autoQ3" onchange="cyButtons()" /><span>I do not need to remind myself</span></label>
           <div class="hint-line" style="margin:8px 0 0;">Three times yes, and it can go to Automate. Otherwise it stays a promise a little longer.</div>
         </div>`;
+      document.getElementById('cycleStats').insertAdjacentHTML('beforeend', promiseNightsHtml(p));
       cycleProbV = null;
       document.getElementById('cycleProbBox').innerHTML = renderCycleProb(p);
       cyButtons();
@@ -11107,7 +10382,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         startDate: p.startDate,
         endedOn: today,
         kept: keptCount(p),
-        points: getPoints(p),
         bestStreak: getBestStreak(p),
         missing: getMissingCounts(p),
         rules: p.rules,
@@ -11152,7 +10426,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('settingsReminderTime').value = p.reminderTime || '21:30';
       document.getElementById('settingsReminderDetails').style.display = remOn ? 'block' : 'none';
 
-      document.getElementById('solveBox').innerHTML = renderSolveBox();
       document.getElementById('closeSettingsBox').innerHTML = renderCloseSettings();
 
       const nameEl = document.getElementById('settingsUserName');
@@ -11443,8 +10716,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         { k: 'pullrev', e: '📊', t: 'Pulls Review', s: 'Weekly: which Pulls got more or less than their rank' },
         { go: 'strength', e: '🪪', t: 'Identity', s: 'Who I am becoming' },
         { k: 'words', e: '🏷️', t: 'Blocker Words', s: 'What keeps stopping you' },
-        { k: 'nights', e: '📅', t: '40 Nights', s: 'Nights 1 to 40, milestones and report card' },
-        { k: 'rank', e: '🏆', t: 'Ranking', s: 'Which commitment stands where' },
         { k: 'thread', e: '🧵', t: 'One Thread', s: 'Where each thought got linked' }
       ] }
     ];
@@ -11454,10 +10725,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       { fn: 'openSearch()', e: '🔍', t: 'Search', s: 'Find any tool, promise, task or idea' },
       { k: 'backup', e: '💾', t: 'Backup & Restore', s: 'Keep your data safe' },
       { k: 'archived', e: '🗄', t: 'Recently archived', s: 'Bring anything back in one tap' },
-      { k: 'fresh', e: '↺', t: 'Fresh starts', s: 'Reset a promise, a Pull or everything, and begin again' },
-      { k: 'rules', e: '📖', t: 'Six Rules', s: 'The whole system in six lines' },
-      { k: 'points', e: '💡', t: 'How Points Work', s: 'How the count works' },
-      { k: 'solve', e: '🧩', t: 'What It Solves', s: 'Which problems this app is for' }
+      { k: 'fresh', e: '↺', t: 'Fresh starts', s: 'Reset a promise, a Pull or everything, and begin again' }
     ];
     const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL);
     const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox', 'guide'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
@@ -11465,8 +10733,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     const PLAN_SECTORS = ['task', 'recurring', 'learn'];
     let homeSector = 'habit', planSector = 'task', pkFromDrawer = false;
     let currentFaculty = 'habit';
-    const STRENGTH_PAGES = ['strength', 'rank', 'ritual', 'atol', 'thread'];
-    const SETTINGS_PAGES = ['settings', 'close', 'reminder', 'solve'];
+    const STRENGTH_PAGES = ['strength', 'ritual', 'atol', 'thread'];
+    const SETTINGS_PAGES = ['settings', 'close', 'reminder'];
     function isMorePage(tab) { return MORE_KEYS.includes(tab); }
 
     /* ---------- ফোনের ব্যাক (তাহসিন, ২০ ডিসেম্বর ২০২৬) ----------
@@ -12140,7 +11408,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           <span class="fd-today-t"><b>Today · ${toBn(c.done)}/${toBn(c.total)}</b><small>${line}</small></span>
         </button>`;
       const util = `<div class="fd-label">More</div>
-        <button type="button" class="fd-util-t" onclick="uxUtilOpen=!uxUtilOpen; renderFacDrawer();" aria-expanded="${uxUtilOpen}"><span>⋯</span><span>Search, Backup, Archive<br/><small>Reminder, rules and how it works</small></span><i>${uxUtilOpen ? '▴' : '▾'}</i></button>
+        <button type="button" class="fd-util-t" onclick="uxUtilOpen=!uxUtilOpen; renderFacDrawer();" aria-expanded="${uxUtilOpen}"><span>⋯</span><span>Search, Backup, Archive<br/><small>Night reminder and fresh starts</small></span><i>${uxUtilOpen ? '▴' : '▾'}</i></button>
         <div class="fd-util ${uxUtilOpen ? '' : 'ux-folded'}">${MORE_UTIL.map((i, n) => `<button type="button" onclick="fdGo('util:${n}')"><span>${i.e}</span>${i.t}</button>`).join('')}</div>`;
       // The daily loop, what is due or kept, and the rest folded (see “What the app shows” in the script)
       if (!all) { el.innerHTML = svDrawer(top, util); return; }
@@ -12240,11 +11508,9 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!state.setupCompleted || !livePromises().length) return;
       renderHeader();
       if (currentTab === 'today') renderTodayTab();
-      if (currentTab === 'nights') renderNightsTab();
       if (currentTab === 'words') renderWordsTab();
       if (currentTab === 'plan') renderTodayTab();
       if (currentTab === 'problems') renderProblemsPage();
-      if (currentTab === 'core') renderCorePage();
       if (currentTab === 'pullrev') renderPullReview();
       if (currentTab === 'guide') renderGuidePage();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
@@ -12946,85 +12212,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     /* ---------- হিরো কার্ড: পরিচয়, গাইরোস্কোপ, চিপ ---------- */
-    function renderHeroIdentity() {
-      const ids = liveIdentities();
-      if (!ids.length) return `
-        <button type="button" class="rh-idn-cta" onclick="openIdentity()">
-          <span class="ic">🪪</span>
-          <span><b>Who are you becoming?</b><small>Choose an identity. Every ✓ becomes a vote for it, and you can see your progress.</small></span>
-          <span class="go">→</span>
-        </button>`;
-      return `<div class="rh-idn">${ids.slice(0, 3).map(x => {
-        const s = identityStats(x);
-        return `
-          <div class="rh-idn-row" onclick="goTab('strength')">
-            <div class="rh-idn-top">
-              <span class="rh-idn-name">${x.emoji} ${esc(x.name)}<small>Identity strength · ${s.lvl}</small></span>
-              <span class="rh-idn-pct">${s.pct === null ? '—' : toBn(s.pct) + '%'}</span>
-            </div>
-            <div class="rh-idn-bar"><i style="width:${s.pct || 0}%"></i></div>
-            <div class="rh-idn-meta">${s.pct === null ? 'Vote count starts today' : `Of ${toBn(s.den)} days, ${toBn(s.stood)} lived as this person`} · Today <b>${toBn(s.todayV)}</b> votes</div>
-          </div>`;
-      }).join('')}</div>`;
-    }
-    function renderHeroGyro() {
-      const lines = progressLines();
-      if (!lines.length) return `
-        <button type="button" class="rh-gyro empty" onclick="openCloseSetup('progress')">
-          🧭 <b>You have not written what “moving forward” means to you yet.</b> Without a definition, more work just means more scatter. Write it →
-        </button>`;
-      const pr = progressOn(getLocalTodayISO());
-      const wk = progressWeekYes();
-      return `
-        <div class="rh-gyro" onclick="openNight()">
-          <div class="rg-head"><span>🧭 Moving forward today means</span><span class="rg-week">Moved forward ${toBn(wk)} days this week</span></div>
-          ${lines.map(l => `<div class="rg-line ${pr.ids.includes(l.id) ? 'ok' : ''}"><i>${pr.ids.includes(l.id) ? '✓' : ''}</i><span>${esc(l.text)}</span></div>`).join('')}
-        </div>`;
-    }
-    function renderHeroChips() {
-      const l = openLoopCounts();
-      return `
-        <div class="rh-chips">
-          <span class="rh-chip">🛡 Unshakeable ${toBn(getAtolStreak())} days</span>
-          <span class="rh-chip">🌙 Shutdown streak ${toBn(getShutdownStreak())}</span>
-          <button type="button" class="rh-chip ${l.total ? 'warn' : 'ok'}" onclick="openNight()">⚡ Open loops ${toBn(l.total)}</button>
-        </div>`;
-    }
 
     /* ---------- আজকের রাত ট্যাবে “দিন বন্ধ” কার্ড ---------- */
-    function renderNightCta() {
-      const iso = getLocalTodayISO();
-      const done = state.shutdown.log[iso];
-      if (done) return `
-        <button type="button" class="night-cta is-closed" onclick="openNight()">
-          <span class="nc-moon">🌙</span>
-          <span class="nc-main">
-            <span class="nc-title">Day closed · ${repTime(done.at)}</span>
-            <span class="nc-sub">Your mind is off duty. If something new comes up, park it with ⚡; it gets a place tomorrow.</span>
-          </span>
-          <span class="nc-arr">↺</span>
-        </button>`;
-      const conds = activeConds();
-      const met = conds.map(c => condMet(c, iso));
-      const metN = met.filter(Boolean).length;
-      const l = openLoopCounts();
-      const hc = getHabitTodayCounts();
-      const parts = [];
-      if (hc.pending) parts.push(`${toBn(hc.pending)} ${hc.pending === 1 ? 'promise' : 'promises'} to mark`);
-      if (l.total) parts.push(`${toBn(l.total)} open loops`);
-      if (!parts.length && metN < conds.length) parts.push(`${toBn(conds.length - metN)} conditions left`);
-      return `
-        <button type="button" class="night-cta" onclick="openNight()">
-          <span class="nc-moon">🌙</span>
-          <span class="nc-main">
-            <span class="nc-kicker">Day Close · 2 min</span>
-            <span class="nc-title">${metN === conds.length ? 'All set. Shut down the day' : 'Close the loops to end the day'}</span>
-            <span class="nc-sub">${parts.join(' · ') || 'Marks, clear mind, progress, then rest'}</span>
-            <span class="nc-bar">${met.map(m => `<i class="${m ? 'on' : ''}"></i>`).join('')}</span>
-          </span>
-          <span class="nc-arr">→</span>
-        </button>`;
-    }
 
     /* ---------- 🌙 দিন বন্ধের রুটিন (এক শিটে) ---------- */
     let nt = { linkFor: '', linkQ: '', add: '', newLine: '' };
@@ -14494,7 +13683,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const push = (k, it, cat, sub) => out.push({ k, id: it.id, key: k + ':' + it.id, cat, title: pbItemTitle(k, it), sub, linked: pbIsLinked(x, k, it.id) });
       state.promises.filter(p => !p.archived).forEach(p => {
         const y = findProblem(p.problemId);
-        push('promise', p, 'promise', `${getStage(p).icon} streak ${toBn(getStreak(p))}/28${y && y.id !== x.id ? ` · 🧩 ${y.name}` : ''}`);
+        push('promise', p, 'promise', `${getStage(p).icon} ${toBn(getStreak(p))}/28 ✓ in a row${y && y.id !== x.id ? ` · 🧩 ${y.name}` : ''}`);
       });
       state.tasks.filter(t => !t.archived).forEach(t => {
         if (t.kind === 'task') push('task', t, 'task', t.doneOn ? '✓ Done' : t.date ? `📅 ${formatDateBn(t.date)}` : 'Open');
@@ -15524,7 +14713,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
             <div class="ed-sec-title">What happens to it here</div>
             <ul class="fs-list" style="margin-top:8px;">
               <li>It leaves ${BM[b.mode].name}, and its 40 nights start today.${st ? ` Today’s ${st === 'y' ? '✓' : '✗'} comes along.` : ''}</li>
-              <li class="keep">${c.y + c.n ? `Its ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗ stay saved` : 'Everything in it stays saved'}${notes ? `, with ${toBn(notes)} ${notes === 1 ? 'reflection' : 'reflections'}` : ''}. The streak of 28 starts new.</li>
+              <li class="keep">${c.y + c.n ? `Its ${toBn(c.y)} ✓ and ${toBn(c.n)} ✗ stay saved` : 'Everything in it stays saved'}${notes ? `, with ${toBn(notes)} ${notes === 1 ? 'reflection' : 'reflections'}` : ''}. The count of 28 ✓ in a row starts new.</li>
               ${b.mode === 'intent' ? '<li class="tip">A promise has no daily timer or awareness score.</li>' : ''}
               <li class="tip">To bring it back later: open the promise › Send back to ${BM[b.mode].name}.</li>
             </ul>
@@ -19182,7 +18371,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Rule: nothing is deleted. A reset only says "count from this day". Days before it stay saved
        (promise history, Hour Log, counts) and can be counted again from ☰ › More › Fresh starts.
          promise reset: the current 40 nights go into history (h.reset), a new 40 nights starts today
-           (today's mark, if any, comes along), and only marks from today count in kept %, check-ins and reports.
+           (today's mark, if any, comes along), and only marks from today count in reports.
          remove a promise: archived and not counted anywhere (restore brings it and its count back).
          Pull reset: its moves, hours and focus minutes count from today.
          everything: every promise restarts today, and every score counts from today (state.freshFrom).
@@ -19244,7 +18433,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       old.forEach(n => { if (MISSING_KEYS.includes(n.missing)) miss[n.missing]++; });
       p.history.push({
         prob: p.problemId || '', level: p.level, startDate: p.startDate, endedOn: addDaysISO(today, -1),
-        kept, points: kept * 100, bestStreak: best, missing: miss, rules: p.rules, reset: today,
+        kept, bestStreak: best, missing: miss, rules: p.rules, reset: today,
         nights: old.map(n => ({ s: n.status, m: n.missing, b: n.blocker, w: n.nextWhat, r: !!n.resisted }))
       });
       p.startDate = today;
@@ -19295,8 +18484,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         const restart = getDiffDays(p.startDate) > 0;
         title = esc(p.title);
         kind = 'A promise that did not fit your life is not a failure. It is <b>information</b>. Choose again, with what you know now.';
-        items = (restart ? `<li>A new 40 nights starts today. Streak, points and blocker words begin again.</li>` : '') +
-          `<li>Your kept %, check-ins, reports and feedback count this promise only from today.</li>` +
+        items = (restart ? `<li>A new 40 nights starts today. The count of ✓ in a row and the blocker words begin again.</li>` : '') +
+          `<li>Your reports and feedback count this promise only from today.</li>` +
           keepLi('The old nights stay saved in this promise’s history. Nothing is deleted.') +
           `<li class="tip">Want it smaller or different? Change it with ✎ Edit afterwards.</li>`;
         if (livePromises().length > 1 && !p.archived) extra = `
@@ -19315,7 +18504,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         title = 'Everything';
         kind = 'A fresh start for the whole app. You <b>decide again</b> from today, and the past stops pulling the numbers down.';
         items = `<li>Every active promise starts a new 40 nights today.</li>` +
-          `<li>Kept %, check-ins, the Attention Map, Pull counts, Weekly Report and Attention Story count from today.</li>` +
+          `<li>The Attention Map, Pull counts, Weekly Report and Attention Story count from today.</li>` +
           keepLi('Every past mark, hour and note stays saved. Identity votes for what you did stay too.');
       }
       panel.innerHTML = sheetHead('↺ FRESH START', title, 'Start again from today. You can undo this any time.', "closeModal('fsModal')") + `
@@ -19434,7 +18623,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         <div class="more-intro">
           <div class="kicker">↺ Fresh starts</div>
           <h2 class="card-title" style="margin-bottom:2px;">Begin again, without losing anything</h2>
-          <p>When a promise did not fit your life, or a Pull’s past should not weigh on today, start it fresh. From that day only new marks count in your kept %, streaks, reports and feedback. The past stays saved, and you can count it again any time.</p>
+          <p>When a promise did not fit your life, or a Pull’s past should not weigh on today, start it fresh. From that day only new marks count in your reports and feedback. The past stays saved, and you can count it again any time.</p>
         </div>
         ${proms.length ? `<div class="ux-ar-h">Promises</div><div class="ux-ar-list">${proms.map(p => row('p', p, getStage(p).icon, `Started ${formatDateBn(p.startDate)}`)).join('')}</div>` : ''}
         ${pulls.length ? `<div class="ux-ar-h">Pulls</div><div class="ux-ar-list">${pulls.map(g => row('g', g, '🧲', `Pull #${toBn(pullRank(g))}`)).join('')}</div>` : ''}
