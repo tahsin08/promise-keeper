@@ -2106,7 +2106,6 @@
     .floor-box b { color: var(--i-3b5f8f); margin-right: 6px; }
     .floor-box span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
     .floor-box.empty { border-left-color: var(--l-c3cfdf); color: var(--muted); font-size: 0.78rem; background: var(--s-f8fafc); }
-    .id-badge { font-size: 0.86rem; margin-left: 3px; }
     .tag-idn { background: var(--s-fff4dc); color: var(--i-7a5a14); border: 1px solid var(--l-ecd9a6); padding: 0 6px; border-radius: 6px; font-weight: 700; }
     .floor-sec { border-color: var(--l-d3dfee) !important; background: linear-gradient(180deg, var(--s-f7faff) 0%, var(--card) 100%) !important; }
 
@@ -2136,7 +2135,6 @@
     .idn-q .ans { margin-top: 9px; font-size: 0.84rem; background: rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
     .idn-q .ans.ok { background: rgba(127, 211, 168, 0.18); color: #c9f0da; }
     .idn-q-go { display: block; width: 100%; margin-top: 10px; padding: 10px; border-radius: 11px; border: none; background: linear-gradient(135deg, #d4a648, #b8892c); color: var(--on-gold); font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
-    .idn-links { font-size: 0.75rem; color: var(--muted); margin-top: 11px; line-height: 1.55; }
     .emoji-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
     .emoji-row button { width: 42px; height: 42px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); font-size: 1.25rem; cursor: pointer; }
     .emoji-row button.on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 3px rgba(212, 166, 72, 0.18); }
@@ -2771,9 +2769,32 @@
     .gl-star.on { color: var(--gold); }
     .gl-star:active { background: var(--gold-soft); }
     .gl-why { font-size: 0.79rem; color: var(--muted); line-height: 1.5; margin: 3px 0 0; overflow-wrap: anywhere; }
-    .gl-goal { font-size: 0.86rem; font-weight: 600; color: var(--text); line-height: 1.5; margin-top: 8px; overflow-wrap: anywhere; }
-    .gl-goal b { color: var(--i-8a6416); font-weight: 800; margin-right: 3px; }
-    .gl-goal .gl-pill { display: table; margin-top: 5px; }
+    /* 🎯 The goal path: goal, next milestone, this week, every day */
+    .gp-s { position: relative; padding: 0 0 14px 36px; }
+    .gp-s:last-child { padding-bottom: 0; }
+    .gp-s:not(:last-child)::before { content: ''; position: absolute; left: 12px; top: 28px; bottom: -2px; width: 2px; background: var(--s-gold); opacity: 0.45; }
+    .gp-n { position: absolute; left: 0; top: 1px; width: 26px; height: 26px; display: grid; place-items: center; border: 2px solid var(--s-gold); border-radius: 50%; background: var(--card); color: var(--i-8a6416); font-size: 0.8rem; font-weight: 800; }
+    .gp-s.on .gp-n { background: var(--gold-bright); border-color: var(--gold-bright); color: var(--navy); }
+    .gp-l { display: block; margin: 0 0 6px; padding-top: 3px; font-size: 0.88rem; font-weight: 800; color: var(--i-navy); line-height: 1.4; }
+    .gp-l span { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .gp-s textarea.dz-ans { min-height: 48px; margin: 0; font-size: 0.98rem; font-weight: 600; line-height: 1.45; }
+    .gp-by { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .gp-by input { flex: 1; min-width: 0; min-height: 48px; margin: 0; }
+    .gp-p { padding: 11px 12px; margin-bottom: 7px; border: 1.5px solid var(--s-gold); border-radius: 13px; background: var(--s-fffdf7); font-size: 0.93rem; font-weight: 700; color: var(--i-navy); line-height: 1.4; overflow-wrap: anywhere; }
+    .gp-b { display: flex; gap: 8px; }
+    .gp-b button { flex: 1; min-height: 48px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 13px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    .gp-pick { margin-top: 10px; }
+    .gp-c { margin-top: 12px; }
+    .gp-c .gp-s { padding: 0 0 11px 24px; }
+    .gp-c .gp-s:last-child { padding-bottom: 0; }
+    .gp-c .gp-s:not(:last-child)::before { left: 6px; top: 18px; }
+    .gp-c .gp-n { top: 4px; width: 14px; height: 14px; }
+    .gp-c small { display: block; font-size: 0.75rem; font-weight: 800; color: var(--i-8a6416); line-height: 1.5; }
+    .gp-c b { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+    .gp-c .gl-pill { display: table; margin-top: 5px; }
+    .gp-c b.no { font-weight: 600; color: var(--muted); }
+    .np-pull { min-height: 48px; margin-bottom: 14px; padding: 12px 14px; border-radius: 13px; background: var(--gold-soft); color: var(--text); font-size: 0.88rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .np-pull span { color: var(--muted); }
     .gl-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .gl-pill { font-size: 0.75rem; font-weight: 700; color: var(--i-5a4512); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
     .gl-pill.navy { color: #fff; background: var(--s-navy); }
@@ -3398,6 +3419,11 @@
     .vf-h > div { flex: 1; min-width: 0; }
     .vf-k { font-size: 0.84rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-bright); line-height: 1.3; }
     .vf-s { font-size: 0.78rem; color: var(--vf-m); margin-top: 1px; line-height: 1.4; }
+    /* 🎯 what the goal asks of this week, over today's decisions */
+    .gp-now { display: block; width: 100%; min-height: 48px; margin: 2px 0 8px; padding: 2px 0 2px 11px; border: none; border-left: 3px solid var(--gold-bright); background: none; color: var(--vf-t); font-family: inherit; text-align: left; cursor: pointer; }
+    .gp-now small { display: block; font-size: 0.76rem; font-weight: 700; color: var(--vf-m); line-height: 1.5; }
+    .gp-now b { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.42; overflow-wrap: anywhere; }
+    .gp-now em { display: block; font-style: normal; font-size: 0.8rem; font-weight: 700; color: var(--gold-bright); line-height: 1.6; }
     .vf-c { flex-shrink: 0; font-size: 0.84rem; font-weight: 800; color: var(--vf-t); font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 999px; background: var(--vf-in); }
     .vf-c.ok { background: var(--vf-ok); }
     .vf-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--vf-ln); }
@@ -4442,7 +4468,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.91'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.92'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5666,7 +5692,7 @@
           <div class="item-head" data-lp="p:${p.id}" onclick="${headClick}">
             <div class="item-left">
               ${problemKick(p)}
-              <div class="item-title">${pullDot(p.goalId)}${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">Level ${toBn(p.level)}</span>` : ''}${identityBadge(p.identityId)}</div>
+              <div class="item-title">${pullDot(p.goalId)}${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">Level ${toBn(p.level)}</span>` : ''}</div>
               <div class="item-meta">${meta}</div>
               ${sub ? `<div class="item-sub">${sub}</div>` : ''}
             </div>
@@ -6311,11 +6337,10 @@
     }
     // What an older task already holds, in one line to read. Nothing here is asked, and nothing here is lost
     function tdKept(t) {
-      const g = findGoal(t.goalId), i = findIdentity(t.identityId), st = t.kind === 'recurring' ? getRecurringStreak(t) : 0;
+      const g = findGoal(t.goalId), st = t.kind === 'recurring' ? getRecurringStreak(t) : 0;
       return [
         t.time ? '⏰ ' + toBn(t.time) : '',
         g && !t.vit ? '🧲 ' + esc(g.title) : '',
-        i && !t.vit ? `${i.emoji} ${esc(i.name)}` : '',
         ...(t.vit ? [] : state.problems.filter(x => !x.archived && pbIsLinked(x, 'task', t.id)).map(x => '🧩 ' + esc(x.name))),
         ...topicNames(t.srcTopics).map(n => '📚 ' + esc(n)),
         st > 1 ? `🔥 ${toBn(st)} in a row` : ''
@@ -6411,10 +6436,12 @@
     }
 
     /* ---------- “What is this for?” (Tahsin, Dec 30, 2026) ----------
-       The one question of a decision, with one answer: a Pull, an Identity or a Problem, or none.
+       The one question of a decision, with one answer: a Pull or a Problem, or none.
+       (Until Dec 31, 2026 an Identity could be the answer too. Tahsin: choosing among so many was too much. An old 'i:' answer and
+        every identityId stay stored as they were; they are not shown, not asked and never cleared by a save.)
        The answer lives in the fields the app already had, so Problem progress and the Attention Map keep working:
-         Pull → task.goalId · Identity → task.identityId · Problem → a link in problem.links (and the Problem's own Pull, if it has one)
-       task.aim ('g:' | 'i:' | 'x:' + id) only remembers which of them was the answer.
+         Pull → task.goalId · Problem → a link in problem.links (and the Problem's own Pull, if it has one)
+       task.aim ('g:' | 'x:' + id) only remembers which of them was the answer.
        The tasks under a decision take its Pull by themselves. Ties made elsewhere stay, and are named under the question. */
     // (runs inside migrateState: keep it free of this module's variables)
     function migrateTodoState(s) {
@@ -6432,7 +6459,6 @@
     function aimHolds(t, a) {
       const id = a.slice(2);
       if (a[0] === 'g') return !!findGoal(id) && t.goalId === id;
-      if (a[0] === 'i') return !!findIdentity(id) && t.identityId === id;
       const x = a[0] === 'x' && findProblem(id);
       return !!x && pbIsLinked(x, 'task', t.id);
     }
@@ -6440,20 +6466,18 @@
       if (!t) return '';
       if (t.aim && aimHolds(t, t.aim)) return t.aim;
       if (t.goalId && findGoal(t.goalId)) return 'g:' + t.goalId;
-      if (t.identityId && findIdentity(t.identityId)) return 'i:' + t.identityId;
       const x = state.problems.find(p => !p.archived && pbIsLinked(p, 'task', t.id));
       return x ? 'x:' + x.id : '';
     }
     function aimText(a) {
-      const id = (a || '').slice(2), g = a && a[0] === 'g' && findGoal(id), i = a && a[0] === 'i' && findIdentity(id), x = a && a[0] === 'x' && findProblem(id);
-      return g ? `<i style="background:${pullColor(g)}"></i>${esc(g.title)}` : i ? `${i.emoji} ${esc(i.name)}` : x ? `🧩 ${esc(x.name)}` : '';
+      const id = (a || '').slice(2), g = a && a[0] === 'g' && findGoal(id), x = a && a[0] === 'x' && findProblem(id);
+      return g ? `<i style="background:${pullColor(g)}"></i>${esc(g.title)}` : x ? `🧩 ${esc(x.name)}` : '';
     }
     // Ties this decision has besides the answer (made on other pages, or from before)
     function aimAlso(t, a) {
       const out = [], x = a[0] === 'x' && findProblem(a.slice(2));
-      const g = a[0] !== 'g' && findGoal(t.goalId), i = a[0] !== 'i' && findIdentity(t.identityId);
+      const g = a[0] !== 'g' && findGoal(t.goalId);
       if (g) out.push('🧲 ' + esc(g.title) + (x && x.goalId === g.id ? ' (from this Problem)' : ''));
-      if (i) out.push(`${i.emoji} ${esc(i.name)}`);
       state.problems.forEach(p => { if (!p.archived && 'x:' + p.id !== a && pbIsLinked(p, 'task', t.id)) out.push('🧩 ' + esc(p.name)); });
       return out;
     }
@@ -6462,10 +6486,9 @@
       const grp = (n, l) => l.length ? `<optgroup label="${n}">${l.join('')}</optgroup>` : '';
       return opt('', first)
         + grp('🧲 Pulls', state.goals.filter(g => !isUninvited(g) && ((!g.archived && g.status === 'active') || 'g:' + g.id === sel)).sort((a, b) => a.order - b.order).map(g => opt('g:' + g.id, (pullRank(g) ? '#' + pullRank(g) + ' ' : '') + esc(g.title))))
-        + grp('🪪 Identities', state.identities.filter(i => !i.archived || 'i:' + i.id === sel).map(i => opt('i:' + i.id, `${i.emoji} ${esc(i.name)}`)))
         + grp('🧩 Problems', state.problems.filter(x => (!x.archived && x.status !== 'solved') || 'x:' + x.id === sel).map(x => opt('x:' + x.id, '🧩 ' + esc(x.name))));
     }
-    function aimAny() { return activeGoals().length || liveIdentities().length || liveProblems().some(x => x.status !== 'solved'); }
+    function aimAny() { return activeGoals().length || liveProblems().some(x => x.status !== 'solved'); }
     function aimPickerHtml(id, sel, onchange, t) {
       if (!sel && !aimAny()) return '';
       const also = t ? aimAlso(t, sel) : [];
@@ -6475,14 +6498,12 @@
     }
     function aimSet(t, a) {
       const cur = aimOf(t), id = (a || '').slice(2);
-      if (a && !(a[0] === 'g' ? validGoalId(id) : a[0] === 'i' ? findIdentity(id) : findProblem(id))) a = '';
+      if (a && !(a[0] === 'g' ? validGoalId(id) : findProblem(id))) a = '';
       if (a === cur) return;
       const gid = t.goalId || '', idn = t.identityId || '';
       if (cur[0] === 'g') t.goalId = '';
-      if (cur[0] === 'i') t.identityId = '';
       if (cur[0] === 'x') { const x = findProblem(cur.slice(2)); if (x) { pbUnlinkRaw(x, 'task', t.id); if ((x.goalId || '') === gid) t.goalId = ''; } }
       if (a[0] === 'g') t.goalId = id;
-      if (a[0] === 'i') t.identityId = id;
       if (a[0] === 'x') { const x = findProblem(id); pbLink(x, 'task', t.id, isLeapDecision(t) ? 'dec' : ''); if (validGoalId(x.goalId)) t.goalId = x.goalId; }
       t.aim = a;
       aimSpread(t, gid, idn);
@@ -6804,7 +6825,7 @@
           <div class="dec-top" data-lp="t:${t.id}">
             <div class="dec-icon">${icon}</div>
             <div class="dec-main">
-              <div class="dec-title">${pullDot(t.goalId)}${esc(t.title)}${identityBadge(t.identityId)}</div>
+              <div class="dec-title">${pullDot(t.goalId)}${esc(t.title)}</div>
               <div class="dec-meta">${meta.join(' · ') || 'Leap decision'}</div>
             </div>
             <button type="button" class="dec-more" onclick="toggleExpand('t', '${t.id}')" aria-label="More">${open ? '▴' : '⋯'}</button>
@@ -7216,7 +7237,6 @@
         if (Array.isArray(prefill.models)) de.models = prefill.models.filter(mmGet);
         de.ideaId = prefill.ideaId || '';
         de.inboxId = prefill.inboxId || '';
-        if (prefill.identityId) de.aim = 'i:' + prefill.identityId;
       }
       de.newQ = '';
       de.mmForm = false;
@@ -7471,7 +7491,7 @@
         when: now.plan.when, where: now.plan.where, what: now.plan.what,
         startDate: p.startDate || getLocalTodayISO(), ritualId: p.ritualId || '',
         problem: p.problem || '', solution: p.solution || '',
-        floor: p.floor || '', identityId: p.identityId || '', goalId: p.goalId || '',
+        floor: p.floor || '', goalId: p.goalId || '',
         probName: (findProblem(p.problemId) || {}).name || ''
       };
       pe = { id, v, orig: JSON.stringify(v), armed: false, plan: now.plan, lost: now.lost, more: !!focus && !['title', 'when', 'where', 'what', 'rules'].includes(focus) };
@@ -7511,7 +7531,7 @@
           ${ta('rules', 'e.g. ✓ if the phone stays in another room. ✗ if it comes to bed.')}
         </div>
         <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${pe.more ? 'open' : ''} ontoggle="if (pe) pe.more = this.open; this.querySelectorAll('textarea.dz-ans').forEach(autoGrow)">
-          <summary><span>More<small>Floor, if-then, problem, identity, Pull, start date, ritual, Automate or Intention, archive</small></span></summary>
+          <summary><span>More<small>Floor, if-then, problem, Pull, start date, ritual, Automate or Intention, archive</small></span></summary>
           <div class="collapse-body">
         <div class="ed-sec">
           <label class="field-label">When ___, then ___ <span class="field-sub">(optional)</span></label>
@@ -7521,9 +7541,6 @@
           <div class="ed-sec-title">🛡 Floor: never below this</div>
           <div class="ed-sec-sub">The minimum for your worst day. Above it as much as you like, below it never.</div>
           ${inp('floor', 'e.g. At least 1 page, even on tired days')}
-          <label class="field-label">🪪 Which identity is it for?</label>
-          <select id="pe-identityId" onchange="peSet('identityId', this.value)" style="margin-bottom:0;">${identityOptions(v.identityId)}</select>
-          ${liveIdentities().length ? '' : `<div class="hint-line" style="margin:6px 0 0;">No identity yet. <button type="button" class="mini-link" onclick="openIdentity()">🪪 Set your identity →</button></div>`}
           ${goalPickerHtml('pe-goalId', v.goalId, "peSet('goalId', this.value)")}
         </div>
         <div class="ed-sec prob-sec">
@@ -7633,7 +7650,6 @@
       const pr = ensureProblem(v.probName, p.problem);
       p.problemId = pr ? pr.x.id : '';
       p.floor = (v.floor || '').trim();
-      p.identityId = v.identityId && findIdentity(v.identityId) ? v.identityId : '';
       p.goalId = validGoalId(v.goalId);
       if (ritualChanged) normalizeOrderOf(state);
       saveState();
@@ -7702,7 +7718,7 @@
               <button type="button" class="pm-add" onclick="pmSaveNew()">Add</button>
             </div>
           </div>
-          ${act('pmEdit()', '✎', 'Edit', 'Name, plan, ✓ rule, identity, Pull and the rest')}
+          ${act('pmEdit()', '✎', 'Edit', 'Name, plan, ✓ rule, Pull and the rest')}
           ${livePromises().length > 1 ? act('pmArchive()', '🗄', 'Archive', 'Leaves the list. Its history is kept.') : ''}
         </div>`;
       document.getElementById('pmModal').classList.add('open');
@@ -10408,7 +10424,11 @@
       document.getElementById('newPRitual').innerHTML =
         `<option value="">— Separate commitment —</option>` +
         state.rituals.map(r => `<option value="${r.id}">🔗 ${esc(r.name)}</option>`).join('');
-      document.getElementById('newPGoalWrap').innerHTML = goalPickerHtml('newPGoal', (prefill && prefill._goal) || '', '');
+      const xg = forX && findGoal(validGoalId(forX.goalId)), take = !forX && liveProblems().some(x => x.status === 'open' && validGoalId(x.goalId));
+      // One choice, not two: a promise takes the Pull of its Problem
+      document.getElementById('newPGoalWrap').innerHTML = xg
+        ? `<input type="hidden" id="newPGoal" value="${xg.id}" /><div class="np-pull">🧲 Pull: <b>${pullDot(xg.id)}${esc(xg.title)}</b> <span>from this Problem</span></div>`
+        : goalPickerHtml('newPGoal', (prefill && prefill._goal) || '', '') + (take ? '<div class="hint-line" style="margin:6px 0 0;">Left empty, it takes the Pull of its Problem.</div>' : '');
       document.getElementById('addPromiseModal').classList.add('open');
     }
 
@@ -10420,7 +10440,7 @@
       const np = createPromiseObj(title, date);
       const pr = readPromiseForm('newP', np);
       np.ritualId = document.getElementById('newPRitual').value || '';
-      np.goalId = validGoalId((document.getElementById('newPGoal') || {}).value || '');
+      np.goalId = validGoalId((document.getElementById('newPGoal') || {}).value || '') || validGoalId((pr && pr.x.goalId) || '');
       state.promises.push(np);
       fmHeld = '';
       normalizeOrderOf(state);
@@ -11386,7 +11406,8 @@
          identities[] {id, name, emoji, meaning, question, decId, archived, created}
          kept from before, no longer written (until Dec 31, 2026): progressDef {lines[{id,text,archived}], log{iso:{done[], total, at}}}
          shutdown {log{iso:{at, closed}}, external; from before: conds[], checks{}, log.progress, log.votes}
-         promise.identityId, promise.floor, night.resisted (from before) · task.identityId
+         promise.floor, night.resisted (from before) · promise.identityId, task.identityId (from before: kept, no longer asked or shown
+         since Dec 31, 2026; a Pull is the one thing an item is for. Only the daily question of an identity still writes task.identityId)
        ===================================================================== */
     const IDN_EMOJI = ['🔥', '🦅', '⚡', '🧠', '🏔️', '🌊', '🛡️', '📖', '🎯', '🌱', '🗝️', '🎨'];
     const IDN_SUGG = [
@@ -11462,16 +11483,6 @@
     /* ---------- 🪪 পরিচয়: খোঁজা ---------- */
     function liveIdentities() { return state.identities.filter(x => !x.archived); }
     function findIdentity(id) { return id ? state.identities.find(x => x.id === id) || null : null; }
-    function identityOptions(sel) {
-      const list = state.identities.filter(x => !x.archived || x.id === sel);
-      return `<option value="">— No identity —</option>` +
-        list.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${x.emoji} ${esc(x.name)}</option>`).join('');
-    }
-    function identityBadge(id) {
-      const x = findIdentity(id);
-      return x && !x.archived ? ` <span class="id-badge" title="${esc(x.name)}">${x.emoji}</span>` : '';
-    }
-
 
     /* ---------- 🛡 Floor: the least he does on his worst day (a line of the promise itself) ---------- */
     function renderFloorBox(p) {
@@ -11846,7 +11857,7 @@
         return `
           <div class="nt-row ${n.status ? 'is-' + n.status : ''}">
             <div class="nt-row-top">
-              <div class="nt-row-title">${getStage(p).icon} ${esc(p.title)}${identityBadge(p.identityId)}<small>${(p.floor || '').trim() ? '🛡 Floor: ' + esc(p.floor.trim()) : `Night ${toBn(d + 1)}/40`}</small></div>
+              <div class="nt-row-title">${getStage(p).icon} ${esc(p.title)}<small>${(p.floor || '').trim() ? '🛡 Floor: ' + esc(p.floor.trim()) : `Night ${toBn(d + 1)}/40`}</small></div>
               <button type="button" class="nt-mark k ${n.status === 'kept' ? 'on' : ''}" onclick="nightMark('${p.id}', 'kept')" aria-label="Kept">✓</button>
               <button type="button" class="nt-mark b ${n.status === 'broken' ? 'on' : ''}" onclick="nightMark('${p.id}', 'broken')" aria-label="Not kept">✗</button>
             </div>
@@ -12162,7 +12173,6 @@
     }
     function renderIdentityCard(x) {
       const today = getLocalTodayISO();
-      const proms = livePromises().filter(p => p.identityId === x.id);
       const d = x.decId ? findTask(x.decId) : null;
       const decLive = d && !d.archived;
       let qBox = '';
@@ -12184,7 +12194,6 @@
             <button type="button" class="idn-edit" onclick="openIdentity('${x.id}')" aria-label="Edit ${esc(x.name)}">✎</button>
           </div>
           ${qBox}
-          ${proms.length ? `<div class="idn-links">Promises for it: ${proms.map(p => `${getStage(p).icon} ${esc(p.title)}`).join(', ')}</div>` : ''}
         </div>`;
     }
 
@@ -12194,15 +12203,14 @@
       const x = findIdentity(id);
       const d = x && x.decId ? findTask(x.decId) : null;
       ie = x
-        ? { id: x.id, name: x.name, emoji: x.emoji, meaning: x.meaning, question: x.question, makeDec: !!(d && !d.archived), promises: livePromises().filter(p => p.identityId === x.id).map(p => p.id) }
-        : { id: null, name: (prefill && prefill.name) || '', emoji: (prefill && prefill.emoji) || '🔥', meaning: (prefill && prefill.meaning) || '', question: (prefill && prefill.question) || '', makeDec: true, promises: [] };
+        ? { id: x.id, name: x.name, emoji: x.emoji, meaning: x.meaning, question: x.question, makeDec: !!(d && !d.archived) }
+        : { id: null, name: (prefill && prefill.name) || '', emoji: (prefill && prefill.emoji) || '🔥', meaning: (prefill && prefill.meaning) || '', question: (prefill && prefill.question) || '', makeDec: true };
       document.getElementById('identityModal').classList.add('open');
       renderIdentityEditor(true);
     }
     function renderIdentityEditor(reset) {
       const panel = document.getElementById('identityPanel');
       const isNew = !ie.id;
-      const live = livePromises();
       const body = `
         <div class="ed-sec">
           <label class="field-label">Identity name</label>
@@ -12221,17 +12229,6 @@
           </label>
           <div class="ed-tip warn-tip">⚖️ Breaking limits does not mean something huge every day. <b>One step past yesterday, no more.</b> Breaking a big challenge lowers your trust in yourself. The decision will also ask: “${esc(LIMIT_Q2)}”</div>
         </div>
-        <div class="ed-sec">
-          <div class="ed-sec-title">🎯 Which promises are for this identity?</div>
-          ${live.length ? live.map(p => {
-            const other = p.identityId && p.identityId !== ie.id ? findIdentity(p.identityId) : null;
-            return `
-              <label class="check-row" style="margin-bottom:6px;">
-                <input type="checkbox" ${ie.promises.includes(p.id) ? 'checked' : ''} onchange="iePickPromise('${p.id}', this.checked)" />
-                <span>${getStage(p).icon} ${esc(p.title)}${other && !other.archived ? ` <span style="color:var(--muted); font-size:0.75rem;">(now in ${other.emoji} ${esc(other.name)})</span>` : ''}</span>
-              </label>`;
-          }).join('') : '<div class="hint-line">No promises yet.</div>'}
-        </div>
         ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="archiveIdentity()">🗄 Archive this identity (history is kept)</button>` : ''}`;
       keepScroll(panel, () => {
         panel.innerHTML = sheetHead('🪪 Identity', isNew ? 'Who am I becoming?' : 'Edit identity', 'One line you can come back to when a choice is hard.', "closeModal('identityModal')") + `
@@ -12241,9 +12238,6 @@
             <button type="button" class="btn btn-gold" onclick="saveIdentity()">Save</button>
           </div>`;
       }, reset);
-    }
-    function iePickPromise(pid, on) {
-      ie.promises = on ? [...new Set([...ie.promises, pid])] : ie.promises.filter(x => x !== pid);
     }
     function saveIdentity() {
       if (!ie) return;
@@ -12255,10 +12249,6 @@
       if (!x) { x = { id: newId('id_'), created: today, archived: false, decId: '' }; state.identities.push(x); }
       const oldQ = x.question || '';
       Object.assign(x, { name, emoji: ie.emoji, meaning: ie.meaning.trim(), question: ie.question.trim() });
-      livePromises().forEach(p => {
-        if (ie.promises.includes(p.id)) p.identityId = x.id;
-        else if (p.identityId === x.id) p.identityId = '';
-      });
       let d = x.decId ? findTask(x.decId) : null;
       let decMsg = '';
       if (ie.makeDec && x.question) {
@@ -14123,11 +14113,11 @@
          never archived by the app, so the figures of past days do not change; ☰ › Recently archived shows them (pullOldHtml).
        • Today's Pull: one Pull for singular focus; falls back to #1.
        • Pulls Review (Feedback): which Pull got more or less than its rank, with one-tap re-ranking.
-       • Goal (Tahsin, Dec 31, 2026): one optional line inside a Pull, field g.milestone, with g.target as its date. A Pull is where
-         energy goes and does not finish (salah, family: left empty); a goal is where he wants to get there by when, then the next one.
+       • Goal path (Tahsin, Dec 31, 2026): four optional lines inside a Pull, see “🎯 The goal path” below. A Pull is where energy goes
+         and does not finish (salah, family: left empty); a goal is where he wants to get there.
        Data: the Goals store is kept as the Pulls store, so nothing is lost and every old link still works.
-         goals[] {id, title, why, milestone, target, status:'active'|'achieved', achievedISO, archived, archivedISO, created, order,
-                  kind:'chosen'|'uninvited', hits{iso:n}}
+         goals[] {id, title, why, far, milestone, target, wk{text, start}, status:'active'|'achieved', achievedISO, archived, archivedISO,
+                  created, order, kind:'chosen'|'uninvited', hits{iso:n}}
          goalFocus {id, since} (kept, no longer used) · pullDay {iso, id} · pullReview {lastISO, log[{iso, order[]}]}
          promise.goalId · behavior.goalId · task.goalId (all tasks) · problem.goalId
        Archive never deletes: links stay, and restore brings everything back.
@@ -14138,7 +14128,10 @@
       s.goals = s.goals.filter(g => isObj(g) && typeof g.title === 'string' && g.title.trim());
       s.goals.forEach((g, i) => {
         if (!g.id) g.id = newId('g_');
-        ['why', 'milestone', 'target', 'achievedISO', 'archivedISO'].forEach(k => { if (typeof g[k] !== 'string') g[k] = ''; });
+        ['why', 'far', 'milestone', 'target', 'achievedISO', 'archivedISO'].forEach(k => { if (typeof g[k] !== 'string') g[k] = ''; });
+        if (!isObj(g.wk)) g.wk = {};
+        if (typeof g.wk.text !== 'string') g.wk.text = '';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(g.wk.start || '')) g.wk.start = g.wk.text ? goalWeekStart(getLocalTodayISO()) : '';
         if (g.target && !/^\d{4}-\d{2}-\d{2}$/.test(g.target)) g.target = '';
         if (g.status !== 'achieved') g.status = 'active';
         g.archived = !!g.archived;
@@ -14341,15 +14334,15 @@
       return { date, short: `${toBn(-left)}d past`, long: `${toBn(-left)} ${left === -1 ? 'day' : 'days'} past the date`, cls: 'late' };
     }
     function goalLinkLine(g) {
-      const L = goalLinks(g);
+      const L = goalLinks(g), path = gpHas(g); // with a goal path, its promises already stand there as “Every day”
       const parts = [
-        ...L.p.map(p => `${getStage(p).icon} ${esc(p.title)}`),
+        ...(path ? [] : L.p).map(p => `${getStage(p).icon} ${esc(p.title)}`),
         ...L.b.map(b => `${BM[b.mode].ico} ${esc(b.name)}`),
         ...L.t.map(t => `${t.vit ? '◆' : t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`),
         ...L.d.map(t => `🚀 ${esc(t.title)}`),
         ...L.x.map(x => `🧩 ${esc(x.name)}`)
       ];
-      if (!parts.length) return '<span>Nothing tied to it yet. Tap to tie promises, decisions or problems.</span>';
+      if (!parts.length) return path && L.p.length ? '' : '<span>Nothing tied to it yet. Tap to tie promises, decisions or problems.</span>';
       const shown = parts.slice(0, 3).join(' · ');
       return `<b>Fed by</b> ${shown}${parts.length > 3 ? ` · +${toBn(parts.length - 3)} more` : ''}`;
     }
@@ -14546,7 +14539,7 @@
               <span class="pk-handle sm" aria-label="Drag to reorder" onclick="event.stopPropagation()">⠿</span>
             </div>
             ${g.why ? `<div class="gl-why">${esc(g.why)}</div>` : ''}
-            ${g.milestone ? `<div class="gl-goal"><b>Goal</b> ${esc(g.milestone)}${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}</div>` : ''}
+            ${gpCardHtml(g)}
             <div class="gl-meta">
               ${isF ? '<span class="gl-pill navy">◉ Today</span>' : ''}
               ${row && row.delta > 0 ? '<span class="gl-pill up">▲ More than its rank</span>' : row && row.delta < 0 ? '<span class="gl-pill late">▼ Less than its rank</span>' : ''}
@@ -14555,7 +14548,7 @@
               ${nLinks ? `<span class="gl-pill dim">🔗 ${toBn(nLinks)} tied</span>` : ''}
             </div>
             <div class="gl-dots">${wk.days.map(v => `<i class="${v >= 2 ? 'on2' : v ? 'on' : ''}"></i>`).join('')}</div>
-            <div class="gl-links">${goalLinkLine(g)}</div>
+            ${(l => l && `<div class="gl-links">${l}</div>`)(goalLinkLine(g))}
           </div>`;
       }).join('');
       const won = goalsBy(g => !g.archived && !isUninvited(g) && g.status === 'achieved').sort((a, b) => (b.achievedISO || '').localeCompare(a.achievedISO || ''));
@@ -14576,6 +14569,7 @@
           ${act.length ? `
             <div class="pl-cap">Ranked · long-press ⠿ to reorder · ◉ = Today’s Pull</div>
             <div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : fmEmpty('Start with three to five Pulls', 'Put the one that deserves the most attention at #1, then tie your promises, decisions and problems to them.', 'Deen · AMC · Family · My book · Health', { e: '🧲', b: '＋ Name your #1 Pull', fn: 'openGoal()' })}
+          ${gpNoPullHtml()}
           ${won.length ? `
             <details class="gl-more">
               <summary>🏁 Completed (${toBn(won.length)})</summary>
@@ -14604,14 +14598,14 @@
       if (isUninvited(g)) { pullOldGo(); return; }
       const tp = pullToday();
       ge = g
-        ? { id: g.id, title: g.title, why: g.why, milestone: g.milestone || '', target: g.target, status: g.status, color: g.color || '',
+        ? { id: g.id, title: g.title, why: g.why, far: g.far || '', milestone: g.milestone || '', target: g.target, wk: g.wk.text, status: g.status, color: g.color || '',
             focus: !!(tp && tp.picked && tp.g.id === g.id),
             p: state.promises.filter(p => p.goalId === g.id && !p.archived).map(p => p.id),
             b: state.behaviors.filter(b => b.goalId === g.id && !b.archived).map(b => b.id),
             t: state.tasks.filter(t => t.goalId === g.id && pullTie(t)).map(t => t.id),
             d: state.tasks.filter(t => t.goalId === g.id && !t.archived && isLeapDecision(t)).map(t => t.id),
             x: state.problems.filter(x => x.goalId === g.id && !x.archived).map(x => x.id) }
-        : { id: null, title: '', why: '', milestone: '', target: '', status: 'active', focus: false, color: fmFreeColor(), p: [], b: [], t: [], d: [], x: [] };
+        : { id: null, title: '', why: '', far: '', milestone: '', target: '', wk: '', status: 'active', focus: false, color: fmFreeColor(), p: [], b: [], t: [], d: [], x: [] };
       document.getElementById('goalModal').classList.add('open');
       renderGoalEditor(true);
       if (!g) setTimeout(() => document.getElementById('glfTitle')?.focus(), 250);
@@ -14629,7 +14623,6 @@
           <input type="checkbox" ${ge[kind].includes(id) ? 'checked' : ''} onchange="geToggle('${kind}', '${id}', this.checked)" />
           <span>${label}${other(gid)}</span>
         </label>`;
-      const proms = livePromises();
       const behs = state.behaviors.filter(b => !b.archived).sort((x, y) => (x.mode === y.mode ? x.order - y.order : x.mode === 'auto' ? -1 : 1));
       const tasks = state.tasks.filter(t => pullTie(t) && (t.vit || (g && t.goalId === g.id) || ge.t.includes(t.id))).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'task' ? -1 : 1));
       const decs = state.tasks.filter(t => !t.archived && isLeapDecision(t));
@@ -14645,16 +14638,15 @@
           </div>`;
       }
       const body = `
-        ${mom}
         <div class="ed-sec">
           <label class="field-label" for="glfTitle">Pull</label>
           <input type="text" id="glfTitle" maxlength="160" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. AMC · Family · My book · Health" />
+        </div>
+        ${gpEditHtml()}
+        ${mom}
+        <div class="ed-sec">
           <label class="field-label" for="glfWhy">Why it deserves your attention <span class="field-sub">(optional)</span></label>
           <textarea id="glfWhy" class="dz-ans" maxlength="400" oninput="ge.why=this.value; autoGrow(this)" placeholder="e.g. So the ideas I teach live beyond the class">${esc(ge.why)}</textarea>
-          <label class="field-label" for="glfGoal">Goal <span class="field-sub">(optional, where you want to get in this Pull)</span></label>
-          <input type="text" id="glfGoal" maxlength="160" style="min-height:48px;" value="${esc(ge.milestone)}" oninput="ge.milestone=this.value" placeholder="e.g. 7 classes done" />
-          <label class="field-label" for="glfTarget">Target date <span class="field-sub">(optional, by when)</span></label>
-          <input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" style="margin-bottom:0;" />
           <label class="field-label">Colour <span class="field-sub">(its dot on everything tied to it)</span></label>
           <div class="fm-sws">${PULL_COLORS.concat(FM_EXTRA_COLORS).map(c => `<button type="button" class="${(ge.color || '').toLowerCase() === c.toLowerCase() ? 'on' : ''}" style="background:${pullShade(c)}" onclick="ge.color='${c}'; renderGoalEditor();" aria-label="Colour"></button>`).join('')}</div>
           ${g ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="closeModal('goalModal'); openFocus('${g.id}');">⏱ Start a focus timer on this Pull</button>` : ''}
@@ -14671,14 +14663,13 @@
           </label>
         </div>
         <div class="ed-sec">
-          <div class="ed-sec-title">🔗 What feeds this Pull?</div>
-          <div class="ed-sec-sub">Each item serves one Pull. Tasks are not tied one by one: a task under a decision takes the decision’s Pull.</div>
-          ${proms.length ? `<div class="gl-ed-group">🎯 Promises</div>${proms.map(p => row('p', p.id, `${getStage(p).icon} ${esc(p.title)}`, p.goalId)).join('')}` : ''}
+          <div class="ed-sec-title">🔗 What else feeds this Pull?</div>
+          <div class="ed-sec-sub">Promises are above, under “Every day”. Each item serves one Pull. Tasks are not tied one by one: a task under a decision takes the decision’s Pull.</div>
           ${behs.length ? `<div class="gl-ed-group">◉ Intention and ⟳ Automate</div>${behs.map(b => row('b', b.id, `${BM[b.mode].ico} ${esc(b.name)}`, b.goalId)).join('')}` : ''}
           ${tasks.length ? `<div class="gl-ed-group">◆ Decisions of the day${tasks.some(t => !t.vit) ? ', and tasks tied before' : ''}</div>${tasks.map(t => row('t', t.id, `${t.vit ? '◆' : t.kind === 'recurring' ? '🔁' : '📌'} ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${decs.length ? `<div class="gl-ed-group">🚀 Leap Decisions</div>${decs.map(t => row('d', t.id, `🚀 ${esc(t.title)}`, t.goalId)).join('')}` : ''}
           ${probs.length ? `<div class="gl-ed-group">🧩 Problems</div>${probs.map(x => row('x', x.id, `🧩 ${esc(x.name)}`, x.goalId)).join('')}` : ''}
-          ${proms.length || behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
+          ${behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
         </div>
         ${!isNew ? fsEditBtn('g', g.id) : ''}
         ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this Pull (links are kept)</button>` : ''}`;
@@ -14706,7 +14697,7 @@
       }
       g.title = title;
       g.why = (ge.why || '').trim();
-      g.milestone = (ge.milestone || '').trim();
+      gpWrite(g, ge);
       g.ifThen = g.ifThen || '';
       if (/^#[0-9a-f]{6}$/i.test(ge.color || '')) g.color = ge.color;
       const wasWon = g.status === 'achieved';
@@ -14735,6 +14726,7 @@
       ge = null;
       renderAll();
       showToast(g.status === 'achieved' && !wasWon ? `🏁 Completed: “${g.title}”` : isNew ? '🧲 New Pull added' : '🧲 Pull saved');
+      return g.id;
     }
     function goalArchive() {
       const g = ge && findGoal(ge.id);
@@ -14757,6 +14749,97 @@
       saveState();
       renderAll();
       showToast('Pull restored');
+    }
+
+    /* =====================================================================
+       🎯 The goal path (Tahsin, Dec 31, 2026): from the goal down to today, inside its Pull. Four lines, all optional:
+         1 Goal            g.far              where he wants to get
+         2 Next milestone  g.milestone        only the next one, with g.target as its date (until build .91 this line was called Goal)
+         3 This week       g.wk {text, start} one result; start = the Saturday of its week. Written on a Thursday or Friday it is for the week ahead
+         4 Every day       no store           the promises tied to this Pull. The daily change stays for the whole milestone: a habit
+                                              takes about two months, so it is not made new every week
+       Today shows one path, the highest ranked Pull that has one, as one line in Today's Vital Few, over the decisions.
+       No score, no percentage, no red mark: an unfinished week only goes on.
+       ===================================================================== */
+    function gpHas(g) { return !!(g.far || g.milestone || g.wk.text); }
+    function gpTop() { return activeGoals().find(gpHas) || null; }
+    function gpDaily(g) { return livePromises().filter(p => p.goalId === g.id); }
+    function gpWeekFor(iso) { const wk = goalWeekStart(iso); return daysBetween(wk, iso) >= 5 ? addDaysISO(wk, 7) : wk; }
+    function gpBy(start) { const f = addDaysISO(start, 6); return `${BN_DAYS[parseISO(f).getDay()]} ${formatDateBn(f)}`; }
+    function gpLate(g) { return !!g.wk.text && g.wk.start < goalWeekStart(getLocalTodayISO()); } // its week is over and he has not said how it went
+    function gpLine(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+    function gpSetWeek(g, text) {
+      const t = gpLine(text), today = getLocalTodayISO();
+      if (t === g.wk.text) return;
+      g.wk = { text: t, start: !t ? '' : g.wk.text && !gpLate(g) ? g.wk.start : gpWeekFor(today) };
+    }
+    function gpWrite(g, v) {
+      if (!g.wk) g.wk = { text: '', start: '' };
+      g.far = gpLine(v.far);
+      g.milestone = gpLine(v.milestone);
+      gpSetWeek(g, v.wk);
+    }
+    function gpEditHtml() {
+      const today = getLocalTodayISO(), g = findGoal(ge.id), all = livePromises(), on = all.filter(p => ge.p.includes(p.id));
+      const by = gpBy(g && g.wk.text && !gpLate(g) ? g.wk.start : gpWeekFor(today));
+      const ta = (k, id, ph) => `<textarea id="${id}" class="dz-ans" rows="1" maxlength="200" oninput="ge.${k}=this.value; autoGrow(this)" placeholder="${ph}">${esc(ge[k])}</textarea>`;
+      const step = (n, name, ask, html, id, cls) => `<div class="gp-s ${cls || ''}"><span class="gp-n">${toBn(n)}</span><label class="gp-l" ${id ? `for="${id}"` : ''}>${name} <span>· ${ask}</span></label>${html}</div>`;
+      const other = p => { const o = p.goalId && p.goalId !== ge.id ? findGoal(p.goalId) : null; return o && !o.archived ? ` <span style="color:var(--muted); font-size:0.75rem;">(now in 🧲 ${esc(fmCut(o.title, 22))})</span>` : ''; };
+      return `
+        <div class="ed-sec" id="gpSec">
+          <div class="ed-sec-title">🎯 Goal path <span class="field-sub">(optional)</span></div>
+          <div class="ed-sec-sub">From the goal down to your day. Leave 1, 2 and 3 empty for what never ends, like Salah or family.</div>
+          ${step(1, 'Goal', 'where do I want to get?', ta('far', 'glfFar', 'e.g. Run 10 km without stopping'), 'glfFar')}
+          ${step(2, 'Next milestone', 'only the next one', ta('milestone', 'glfGoal', 'e.g. Run 5 km') + `<div class="gp-by"><label for="glfTarget">By when</label><input type="date" id="glfTarget" value="${esc(ge.target)}" onchange="ge.target=this.value" /></div>`, 'glfGoal')}
+          ${step(3, 'This week', `one result by ${by}`, ta('wk', 'glfWk', 'e.g. Run 2 km three times'), 'glfWk', 'on')}
+          ${step(4, 'Every day', 'what changes in my day?', `
+            ${on.map(p => `<div class="gp-p">🎯 ${esc(p.title)}</div>`).join('')}
+            <div class="gp-b">
+              ${all.length ? `<button type="button" onclick="ge.pick=!ge.pick; renderGoalEditor();" aria-expanded="${!!ge.pick}">${ge.pick ? 'Close the list ▴' : on.length ? 'Change ▾' : 'Choose a promise ▾'}</button>` : ''}
+              <button type="button" onclick="gpNewPromise()">＋ New promise</button>
+            </div>
+            ${ge.pick ? `<div class="gp-pick">${all.map(p => `
+              <label class="check-row" style="margin-bottom:6px;">
+                <input type="checkbox" ${ge.p.includes(p.id) ? 'checked' : ''} onchange="geToggle('p', '${p.id}', this.checked); renderGoalEditor();" />
+                <span>${getStage(p).icon} ${esc(p.title)}${other(p)}</span>
+              </label>`).join('')}</div>` : ''}`)}
+        </div>`;
+    }
+    // The Pull is saved first, so the new promise can belong to it
+    function gpNewPromise() { const id = goalSave(); if (id) openAddPromiseModal({ _goal: id }); }
+    function gpCardHtml(g) {
+      if (!gpHas(g)) return '';
+      const dt = goalDateText(g), days = gpDaily(g);
+      const row = (name, html, cls) => `<div class="gp-s ${cls || ''}"><span class="gp-n"></span><small>${name}</small>${html}</div>`;
+      return `<div class="gp-c">
+          ${g.far ? row('Goal', `<b>${esc(g.far)}</b>`) : ''}
+          ${g.milestone ? row('Next milestone', `<b>${esc(g.milestone)}</b>${dt ? `<span class="gl-pill ${dt.cls}">📅 ${dt.date} · ${dt.long}</span>` : ''}`) : row('Next milestone', '<b class="no">Not written yet</b>')}
+          ${row(g.wk.text ? gpLate(g) ? 'From last week' : `This week · by ${gpBy(g.wk.start)}` : 'This week', g.wk.text ? `<b>${esc(g.wk.text)}</b>` : '<b class="no">Not written yet</b>', 'on')}
+          ${row('Every day', days.length ? `${days.slice(0, 2).map(p => `<b>${esc(p.title)}</b>`).join('')}${days.length > 2 ? `<b class="no">+${toBn(days.length - 2)} more</b>` : ''}` : '<b class="no">No promise yet</b>')}
+        </div>`;
+    }
+    // One line at the head of Today's Vital Few
+    function gpTodayHtml() {
+      const g = gpTop();
+      if (!g) return '';
+      const w = g.wk.text;
+      return `<button type="button" class="gp-now" onclick="gpGo('${g.id}')"><small>🎯 ${w ? gpLate(g) ? 'From last week' : `This week · by ${gpBy(g.wk.start)}` : g.milestone ? 'Next milestone' : 'Goal'}</small><b>${esc(w || g.milestone || g.far)}</b>${w ? '' : '<em>Write this week’s one result ›</em>'}</button>`;
+    }
+    function gpGo(id, field) {
+      openGoal(id);
+      setTimeout(() => { const s = document.getElementById(field || 'gpSec'), b = document.querySelector('#goalPanel .sheet-body'); if (s && b) b.scrollTop += s.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }, 60);
+    }
+    // What had only an Identity until Dec 31, 2026 needs a Pull once, or it counts as “Not tied to a Pull”. Gone when none is left
+    function gpNoPullHtml() {
+      const own = state.identities.map(x => x.decId).filter(Boolean), none = x => !validGoalId(x.goalId) && !!findIdentity(x.identityId);
+      const ps = livePromises().filter(none), ds = state.tasks.filter(t => !t.archived && isLeapDecision(t) && !own.includes(t.id) && none(t)), n = ps.length + ds.length;
+      if (!n || !activeGoals().length) return '';
+      const row = (name, fn) => `<div class="gl-more-row"><span>${name}</span><button type="button" class="btn btn-outline btn-sm" onclick="${fn}">Pick a Pull</button></div>`;
+      return `
+            <details class="gl-more">
+              <summary>🧲 No Pull yet (${toBn(n)})</summary>
+              ${ps.map(p => row(`🎯 ${esc(p.title)}`, `openPromiseEdit('${p.id}', 'goalId')`)).join('')}${ds.map(t => row(`🚀 ${esc(t.title)}`, `openDecModal('${t.id}')`)).join('')}
+            </details>`;
     }
 
     /* ---------- 📊 Pulls Review (Feedback): did attention follow the ranking this week? ---------- */
@@ -16055,7 +16138,7 @@
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add(BM[b.mode].name, BM[b.mode].ico, b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
-      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Kept from before' : 'Pull', g.milestone, g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived || isUninvited(g)));
+      state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Kept from before' : 'Pull', g.far, g.milestone, g.wk.text, g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived || isUninvited(g)));
       return out;
     }
     function fmSearchResults() {
@@ -18057,7 +18140,7 @@
     const GUIDE = [
       { id: 's_rank', ph: 'setup', t: 'Rank your Pulls', d: 'Write the 3 to 5 parts of life that need your energy, like Deen, Family, Health and Work. Put the most important at #1.', where: 'Identity › Pulls',
         auto: () => activeGoals().length > 0 },
-      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to it, so it gets a small act every day.', where: 'Your #1 Pull › What feeds this Pull?',
+      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to it, so it gets a small act every day.', where: 'Your #1 Pull › Every day',
         auto: guideTopFed },
 
       { id: 'd_vital', ph: 'day', when: 'Morning', t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result, and say what each is for. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
@@ -18321,7 +18404,7 @@
           <div class="um-qa">
             <div><b>Why keep both?</b><span>Problems show only what is wrong. Your family is not a problem, but it needs your energy. Pulls show if it gets its share.</span></div>
             <div><b>What about phone and scrolling?</b><span>You would not rank them as important, so they are not Pulls. Write what goes wrong as a Problem: “I scroll in bed”.</span></div>
-            <div><b>What about a goal, like “Run 5 km”?</b><span>Nothing is wrong there, so it is not a Problem. Write it as the Goal inside its Pull, with a date. When you reach it, write the next one. The Pull stays.</span></div>
+            <div><b>What about a goal, like “Run 5 km”?</b><span>Nothing is wrong there, so it is not a Problem. Open its Pull and fill the Goal path: the goal, the next milestone, this week’s one result, and the promise that changes your day. This week’s result then stands over your decisions on Today.</span></div>
           </div>
         </div>
 
@@ -19082,9 +19165,10 @@
       el.innerHTML = `
         <div class="vf">
           <div class="vf-h">
-            <div><div class="vf-k">◆ Today’s Vital Few</div><div class="vf-s">${n && done === n ? 'All done. Most of today’s result is in.' : 'The 20% that brings the 80%'}</div></div>
+            <div><div class="vf-k">◆ Today’s Vital Few</div>${(t => t && `<div class="vf-s">${t}</div>`)(n && done === n ? 'All done. Most of today’s result is in.' : gpTop() ? '' : 'The 20% that brings the 80%')}</div>
             ${n ? `<span class="vf-c ${done === n ? 'ok' : ''}" aria-label="${toBn(done)} of ${toBn(n)} done">${toBn(done)}/${toBn(n)}</span>` : ''}
           </div>
+          ${gpTodayHtml()}
           ${n ? `<div class="vf-list">${top.map((x, i) => vfRow(x, i, i === now)).join('')}</div>` : '<div class="vf-q">Which few decisions will bring most of today’s result?</div>'}
           ${more > 0 ? `<button type="button" class="vf-l" onclick="vfAllOpen=${!all}; vfPlan=''; vfRender(true);" aria-expanded="${all}"><span>${all ? 'Show only the first 3' : `<b>${toBn(more)} more.</b> Your best energy goes to the first 3.`}</span><i>${all ? '▴' : '▾'}</i></button>` : ''}
           ${!n || vfAddOpen ? vfAddHtml(items) : ''}
@@ -19318,7 +19402,7 @@
     }
     function lkSame(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
     function lkSacred(x) {
-      const id = x.aim.slice(2), i = x.aim[0] === 'i' && findIdentity(id), p = x.aim[0] === 'x' && findProblem(id), g = findGoal(x.gid);
+      const id = x.aim.slice(2), i = findIdentity((x.t && x.t.identityId) || (x.d && x.d.identityId) || ''), p = x.aim[0] === 'x' && findProblem(id), g = findGoal(x.gid);
       return [x.text, x.d && x.d.title, g && g.title, i && i.name, p && p.name].some(n => n && worshipText(n)) || isWorship(x.t || x.d) || isWorship(x.d);
     }
     // Every decision finished between two days, one entry each
