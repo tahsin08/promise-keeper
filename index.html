@@ -2548,9 +2548,9 @@
     .pb-ck.on span { color: var(--i-navy); }
     .pb-trail { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
     .pb-trail span { font-size: 0.75rem; font-weight: 700; padding: 1px 7px; border-radius: 7px; background: var(--s-faf8f2); border: 1px solid var(--border); color: var(--muted); }
-    .pb-trail .pv2, .pb-row i.pv2 { color: var(--green); }
-    .pb-trail .pv1, .pb-row i.pv1 { color: var(--i-2f8a5c); }
-    .pb-trail .pv0, .pb-row i.pv0 { color: var(--i-9a6b0c); }
+    .pb-trail .pv2 { color: var(--green); }
+    .pb-trail .pv1 { color: var(--i-2f8a5c); }
+    .pb-trail .pv0 { color: var(--i-9a6b0c); }
     .pb-read { font-size: 0.8rem; line-height: 1.55; padding: 9px 11px; border-radius: 11px; margin-top: 2px; }
     .pb-read.ok { background: var(--green-bg); color: var(--i-18583a); }
     .pb-read.new { background: var(--s-f2f6fb); color: var(--i-2c4a73); }
@@ -2563,13 +2563,6 @@
     .pb-att b { display: block; font-size: 0.87rem; color: var(--i-navy); }
     .pb-att small { display: block; font-size: 0.75rem; color: var(--muted); }
     .pb-att .pa-tag { font-size: 0.75rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--s-navy); color: #fff; white-space: nowrap; }
-    .pb-row { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; font-family: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--l-e3cf9e); background: var(--s-fffdf7); margin-bottom: 6px; cursor: pointer; color: var(--text); }
-    .pb-row.solved { border-color: var(--l-b9e0c9); background: var(--s-f6fcf8); }
-    .pb-row .pb-name { font-weight: 800; color: var(--i-navy); font-size: 0.9rem; flex-shrink: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .pb-row .pb-meta { flex: 1; min-width: 0; font-size: 0.75rem; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pb-row .pb-meta i { font-style: normal; font-weight: 800; }
-    .pb-row .go { color: var(--gold); font-weight: 800; }
-    .pb-arch { font-size: 0.75rem; color: var(--muted); margin-top: 10px; }
     .prob-review { margin-bottom: 12px; }
     .prob-review .pr-q { font-weight: 800; color: var(--i-navy); font-size: 0.95rem; }
     .prob-review .pr-sub { font-size: 0.75rem; color: var(--muted); margin: 1px 0 6px; }
@@ -2702,7 +2695,6 @@
     .pa-empty { font-size: 0.8rem; color: #9fb0cc; padding: 14px 4px; text-align: center; line-height: 1.5; }
     .pa-new { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid rgba(212, 166, 72, 0.22); }
     .pa-new-t { font-size: 0.78rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px; }
-    .pb-row.paused { opacity: 0.75; }
     .ci-strip { display: flex; gap: 8px; margin-bottom: 12px; }
     .ci-strip-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-family: inherit; text-align: left; cursor: pointer; background: #0b1528; color: #e8ecf4; border: 1px dashed rgba(212, 166, 72, 0.5); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); }
     .ci-strip-t { white-space: nowrap; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); flex: 1; letter-spacing: 0.2px; }
@@ -3053,6 +3045,7 @@
     .pbx-arch { margin-top: 18px; font-size: 0.75rem; color: #7d8ba5; line-height: 1.9; }
     .pbx-arch button { font-family: inherit; font-size: 0.75rem; font-weight: 700; color: #c4cee0; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 3px 10px; margin: 0 4px 4px 0; cursor: pointer; }
     .pbx-quote { margin: 22px 6px 8px; text-align: center; font-family: Georgia, 'Noto Serif', serif; font-style: italic; font-size: 0.86rem; color: #8f9db7; line-height: 1.55; }
+    .pbx-quote span { display: block; margin-top: 6px; font-style: normal; font-weight: 700; }
 
     /* Problem sheet: a touch more refined */
     #problemPanel .sheet-title { font-family: Georgia, 'Noto Serif', serif; letter-spacing: 0.2px; }
@@ -5089,7 +5082,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.1'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.2'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -13734,7 +13727,6 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           </div>`;
       }
       ids.forEach(x => { h += renderIdentityCard(x); });
-      h += renderProblemsCard();
       const arch = state.identities.filter(x => x.archived);
       if (arch.length) h += `
         <details class="settings-collapse">
@@ -14769,49 +14761,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       showToast(`🧩 Linked: ${toBn(n)}${replaced ? ', the old one was only unlinked' : ''}. Nothing was copied.`);
     }
 
-    /* ---------- 🪪 ট্যাবে আর ⋯ অন্যান্য › 🧩 পাতায় সমস্যার খাতা ---------- */
-    function renderProblemsCard() {
-      const live = liveProblems();
-      const open = live.filter(x => x.status === 'open' && !x.paused);
-      const paused = live.filter(x => x.status === 'open' && x.paused);
-      const solved = live.filter(x => x.status === 'solved');
-      const arch = state.problems.filter(x => x.archived);
-      const unnamed = livePromises().filter(p => !findProblem(p.problemId));
-      const tries = live.reduce((a, x) => a + pbResources(x).length, 0);
-      const row = x => {
-        const c = lastProbCheck(x);
-        const res = pbResources(x).filter(r => !r.item.archived);
-        const cats = [...new Set(res.map(r => pbCat(r.cat).e))].join('');
-        const right = x.status === 'solved'
-          ? `<i class="pv2">✓ ${formatDateBn(x.solvedLog[x.solvedLog.length - 1] || x.created)}</i>`
-          : x.paused ? '<i>⏸ Paused</i>'
-          : c ? `<i class="pv${c.v}">${PROB_LV[c.v].ico} ${PROB_LV[c.v].t}</i>` : '<i>Not measured</i>';
-        return `<button type="button" class="pb-row ${x.status} ${x.paused ? 'paused' : ''}" onclick="openProblem('${x.id}')"><span class="pb-name">🧩 ${esc(x.name)}</span><span class="pb-meta">${cats ? cats + ' ' : ''}${toBn(res.length)} resources · ${right}</span><span class="go">→</span></button>`;
-      };
-      return `
-        <div class="card prob-card">
-          <div class="kicker">🧩 Problem Workspace</div>
-          <h2 class="card-title" style="margin-bottom:4px;">One problem, many paths, one place</h2>
-          <p class="atol-p">Each problem is a workspace: link 🎯 promises, 📌 tasks, 🔁 recurring tasks, 🧭 decisions and what is in ◉ Intention or ⟳ Automate to attack it together. <b>Keeping your word but the problem is not moving? Change the solution, not yourself.</b></p>
-          <div class="idn-stats" style="margin:10px 0;">
-            <div class="idn-stat"><b>${toBn(open.length)}</b><span>Active</span></div>
-            <div class="idn-stat"><b>${toBn(solved.length)}</b><span>Resolved</span></div>
-            <div class="idn-stat"><b>${toBn(tries)}</b><span>Total paths</span></div>
-          </div>
-          ${!live.length ? fmEmpty('What is in your way?', 'Name it in a few words, then link paths to it from any section.', 'Sleep · Phone at night', { e: '🧩' }) : ''}
-          ${open.map(row).join('')}
-          ${paused.length ? `<div class="am-lbl" style="margin-top:12px;">⏸ Paused</div>${paused.map(row).join('')}` : ''}
-          ${unnamed.length ? `
-            <div class="atol-missing">
-              <div class="am-lbl">No problem name · ${toBn(unnamed.length)} promises</div>
-              ${unnamed.map(p => `<button type="button" class="am-row" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><span class="go">Name it →</span></button>`).join('')}
-            </div>` : ''}
-          ${solved.length ? `<div class="am-lbl" style="margin-top:12px;">✓ Resolved</div>${solved.map(row).join('')}` : ''}
-          ${arch.length ? `<div class="pb-arch">🗄 Archived: ${arch.map(x => `<button type="button" class="mini-link" onclick="restoreProblem('${x.id}')">${esc(x.name)} ↺</button>`).join(' ')}</div>` : ''}
-          <button type="button" class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="openNewProblem()">+ New problem</button>
-        </div>`;
-    }
     /* 🧩 Problem Workspace page (Tahsin, Dec 21, 2026): the heart of the app, so it gets its own bottom tab
+       (since Dec 31, 2026 the only place that lists problems: the copy on Identity is gone)
        and a calm, premium look. Each problem card shows its goal, today's progress, how it moved, and the next step. */
     function renderProblemsPage() {
       const box = document.getElementById('pbPageBox');
@@ -14866,7 +14817,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${unnamed.length ? sec(`Promises without a problem`, unnamed.length) + unnamed.map(p => `<button type="button" class="pbx-un" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><b>Name it →</b></button>`).join('') : ''}
           ${solved.length ? sec('Solved', solved.length) + solved.map(card).join('') : ''}
           ${arch.length ? `<div class="pbx-arch">🗄 Archived · tap to restore<br/>${arch.map(x => `<button type="button" onclick="restoreProblem('${x.id}')">${esc(x.name)} ↺</button>`).join('')}</div>` : ''}
-          <div class="pbx-quote">“Measure the problem, not just the effort.”</div>
+          <div class="pbx-quote">“One of the really tough things is figuring out what questions to ask. Once you figure out the question, then the answer is relatively easy.”<span>— Elon Musk</span></div>
         </div>`;
     }
 
