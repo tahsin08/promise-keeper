@@ -3237,7 +3237,7 @@
     .pr-none { font-size: 0.76rem; color: var(--muted); background: var(--s-f7f3e8); border-radius: 10px; padding: 8px 10px; margin-top: 6px; line-height: 1.45; }
     .pr-foot { display: flex; gap: 8px; margin-top: 12px; }
     .pr-foot .btn { flex: 1; }
-    /* 🧭 Focus Loop: next-step line on Today, guide page, first-run walkthrough (Tahsin, Dec 21, 2026) */
+    /* Next-step line on Today, 📖 user manual (☰ › User manual), first-run walkthrough (Tahsin, Dec 21 and 31, 2026) */
     .nx-line { display: flex; align-items: stretch; gap: 0; margin-bottom: 10px; background: var(--p-navy); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
     .nx-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; background: none; border: none; color: #fff; font-family: inherit; text-align: left; padding: 10px 4px 10px 13px; cursor: pointer; }
     .nx-k { flex-shrink: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-bright); }
@@ -3251,43 +3251,126 @@
     .fd-guide b { display: block; font-size: 0.84rem; color: #fff; }
     .fd-guide small { display: block; font-size: 0.75rem; color: var(--gold-bright); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fd-guide > span:nth-child(2) { flex: 1; min-width: 0; }
-    .fl-hero { background: linear-gradient(160deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #fff; border-radius: 18px; padding: 18px 16px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    /* ---------- 📖 User manual. Gold = Pull, blue = Problem, everywhere on the page ---------- */
     .fl-kicker { font-size: 0.75rem; letter-spacing: 1.8px; font-weight: 800; color: var(--gold-bright); }
-    .fl-title { font-size: 1.2rem; font-weight: 800; margin-top: 4px; }
-    .fl-sub { font-size: 0.82rem; color: #b8c4d9; margin-top: 3px; }
-    .fl-prog { display: flex; gap: 8px; margin-top: 14px; }
-    .fl-prog span { flex: 1; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 8px 4px; font-size: 0.75rem; color: #9fb0cc; font-weight: 700; letter-spacing: 0.4px; }
-    .fl-prog span b { display: block; font-size: 1rem; color: #fff; letter-spacing: 0; }
-    .fl-prog span.ok b { color: var(--gold-bright); }
-    .fl-next { display: block; width: 100%; margin-top: 12px; background: var(--s-gold); color: var(--on-gold); border: none; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 800; text-align: left; cursor: pointer; }
-    .fl-next small { display: block; font-size: 0.75rem; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.85; }
-    .fl-next.calm { background: rgba(255, 255, 255, 0.06); color: #dfe5f0; font-weight: 700; cursor: default; }
-    .fl-sec { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 12px 6px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .fl-sec-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .fl-sec-h b { display: block; font-size: 0.98rem; color: var(--i-navy); }
-    .fl-sec-h small { display: block; font-size: 0.75rem; color: var(--muted); }
-    .fl-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.86rem; border: 1px solid var(--l-e3cf9e); }
-    .fl-when { font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin: 10px 2px 4px; }
-    .fl-when span { color: var(--muted); font-weight: 700; text-transform: none; letter-spacing: 0; }
-    .fl-step { display: flex; align-items: flex-start; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--l-f0ead9); }
-    .fl-sec-h + .fl-step, .fl-when + .fl-step { border-top: none; }
-    .fl-tick { flex-shrink: 0; width: 30px; height: 30px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--l-d9c9a0); background: var(--card); color: var(--gold); font-family: inherit; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
-    .fl-step.done .fl-tick { background: var(--s-green); border-color: var(--green); color: #fff; }
-    .fl-body { flex: 1; min-width: 0; background: none; border: none; padding: 0; font-family: inherit; text-align: left; color: inherit; cursor: pointer; }
-    .fl-body b { display: block; font-size: 0.9rem; color: var(--i-navy); }
-    .fl-step.done .fl-body b { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(100, 107, 120, 0.45); }
-    .fl-d { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-    .fl-where { display: block; font-size: 0.75rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
-    .fl-where em { font-style: normal; color: var(--green); }
-    .fl-step.opt .fl-tick { border-style: dashed; }
-    .fl-open { flex-shrink: 0; align-self: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--i-navy); font-weight: 800; font-family: inherit; cursor: pointer; }
-    .fl-fold summary { list-style: none; cursor: pointer; font-size: 0.8rem; font-weight: 800; color: var(--green); padding: 4px 2px 10px; }
-    .fl-fold summary::-webkit-details-marker { display: none; }
-    .fl-fold .fl-step:first-of-type { border-top: none; }
-    .fl-foot { text-align: center; padding: 6px 6px 20px; }
-    .fl-quote { font-size: 0.86rem; font-style: italic; color: var(--i-navy); line-height: 1.5; margin: 4px 8px 14px; }
-    .fl-quote span { display: block; font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
-    .fl-foot p { font-size: 0.75rem; color: var(--muted); margin: 10px 0 0; }
+    /* A page to read: ＋ Add and ⚡ step aside, so they cover no words */
+    body:has(#tab-guide:not(.hidden)) :is(#quickFab, #captureFab) { display: none; }
+    .um { --um-pb: var(--i-1e3d6b); --um-pb-bg: var(--s-eaf1fb); --um-pb-ln: var(--l-c5d8ee); --um-pb-dot: var(--um-blue); --um-pl: var(--i-6e5214); --um-pl-bg: var(--s-fbf4e4); --um-pl-ln: var(--l-e3cf9e); }
+    :root { --um-blue: #2f5f9e; }
+    html.fm-dark { --um-blue: #8fb4ea; }
+    .um-hero { background: linear-gradient(160deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: #fff; border-radius: 20px; padding: 20px 16px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .um-hero h2 { font-size: 1.62rem; line-height: 1.16; font-weight: 800; letter-spacing: -0.4px; margin: 6px 0 8px; color: #fff; }
+    .um-hero > p { font-size: 0.92rem; line-height: 1.5; color: #c9d3e6; margin: 0; }
+    .um-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .um-two > div { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 8px 8px 11px; text-align: center; }
+    .um-two .few { border-color: rgba(212, 166, 72, 0.55); background: rgba(212, 166, 72, 0.09); }
+    .um-two svg { display: block; width: 100%; height: auto; }
+    .um-two b { display: block; font-size: 0.86rem; line-height: 1.3; color: #fff; }
+    .um-two small { display: block; font-size: 0.78rem; line-height: 1.35; color: #b8c4d9; margin-top: 1px; }
+    .um-two .few small { color: var(--gold-bright); }
+    .um-go { transform-box: fill-box; transform-origin: center; }
+    .um-first .um-go { animation: umGrow 1.1s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    @keyframes umGrow { from { transform: scale(0.2); opacity: 0.3; } }
+    .um-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .um-nav button { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.86rem; font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer; }
+    .um-nav button i { font-style: normal; color: var(--gold); font-weight: 800; }
+    .um-nav button:active, .um-tips button:active { background: var(--gold-soft); }
+    .um-sec { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 14px 14px; margin-bottom: 12px; box-shadow: var(--shadow); scroll-margin-top: 104px; }
+    .um-sec h3 { font-size: 1.22rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.2px; margin: 0; color: var(--i-navy); }
+    .um-sec h3 + p { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin: 4px 0 0; }
+    .um-use { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .um-use div { padding: 12px 8px 11px; border-radius: 14px; background: var(--s-f7f3e8); text-align: center; }
+    .um-use i { display: block; font-style: normal; font-size: 1.15rem; line-height: 1.3; color: var(--gold); }
+    .um-use b { display: block; margin: 2px 0; font-size: 0.95rem; line-height: 1.3; color: var(--i-navy); }
+    .um-use span { display: block; font-size: 0.8rem; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+    .um-note { margin: 10px 0 0; padding: 11px 13px; border-radius: 13px; background: var(--s-faf8f2); font-size: 0.86rem; line-height: 1.5; color: var(--text); }
+    .um-note b { color: var(--i-navy); }
+    /* Pull or Problem? */
+    .um-ask { margin: 14px auto 0; background: var(--s-navy); color: #fff; border-radius: 14px; padding: 12px 14px; text-align: center; font-size: 1rem; line-height: 1.35; font-weight: 800; }
+    .um-fork { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .um-fork > div { position: relative; display: flex; flex-direction: column; margin-top: 46px; border-radius: 16px; padding: 14px 11px 11px; border: 1.5px solid var(--um-pl-ln); background: var(--um-pl-bg); }
+    .um-fork > .pb { border-color: var(--um-pb-ln); background: var(--um-pb-bg); }
+    .um-fork > div::before { content: ''; position: absolute; left: 50%; top: -47px; height: 46px; border-left: 2px dashed var(--um-pl-ln); }
+    .um-fork > .pb::before { border-color: var(--um-pb-ln); }
+    .um-fork em { position: absolute; left: 50%; top: -37px; transform: translateX(-50%); padding: 3px 13px; border-radius: 99px; background: var(--card); border: 1.5px solid var(--um-pl-ln); color: var(--um-pl); font-style: normal; font-size: 0.86rem; font-weight: 800; line-height: 1.35; }
+    .um-fork .pb em { border-color: var(--um-pb-ln); color: var(--um-pb); }
+    .um-fork h4 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--um-pl); }
+    .um-fork .pb h4 { color: var(--um-pb); }
+    .um-fork p { margin: 3px 0 11px; font-size: 0.86rem; line-height: 1.42; color: var(--text); }
+    .um-bars { display: grid; gap: 5px; margin-bottom: 10px; }
+    .um-bars span { display: block; border-radius: 8px; padding: 5px 9px; font-size: 0.8rem; font-weight: 700; line-height: 1.3; color: var(--on-gold); background: var(--s-gold); overflow-wrap: anywhere; }
+    .um-bars span:nth-child(2) { width: 82%; opacity: 0.88; }
+    .um-bars span:nth-child(3) { width: 66%; background: var(--card); color: var(--um-pl); box-shadow: inset 0 0 0 1.5px var(--um-pl-ln); }
+    .um-path { display: grid; gap: 5px; margin-bottom: 10px; }
+    .um-path span { border-radius: 8px; padding: 5px 9px; font-size: 0.8rem; font-weight: 700; line-height: 1.3; background: var(--card); color: var(--um-pb); box-shadow: inset 0 0 0 1.5px var(--um-pb-ln); }
+    .um-act { margin-top: auto; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--um-pl-ln); background: var(--card); color: var(--um-pl); font-family: inherit; font-size: 0.86rem; font-weight: 800; line-height: 1.2; cursor: pointer; }
+    .um-fork .pb .um-act { border-color: var(--um-pb-ln); color: var(--um-pb); }
+    .um-h { font-size: 0.98rem; font-weight: 800; color: var(--i-navy); margin: 20px 0 2px; }
+    .um-chain { list-style: none; margin: 8px 0 0; padding: 0; }
+    .um-chain li { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding-bottom: 14px; }
+    .um-chain li:last-child { padding-bottom: 0; }
+    .um-chain li:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 34px; bottom: 0; border-left: 2px solid var(--border); }
+    .um-chain i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 0.95rem; background: var(--gold-soft); border: 1.5px solid var(--um-pl-ln); }
+    .um-chain .pb i { background: var(--um-pb-bg); border-color: var(--um-pb-ln); }
+    .um-chain .ok i { background: var(--green-bg); border-color: var(--l-b9e0c9); color: var(--green); font-weight: 800; }
+    .um-chain small { display: block; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
+    .um-chain small b { color: var(--um-pl); }
+    .um-chain .pb small b { color: var(--um-pb); }
+    .um-chain .ok small b { color: var(--green); }
+    .um-chain strong { display: block; font-size: 0.95rem; line-height: 1.35; color: var(--i-navy); }
+    .um-qa { margin-top: 16px; }
+    .um-qa div { padding: 11px 0; border-top: 1px solid var(--l-f0ead9); }
+    .um-qa div:last-child { padding-bottom: 0; }
+    .um-qa b { display: block; font-size: 0.92rem; line-height: 1.35; color: var(--i-navy); }
+    .um-qa span { display: block; margin-top: 2px; font-size: 0.87rem; line-height: 1.5; color: var(--text); }
+    /* Steps with a tick. The circle looks small, the place to tap is 48px */
+    .um-step { display: grid; grid-template-columns: 48px 1fr; gap: 2px; margin-left: -9px; padding: 14px 0; }
+    .um-step + .um-step { border-top: 1px solid var(--l-f0ead9); }
+    .um-tick { width: 48px; height: 48px; padding: 0; margin-top: -8px; border: none; background: none; display: grid; place-items: center; cursor: pointer; font-family: inherit; }
+    .um-tick i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 0.86rem; font-weight: 800; border: 1.5px solid var(--l-d9c9a0); background: var(--card); color: var(--gold); }
+    .um-step.done .um-tick i { background: var(--s-green); border-color: transparent; color: #fff; }
+    .um-step small { display: block; font-size: 0.78rem; font-weight: 700; line-height: 1.4; color: var(--i-8a6416); }
+    .um-step h4 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 800; line-height: 1.3; color: var(--i-navy); }
+    .um-step p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text); }
+    .um-step p.why { margin-top: 5px; color: var(--muted); }
+    .um-do { min-height: 48px; padding: 0 8px 0 0; margin: -4px 0 -14px; border: none; background: none; color: var(--i-8a6416); font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-align: left; }
+    /* Small drawn screens: examples to look at, not to tap */
+    .um-pic { margin: 10px 0 2px; padding: 10px; border-radius: 14px; background: var(--s-f7f3e8); border: 1px solid var(--l-ece5d5); font-size: 0.82rem; line-height: 1.35; color: var(--i-navy); }
+    .um-pic > b { display: block; margin-bottom: 7px; font-size: 0.82rem; font-weight: 800; }
+    .um-pic .r { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 10px; background: var(--card); font-weight: 700; }
+    .um-pic .r + .r { margin-top: 5px; }
+    .um-pic .r i { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 0.75rem; font-weight: 800; background: var(--s-gold); color: var(--on-gold); }
+    .um-pic .r span { flex: 1; min-width: 0; }
+    .um-pic .r em { flex-shrink: 0; font-style: normal; font-size: 0.75rem; color: var(--muted); }
+    .um-pic .c { display: flex; flex-wrap: wrap; gap: 6px; }
+    .um-pic .c span { flex: 1 1 auto; padding: 7px 10px; border-radius: 10px; background: var(--card); font-weight: 700; text-align: center; }
+    .um-pic .c .on { background: var(--s-navy); color: #fff; }
+    .um-pic .c .ok { background: var(--s-green); color: #fff; }
+    .um-gap { display: grid; grid-template-columns: 1fr minmax(30px, 56px) 1fr; align-items: end; }
+    .um-gap small { font-size: 0.75rem; font-weight: 700; color: var(--muted); padding-bottom: 5px; line-height: 1.3; }
+    .um-gap small:last-of-type { grid-column: 3; }
+    .um-gap div { display: grid; grid-auto-rows: 34px; gap: 5px; }
+    .um-gap div span { display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 10px; background: var(--card); font-weight: 700; white-space: nowrap; }
+    .um-gap div .hi { background: var(--s-gold); color: var(--on-gold); }
+    .um-gap svg { width: 100%; height: 112px; }
+    .um-more { margin-top: 4px; border-top: 1px solid var(--l-f0ead9); }
+    .um-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; list-style: none; cursor: pointer; font-size: 0.88rem; font-weight: 800; color: var(--i-navy); }
+    .um-more summary::-webkit-details-marker { display: none; }
+    .um-more summary::after { content: '▾'; color: var(--gold); }
+    .um-more[open] summary::after { content: '▴'; }
+    .um-more .um-step { padding: 11px 0; }
+    .um-more .um-step h4 { font-size: 0.92rem; }
+    .um-more .um-step p { font-size: 0.84rem; }
+    .um-tips { margin-top: 6px; }
+    .um-tips div { padding: 11px 0; }
+    .um-tips div + div { border-top: 1px solid var(--l-f0ead9); }
+    .um-tips b { display: block; font-size: 0.95rem; line-height: 1.35; color: var(--i-navy); }
+    .um-tips span { display: block; font-size: 0.87rem; line-height: 1.5; color: var(--text); }
+    .um-foot { text-align: center; padding: 10px 6px 20px; }
+    .um-foot blockquote { margin: 0 10px 16px; font-size: 0.94rem; font-style: italic; line-height: 1.55; color: var(--i-navy); }
+    .um-foot cite { display: block; margin-top: 5px; font-style: normal; font-size: 0.8rem; font-weight: 700; color: var(--gold); }
+    .um-foot p { font-size: 0.8rem; line-height: 1.45; color: var(--muted); margin: 10px 0 0; }
+    @media (prefers-reduced-motion: reduce) { .um-first .um-go { animation: none; } }
     .wt-body { text-align: center; padding: 6px 22px 22px; }
     .wt-ico { font-size: 2.2rem; margin: 4px 0 6px; }
     .wt-k { font-size: 0.75rem; letter-spacing: 1.8px; font-weight: 800; color: var(--gold); }
@@ -4401,7 +4484,7 @@
         </div>
       </section>
 
-      <!-- ☰ › 🧭 Focus Loop: the step-by-step guide -->
+      <!-- ☰ › 📖 User manual (it took the place of the Focus Loop guide, Dec 31, 2026) -->
       <section id="tab-guide" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
         <div id="guideBox"></div>
@@ -5014,7 +5097,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.4'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2026-12-31.5'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -11573,7 +11656,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
        Trick: while something is open, history holds one “trap” entry; back consumes it and we step back once. */
     let pkNavStack = ['today'];
     const PK_ROOT_TABS = ['today', 'strength', 'problems', 'settings', 'more'];
-    const PK_TAB_LABEL = { guide: 'Focus Loop', journey: 'Your Path', today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
+    const PK_TAB_LABEL = { guide: 'User manual', journey: 'Your Path', today: 'Today', strength: 'Identity', problems: 'Problems', settings: 'Settings', more: 'Faculties', plan: 'Planner' };
     function pkTabLabel(tab) {
       if (PK_TAB_LABEL[tab]) return PK_TAB_LABEL[tab];
       if (tab === 'faculty') { const f = FACULTIES.find(x => x.k === currentFaculty); return f ? f.t : 'Faculties'; }
@@ -12242,11 +12325,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       // ◎ Stage view: the daily loop, this stage's tools, and the rest folded (see “Stage view” in the script)
       if (!all) { el.innerHTML = svDrawer(top, util); return; }
       el.innerHTML = `${top}
-        <button type="button" class="fd-guide" onclick="fdGo('guide')">
-          <span class="fd-ico">🧭</span>
-          <span><b>Focus Loop · How to use</b><small>${(() => { const n = guideNext(); const su = guideCount('setup'); return n ? 'Next: ' + esc(n.s.t) : su.done < su.total ? `Setup ${toBn(su.done)}/${toBn(su.total)}` : 'Setup done · daily and weekly steps'; })()}</small></span>
-          <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
-        </button>
+        ${umRow()}
         ${jrOn() ? `<button type="button" class="fd-guide" onclick="fdGo('journey')">
           <span class="fd-ico">◎</span>
           <span><b>Your Path${state.jr.stage > 4 ? ' · The summit' : ` · Stage ${toBn(state.jr.stage)}, ${JR[state.jr.stage - 1].n}`}</b><small>${jrReady() ? 'The next stage is open' : 'Quest and comebacks'}</small></span>
@@ -17613,7 +17692,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       // every tool of the app, also those the Stage view tucks away
       svSearchItems().forEach(x => add('Tools', x.e, x.t, x.s, `svAct('${x.id}')`));
       add('Tools', '◎', 'Your Path', 'Stages, weekly quest, comeback score', `switchTab('journey')`);
-      add('Tools', '🧭', 'Focus Loop', 'How to use the app, step by step', `switchTab('guide')`);
+      add('Tools', '📖', 'User manual', 'How to use the app · Pull or Problem? · Focus Loop', `switchTab('guide')`);
       add('Tools', '▦', 'What the app shows', 'Simple, My stage or Everything, in Settings', `switchTab('settings')`);
       state.promises.forEach(p => add('Promises', '🎯', p.title, p2bLive(p) ? 'Now in ' + p2bWhere(p) : p.automatic && !p.archived ? 'Runs by itself, in Automate' : p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
       state.tasks.forEach(t => {
@@ -20104,7 +20183,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     });
 
     /* =====================================================================
-       🧭 Focus Loop: the step-by-step guide (Tahsin, Dec 21, 2026)
+       🧭 Steps of the user manual, and the one next step on Today (Tahsin, Dec 21, 2026; called Focus Loop until Dec 31)
        The app had grown complex, so one framework says what to do first and what next:
        Setup once (2 steps) · Every day (morning, during the day, night) · Every week.
        Each step says what to do and opens that exact place. A step counts as done when the data shows it
@@ -20139,22 +20218,22 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
     }
 
     const GUIDE = [
-      { id: 's_rank', ph: 'setup', t: 'Rank your Pulls', d: 'Write the 3 to 5 things that deserve your attention (e.g. Deen, AMC, Family, My book) and put the most important at #1.', where: 'Identity › Pulls',
+      { id: 's_rank', ph: 'setup', t: 'Rank your Pulls', d: 'Write the 3 to 5 parts of life that need your energy, like Deen, Family, Health and Work. Put the most important at #1.', where: 'Identity › Pulls',
         auto: () => activeGoals().length > 0 },
-      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to your #1 Pull, so your best attention has a daily move.', where: 'Your #1 Pull › Tie promises',
+      { id: 's_feed', ph: 'setup', t: 'Feed your #1 Pull', d: 'Tie 1 or 2 promises to it, so it gets a small act every day.', where: 'Your #1 Pull › What feeds this Pull?',
         auto: guideTopFed },
 
       { id: 'd_vital', ph: 'day', when: 'Morning', t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result, and say what each is for. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
         auto: () => vfItems().length > 0 },
       { id: 'd_pick', ph: 'day', when: 'Morning', opt: true, t: 'Change Today’s Pull', d: 'It follows your first decision by itself, or #1 when there is none. Change it here only when the day calls for another.', where: 'Today › Today’s Pull',
         auto: () => (state.pullDay || {}).iso === getLocalTodayISO() },
-      { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See your 1 to 3 promises and when you will do each. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
+      { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See when you will do each one. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
         auto: () => getHabitTodayCounts().done > 0 },
-      { id: 'd_slip', ph: 'day', when: 'During the day', opt: true, t: 'Something on your mind? Park it', d: 'When a thought pulls you away, put it in ⚡ Open loop and go back to what you were doing. It gets a place tonight.', where: '⚡ button',
+      { id: 'd_slip', ph: 'day', when: 'During the day', opt: true, t: 'A thought pulls you away? Park it', d: 'Tap ⚡, write it in a few words, and go back to your work. It waits for you at Day Close.', where: '⚡ Open loop',
         auto: () => state.inbox.some(x => x.iso === getLocalTodayISO()) },
-      { id: 'd_idea', ph: 'day', when: 'During the day', opt: true, t: 'New idea? Put it in the Inbox', d: 'Ideas go to the Inbox, not into your day. You decide on them in the weekly review.', where: '＋ Add › Inbox',
+      { id: 'd_idea', ph: 'day', when: 'During the day', opt: true, t: 'New idea? Put it in the Inbox', d: 'Ideas go to the Inbox, not into your day. You decide on them once a week.', where: '＋ Add › Inbox',
         auto: () => state.cinbox.some(x => x.created === getLocalTodayISO()) },
-      { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the problem down once and work it in one place, instead of carrying it in your head.', where: 'Problems',
+      { id: 'd_stuck', ph: 'day', when: 'During the day', opt: true, t: 'Stuck? Open Problems', d: 'Write the Problem down once and work on it there, instead of carrying it in your head.', where: 'Problems',
         auto: () => false },
       { id: 'd_check', ph: 'day', when: 'During the day', opt: true, t: 'One Tap Check after each prayer', d: 'After each of the five prayers, open the app and tap what is pulling you right now. One tap, and you are on Today.', where: 'Opens by itself · ☰ › Catch',
         auto: () => fmChecks(getLocalTodayISO()).length > 0 },
@@ -20162,9 +20241,11 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
         auto: () => fmHoursLogged(getLocalTodayISO()) > 0 && !fmUnlogged(getLocalTodayISO()).length },
       { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, name your progress, then rest.', where: '☰ › Close, or Today',
         auto: () => !!(state.shutdown && state.shutdown.log && state.shutdown.log[getLocalTodayISO()]) },
-      { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, against your ranking. ▲ more than its rank, ▼ less.', where: 'Today › Attention Map',
+      { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, beside your ranking. ▲ is more than its rank, ▼ is less.', where: 'Today › Attention Map',
         auto: () => false },
 
+      { id: 'w_look', ph: 'week', t: 'Which decisions brought a big result?', d: 'Mark each decision Big or Small. Turn a big one into a promise, so it happens again.', where: '☰ › Weekly Report',
+        auto: () => (state.look.last || '') >= addDaysISO(goalWeekStart(getLocalTodayISO()), -1) && !lkDue().length },
       { id: 'w_rev', ph: 'week', t: 'Review and re-rank your Pulls', d: 'Compare where attention went with your ranking. Move a Pull up or down, or keep the ranking.', where: '☰ › Pulls Review',
         auto: () => (state.pullReview.lastISO || '') >= goalWeekStart(getLocalTodayISO()) },
       { id: 'w_inbox', ph: 'week', t: 'Empty the Inbox', d: 'Turn the ideas worth keeping into promises or tasks; set the rest aside.', where: '☰ › Inbox',
@@ -20236,6 +20317,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           switchSector('habit');
           guideScrollTo('pullMapContainer', 120);
           break;
+        case 'w_look': switchTab('weekrep'); break;
         case 'w_rev': switchTab('pullrev'); break;
       }
     }
@@ -20288,71 +20370,168 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       if (!state.guide.hide.keys.includes(key)) state.guide.hide.keys.push(key);
       saveState();
       renderNextStep();
-      showToast('Hidden for today. The full guide is in ☰ › Focus Loop.');
+      showToast('Hidden for today. It is still in ☰ › User manual.');
     }
 
-    /* ---------- Guide page (☰ › Focus Loop) ---------- */
-    function guideStepHtml(s, n) {
-      const done = guideDone(s), auto = !guideTicked(s) && guideAuto(s);
+    /* =====================================================================
+       📖 User manual (☰ › User manual; Tahsin, Dec 31, 2026). It took the place of the Focus Loop guide page.
+       What the app is for · Pull or Problem? · set up · every day · every week · how to get the most from it.
+       The steps and their ticks are still GUIDE and state.guide above. Shown on the page: Pick, Catch, Close;
+       the other daily steps wait under “When you need more”. Page parts: um-use, um-pp, um-set, um-day, um-week, um-tips.
+       When a menu name changes, change it here and in GUIDE.
+       ===================================================================== */
+    function umRow() {
+      const su = guideCount('setup');
+      return `<button type="button" class="fd-guide" onclick="fdGo('guide')">
+          <span class="fd-ico">📖</span>
+          <span><b>User manual</b><small>${su.done < su.total ? `New here? Start with this · Setup ${toBn(su.done)}/${toBn(su.total)}` : 'What it is for, and how to use it best'}</small></span>
+          <span class="fd-go" style="color:var(--gold-bright);font-weight:800;">›</span>
+        </button>`;
+    }
+    function umGoTo(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function umTickBtn(s, n) {
+      const done = guideDone(s);
+      return `<button type="button" class="um-tick" onclick="guideTick('${s.id}')" aria-label="${esc(s.t)}: ${done ? 'done' : 'mark done'}"><i>${done ? '✓' : (n || '')}</i></button>`;
+    }
+    // o: when, name, text, why, pic (a drawn example), go (words on the button)
+    function umStep(id, n, o) {
+      const s = guideStep(id), k = o || {};
+      if (!s) return '';
       return `
-        <div class="fl-step ${done ? 'done' : ''} ${s.opt ? 'opt' : ''}">
-          <button type="button" class="fl-tick" onclick="guideTick('${s.id}')" aria-label="${done ? 'Done' : 'Mark done'}">${done ? '✓' : (n ? toBn(n) : '')}</button>
-          <button type="button" class="fl-body" onclick="guideGo('${s.id}')">
-            <b>${esc(s.t)}</b>
-            <span class="fl-d">${esc(s.d)}</span>
-            <span class="fl-where">${esc(s.where)}${auto ? ' · <em>done, seen in your data</em>' : ''}</span>
-          </button>
-          <button type="button" class="fl-open" onclick="guideGo('${s.id}')" aria-label="Open">›</button>
+        <div class="um-step ${guideDone(s) ? 'done' : ''}">
+          ${umTickBtn(s, n)}
+          <div>
+            ${k.when ? `<small>${k.when}</small>` : ''}
+            <h4>${k.name || esc(s.t)}</h4>
+            <p>${k.text || esc(s.d)}</p>
+            ${k.pic || ''}
+            ${k.why ? `<p class="why">${k.why}</p>` : ''}
+            <button type="button" class="um-do" onclick="guideGo('${id}')">${k.go || esc(s.where)} ›</button>
+          </div>
         </div>`;
     }
+    const UM_ART = (() => {
+      const thin = [[14, 44], [32, 24], [54, 13], [75, 9], [96, 13], [118, 24], [136, 44]];
+      const src = '<circle cx="75" cy="94" r="7" fill="var(--gold-bright)"/>';
+      return {
+        many: `<svg viewBox="0 0 150 104" aria-hidden="true">${thin.map(p => `<path d="M75 94L${p[0]} ${p[1]}" stroke="#8f9db7" stroke-opacity=".55" stroke-width="1.5"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#8f9db7"/>`).join('')}${src}</svg>`,
+        few: `<svg viewBox="0 0 150 104" aria-hidden="true">${[[14, 44], [32, 24], [136, 44], [124, 66], [22, 68]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#8f9db7" fill-opacity=".6"/>`).join('')}<path d="M75 94L62 36" stroke="var(--gold-bright)" stroke-width="7" stroke-linecap="round"/><path d="M75 94L108 46" stroke="var(--gold-bright)" stroke-width="4.5" stroke-linecap="round"/><g class="um-go"><circle cx="61" cy="32" r="30" fill="var(--gold-bright)" fill-opacity=".16"/><circle cx="61" cy="32" r="21" fill="var(--gold-bright)"/></g><g class="um-go"><circle cx="110" cy="43" r="12" fill="var(--gold-bright)"/></g>${src}</svg>`
+      };
+    })();
     function renderGuidePage() {
       const box = document.getElementById('guideBox');
       if (!box) return;
       guideRoll();
-      const su = guideCount('setup'), dy = guideCount('day'), wk = guideCount('week');
-      const nx = guideNext();
-      const ofPh = ph => GUIDE.filter(s => s.ph === ph);
-      const dayGroup = when => {
-        const list = ofPh('day').filter(s => s.when === when);
-        return `<div class="fl-when">${when === 'Morning' ? '☀️' : when === 'Night' ? '🌙' : '⏱'} ${when}${when === 'During the day' ? ' <span>as needed</span>' : ''}</div>${list.map(s => guideStepHtml(s)).join('')}`;
-      };
-      box.innerHTML = `
-        <div class="fl-hero">
-          <div class="fl-kicker">🧭 THE FOCUS LOOP</div>
-          <div class="fl-title">How to use Focus Manager</div>
-          <div class="fl-sub">Set up once. Run the loop every day. Review every week.</div>
-          <div class="fl-prog">
-            <span class="${su.done === su.total ? 'ok' : ''}"><b>${toBn(su.done)}/${toBn(su.total)}</b>Setup</span>
-            <span class="${dy.done === dy.total ? 'ok' : ''}"><b>${toBn(dy.done)}/${toBn(dy.total)}</b>Today</span>
-            <span class="${wk.done === wk.total ? 'ok' : ''}"><b>${toBn(wk.done)}/${toBn(wk.total)}</b>This week</span>
+      const su = guideCount('setup'), setup = GUIDE.filter(s => s.ph === 'setup');
+      const open = box.querySelector('.um-more[open]') ? 'open' : '', first = !box.innerHTML; // the drawing grows once, not on every tick
+      const more = ['d_prom', 'd_idea', 'd_stuck', 'd_slip', 'd_pick', 'd_map', 'd_hours', 'w_inbox'];
+      box.innerHTML = `<div class="um ${first ? 'um-first' : ''}">
+        <div class="um-hero">
+          <div class="fl-kicker">📖 USER MANUAL</div>
+          <h2>Where you focus expands</h2>
+          <p>This app helps you decide where your energy goes, and see where it really went.</p>
+          <div class="um-two">
+            <div>${UM_ART.many}<b>A little to everything</b><small>Nothing grows much</small></div>
+            <div class="few">${UM_ART.few}<b>Most to a few</b><small>Those few grow</small></div>
           </div>
-          ${nx ? `<button type="button" class="fl-next" onclick="guideGo('${nx.s.id}')"><small>Next step</small>${esc(nx.s.t)} ›</button>` : `<div class="fl-next calm"><small>Next step</small>Nothing due right now. Keep going.</div>`}
+        </div>
+        <div class="um-nav">
+          <button type="button" onclick="umGoTo('um-pp')">Pull or Problem?<i>↓</i></button>
+          <button type="button" onclick="umGoTo('um-set')">Set up<i>${su.done === su.total ? '✓' : `${toBn(su.done)}/${toBn(su.total)}`}</i></button>
+          <button type="button" onclick="umGoTo('um-day')">Every day<i>↓</i></button>
+          <button type="button" onclick="umGoTo('um-week')">Every week<i>↓</i></button>
         </div>
 
-        <div class="fl-sec">
-          <div class="fl-sec-h"><span class="fl-num">1</span><div><b>Setup</b><small>Once · about 10 minutes</small></div></div>
-          ${su.done === su.total
-            ? `<details class="fl-fold"><summary>✓ All ${toBn(su.total)} done · show steps</summary>${ofPh('setup').map((s, i) => guideStepHtml(s, i + 1)).join('')}</details>`
-            : ofPh('setup').map((s, i) => guideStepHtml(s, i + 1)).join('')}
+        <div class="um-sec" id="um-use">
+          <h3>What to use it for</h3>
+          <div class="um-use">
+            <div><i>◆</i><b>Decide</b><span>what matters most today</span></div>
+            <div><i>◉</i><b>Notice</b><span>what is pulling you now</span></div>
+            <div><i>🌙</i><b>Learn</b><span>where your energy really went</span></div>
+          </div>
+          <p class="um-note"><b>You don’t need to write down everything.</b> About 20% of your work often brings about 80% of the result. Use the app to find that 20%.</p>
         </div>
 
-        <div class="fl-sec">
-          <div class="fl-sec-h"><span class="fl-num">2</span><div><b>Every day</b><small>Ticks reset each morning</small></div></div>
-          ${dayGroup('Morning')}
-          ${dayGroup('During the day')}
-          ${dayGroup('Night')}
+        <div class="um-sec" id="um-pp">
+          <h3>Pull or Problem?</h3>
+          <p>Not sure which one? Ask one question.</p>
+          <div class="um-ask">Can it be finished one day?</div>
+          <div class="um-fork">
+            <div>
+              <em>No</em>
+              <h4>🧲 Pull</h4>
+              <p>A part of your life that always needs energy. Give it a rank.</p>
+              <div class="um-bars"><span>1 Family</span><span>2 Health</span><span>3 Work</span></div>
+              <button type="button" class="um-act" onclick="openGoal()">＋ New Pull</button>
+            </div>
+            <div class="pb">
+              <em>Yes</em>
+              <h4>🧩 Problem</h4>
+              <p>Something that is wrong. One day it is solved.</p>
+              <div class="um-path"><span>I sleep after 2 AM</span><span>I miss deadlines</span></div>
+              <button type="button" class="um-act" onclick="openNewProblem()">＋ New problem</button>
+            </div>
+          </div>
+
+          <div class="um-h">Feels like both? Split it.</div>
+          <ol class="um-chain">
+            <li><i>🧲</i><div><small><b>Pull</b> · where energy should go</small><strong>Health</strong></div></li>
+            <li class="pb"><i>🧩</i><div><small><b>Problem</b> · what is in the way</small><strong>I sleep after 2 AM</strong></div></li>
+            <li><i>🎯</i><div><small><b>Promise</b> · one small act every day</small><strong>Phone outside the bedroom at 11 PM</strong></div></li>
+            <li class="ok"><i>✓</i><div><small><b>Solved</b> · the Problem closes, the Pull stays</small><strong>I sleep on time, and Health still matters</strong></div></li>
+          </ol>
+
+          <div class="um-qa">
+            <div><b>Why keep both?</b><span>Problems show only what is wrong. Your family is not a problem, but it needs your energy. Pulls show if it gets its share.</span></div>
+            <div><b>What about phone and scrolling?</b><span>You would not rank them as important, so they are not Pulls. Write what goes wrong as a Problem: “I scroll in bed”.</span></div>
+          </div>
         </div>
 
-        <div class="fl-sec">
-          <div class="fl-sec-h"><span class="fl-num">3</span><div><b>Every week</b><small>Thursday or Friday · ticks reset each Saturday</small></div></div>
-          ${ofPh('week').map(s => guideStepHtml(s)).join('')}
+        <div class="um-sec" id="um-set">
+          <h3>Set up once</h3>
+          ${setup.map((s, i) => umStep(s.id, i + 1)).join('')}
         </div>
 
-        <div class="fl-foot">
-          <div class="fl-quote">“${esc(PK_QUOTE.text)}”<span>${esc(PK_QUOTE.by)}</span></div>
-          <button type="button" class="btn btn-outline" onclick="openWalk()">▶ Replay the walkthrough</button>
-          <p>A step turns ✓ by itself when the app sees it done. You can also tick it by hand.</p>
-        </div>`;
+        <div class="um-sec" id="um-day">
+          <h3>Every day: three short moments</h3>
+          <p>Do these three. Everything else can wait.</p>
+          ${umStep('d_vital', '1', { when: '☀️ Morning', name: 'Pick', text: 'Write one to three decisions that will bring most of today’s result.',
+            pic: `<div class="um-pic"><b>Today’s Vital Few</b><div class="r"><i>1</i><span>Finish the report</span><em>Work</em></div><div class="r"><i>2</i><span>Call my parents</span><em>Family</em></div></div>`,
+            why: 'Why first? Until you name the main work, everything looks equally important.', go: 'Pick now' })}
+          ${umStep('d_check', '2', { when: '◉ After each prayer', name: 'Catch', text: 'Open the app. It asks one question, and you answer with one tap.',
+            pic: `<div class="um-pic"><b>What is pulling you right now?</b><div class="c"><span>Family</span><span class="on">Work</span><span>Health</span></div></div>`,
+            why: 'Why now? By night, you forget the small moments when your focus moved.', go: 'Try one check' })}
+          ${umStep('d_close', '3', { when: '🌙 Before sleep', name: 'Close', text: 'Mark your promises ✓ or ✗, write down what is on your mind, and answer one question.',
+            pic: `<div class="um-pic"><b>Did your energy go where you meant it to?</b><div class="c"><span class="ok">Yes</span><span>Partly</span><span>No</span></div></div>`,
+            why: 'Why at night? You see today’s choice and its result together, so tomorrow’s choice gets better.', go: 'Open Day Close' })}
+          <details class="um-more" ${open}><summary>When you need more</summary>${more.map(id => umStep(id, '')).join('')}</details>
+        </div>
+
+        <div class="um-sec" id="um-week">
+          <h3>Every week: look back twice</h3>
+          ${umStep('w_look', '1', { when: 'Saturday', name: 'Find your big results', text: 'Mark each decision Big or Small. Turn a big one into a promise, so it happens again.', go: 'Weekly Report' })}
+          ${umStep('w_rev', '2', { when: 'Thursday or Friday', name: 'Compare your ranking',
+            text: 'See your ranking beside where your energy really went.',
+            pic: `<div class="um-pic um-gap" role="img" aria-label="Example: Family is ranked first but came third"><small>Your ranking</small><small>Your week</small><div><span class="hi">1 Family</span><span>2 Health</span><span>3 Work</span></div><svg viewBox="0 0 56 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17L56 95" stroke="var(--s-gold)" stroke-width="3"/><path d="M0 56L56 56M0 95L56 17" stroke="var(--l-d9c9a0)" stroke-width="2"/></svg><div><span>1 Work</span><span>2 Health</span><span class="hi">3 Family</span></div></div>`,
+            why: 'The gap shows you what to change next week.', go: 'Pulls Review' })}
+        </div>
+
+        <div class="um-sec" id="um-tips">
+          <h3>To get the most from it</h3>
+          <div class="um-tips">
+            <div><b>Keep it small</b><span>3 to 5 Pulls, 1 to 3 promises, 1 to 3 decisions a day. More than that, and your energy is spread thin again.</span></div>
+            <div><b>Missed a day?</b><span>Don’t fill in the past. One check today, and you are back.</span></div>
+            <div><b>Two ✗ in a row?</b><span>You have not failed. The promise is too big, so make it smaller.</span></div>
+            <div><b>Too much on the screen?</b><span>Choose Simple in Settings › What the app shows.</span><button type="button" class="um-do" onclick="switchTab('settings')">Open Settings ›</button></div>
+          </div>
+        </div>
+
+        <div class="um-foot">
+          <blockquote>“${esc(PK_QUOTE.text)}”<cite>${esc(PK_QUOTE.by)}</cite></blockquote>
+          <button type="button" class="btn btn-outline" onclick="openWalk()">▶ Replay the short introduction</button>
+          <p>A step gets its ✓ by itself when the app sees it done. You can also tap the circle.</p>
+        </div>
+      </div>`;
     }
 
     /* ---------- First-run walkthrough (shown once, reopenable from the guide) ---------- */
@@ -20365,24 +20544,26 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       document.getElementById('walkModal').classList.add('open');
       renderWalk();
     }
-    function walkMove(d) { walkAt = Math.max(0, Math.min(4, walkAt + d)); renderWalk(); }
+    function walkLast() { return GUIDE.filter(s => s.ph === 'setup').length + 1; }
+    function walkMove(d) { walkAt = Math.max(0, Math.min(walkLast(), walkAt + d)); renderWalk(); }
     function walkClose() { closeModal('walkModal'); renderAll(); }
     function renderWalk() {
       const panel = document.getElementById('walkPanel');
       if (!panel) return;
       const setup = GUIDE.filter(s => s.ph === 'setup');
-      const dots = `<div class="wt-dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === walkAt ? 'on' : ''}"></i>`).join('')}</div>`;
+      const last = walkLast();
+      const dots = `<div class="wt-dots">${Array.from({ length: last + 1 }, (x, i) => i).map(i => `<i class="${i === walkAt ? 'on' : ''}"></i>`).join('')}</div>`;
       let body = '';
       if (walkAt === 0) {
         body = `
           <div class="wt-ico">🧭</div>
-          <div class="wt-k">THE FOCUS LOOP</div>
-          <div class="wt-t">Three steps once, a short loop every day</div>
-          <div class="wt-d">Focus Manager has many parts, but you only need a few each day. This shows you what to do first, and what next.</div>
+          <div class="wt-k">WELCOME</div>
+          <div class="wt-t">Where you focus expands</div>
+          <div class="wt-d">This app helps you decide where your energy goes, and see where it really went.</div>
           <div class="wt-mini">
             <span><b>1</b>Setup once</span><span><b>2</b>Every day</span><span><b>3</b>Every week</span>
           </div>`;
-      } else if (walkAt <= 3) {
+      } else if (walkAt < last) {
         const s = setup[walkAt - 1], done = guideDone(s);
         body = `
           <div class="wt-k">SETUP · STEP ${toBn(walkAt)} OF ${toBn(setup.length)}</div>
@@ -20393,15 +20574,14 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       } else {
         body = `
           <div class="wt-k">THEN, EVERY DAY</div>
-          <div class="wt-t">Morning, during the day, night</div>
+          <div class="wt-t">Three short moments</div>
           <div class="wt-list">
-            <div><b>☀️ Morning</b>Decide your Vital Few, the first one leads Today’s Pull · look at your promises</div>
-            <div><b>◉ After each prayer</b>One Tap Check: what is pulling you right now?</div>
-            <div><b>⏱ During the day</b>＋1 when attention slips · ideas to Inbox · stuck → Problems</div>
-            <div><b>🌙 Night</b>Close the day · look at the Attention Map</div>
-            <div><b>📊 Every week</b>Review and re-rank your Pulls · empty the Inbox</div>
+            <div><b>☀️ Pick, in the morning</b>Write the one to three decisions that matter most today.</div>
+            <div><b>◉ Catch, after each prayer</b>One tap: what is pulling you right now?</div>
+            <div><b>🌙 Close, before sleep</b>Mark ✓ or ✗, and see where your energy went.</div>
           </div>
-          <div class="wt-d">Your Vital Few open at the top of Today. The card under them shows Today’s Pull and your next step. The full guide is in ☰ › Focus Loop.</div>`;
+          <button type="button" class="btn btn-outline" onclick="closeModal('walkModal'); switchTab('guide')">📖 Open the user manual</button>
+          <div class="wt-d" style="margin:10px 0 0;">You can always find it at the top of ☰.</div>`;
       }
       panel.innerHTML = `
         <div class="sheet-head">
@@ -20413,7 +20593,7 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
           ${dots}
           <div class="wt-nav">
             ${walkAt === 0 ? `<button type="button" class="wt-skip" onclick="walkClose()">Skip</button>` : `<button type="button" class="wt-skip" onclick="walkMove(-1)">‹ Back</button>`}
-            ${walkAt < 4 ? `<button type="button" class="btn btn-navy" onclick="walkMove(1)">${walkAt === 0 ? 'Start' : 'Next'} ›</button>` : `<button type="button" class="btn btn-navy" onclick="walkClose()">Got it</button>`}
+            ${walkAt < last ? `<button type="button" class="btn btn-navy" onclick="walkMove(1)">${walkAt === 0 ? 'Start' : 'Next'} ›</button>` : `<button type="button" class="btn btn-navy" onclick="walkClose()">Got it</button>`}
           </div>
         </div>`;
     }
@@ -21629,7 +21809,8 @@ Most often missing: ${topM ? `${MISSING_TYPES[topM.key].short} (${toBn(topM.coun
       const nOther = needs.length + old.length + SV_REST.length;
       return `
         ${top}
-        <div class="fd-label sv-lb">Every day<button type="button" onclick="fdGo('guide')">Focus Loop ›</button></div>
+        ${umRow()}
+        <div class="fd-label">Every day</div>
         <div class="sv-loop">${loop.map(l => `<button type="button" class="${l[4] ? 'ok' : ''}" onclick="svGo('${l[0]}')"><span>${l[4] ? '✓' : l[1]}</span><b>${l[2]}</b><small>${l[3]}</small></button>`).join('')}</div>
         ${n ? `
         <div class="sv-card" style="--sv:var(--svd-${n})">
