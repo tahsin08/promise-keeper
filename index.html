@@ -3283,7 +3283,13 @@
     .fm-pt label { display: flex; flex-direction: column; gap: 3px; font-size: 0.75rem; font-weight: 800; color: var(--muted); text-align: center; }
     .fm-pt input { margin: 0 !important; padding: 6px 1px !important; font-size: 0.75rem !important; text-align: center; min-width: 0; width: 100%; }
     .fm-pt input::-webkit-calendar-picker-indicator { display: none; }
-    .fm-set-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+    .set-m { flex: 1; min-width: 0; }
+    .set-m b { display: block; }
+    .ux-set-arch .set-m small { display: block; margin: 1px 0 0; }
+    .fm-ptd > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 0.88rem; font-weight: 700; color: var(--i-navy); list-style: none; cursor: pointer; }
+    .fm-ptd > summary::-webkit-details-marker { display: none; }
+    .fm-ptd > summary small { flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); text-align: right; }
+    .fm-ptd > summary i { font-style: normal; color: var(--gold); }
     /* One Tap Check: a calm full screen */
     .modal-bg.fm-check-bg { padding: 0; align-items: stretch; justify-content: stretch; background: #0b1528; }
     .fm-check-panel { width: 100%; max-width: 560px; margin: 0 auto; height: 100%; overflow-y: auto; background: radial-gradient(circle at 85% 0%, rgba(243, 198, 95, 0.16), transparent 50%), linear-gradient(170deg, #0b1528 0%, #0f1d36 60%, #13264a 100%); color: #e8ecf4; animation: pkFade 0.25s ease; }
@@ -4536,7 +4542,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.3'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.4'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -10745,7 +10751,7 @@
         }
       }
       if (tab !== currentTab || !['today', 'plan'].includes(tab)) sortMode = false;
-      if (tab !== currentTab) { uxPeek = false; uxAt = {}; } // a page opens with its one main thing again
+      if (tab !== currentTab) { uxPeek = false; uxAt = {}; wrOpen = null; } // a page opens with its one main thing again
       currentTab = tab;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       const sec = document.getElementById(`tab-${tab}`);
@@ -16452,13 +16458,19 @@
       const old = R.unRows.map(r => `<b>${esc(r.g.title)}</b> ${toBn(r.n)}×`);
       const pct = R.marked ? Math.round(R.kept * 100 / R.marked) : 0;
       box.innerHTML = `
-        <div class="card fm-rep">
+        <div class="card fm-repq">
           <div class="kicker">📊 Weekly Report</div>
           <div class="fm-rep-sw">
             <button type="button" class="${fmRepOff === -1 ? 'on' : ''}" onclick="fmRepSet(-1)">Last week</button>
             <button type="button" class="${fmRepOff === 0 ? 'on' : ''}" onclick="fmRepSet(0)">This week so far</button>
           </div>
           <div class="fm-rep-d">${formatDateBn(R.start)} to ${formatDateBn(R.end)} · Saturday to Friday</div>
+          <div id="lkSlot"></div>
+        </div>
+        <button type="button" class="ux-more ux-fold" id="wrFoldBtn" onclick="wrOpen=!wrShown(); wrFoldDraw();"></button>
+        <div id="wrFold">
+        <div class="card fm-rep">
+          <div class="kicker">🔢 The week in numbers</div>
           <div class="fm-rep-v">${verdict}</div>
 
           <div class="fm-rep-h">🧭 Attention per Pull</div>
@@ -16484,7 +16496,19 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('pullrev')">📊 Re-rank Pulls</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('hourlog')">🕐 Hour Log</button>
           </div>
+        </div>
         </div>`;
+    }
+    // The questions are the one act of this page; the numbers and charts open by themselves only when there is nothing to answer
+    let wrOpen = null;
+    function wrShown() { return wrOpen === null ? !document.querySelector('#lkSlot button, #lkSlot input') : wrOpen; }
+    function wrFoldDraw() {
+      const btn = document.getElementById('wrFoldBtn'), open = wrShown();
+      if (!btn) return;
+      document.getElementById('wrFold').classList.toggle('hidden', !open);
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.innerHTML = uxFoldLine('📊 The numbers and charts', open ? '' : 'Week by week, attention per Pull, promises kept', open);
     }
 
     /* =====================================================================
@@ -16626,6 +16650,7 @@
           <label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} onchange="${fn}(this.checked)" /><span class="slider"></span></label>
         </div>`;
     }
+    let fmPtOpen = false;
     function fmRenderSettings() {
       const el = document.getElementById('fmSettingsBox');
       if (!el) return;
@@ -16637,15 +16662,10 @@
           ${fmToggleRow('fmDarkT', 'Dark mode', 'Easier on the eyes at night.', f.dark, 'fmSetDark')}
           ${fmToggleRow('fmCheckT', 'One Tap Check', 'When you open the app: “What is pulling you right now?” One tap, once after each of the five prayers.', f.check.on, 'fmSetCheck')}
           ${f.check.on ? `
+            <details class="fm-ptd" ${fmPtOpen ? 'open' : ''} ontoggle="fmPtOpen=this.open"><summary>Prayer times<small>${f.check.times.map(toBn).join(' · ')}</small><i aria-hidden="true">▾</i></summary>
             <div class="fm-pt">${FM_PRAYERS.map((p, i) => `<label><span>${p}</span><input type="time" value="${f.check.times[i]}" onchange="fmSetPrayer(${i}, this.value)" /></label>`).join('')}</div>
-            <div class="hint-line" style="margin:2px 0 8px;">Set these near your prayer times, so each check knows which prayer it follows.</div>` : ''}
-          <div class="fm-set-links">
-            <button type="button" class="mini-link" onclick="switchTab('hourlog')">🕐 Hour Log</button>
-            <button type="button" class="mini-link" onclick="openFocus()">⏱ Focus timer</button>
-            <button type="button" class="mini-link" onclick="switchTab('weekrep')">📊 Weekly report</button>
-            <button type="button" class="mini-link" onclick="switchTab('story')">📖 Attention Story</button>
-            <button type="button" class="mini-link" onclick="switchTab('backup')">💾 Backup</button>
-          </div>
+            <div class="hint-line" style="margin:2px 0 8px;">Set these near your prayer times, so each check knows which prayer it follows.</div></details>` : ''}
+          <button type="button" class="ux-set-arch" id="setMenuRow" onclick="uxUtilOpen=true; openFacDrawer(); setTimeout(() => { const el = document.querySelector('#facDrawerPanel .fd-util'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 220);"><span>☰</span><span class="set-m"><b>Backup, archive and every tool</b><small>They are in the menu, top left</small></span><i>›</i></button>
         </div>`;
     }
     function fmApplyLook() {
@@ -18019,15 +18039,13 @@
         ${q ? '' : old}`;
     }
 
-    /* ---------- Settings: text size, Recently archived ---------- */
+    /* ---------- Settings: text size (Recently archived and Fresh starts are in ☰ › More) ---------- */
     function uxSettingsHtml() {
       return `
         <div class="ux-set">
           <div class="ux-set-l"><strong>Text size</strong><div>Makes all text in the app bigger.</div></div>
           <div class="ux-seg" role="group" aria-label="Text size">${UX_TEXT.map((x, i) => `<button type="button" class="${state.ux.text === i ? 'on' : ''}" style="font-size:${x.p / 100 * 0.82}rem" onclick="uxSetText(${i})">${x.t}</button>`).join('')}</div>
-        </div>
-        <button type="button" class="ux-set-arch" onclick="switchTab('archived')"><span>🗄</span><b>Recently archived</b><small>${toBn(uxArchItems().length)} · restore in one tap</small><i>›</i></button>
-        <button type="button" class="ux-set-arch" onclick="switchTab('fresh')"><span>↺</span><b>Fresh starts</b><small>Reset a promise, a Pull or everything</small><i>›</i></button>`;
+        </div>`;
     }
 
     /* ---------- wiring ---------- */
@@ -18059,7 +18077,7 @@
       const el = document.getElementById('fmSettingsBox');
       const card = el && el.querySelector('.card');
       if (card) {
-        const links = card.querySelector('.fm-set-links');
+        const links = card.querySelector('#setMenuRow');
         const h = document.createElement('div');
         h.innerHTML = uxSettingsHtml();
         Array.from(h.children).forEach(c => card.insertBefore(c, links || null));
@@ -18425,7 +18443,7 @@
 
       { id: 'd_vital', ph: 'day', when: 'Morning', t: 'Decide your Vital Few', d: 'Write the one to three decisions that will bring most of today’s result, and say what each is for. They stay at the top of Today, so your energy goes there first.', where: 'Top of Today',
         auto: () => vfItems().length > 0 },
-      { id: 'd_pick', ph: 'day', when: 'Morning', opt: true, t: 'Change Today’s Pull', d: 'It follows your first decision by itself, or #1 when there is none. Change it here only when the day calls for another.', where: 'Today › Today’s Pull',
+      { id: 'd_pick', ph: 'day', when: 'Morning', opt: true, t: 'Change Today’s Pull', d: 'It follows your first decision by itself, or #1 when there is none. Change it here only when the day calls for another.', where: 'Today › Show more › Today’s Pull',
         auto: () => (state.pullDay || {}).iso === getLocalTodayISO() },
       { id: 'd_prom', ph: 'day', when: 'Morning', t: 'Look at today’s promises', d: 'See when you will do each one. Mark ✓ or ✗ as you go.', where: 'Today › Promises',
         auto: () => getHabitTodayCounts().done > 0 },
@@ -18439,9 +18457,9 @@
         auto: () => fmChecks(getLocalTodayISO()).length > 0 },
       { id: 'd_hours', ph: 'day', when: 'During the day', opt: true, t: 'Log your hours', d: 'One tap for each hour that has passed. The One Tap Check fills its own hour; a phone alarm every hour helps with the rest.', where: '☰ › Hour Log',
         auto: () => fmHoursLogged(getLocalTodayISO()) > 0 && !fmUnlogged(getLocalTodayISO()).length },
-      { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, say where your energy went, then rest.', where: '☰ › Close, or Today',
+      { id: 'd_close', ph: 'day', when: 'Night', t: 'Close the day', d: 'Two minutes: mark what is left, empty your head, say where your energy went, then rest.', where: '☰ › Close, or Today › Show more',
         auto: () => !!(state.shutdown && state.shutdown.log && state.shutdown.log[getLocalTodayISO()]) },
-      { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, beside your ranking. ▲ is more than its rank, ▼ is less.', where: 'Today › Attention Map',
+      { id: 'd_map', ph: 'day', when: 'Night', t: 'Look at the Attention Map', d: 'See where your attention really went today, beside your ranking. ▲ is more than its rank, ▼ is less.', where: 'Today › Show more › Attention Map',
         auto: () => false },
 
       { id: 'w_look', ph: 'week', t: 'Look back, then set the week', d: 'Say if last week’s work is done and write this week’s one result. Then mark each decision Big or Small, and turn a big one into a promise.', where: '☰ › Weekly Report',
@@ -18697,7 +18715,7 @@
         <div class="um-sec" id="um-day">
           <h3>Every day: three short moments</h3>
           <p>Do these three. Everything else can wait.</p>
-          ${umStep('d_vital', '1', { when: '☀️ Morning', name: 'Pick', text: 'Write one to three decisions that will bring most of today’s result.',
+          ${umStep('d_vital', '1', { when: '☀️ Morning', name: 'Pick', text: 'Write one to three decisions that will bring most of today’s result. Your promises open right after that.',
             pic: `<div class="um-pic"><b>Today’s Vital Few</b><div class="r"><i>1</i><span>Finish the report</span><em>Work</em></div><div class="r"><i>2</i><span>Call my parents</span><em>Family</em></div></div>`,
             why: 'Why first? Until you name the main work, everything looks equally important.', go: 'Pick now' })}
           ${umStep('d_check', '2', { when: '◉ After each prayer', name: 'Catch', text: 'Open the app. It asks one question, and you answer with one tap.',
@@ -18721,6 +18739,7 @@
         <div class="um-sec" id="um-tips">
           <h3>To get the most from it</h3>
           <div class="um-tips">
+            <div><b>One thing on each page</b><span>A page shows its main thing first. Every line with ▾ holds the rest: tap it and it opens in its place.</span></div>
             <div><b>Keep it small</b><span>3 to 5 Pulls, 1 to 3 promises, 1 to 3 decisions a day. More than that, and your energy is spread thin again.</span></div>
             <div><b>Missed a day?</b><span>Don’t fill in the past. One check today, and you are back.</span></div>
             <div><b>Two ✗ in a row?</b><span>You have not failed. The promise is too big, so make it smaller.</span></div>
@@ -18953,7 +18972,8 @@
       const open = !!(box && box.querySelector('.vz-t[open]')), sc = box && box.querySelector('.vz-chips') ? box.querySelector('.vz-chips').scrollLeft : 0;
       const r = orig.apply(this, args);
       if (!box) return r;
-      box.insertAdjacentHTML('afterbegin', vzWeekCard());
+      const fold = document.getElementById('wrFold');
+      if (fold) fold.insertAdjacentHTML('afterbegin', vzWeekCard());
       if (open && box.querySelector('.vz-t')) box.querySelector('.vz-t').open = true;
       if (sc && box.querySelector('.vz-chips')) box.querySelector('.vz-chips').scrollLeft = sc;
       return r;
@@ -19294,7 +19314,7 @@
     function svSettingsHtml() {
       const v = svView(), P = svKept().map(svItem);
       const say = {
-        simple: 'Only your Vital Few, your Pull and your promises on Today. Everything else is in ☰.',
+        simple: 'Only your Vital Few and your promises on Today, with your Pull under Show more. Everything else is in ☰.',
         stage: 'Pick, Catch, Close, what is due today, and the tools you keep. Everything else is one tap away in ☰.',
         all: 'Every tool, in its place in ☰ and on Today.'
       };
@@ -19879,8 +19899,9 @@
       return hs.length ? snap : '';
     }
     wrapFn('renderWeekRep', function (orig, args) {
-      const r = orig.apply(this, args), v = document.querySelector('#weekRepBox .fm-rep .fm-rep-v');
-      if (v) v.insertAdjacentHTML('afterend', lkHtml());
+      const r = orig.apply(this, args), v = document.getElementById('lkSlot');
+      if (v) v.innerHTML = lkHtml();
+      wrFoldDraw();
       return r;
     });
 
