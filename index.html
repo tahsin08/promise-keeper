@@ -3443,6 +3443,24 @@
     .ux-fold > i { flex-shrink: 0; font-style: normal; font-size: 1rem; color: var(--gold); }
     .ux-fold.open { min-height: 48px; background: transparent; border-style: dashed; }
     #uxFold > .ux-review { margin-top: 16px; }
+    /* One line for each of the others: a Pull, a problem, a decision */
+    .fold-i { flex-shrink: 0; font-style: normal; font-size: 0.95rem; color: var(--gold); }
+    .gl-card.pl-row { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 8px 8px 14px; }
+    .pl-row .pl-rank { margin-top: 0; }
+    .pl-row .pl-nm { flex: 1; min-width: 0; font-size: 0.95rem; font-weight: 800; color: var(--i-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl-row .pl-now { flex-shrink: 0; font-size: 0.75rem; font-weight: 800; color: var(--i-8a6518); }
+    .pl-row .pk-handle.sm { width: 44px; height: 44px; margin: 0; }
+    .pbx-card.pbx-row { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 16px 10px 18px; }
+    .pbx-row .pbx-name { font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pbx-chk { flex-shrink: 0; font-size: 0.75rem; font-weight: 800; color: #f6b896; }
+    .pbx-fold { margin: 18px 0 10px; }
+    .pbx-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px 8px 18px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; color: #dfe5ef; font-size: 0.9rem; font-weight: 700; list-style: none; cursor: pointer; }
+    .pbx-fold > summary::-webkit-details-marker { display: none; }
+    .pbx-fold > summary i { margin-left: auto; font-style: normal; font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); }
+    .pbx-fold[open] > summary { margin-bottom: 8px; }
+    .dec-card.dec-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 14px; font-family: inherit; text-align: left; cursor: pointer; }
+    .dec-row .dec-title { flex: 1; min-width: 0; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dec-row small { flex-shrink: 0; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
     /* ◆ Today's Vital Few: the one dark, prominent card on Today. Always on navy, in the light and the dark look */
     :root { --vf-t: #ffffff; --vf-m: #b4c0d6; --vf-d: #8d9cb8; --vf-ln: rgba(255, 255, 255, 0.11); --vf-in: rgba(255, 255, 255, 0.08); --vf-gl: rgba(212, 166, 72, 0.45); --vf-ok: #2c8a5b; }
     .vf { background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); border: 1px solid var(--vf-gl); border-radius: 20px; padding: 14px 14px 8px; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(15, 29, 54, 0.18); color: var(--vf-t); }
@@ -4504,7 +4522,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.1'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.2'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -6720,7 +6738,7 @@
       const archived = state.tasks.filter(t => isLeapDecision(t) && t.archived);
 
       let html = `
-        <div class="leap-hero"><b>🚀 Leap Decisions</b><p>Only the decisions that can bring a quantum leap or 10x growth. Small, daily things live in 🌱 Habit Builder.</p></div>
+        ${list.length ? '' : '<div class="leap-hero"><b>🚀 Leap Decisions</b><p>Only the decisions that can bring a quantum leap or 10x growth. Small, daily things live in 🌱 Habit Builder.</p></div>'}
         <div class="list-toolbar">
           <div class="toolbar-title">🚀 Decisions<div class="field-sub" style="font-size:0.75rem;">Right question → big decision → next action</div></div>
           <div class="toolbar-btns">
@@ -6730,8 +6748,6 @@
           </div>
         </div>
       `;
-      if (!sortMode) html += renderPracticeCard();
-
       if (!list.length) {
         html += renderTrio() + `
           <div class="card" style="text-align:center;">
@@ -6742,7 +6758,7 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="openDecModal(null, 'blank')">✏️ From scratch</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="openDecModal(null, 'moves')">🚀 Start with 3 Moves</button>
             </div>
-          </div>`;
+          </div>` + (sortMode ? '' : pracFold());
       } else if (sortMode) {
         html += `<div class="sort-hint">📐 Put the most important decision at the top. Drop a row on another tab at the top to move it there.</div>`;
         html += `<div class="pk-sort-list" data-sl="tasks:dec">` + list.map((t, i) => `
@@ -6762,9 +6778,13 @@
         const pending = due.filter(t => !t.doneLog[today]);
         const done = due.filter(t => t.doneLog[today]);
         const other = list.filter(t => !isRecurringDueToday(t));
+        // One decision in full: the first still to make, else the first made today. The rest are names, one tap to open
+        const opened = expandedKey && expandedKey.startsWith('t:') ? expandedKey.slice(2) : uxAt.dec;
+        const at = list.some(t => t.id === opened) ? opened : (pending[0] || done[0] || {}).id;
+        const card = (t, mode) => t.id === at ? renderDecCard(t, mode) : decRow(t, mode);
         if (pending.length) {
           html += `<div class="section-label">To decide now · ${toBn(pending.length)}</div>`;
-          html += pending.map(t => renderDecCard(t, 'pending')).join('');
+          html += pending.map(t => card(t, 'pending')).join('');
         } else if (done.length) {
           html += fmEmpty('Today’s decisions are made', 'Now only the work is left.', '', { k: 'done', b: '📌 See today’s tasks', fn: `switchSector('task')` });
         } else {
@@ -6772,13 +6792,13 @@
         }
         if (done.length) {
           html += `<div class="section-label done-label">Decided today · ${toBn(done.length)}</div>`;
-          html += done.map(t => renderDecCard(t, 'done')).join('');
+          html += done.map(t => card(t, 'done')).join('');
         }
         if (other.length) {
           html += `<div class="section-label">Not scheduled today · ${toBn(other.length)}</div>`;
-          html += other.map(t => renderDecCard(t, 'other')).join('');
+          html += other.map(t => card(t, 'other')).join('');
         }
-        html += `
+        html += pracFold() + `
           <details class="settings-collapse why-collapse">
             <summary>💡 What is this for?</summary>
             <div class="collapse-body" style="font-size:0.83rem;">
@@ -6805,6 +6825,23 @@
           </details>`;
       }
       cardEl.innerHTML = html;
+    }
+
+    function decRow(t, mode) {
+      const outs = mode === 'done' ? decOuts(t, getLocalTodayISO()) : [], dn = outs.filter(o => o.done).length;
+      return `
+        <button type="button" class="dec-card dec-row ${mode === 'done' ? 'is-done' : ''} ${mode === 'other' ? 'is-muted' : ''}" id="row-${t.id}" data-lp="t:${t.id}" data-fold="dec:${t.id}" onclick="expandedKey=null; uxUnfold('dec', '${t.id}', this)" aria-expanded="false">
+          <span class="dec-title">${pullDot(t.goalId)}${esc(t.title)}</span>${outs.length ? `<small>${toBn(dn)}/${toBn(outs.length)}</small>` : ''}<i class="fold-i" aria-hidden="true">▾</i>
+        </button>`;
+    }
+    // The practice card waits under the decisions, folded: its line says what is in it
+    let pracOpen = false;
+    function pracFold() {
+      const h = renderPracticeCard();
+      if (!h) return '';
+      const today = getLocalTodayISO(), due = mmPredDue().length, ideas = state.ideas.filter(x => x.status === 'open').length, n = k => repsOf('door', today).filter(r => r.k === k).length;
+      const sub = [due ? `<em>${toBn(due)} to check</em>` : '', mmMetaOf('door').practice ? `↩ ${toBn(n('rev'))} fast, 🚪 ${toBn(n('irr'))} paused today` : 'Your models, used in life', ideas ? `${toBn(ideas)} ${ideas === 1 ? 'idea' : 'ideas'} waiting` : ''].filter(Boolean).join(' · ');
+      return `<button type="button" class="ux-more ux-fold ${pracOpen ? 'open' : ''}" style="margin-top:14px;" onclick="pracOpen=!pracOpen; renderAll();" aria-expanded="${pracOpen}">${uxFoldLine('🧠 Decision practice', sub, pracOpen)}</button>${pracOpen ? h : ''}`;
     }
 
     function renderDecCard(t, mode) {
@@ -6859,7 +6896,7 @@
       }
 
       return `
-        <div class="dec-card ${mode === 'done' ? 'is-done' : ''} ${mode === 'other' ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}">
+        <div class="dec-card ${mode === 'done' ? 'is-done' : ''} ${mode === 'other' ? 'is-muted' : ''} ${open ? 'is-open' : ''}" id="row-${t.id}" data-fold="dec:${t.id}">
           <div class="dec-top" data-lp="t:${t.id}">
             <div class="dec-icon">${icon}</div>
             <div class="dec-main">
@@ -13157,6 +13194,7 @@
     /* 🧩 Problem Workspace page (Tahsin, Dec 21, 2026): the heart of the app, so it gets its own bottom tab
        (since Dec 31, 2026 the only place that lists problems: the copy on Identity is gone)
        and a calm, premium look. Each problem card shows its goal, today's progress, how it moved, and the next step. */
+    let pbUnOpen = false;
     function renderProblemsPage() {
       const box = document.getElementById('pbPageBox');
       if (!box) return;
@@ -13167,7 +13205,13 @@
       const arch = state.problems.filter(x => x.archived);
       const unnamed = livePromises().filter(p => !findProblem(p.problemId));
       const paths = live.reduce((a, x) => a + pbResources(x).filter(r => !r.item.archived).length, 0);
+      // One card in full, the top one unless he opens another; the rest are names
+      const pbAt = live.some(x => x.id === uxAt.prob) ? uxAt.prob : open.length ? open[0].id : '';
       const card = x => {
+        if (x.id !== pbAt) return `
+          <button type="button" class="pbx-card pbx-row ${x.status === 'solved' ? 'solved' : x.paused ? 'paused' : 'active'} ${x.status === 'solved' ? '' : 'pk-sortable'}" data-sk="x:${x.id}" data-fold="prob:${x.id}" onclick="uxUnfold('prob', '${x.id}', this)" aria-expanded="false">
+            <span class="pbx-name">${pullDot(x.goalId)}${esc(x.name)}</span>${pbNeedsCheck(x) ? '<span class="pbx-chk">Check</span>' : ''}<i class="fold-i" aria-hidden="true">▾</i>
+          </button>`;
         const c = lastProbCheck(x);
         const res = pbResources(x).map(r => Object.assign(r, { st: pbStatus(r) }));
         const liveRes = res.filter(r => !r.item.archived);
@@ -13182,7 +13226,7 @@
         const pct = st === 'solved' ? 100 : pg.pct;
         const next = st === 'active' ? problemReading(x).t.replace(/<[^>]+>/g, '') : '';
         return `
-          <button type="button" class="pbx-card ${st} ${st === 'solved' ? '' : 'pk-sortable'}" data-sk="x:${x.id}" onclick="openProblem('${x.id}')">
+          <button type="button" class="pbx-card ${st} ${st === 'solved' ? '' : 'pk-sortable'}" data-sk="x:${x.id}" data-fold="prob:${x.id}" onclick="openProblem('${x.id}')">
             <span class="pbx-top"><span class="pbx-name">${pullDot(x.goalId)}${esc(x.name)}</span>${pill}</span>
             ${x.outcome ? `<span class="pbx-out"><em>Goal</em>${esc(x.outcome)}</span>` : ''}
             <span class="pbx-bar"><span style="width:${pct}%"></span></span>
@@ -13190,7 +13234,7 @@
             ${next ? `<span class="pbx-next">→ ${next}</span>` : ''}
           </button>`;
       };
-      const sorted = (l, k) => `${l.length > 1 && k === 'active' ? '<div class="pbx-hint">Hold a card and drag it. Most important on top.</div>' : ''}<div class="pk-sort-list" data-sl="pb:${k}">${l.map(card).join('')}</div>`;
+      const sorted = (l, k) => `${l.length > 1 && k === 'active' ? '<div class="pbx-hint">Tap a name to open it · hold and drag, most important on top</div>' : ''}<div class="pk-sort-list" data-sl="pb:${k}">${l.map(card).join('')}</div>`;
       const sec = (label, n) => `<div class="pbx-sec"><span>${label}</span><i>${toBn(n)}</i></div>`;
       box.innerHTML = `
         <div class="pbx">
@@ -13208,7 +13252,7 @@
             : fmEmpty('What is in your way?', 'Name a problem in a few words. Then link promises, tasks and decisions to it, and watch it shrink.', 'Sleep · Phone at night', { night: true, e: '🧩', b: '＋ Name your first problem', fn: 'openNewProblem()' })}
           ${open.length ? sec('Active', open.length) + sorted(open, 'active') : ''}
           ${paused.length ? sec('Paused', paused.length) + sorted(paused, 'paused') : ''}
-          ${unnamed.length ? sec(`Promises without a problem`, unnamed.length) + unnamed.map(p => `<button type="button" class="pbx-un" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><b>Name it →</b></button>`).join('') : ''}
+          ${unnamed.length ? `<details class="pbx-fold" ${pbUnOpen ? 'open' : ''} ontoggle="pbUnOpen=this.open"><summary>🌱 Promises without a problem<i>${toBn(unnamed.length)} ▾</i></summary>` + unnamed.map(p => `<button type="button" class="pbx-un" onclick="openPromiseEdit('${p.id}', 'probName')"><span>${getStage(p).icon} ${esc(p.title)}</span><b>Name it →</b></button>`).join('') + '</details>' : ''}
           ${solved.length ? sec('Solved', solved.length) + solved.map(card).join('') : ''}
           ${arch.length ? `<div class="pbx-arch">🗄 Archived · tap to restore<br/>${arch.map(x => `<button type="button" onclick="restoreProblem('${x.id}')">${esc(x.name)} ↺</button>`).join('')}</div>` : ''}
           <div class="pbx-quote">“One of the really tough things is figuring out what questions to ask. Once you figure out the question, then the answer is relatively easy.”<span>— Elon Musk</span></div>
@@ -14575,16 +14619,26 @@
             <div class="gl-focus-t">Name the Pulls that deserve your attention, then rank them. #1 leads until you decide your Vital Few.</div>
           </div>`;
       }
+      const plAt = act.some(g => g.id === uxAt.pull) ? uxAt.pull : act.length ? act[0].id : '';
       const cards = act.map((g, i) => {
         const dt = goalDateText(g);
         const wk = goalWeek(g);
         const isF = t && t.g.id === g.id;
+        // One card in full, #1 unless he opens another; the rest are one line each
+        if (g.id !== plAt) return `
+          <div class="gl-card pl-card pl-row pk-sortable" data-sk="g:${g.id}" data-fold="pull:${g.id}" style="--pc:${pullColor(g)}" onclick="uxUnfold('pull', '${g.id}', this)" role="button" aria-expanded="false">
+            <span class="pl-rank" style="${pullFill(g)}">${toBn(i + 1)}</span>
+            <span class="pl-nm">${esc(g.title)}</span>
+            ${isF ? '<span class="pl-now">◉ Today</span>' : ''}
+            <i class="fold-i" aria-hidden="true">▾</i>
+            <span class="pk-handle sm" aria-label="Drag to reorder" onclick="event.stopPropagation()">⠿</span>
+          </div>`;
         const nLinks = pullLinkCount(g);
         const row = W.rows.find(r => r.g.id === g.id);
         const share = row ? pullShare(row.n, W.total) : 0;
         const color = pullColor(g);
         return `
-          <div class="gl-card pl-card pk-sortable ${isF ? 'is-focus' : ''}" data-sk="g:${g.id}" style="--pc:${color}" onclick="openGoal('${g.id}')">
+          <div class="gl-card pl-card pk-sortable ${isF ? 'is-focus' : ''}" data-sk="g:${g.id}" data-fold="pull:${g.id}" style="--pc:${color}" onclick="openGoal('${g.id}')">
             <div class="gl-top">
               <span class="pl-rank" style="${pullFill(g)}">${toBn(i + 1)}</span>
               <div class="gl-name">${esc(g.title)}</div>
@@ -14620,7 +14674,7 @@
             </div>
           </div>
           ${act.length ? `
-            <div class="pl-cap">Ranked · long-press ⠿ to reorder · ◉ = Today’s Pull</div>
+            <div class="pl-cap">Ranked · tap a name to open it${act.length > 1 ? ' · drag ⠿ to reorder' : ''}</div>
             <div class="gl-list pk-sort-list" data-sl="goals">${cards}</div>` : fmEmpty('Start with three to five Pulls', 'Put the one that deserves the most attention at #1, then tie your promises, decisions and problems to them.', 'Deen · AMC · Family · My book · Health', { e: '🧲', b: '＋ Name your #1 Pull', fn: 'openGoal()' })}
           ${gpNoPullHtml()}
           ${won.length ? `
