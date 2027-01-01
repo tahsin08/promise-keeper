@@ -3433,8 +3433,16 @@
     /* Situational cards: at most three, the rest behind one line */
     .ux-more { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin: 0 0 10px; border: 1px dashed var(--l-d8cba8); border-radius: 14px; background: transparent; color: var(--i-navy); font: 700 0.84rem/1.2 inherit; font-family: inherit; cursor: pointer; }
     .ux-more span { color: var(--gold); }
-    #uxFoldBtn { flex-direction: column; gap: 2px; padding: 8px 14px; }
-    #uxFoldBtn small { max-width: 100%; font-size: 0.75rem; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* A folded part: its name, what is in it, and one tap to open it */
+    .ux-fold { justify-content: space-between; gap: 12px; min-height: 58px; padding: 9px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); text-align: left; }
+    .ux-fold.hidden { display: none; }
+    .ux-fold > span { flex: 1; min-width: 0; color: inherit; }
+    .ux-fold b { display: block; font-size: 0.95rem; font-weight: 800; line-height: 1.35; }
+    .ux-fold small { display: block; margin-top: 1px; font-size: 0.78rem; font-weight: 600; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+    .ux-fold small em { font-style: normal; font-weight: 800; color: var(--i-8a6518); }
+    .ux-fold > i { flex-shrink: 0; font-style: normal; font-size: 1rem; color: var(--gold); }
+    .ux-fold.open { min-height: 48px; background: transparent; border-style: dashed; }
+    #uxFold > .ux-review { margin-top: 16px; }
     /* ◆ Today's Vital Few: the one dark, prominent card on Today. Always on navy, in the light and the dark look */
     :root { --vf-t: #ffffff; --vf-m: #b4c0d6; --vf-d: #8d9cb8; --vf-ln: rgba(255, 255, 255, 0.11); --vf-in: rgba(255, 255, 255, 0.08); --vf-gl: rgba(212, 166, 72, 0.45); --vf-ok: #2c8a5b; }
     .vf { background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); border: 1px solid var(--vf-gl); border-radius: 20px; padding: 14px 14px 8px; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(15, 29, 54, 0.18); color: var(--vf-t); }
@@ -3497,6 +3505,8 @@
     .vf-in button { flex-shrink: 0; min-width: 62px; min-height: 50px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--gold-bright), var(--s-gold)); color: var(--navy); font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; }
     .vf-pk { margin-top: 10px; font-size: 0.78rem; font-weight: 600; color: var(--vf-m); }
     .vf-pk > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .vf-add > .vf-l { margin-top: 8px; border-top: none; }
+    .vf-add > .vf-l + .vf-pk { margin-top: 0; }
     .vf-pk button { max-width: 100%; min-height: 48px; padding: 6px 13px; border-radius: 14px; border: 1px solid var(--vf-ln); background: var(--vf-in); color: var(--vf-t); font-family: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; line-height: 1.3; overflow-wrap: anywhere; cursor: pointer; }
     .vf-pk button i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
     .vf-pk button.on { border-color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--gold-bright); }
@@ -3885,26 +3895,16 @@
       <!-- আজকের রাত: ঢুকেই প্রমিস (তাহসিন, ২০ ডিসেম্বর ২০২৬)। বাকি সব নিচে, এক লাইনের ঢোকার পথ হয়ে। -->
       <section id="tab-today">
         <!-- 🧭 Focus Loop: the one next step, by time of day (Tahsin, Dec 21, 2026) -->
-        <!-- ✦ UI/UX redesign (Tahsin, Dec 22, 2026): three bands. Now (hero + at most 3 situational cards) ·
-             Today's commitments · Review (Attention Map and quiet links). Nothing removed, only moved. -->
+        <!-- Since Jan 2, 2027: Today's Vital Few · Today's commitments · Show more (cards, Today's Pull, Attention Map, tools).
+             Nothing removed, only folded. -->
         <div class="ux-band ux-now" id="uxBandNow">
           <!-- ◆ Today's Vital Few: the decisions made today, first thing on opening (Tahsin, Dec 30, 2026) -->
           <div id="vfBox"></div>
-          <!-- ✦ Situational cards: decide-by, unlogged hours, reports, backup (most urgent first, at most 3) -->
-          <div id="fmTodayContainer"></div>
-          <!-- Today's Pull and the rest of the cards: folded by Show less, back with Show more. The choice stays (ux.less) -->
-          <div id="uxFold">
-          <div class="ux-hero" id="uxHero">
-            <!-- 🧲 Today's Pull (Tahsin, Dec 21, 2026) -->
-            <div id="goalLineContainer"></div>
-            <!-- 🧭 Focus Loop: the one next step, by time of day -->
-            <div id="nextStepContainer"></div>
-          </div>
-          <div class="ux-more-box" id="uxRest"></div>
-          </div>
-          <button type="button" class="ux-more" id="uxFoldBtn" onclick="uxFoldToggle()"></button>
         </div>
-        <div class="ux-band ux-commit">
+        <!-- One main act (Hick's law, Tahsin, Jan 2, 2027): until today's first decision is chosen, the promises wait behind
+             this one line. One tap opens them, and they stay open for the day (ux.prom) -->
+        <button type="button" class="ux-more ux-fold" id="uxPromBtn" onclick="uxPromOpen()"></button>
+        <div class="ux-band ux-commit" id="uxCommit">
         <div class="ux-bh">Today’s commitments</div>
         <div id="sectorSwitchContainer"></div>
         <div id="yesterdayReminderContainer"></div>
@@ -3923,11 +3923,24 @@
         <div id="homeReminderContainer"></div>
         <div id="entryNoteContainer"></div>
         </div>
-        <div class="ux-band ux-review" id="uxBandReview">
-          <div class="ux-bh" id="uxReviewHead">Review</div>
-          <!-- 🧭 Attention Map (moved here from the top, Dec 22, 2026) -->
-          <div id="pullMapContainer"></div>
-          <div id="uxReviewLinks"></div>
+        <!-- Everything else: folded by Show less, back with Show more. The choice stays (ux.less) -->
+        <button type="button" class="ux-more ux-fold" id="uxFoldBtn" onclick="uxFoldToggle()"></button>
+        <div id="uxFold">
+          <!-- ✦ Situational cards: decide-by, unlogged hours, reports, backup (most urgent first) -->
+          <div id="fmTodayContainer"></div>
+          <div class="ux-hero" id="uxHero">
+            <!-- 🧲 Today's Pull (Tahsin, Dec 21, 2026) -->
+            <div id="goalLineContainer"></div>
+            <!-- 🧭 Focus Loop: the one next step, by time of day -->
+            <div id="nextStepContainer"></div>
+          </div>
+          <div class="ux-more-box" id="uxRest"></div>
+          <div class="ux-band ux-review" id="uxBandReview">
+            <div class="ux-bh" id="uxReviewHead">Review</div>
+            <!-- 🧭 Attention Map (moved here from the top, Dec 22, 2026) -->
+            <div id="pullMapContainer"></div>
+            <div id="uxReviewLinks"></div>
+          </div>
         </div>
       </section>
 
@@ -4491,7 +4504,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2026-12-31.93'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.1'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5445,7 +5458,9 @@
     }
 
 
-    function switchSector(sec) {
+    // quiet: on the way to something else on Today, so folded promises stay folded
+    function switchSector(sec, quiet) {
+      if (!quiet && !PLAN_SECTORS.includes(sec)) state.ux.prom = getLocalTodayISO();
       sortMode = false;
       expandedKey = null;
       if (sec === 'intent' || sec === 'auto') { bmMode = sec; bmDate = ''; sec = 'modes'; }
@@ -10489,6 +10504,7 @@
       state.activePromiseId = np.id;
       expandedKey = null;
       currentSector = 'habit';
+      state.ux.prom = getLocalTodayISO(); // the new one is in sight on Today
       sortMode = false;
       saveState();
       const fromProb = !!npFor && !!pr;
@@ -10647,10 +10663,19 @@
       return i ? i.t : 'Back';
     }
 
+    let uxAt = {}; // which one of the folded rows is open on this page: { pull, prob, dec }; none chosen = the first one
+    // Open one folded row in place: the others fold, and the row stays under his finger
+    function uxUnfold(kind, id, el) {
+      const top = el.getBoundingClientRect().top;
+      uxAt[kind] = id;
+      renderAll();
+      const now = document.querySelector(`[data-fold="${kind}:${id}"]`);
+      if (now) window.scrollBy(0, now.getBoundingClientRect().top - top);
+    }
     function switchTab(tab, btn, fromHistory) {
       // Intention, Automate and Inbox live on Today (Habit Builder); old links still land there
       if (tab === 'auto') { bmMode = 'auto'; bmDate = ''; tab = 'modes'; } // the old Automatic page is the Automate tab now
-      if (tab === 'modes' || tab === 'cinbox') { homeSector = tab === 'modes' ? 'modes' : 'inbox'; tab = 'today'; }
+      if (tab === 'modes' || tab === 'cinbox') { homeSector = tab === 'modes' ? 'modes' : 'inbox'; state.ux.prom = getLocalTodayISO(); tab = 'today'; }
       if (!document.getElementById(`tab-${tab}`)) tab = 'today';
       if (tab === 'plan') { if (!PLAN_SECTORS.includes(currentSector)) currentSector = planSector; planSector = currentSector; }
       else if (tab === 'today') { if (PLAN_SECTORS.includes(currentSector)) planSector = currentSector; currentSector = HOME_SECTORS.includes(homeSector) ? homeSector : 'habit'; }
@@ -10665,6 +10690,7 @@
         }
       }
       if (tab !== currentTab || !['today', 'plan'].includes(tab)) sortMode = false;
+      if (tab !== currentTab) { uxPeek = false; uxAt = {}; } // a page opens with its one main thing again
       currentTab = tab;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       const sec = document.getElementById(`tab-${tab}`);
@@ -11260,7 +11286,7 @@
       closeFacDrawer(true);
       pkFromDrawer = true;
       try {
-        if (code === 'today') { homeSector = 'habit'; switchSector('habit'); }
+        if (code === 'today') { homeSector = 'habit'; switchSector('habit', true); }
         else if (code === 'guide') switchTab(code);
         else if (code.startsWith('fac:')) {
           const k = code.slice(4);
@@ -17642,9 +17668,10 @@
     /* =====================================================================
        ✦ UI/UX redesign (Tahsin, Dec 22, 2026), by his 12 principles and five screen questions
        (clarity, priority, effort, predictability, control). Nothing is removed: things move, fold or get re-styled.
-       1 Today: the decisions of the day first (“◆ Today's Vital Few”, Dec 30, 2026), then Today's Pull + the next step in a quieter card
-       2 Today in three bands: Now · Today's commitments · Review; Pull colour as a strip on linked cards
-       3 At most 3 situational cards on Today (most urgent first); Show less folds the rest together with Today's Pull (ux.less).
+       1 Today: the decisions of the day first (“◆ Today's Vital Few”, Dec 30, 2026)
+       2 Since Jan 2, 2027 (Hick's law: one main act on each page, the rest one tap away): the promises open when a decision is chosen,
+         or by their own line (ux.prom); Pull colour as a strip on linked cards
+       3 Situational cards (most urgent first), Today's Pull, the next step, the Attention Map and the tools are under Show more (ux.less).
          ☰: each faculty shows up to 5 main parts, the rest under "More"; the utility list is folded
        4 Text labels beside icons whose meaning is not obvious (＋ Add, ⚡ Open loop, 🚪 Paused, ↩ Fast)
        5 Progressive disclosure: “What the app shows” in Settings decides (see there)
@@ -17671,7 +17698,10 @@
       u.text = [0, 1, 2].includes(u.text) ? u.text : 0;
       if (!isObj(u.archSeen)) u.archSeen = {};
       u.init = !!u.init;
-      u.less = !!u.less; // Today’s Pull and the later cards are folded (Show less), until Show more
+      // Everything under the promises is folded (Show less) until Show more. Folded once for everyone when that became the rule (Jan 2, 2027)
+      u.less = u.fold1 ? !!u.less : true;
+      u.fold1 = true;
+      if (typeof u.prom !== 'string') u.prom = ''; // the day he opened the promises before choosing a decision
       if (fresh && s.setupCompleted) {
         // An existing user: count the days already marked, so what they have been using stays in view
         const days = new Set();
@@ -17720,26 +17750,58 @@
       const main = cards.filter(c => !svLater(c)).slice(0, svView() === 'stage' ? 1 : 3), box = document.getElementById('uxRest');
       box.innerHTML = '';
       cards.filter(c => !main.includes(c)).forEach(c => box.appendChild(c));
+      uxPromDraw();
       uxFoldDraw();
     }
-    // Show less folds Today's Pull and the later cards; Show more brings them back. It stays as he left it (Tahsin, Dec 30, 2026)
+    /* One main act on Today (Hick's law; Tahsin, Jan 2, 2027: “সব পাতায় বসাও”). First the Vital Few alone; the promises open when a
+       decision is chosen, or with one tap on their line, so a ✓ or ✗ never waits for a decision. All the rest is under Show more.
+       Show more stays as he left it (his choice, Dec 30, 2026); uxPeek opens it only for now, when something inside was asked for. */
+    let uxPeek = false;
+    function uxFoldLine(title, sub, open) { return `<span><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><i aria-hidden="true">${open ? '▴' : '▾'}</i>`; }
+    function uxPromShown() { return sortMode || state.ux.prom === getLocalTodayISO() || vfItems().length > 0; }
+    function uxPromOpen() { state.ux.prom = getLocalTodayISO(); saveState(); uxPromDraw(); }
+    function uxPromDraw() {
+      const btn = document.getElementById('uxPromBtn'), open = uxPromShown();
+      document.getElementById('uxCommit').classList.toggle('hidden', !open);
+      btn.classList.toggle('hidden', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) return;
+      const live = dailyPromises(), hc = getHabitTodayCounts(), simple = state.fm.simple, bm = simple ? 0 : fdCounts().bmLeft;
+      const late = live.filter(p => { const d = getDiffDays(p.startDate); return d >= 1 && d <= NIGHTS && !p.nights[d - 1].status; }).length;
+      const sub = [
+        late ? '<em>Last night is not marked yet</em>' : '',
+        live.some(getShrinkNeed) ? '<em>One asks to be made smaller</em>' : '',
+        live.some(isReviewReady) ? '<em>One is ready for its review</em>' : '',
+        bm ? `${toBn(bm)} ${bm === 1 ? 'intention' : 'intentions'} to mark` : ''
+      ].filter(Boolean);
+      btn.innerHTML = uxFoldLine(`🌱 Promises${hc.pending ? ` · ${toBn(hc.pending)} to mark` : hc.active ? ' · all marked ✓' : ''}`, sub.join(' · ') || (simple ? '' : 'With Intention, Automate and Inbox'), false);
+    }
+    function uxMoreShown() { return uxPeek || !state.ux.less; }
+    const UX_NAMES = [['.f3-card.due', '<em>A paused decision is back today</em>'], ['.lk-c', 'Weekly look back'], ['.fm-hs', 'Hours to log'], ['.f3-chk:not(.rv)', 'A decision to check'], ['.f3-chk.rv', 'Fast decisions'], ['.rep:not(.f2-stc)', 'Weekly Report'], ['.f2-stc', 'Attention Story'], ['.bk', 'Weekly backup']];
     function uxFoldDraw() {
-      const less = state.ux.less, hero = document.getElementById('uxHero'), rest = document.getElementById('uxRest').children.length, btn = document.getElementById('uxFoldBtn');
-      const has = !!hero && !hero.classList.contains('hidden');
-      document.getElementById('uxFold').classList.toggle('hidden', less);
-      btn.classList.toggle('hidden', sortMode || (!has && !rest));
-      btn.setAttribute('aria-expanded', String(!less));
-      const nx = less && !state.fm.simple ? guideNext() : null;
-      const inside = [has ? 'Today’s Pull' : '', nx ? esc(nx.s.t) : '', rest ? `${toBn(rest)} more` : ''].filter(Boolean).join(' · ');
-      btn.innerHTML = less ? `<b>Show more <span>▾</span></b>${inside ? `<small>${inside}</small>` : ''}` : '<b>Show less <span>▴</span></b>';
+      const open = uxMoreShown(), btn = document.getElementById('uxFoldBtn'), hero = document.getElementById('uxHero');
+      document.getElementById('uxFold').classList.toggle('hidden', sortMode || !open);
+      btn.classList.toggle('hidden', !!sortMode);
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) { btn.innerHTML = uxFoldLine('Show less', '', true); return; }
+      const simple = state.fm.simple, nx = simple ? null : guideNext();
+      const cards = simple ? [] : UX_NAMES.filter(x => document.querySelector(['#fmTodayContainer', '#uxRest'].map(p => `${p} > ${x[0]}`).join())).map(x => x[1]);
+      const due = svView() === 'stage' ? svDue().filter(x => x.id === 'task').map(x => `${toBn(x.n)} ${x.n === 1 ? 'task' : 'tasks'}`) : [];
+      const all = cards.concat(nx ? esc(nx.s.t) : [], hero && !hero.classList.contains('hidden') ? 'Today’s Pull' : [], due, simple ? [] : 'Attention Map', 'Day Close');
+      const top = all.filter((x, i) => all.indexOf(x) === i);
+      btn.innerHTML = uxFoldLine('Show more', top.slice(0, 4).join(' · ') + (top.length > 4 ? ` · +${toBn(top.length - 4)}` : ''), false);
     }
     function uxFoldToggle() {
-      state.ux.less = !state.ux.less;
+      const open = uxMoreShown(), btn = document.getElementById('uxFoldBtn');
+      state.ux.less = open;
+      uxPeek = false;
       saveState();
       uxFoldDraw();
-      const box = document.getElementById('vfBox');
-      if (state.ux.less && box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (open && btn.getBoundingClientRect().top < 90) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+    // Something inside Show more was asked for by name (☰, Search, the manual)
+    function uxMorePeek() { uxPeek = true; uxFoldDraw(); }
 
     /* ---------- 1 & 2. Today hero, bands, Pull colour strips ---------- */
     function uxDecorateToday() {
@@ -17748,7 +17810,7 @@
         const has = ['goalLineContainer', 'nextStepContainer'].some(id => { const e = document.getElementById(id); return e && e.children.length; });
         hero.classList.toggle('hidden', !has);
       }
-      uxFoldDraw();
+      uxPromDraw();
       const rv = document.getElementById('uxReviewLinks');
       if (rv) {
         const link = (fn, e, t, d) => `<button type="button" class="ux-rl" onclick="${fn}"><span>${e}</span><b>${t}</b><small>${d}</small></button>`;
@@ -17757,6 +17819,7 @@
       }
       const band = document.getElementById('uxBandReview');
       if (band) band.classList.toggle('hidden', !!sortMode || (!document.getElementById('pullMapContainer').children.length && !(rv && rv.children.length)));
+      uxFoldDraw();
       uxStrips(document.getElementById('tab-today'));
     }
     // A linked Pull's colour becomes a strip on the card's left edge (Gestalt: similarity)
@@ -18361,7 +18424,8 @@
         case 'd_map':
           pullMapOpen = true;
           guideSetTick('d_map', true);
-          switchSector('habit');
+          switchSector('habit', true);
+          uxMorePeek();
           guideScrollTo('pullMapContainer', 120);
           break;
         case 'w_look': switchTab('weekrep'); break;
@@ -18990,7 +19054,7 @@
 
     /* ---------- opening a tool, from ☰, Today or Search ---------- */
     function svAct(id) {
-      if (id === 'map') { pullMapOpen = true; guideSetTick('d_map', true); switchSector('habit'); guideScrollTo('pullMapContainer', 120); }
+      if (id === 'map') { pullMapOpen = true; guideSetTick('d_map', true); switchSector('habit', true); uxMorePeek(); guideScrollTo('pullMapContainer', 120); }
       else if (id === 'deep') { openFocus(); if (!state.fm.focus.run) { fmFoc.min = 45; renderFocus(); } }
       else if (id === 'vital') vfGo();
       else { const i = svItem(id); if (i) facAct(i); }
@@ -19116,7 +19180,7 @@
       const chip = (id, k) => { const i = svItem(id); return `<button type="button" class="sv-chip" onclick="svAct('${id}')">${i.e} ${i.t}${k ? `<i>${toBn(k)}</i>` : ''}</button>`; };
       const two = `<button type="button" onclick="openNight()">🌙 Day Close</button><button type="button" onclick="svOthers()">▦ All other tools</button>`;
       if (svView() === 'simple') return `<div class="sv-two" style="margin-top:0;">${two}</div>`;
-      const shown = document.querySelector('#uxBandNow .f3-card, #uxBandNow .f3-chk');
+      const shown = document.querySelector('#uxFold .f3-card, #uxFold .f3-chk');
       const due = svDue().filter(x => !svPinned(x.id) && !((x.id === 'decj' || x.id === 'openMMLibrary') && shown)), kept = svKept().filter(id => id !== 'map');
       return `
         ${due.length ? `<div class="sv-chips"><em>Due today</em>${due.map(x => chip(x.id, x.n)).join('')}</div>` : ''}
@@ -19192,10 +19256,10 @@
       });
     }
     const VF_TOP = 3;
-    let vfAddOpen = false, vfAllOpen = false, vfAim = '', vfS = null, vfPlan = '', vfTask = '';
+    let vfAddOpen = false, vfAllOpen = false, vfHaveOpen = false, vfAim = '', vfS = null, vfPlan = '', vfTask = '';
     function vfRoll() {
       const v = state.vital, today = getLocalTodayISO();
-      if (v.iso !== today) { v.iso = today; v.order = []; v.off = []; vfAddOpen = vfAllOpen = false; vfPlan = vfTask = ''; }
+      if (v.iso !== today) { v.iso = today; v.order = []; v.off = []; vfAddOpen = vfAllOpen = vfHaveOpen = false; vfPlan = vfTask = ''; }
       return v;
     }
     function vfItems() {
@@ -19271,12 +19335,12 @@
     }
     function vfAddHtml(items) {
       const have = vfHave(items), draft = state.vital.draft;
-      const chips = have.map(h => `<button type="button" onclick="vfTake('${h.t.id}')">${h.left ? '↩' : '＋'} ${esc(fmCut(h.t.title, 60))}</button>`).join('');
+      const left = have.filter(h => h.left).length, chips = have.map(h => `<button type="button" onclick="vfTake('${h.t.id}')">${h.left ? '↩' : '＋'} ${esc(fmCut(h.t.title, 60))}</button>`).join('');
       return `
         <div class="vf-add ${draft.trim() ? 'typing' : ''}" id="vfAdd">
           <div class="vf-in"><input type="text" id="vfInput" maxlength="200" value="${esc(draft)}" oninput="vfType(this.value)" onblur="saveState()" onkeydown="if(event.key==='Enter'){event.preventDefault();vfWrite();}" placeholder="One line, as an action" aria-label="A decision for today" enterkeyhint="done" /><button type="button" onmousedown="event.preventDefault()" onclick="vfWrite()">Add</button></div>
           ${aimAny() ? `<select id="vfAim" class="vf-aim" aria-label="What is this for? Optional" onchange="vfAim=this.value">${aimOptions(vfAim, 'What is this for? (optional)')}</select>` : ''}
-          ${chips ? `<div class="vf-pk vf-have">${have[0].left ? 'Left unfinished, or already in your tasks' : 'Or choose from your tasks'}<div>${chips}</div></div>` : ''}
+          ${chips ? `<button type="button" class="vf-l vf-have" onmousedown="event.preventDefault()" onclick="vfHaveOpen=!vfHaveOpen; vfRender(true);" aria-expanded="${vfHaveOpen}"><span>${[left ? `↩ <b>${toBn(left)} left unfinished</b>` : '', have.length > left ? `${left ? '' : 'Or choose from '}<b>${toBn(have.length - left)}</b> in your tasks` : ''].filter(Boolean).join(' · ')}</span><i>${vfHaveOpen ? '▴' : '▾'}</i></button>${vfHaveOpen ? `<div class="vf-pk vf-have"><div>${chips}</div></div>` : ''}` : ''}
         </div>`;
     }
     function vfRender(force) {
@@ -19307,7 +19371,7 @@
     }
     function vfAddStart() { vfAddOpen = true; vfPlan = ''; vfRender(true); const i = document.getElementById('vfInput'); if (i) i.focus(); }
     function vfGo() {
-      switchSector('habit');
+      switchSector('habit', true);
       setTimeout(() => { const b = document.getElementById('vfBox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (!document.getElementById('vfInput')) vfAddStart(); else document.getElementById('vfInput').focus({ preventScroll: true }); }, 120);
     }
     function vfType(v) {
@@ -19326,7 +19390,7 @@
     // Decided: its plan opens at once, with the cursor on the first task. Leaving it empty is fine
     function vfAfterAdd(key) {
       const n = vfItems().length;
-      vfAddOpen = false;
+      vfAddOpen = vfHaveOpen = false;
       vfPlan = key;
       vfTask = '';
       saveState();
