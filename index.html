@@ -3443,6 +3443,11 @@
     .ux-fold > i { flex-shrink: 0; font-style: normal; font-size: 1rem; color: var(--gold); }
     .ux-fold.open { min-height: 48px; background: transparent; border-style: dashed; }
     #uxFold > .ux-review { margin-top: 16px; }
+    .dz-step.nt-fold { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 10px 14px; font-family: inherit; color: var(--text); text-align: left; cursor: pointer; }
+    .nt-ft { flex: 1; min-width: 0; }
+    .nt-ft b { display: block; font-size: 0.95rem; font-weight: 800; color: var(--i-navy); line-height: 1.35; }
+    .nt-ft small { display: block; font-size: 0.78rem; color: var(--muted); }
+    .nt-nx { margin-top: 14px; }
     /* One line for each of the others: a Pull, a problem, a decision */
     .fold-i { flex-shrink: 0; font-style: normal; font-size: 0.95rem; color: var(--gold); }
     .gl-card.pl-row { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 8px 8px 14px; }
@@ -4188,12 +4193,21 @@
       <div class="kicker">A new 40-night journey</div>
       <h3 style="margin:0 0 10px; color:var(--i-navy);">New promise</h3>
       <div id="newPFrom"></div>
-      <label class="field-label">First night (start date)</label>
-      <input type="date" id="newPDate" />
-      <div id="newPPromiseForm"></div>
-      <label class="field-label">Bind to a ritual? <span class="field-sub">(optional)</span></label>
-      <select id="newPRitual"></select>
+      <label class="field-label" for="newPTitle">Name of the promise</label>
+      <input type="text" id="newPTitle" placeholder="e.g. Phone away / Read a book" />
+      <label class="field-label" for="newPWhen">When?</label>
+      <input type="text" id="newPWhen" placeholder="e.g. At 11 PM" />
       <div id="newPGoalWrap"></div>
+      <details class="settings-collapse pe-more" id="newPMore" style="margin:14px 0 12px;">
+        <summary><span>More<small id="newPMoreSub"></small></span></summary>
+        <div class="collapse-body">
+          <div id="newPPromiseForm"></div>
+          <label class="field-label">First night (start date)</label>
+          <input type="date" id="newPDate" />
+          <label class="field-label">Bind to a ritual? <span class="field-sub">(optional)</span></label>
+          <select id="newPRitual"></select>
+        </div>
+      </details>
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('addPromiseModal')">Cancel</button>
         <button type="button" class="btn btn-gold" onclick="createNewPromise()">✨ Start ✓</button>
@@ -4522,7 +4536,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.2'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.3'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5249,9 +5263,10 @@
 
     /* ================= প্রমিস ফর্ম (সেটআপ ও নতুন প্রমিস) ================= */
     // forX: made from inside a problem, so step 1 is already answered and is not asked again
-    function renderPromiseForm(pre, forX) {
+    // short: the New promise form, where name, time and Pull stand on top and this is the folded rest, all of it optional
+    function renderPromiseForm(pre, forX, short) {
       let n = 0;
-      const step = t => `<div class="step-label">${toBn(++n)} · ${t}</div>`;
+      const step = t => `<div class="step-label">${short ? '' : toBn(++n) + ' · '}${t}</div>`;
       return `
         ${forX ? `<input type="hidden" id="${pre}ProbName" /><input type="hidden" id="${pre}Problem" />` : `
         ${step('Which problem is this for?')}
@@ -5263,12 +5278,12 @@
         <input type="text" id="${pre}Solution" placeholder="e.g. Keep the phone away before sleep" />
         <div class="filter-line">Pick one that fixes many other things on its own.</div>
 
-        ${step('One tiny action from it')}
-        <label class="field-label">Short name for the promise</label>
-        <input type="text" id="${pre}Title" placeholder="e.g. Phone away / Read a book" />
+        ${step(short ? 'Where, what and how much' : 'One tiny action from it')}
+        ${short ? '' : `<label class="field-label">Short name for the promise</label>
+        <input type="text" id="${pre}Title" placeholder="e.g. Phone away / Read a book" />`}
         <div class="card-soft">
-          <label class="field-label">When?</label>
-          <input type="text" id="${pre}When" placeholder="e.g. At 11 PM" />
+          ${short ? '' : `<label class="field-label">When?</label>
+          <input type="text" id="${pre}When" placeholder="e.g. At 11 PM" />`}
           <label class="field-label">Where?</label>
           <input type="text" id="${pre}Where" placeholder="e.g. Outside the bedroom" />
           <label class="field-label">What, and how much?</label>
@@ -10491,10 +10506,12 @@
       const forX = findProblem((prefill && prefill._for) || '');
       npFor = forX ? forX.id : '';
       if (forX) prefill = Object.assign({}, prefill, { ProbName: forX.name, _goal: validGoalId(forX.goalId) });
-      document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP', forX);
+      document.getElementById('newPPromiseForm').innerHTML = renderPromiseForm('newP', forX, true);
       resetPromiseForm('newP', prefill);
-      // From ＋ Add: the name sits further down, so say on top that his words came along
-      document.getElementById('newPFrom').innerHTML = forX ? `<div class="np-for"><span>🧩 For this problem</span><b>${esc(forX.name)}</b>${forX.note ? `<p>${esc(fmCut(forX.note, 160))}</p>` : ''}</div>` : prefill && prefill._q ? `<div class="hint-line" style="margin:0 0 12px;">“${esc(fmCut(prefill.Title, 60))}” is its name, in step 3.</div>` : '';
+      // What he brought along must be in sight: More opens when a folded field already holds his words
+      document.getElementById('newPMore').open = !!prefill && ['Problem', 'Solution', 'Where', 'What', 'IfThen', 'Rules'].some(f => String(prefill[f] || '').trim());
+      document.getElementById('newPMoreSub').textContent = `${forX ? '' : prefill && prefill.ProbName ? `🧩 ${prefill.ProbName}, ` : 'Problem, '}where, what and how much, if-then, rule for ✓, size check, start date, ritual`.replace(/^w/, 'W');
+      document.getElementById('newPFrom').innerHTML = forX ? `<div class="np-for"><span>🧩 For this problem</span><b>${esc(forX.name)}</b>${forX.note ? `<p>${esc(fmCut(forX.note, 160))}</p>` : ''}</div>` : '';
       document.getElementById('newPDate').value = getLocalTodayISO();
       document.getElementById('newPRitual').innerHTML =
         `<option value="">— Separate commitment —</option>` +
@@ -10503,8 +10520,9 @@
       // One choice, not two: a promise takes the Pull of its Problem
       document.getElementById('newPGoalWrap').innerHTML = xg
         ? `<input type="hidden" id="newPGoal" value="${xg.id}" /><div class="np-pull">🧲 Pull: <b>${pullDot(xg.id)}${esc(xg.title)}</b> <span>from this Problem</span></div>`
-        : goalPickerHtml('newPGoal', (prefill && prefill._goal) || '', '') + (take ? '<div class="hint-line" style="margin:6px 0 0;">Left empty, it takes the Pull of its Problem.</div>' : '');
+        : goalPickerHtml('newPGoal', (prefill && prefill._goal) || '', '') + (take ? '<div class="hint-line" style="margin:6px 0 0;">Left empty, it takes the Pull of its Problem (under More).</div>' : '');
       document.getElementById('addPromiseModal').classList.add('open');
+      document.querySelector('#addPromiseModal .modal-panel').scrollTop = 0;
     }
 
     function createNewPromise() {
@@ -11893,15 +11911,23 @@
 
 
     /* ---------- 🌙 দিন বন্ধের রুটিন (এক শিটে) ---------- */
-    let nt = { linkFor: '', linkQ: '', add: '' };
+    let nt = { linkFor: '', linkQ: '', add: '', step: 0 }; // step: the one step that is open; 0 = the first one not done yet
     function openNight() {
-      nt = { linkFor: '', linkQ: '', add: '' };
+      nt = { linkFor: '', linkQ: '', add: '', step: 0 };
       ['captureModal', 'identityModal'].forEach(closeModal);
       document.getElementById('nightModal').classList.add('open');
       renderNight(true);
     }
+    // Only the open step shows its content; the other two are one line, and any of them opens with a tap
+    function nightGo(n) { nt.step = n; renderNight(true); }
     function nightStep(num, title, sub, inner, opts) {
       opts = opts || {};
+      if (nt.step !== num) return `
+        <button type="button" class="dz-step nt-fold" onclick="nightGo(${num})" aria-expanded="false">
+          <span class="dz-num ${opts.ok ? 'ok' : ''}">${opts.ok ? '✓' : toBn(num)}</span>
+          <span class="nt-ft"><b>${title}</b>${opts.say ? `<small>${opts.say}</small>` : ''}</span>
+          <i class="fold-i" aria-hidden="true">▾</i>
+        </button>`;
       return `
         <div class="dz-step ${opts.cls || ''}" id="${opts.id || ''}">
           <div class="dz-step-head">
@@ -11910,6 +11936,7 @@
             ${opts.right || ''}
           </div>
           ${inner}
+          ${opts.next ? `<button type="button" class="btn btn-navy nt-nx" onclick="nightGo(${num + 1})">Next: ${opts.next} ›</button>` : ''}
         </div>`;
     }
     function renderNight(reset) {
@@ -12008,6 +12035,10 @@
       const marked = marksOk && act.length > 0, energy = !!state.energy[iso];
       const steps = [['Marks', marked || !act.length], ['Clear mind', loopsOk], ['Energy', energy]];
       const left = steps.filter(s => !s[1]).length;
+      if (!nt.step) nt.step = steps.findIndex(s => !s[1]) + 1 || 3;
+      const nMark = act.filter(p => p.nights[getDiffDays(p.startDate)].status).length, nOpen = inbox.length + od.length, nNext = brokenWithoutNext().length;
+      const say1 = act.length ? `${toBn(nMark)} of ${toBn(act.length)} marked` : 'Nothing to mark today';
+      const say2 = nOpen ? `${toBn(nOpen)} still open` : nNext ? 'The ✗ in step 1 has no time for tomorrow yet' : 'No open loops';
 
       const head = `
         <div class="sheet-head night-head">
@@ -12021,9 +12052,9 @@
 
       const body = `
         <div class="sheet-body">
-          ${nightStep(1, 'Today’s marks', '✓ or ✗ on each. ✗ is an event, not a verdict.', marksHtml, { ok: marked })}
-          ${nightStep(2, 'Clear your mind', 'Each loop closes once it has a place. First check whether it links to something older.', loopsHtml, { ok: loopsOk })}
-          ${nightStep(3, 'Did your energy go where you meant it to?', '', enNightHtml(iso) + journalHtml, { ok: energy })}
+          ${nightStep(1, 'Today’s marks', '✓ or ✗ on each. ✗ is an event, not a verdict.', marksHtml, { ok: marked, say: say1, next: 'clear your mind' })}
+          ${nightStep(2, 'Clear your mind', 'Each loop closes once it has a place. First check whether it links to something older.', loopsHtml, { ok: loopsOk, say: say2, next: 'your energy' })}
+          ${nightStep(3, 'Did your energy go where you meant it to?', '', enNightHtml(iso) + journalHtml, { ok: energy, say: { y: 'Yes', p: 'Partly', n: 'No' }[state.energy[iso]] || 'One tap' })}
         </div>`;
 
       const foot = `
@@ -14750,6 +14781,9 @@
           <input type="text" id="glfTitle" maxlength="160" value="${esc(ge.title)}" oninput="ge.title=this.value" placeholder="e.g. AMC · Family · My book · Health" />
         </div>
         ${gpEditHtml()}
+        <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${ge.more ? 'open' : ''} ontoggle="if (ge) ge.more = this.open; this.querySelectorAll('textarea.dz-ans').forEach(autoGrow)">
+          <summary><span>More<small>${isNew ? 'Why, colour, Today’s Pull, what else feeds it' : 'Why, colour, focus timer, Completed, Today’s Pull, what else feeds it, archive'}</small></span></summary>
+          <div class="collapse-body">
         ${mom}
         <div class="ed-sec">
           <label class="field-label" for="glfWhy">Why it deserves your attention <span class="field-sub">(optional)</span></label>
@@ -14779,7 +14813,9 @@
           ${behs.length || tasks.length || decs.length || probs.length ? '' : '<div class="hint-line">Nothing to tie yet.</div>'}
         </div>
         ${!isNew ? fsEditBtn('g', g.id) : ''}
-        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this Pull (links are kept)</button>` : ''}`;
+        ${!isNew ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goalArchive()">🗄 Archive this Pull (links are kept)</button>` : ''}
+          </div>
+        </details>`;
       keepScroll(panel, () => {
         panel.innerHTML = sheetHead('🧲 PULLS', isNew ? 'New Pull' : 'Edit Pull', PULL_QUOTE_SHORT, "closeModal('goalModal')") + `
           <div class="sheet-body">${body}</div>
@@ -19833,9 +19869,6 @@
       const x = r.aim[0] === 'x' && findProblem(r.aim.slice(2)), g = vfPull(r.gid), from = r.xs.map(y => y.key);
       if (to === 'p') {
         openAddPromiseModal({ Title: r.text, ProbName: x && !x.archived && x.status !== 'solved' ? x.name : '', _goal: g ? g.id : '', _lk: from });
-        // open at his own words: name, when, where and how much. The problem and the date are just above
-        const el = document.getElementById('newPTitle'), box = el.closest('.modal-panel');
-        box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 90;
       } else openBmEdit('', 'auto', { name: r.text.slice(0, 160), goalId: g ? g.id : '', lk: from });
     }
     // Called by the two editors when he saves: the decision remembers what it became. Gives back the state from before, for Undo
