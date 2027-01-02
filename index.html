@@ -2146,6 +2146,7 @@
     .std-ask .q { font-size: 0.92rem; font-weight: 800; color: var(--i-navy); line-height: 1.45; }
     .std-ask p { margin: 4px 0 0; font-size: 0.86rem; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
     .std-ask .lk-b button.go { border-color: var(--s-gold); background: var(--gold-soft); }
+    .gp-k .std-ask { margin: 0; padding: 0; border: none; background: none; }
     .std-pick { display: grid; gap: 7px; margin-top: 9px; }
     .std-pick button { min-height: 48px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; line-height: 1.4; cursor: pointer; overflow-wrap: anywhere; }
     .std-pick small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
@@ -4759,7 +4760,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.96'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.97'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -13200,14 +13201,62 @@
             ${q.even ? `<div class="std-sub"><em>Even when</em> ${esc(q.even)}</div>` : ''}
             ${q.low ? `<div class="std-sub"><em>⬇ Lower, for now. It was:</em> ${esc(q.low.line)}</div><div class="lk-b" style="grid-template-columns:1fr;"><button type="button" onclick="stdBack('${q.id}')">Bring it back</button></div>` : ''}
             ${w ? `<button type="button" class="std-by" onclick="${w.k === 'p' ? `openPromiseEdit('${w.o.id}')` : `openBmEdit('${w.o.id}')`}"><span>${w.e} <em>Kept by</em> ${esc(w.t)}</span><i>›</i></button>` : ''}
+            ${w && stdGoal(q) && q.fit === stdGoal(q).key ? `<div class="std-sub" style="margin-top:0;"><em>Leads to</em> ${esc(stdGoal(q).t)}</div>` : ''}
             ${stdAskHtml(q)}
           </div>`;
       }).join('');
     }
     // One question at a time, and only when there is one
     function stdAskHtml(q) {
-      if (stdWho(q)) return '';
+      const w = stdWho(q), G = w && stdGoal(q);
+      if (w && (q.low || stdNoAsk(q, w))) return '';
+      if (G && q.fit !== G.key) return `<div class="std-ask"><div class="q">Say I hold this for a month. Am I closer to my goal?</div><p>🎯 ${esc(G.t)}</p><div class="lk-b"><button type="button" onclick="stdFits('${q.id}')">Yes</button><button type="button" onclick="stdOpen('${stdFind(q.id).x.id}', '${q.id}', 'goal')">Not really</button></div></div>`;
+      if (w) return stdUpHtml(q);
       return `<div class="std-ask"><div class="q">What will keep it, day by day?</div>${stdPicking === q.id ? stdPickHtml(q) : `<div class="lk-b"><button type="button" class="go" onclick="stdPromise('${q.id}')">＋ New promise</button><button type="button" onclick="stdPick('${q.id}')">One I have ▾</button></div>`}</div>`;
+    }
+    // Worship is never measured, compared or asked to go up
+    function stdNoAsk(q, w) { return worshipText(q.line) || isWorship(w.o); }
+    /* Does it lead there? Ten minutes of watching swimming videos can be kept every day and never lead to swimming: the word the
+       goal needs (“swim”) is missing from it. So each standard is held against its Pull's goal once, and again when either changes */
+    function stdGoal(q) {
+      const w = stdWho(q), g = w && vfPull(w.o.goalId), t = g && (g.far || g.milestone);
+      return !t || stdNoAsk(q, w) ? null : { g, t, key: [g.id, t, q.line].join('|') };
+    }
+    function stdFits(id) {
+      const r = stdFind(id), G = r && stdGoal(r.q);
+      if (!G) return;
+      r.q.fit = G.key;
+      saveState();
+      renderAll();
+    }
+    /* One step up, never more at once: a wide gap with slow progress makes people stay away from a standard (Duval, Duval and
+       Mulilis 1992). Asked only after something real: it holds by itself now (Automate), or a milestone of its Pull was reached.
+       Each of these is asked about once; “It stays here” is a full answer */
+    function stdEvents(q) {
+      const w = stdWho(q), g = w && vfPull(w.o.goalId);
+      if (!w || stdNoAsk(q, w)) return [];
+      return (w.w === 'Automate' ? [{ k: 'a:' + w.o.id, t: 'It holds by itself now.' }] : [])
+        .concat(g ? g.reached.map((m, i) => ({ k: `m:${g.id}:${i}`, t: `🏁 Reached: ${m.text}`, iso: m.iso })).filter(m => m.iso && m.iso >= q.since) : []);
+    }
+    function stdSeen(q) { stdEvents(q).forEach(e => { if (!q.seen.includes(e.k)) q.seen.push(e.k); }); }
+    function stdUp(q) { const e = q.low ? [] : stdEvents(q).filter(e => !q.seen.includes(e.k)); return e[e.length - 1] || null; }
+    function stdUpHtml(q) {
+      const e = stdUp(q);
+      return !e ? '' : `<div class="std-ask"><div class="q">${esc(e.t)}</div><p>Does my standard go one small step up?</p><div class="lk-b"><button type="button" onclick="stdOpen('${stdFind(q.id).x.id}', '${q.id}', 'up')">One step up</button><button type="button" onclick="stdStay('${q.id}')">It stays here</button></div></div>`;
+    }
+    function stdStay(id) {
+      const r = stdFind(id);
+      if (!r) return;
+      const snap = JSON.stringify(state);
+      stdSeen(r.q);
+      saveState();
+      renderAll();
+      fmShowUndo('🛡 It stays here', snap);
+    }
+    // The same question in the weekly look back, one standard at a time
+    function stdLookHtml() {
+      const r = fmRepOff >= -1 && stdAll().find(({ q }) => stdUp(q));
+      return !r ? '' : `<div class="gp-k" id="stdLook"><h4>🛡 ${esc(r.q.line)}</h4>${stdUpHtml(r.q)}</div>`;
     }
     function stdPickHtml(q) {
       const list = dailyPromises().map(p => ({ k: 'p', id: p.id, t: p.title, e: '🎯' }))
@@ -13219,6 +13268,7 @@
       const o = stdOf(k, id);
       if (o && o !== q) o.by = null; // one practice keeps one standard
       q.by = { k, id };
+      stdSeen(q); // what happened before today is not news
       stdPicking = '';
     }
     function stdTie(sid, k, id) {
@@ -13301,10 +13351,11 @@
 
     /* ---------- the sheet: two lines. What it was, and the rest, wait under More ---------- */
     let stdE = null;
-    function stdOpen(xid, id) {
+    // why: '' | 'goal' = it does not lead to the goal | 'up' = one step up
+    function stdOpen(xid, id, why) {
       const r = id && stdFind(id), q = r && r.q;
       stdPicking = '';
-      stdE = { xid, id: q ? q.id : '', line: q ? q.line : '', even: q ? q.even : '', dir: '' };
+      stdE = { xid, id: q ? q.id : '', line: q ? q.line : '', even: q ? q.even : '', dir: why === 'up' ? 'up' : '', why: q && why || '' };
       document.getElementById('stdModal').classList.add('open');
       stdRender(true);
       if (!q) setTimeout(() => { const el = document.getElementById('stdLine'); if (el) el.focus(); }, 250);
@@ -13313,7 +13364,7 @@
     function stdSame(a, b) { return lkSame(a) === lkSame(b); }
     function stdMoved() { const r = stdE && stdE.id && stdFind(stdE.id); return !!r && !!stdE.line.trim() && !stdSame(r.q.line, stdE.line); }
     function stdDirHtml() {
-      return !stdMoved() ? '' : `<div class="std-dir" id="stdDirBox"><div class="q">Is the new line higher or lower?</div>${Object.keys(STD_DIR).map(k => `<button type="button" class="${stdE.dir === k ? 'on' : ''}" onclick="stdE.dir='${k}'; stdDirDraw()" aria-pressed="${stdE.dir === k}">${stdE.dir === k ? '✓ ' : ''}${STD_DIR[k]}</button>`).join('')}</div>`;
+      return !stdMoved() || stdE.why === 'up' ? '' : `<div class="std-dir" id="stdDirBox"><div class="q">Is the new line higher or lower?</div>${Object.keys(STD_DIR).map(k => `<button type="button" class="${stdE.dir === k ? 'on' : ''}" onclick="stdE.dir='${k}'; stdDirDraw()" aria-pressed="${stdE.dir === k}">${stdE.dir === k ? '✓ ' : ''}${STD_DIR[k]}</button>`).join('')}</div>`;
     }
     function stdDirDraw() { const el = document.getElementById('stdDir'); if (el) el.innerHTML = stdDirHtml(); }
     function stdHistHtml(q) {
@@ -13322,20 +13373,23 @@
     }
     function stdRender(reset) {
       const panel = document.getElementById('stdPanel'), x = findIdentity(stdE.xid), r = stdE.id && stdFind(stdE.id), q = r && r.q, w = q && stdWho(q);
+      const up = stdE.why === 'up', G = stdE.why === 'goal' && q && stdGoal(q);
+      const box = up ? `<div class="std-box">I hold this now<b>${esc(q.line)}</b></div>` : G ? `<div class="std-box">My goal<b>${esc(G.t)}</b>Which part of this goal is missing from the line below? Put it in, still small enough for the hardest day.</div>` : '';
       const ta = (k, id, ph) => `<textarea id="${id}" class="dz-ans" rows="1" maxlength="200" style="min-height:52px;" oninput="stdE.${k}=this.value; autoGrow(this)${k === 'line' ? '; stdDirDraw()' : ''}" placeholder="${ph}">${esc(stdE[k])}</textarea>`;
       keepScroll(panel, () => {
-        panel.innerHTML = sheetHead(`🛡 MY STANDARD${x ? ` · ${x.emoji} ${esc(x.name)}` : ''}`, q ? 'Edit my standard' : 'What do I refuse to go below?', q ? '' : 'A goal ends when you reach it. A standard stays.', "closeModal('stdModal')") + `
+        panel.innerHTML = sheetHead(`🛡 MY STANDARD${x ? ` · ${x.emoji} ${esc(x.name)}` : ''}`, up ? 'One small step up' : G ? 'Make it lead to my goal' : q ? 'Edit my standard' : 'What do I refuse to go below?', q ? '' : 'A goal ends when you reach it. A standard stays.', "closeModal('stdModal')") + `
           <div class="sheet-body">
+            ${box}
             <div class="ed-sec">
               <label class="field-label" for="stdLine">Never below</label>
               ${ta('line', 'stdLine', 'e.g. Speak 10 minutes without a pause')}
-              <div class="hint-line">So small that you can keep it on your hardest day. Doing more is always welcome.</div>
+              <div class="hint-line">${up ? 'Only a little more than now. It still has to hold on your hardest day.' : 'So small that you can keep it on your hardest day. Doing more is always welcome.'}</div>
               <label class="field-label" for="stdEven">Even when</label>
               ${ta('even', 'stdEven', 'e.g. I come home tired')}
               <div class="hint-line" style="margin-bottom:0;">The moment you usually let it drop.</div>
             </div>
             <div id="stdDir">${stdDirHtml()}</div>
-            ${q ? `
+            ${q && !up && !G ? `
             <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${stdE.more ? 'open' : ''} ontoggle="if (stdE) stdE.more = this.open">
               <summary><span>More<small>What keeps it, where it has been, another standard, archive</small></span></summary>
               <div class="collapse-body">
@@ -13357,7 +13411,8 @@
     }
     // A new line takes its place; the old one goes to “Where it has been”. A promise that carried the old line as its name follows
     function stdMove(q, line, even, dir) {
-      const today = getLocalTodayISO(), w = stdWho(q);
+      const today = getLocalTodayISO(), w = stdWho(q), G = stdGoal(q), fit = !!G && q.fit === G.key;
+      if (dir === 'up') stdSeen(q);
       if (dir !== 'same') {
         q.hist.push({ line: q.line, even: q.even, from: q.since, to: today, dir });
         q.since = today;
@@ -13366,6 +13421,8 @@
       if (w && w.k === 'p' && !w.o.automatic && stdSame(w.o.title, q.line)) w.o.title = line;
       q.line = line;
       q.even = even;
+      if (fit && dir === 'same') q.fit = stdGoal(q).key;
+      if (dir === 'up' && w && w.w === 'Automate') q.by = null; // the higher line does not run by itself yet: it asks what will keep it
     }
     function stdSave() {
       const x = stdE && findIdentity(stdE.xid), line = gpLine(stdE.line), even = gpLine(stdE.even);
@@ -21310,7 +21367,7 @@
     function lkHtml() {
       const W = lkWeek(fmRepOff), n = W.rows.length, open = W.rows.filter(r => !r.v).length, now = fmRepOff === 0;
       const left = W.left ? '<div class="lk-n" style="margin:6px 0 0;">Worship, and what is tied to it, is not asked about here.</div>' : '';
-      const head = gpLookHtml() + enWeekHtml(W.start, W.end) + '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
+      const head = gpLookHtml() + stdLookHtml() + enWeekHtml(W.start, W.end) + '<div class="fm-rep-h">◆ Which decisions brought a big result?</div>';
       const auto = lkAutoHtml();
       if (!n) return `<div class="lk" id="lkBox">${head}${fmEmpty(now ? 'No finished decision to look at yet' : 'No finished decision to look at in this week', 'What you tick in Today’s Vital Few and in Leap Decisions comes here.', '', { e: '◆' })}${left}${auto}</div>`;
       const made = lkMade(), top = lkAll || n <= LK_TOP + 1 ? W.rows : W.rows.slice(0, LK_TOP);
