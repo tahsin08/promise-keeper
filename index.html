@@ -4705,7 +4705,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.92'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.93'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5360,6 +5360,45 @@
     function mnArchItems(add) {
       state.money.log.filter(e => e.x).forEach(e => add(`Money, ${formatDateBn(e.d)}`, '💰', 'n:' + e.id, mnSay(e), `mnRestore('${e.id}')`, toISO(new Date(e.x))));
       state.money.places.filter(p => p.x).forEach(p => add('Money place', '💰', 'np:' + p.id, p.name, `mnRestorePlace('${p.id}')`, toISO(new Date(p.x))));
+    }
+
+    /* ---------- people: who owes whom ---------- */
+    let mnPpl = false, mnPplOld = false;
+    function mnPeopleHtml(C) {
+      const ppl = state.money.people.filter(x => C.net[x.id] !== undefined), open = ppl.filter(x => C.net[x.id]), even = ppl.filter(x => !C.net[x.id]);
+      open.sort((a, b) => C.net[b.id] - C.net[a.id]);
+      const sub = [C.owed ? `Owed to you ${mnTk(C.owed)}` : '', C.owe ? `You owe ${mnTk(C.owe)}` : ''].filter(Boolean).join(' · ') || (ppl.length ? 'All settled' : 'Nobody owes you anything');
+      const row = x => { const n = C.net[x.id]; return `<button type="button" class="mn-line" onclick="mnOpenPerson('${mnAttr(x.id)}')"><span><b>${esc(x.name)}</b><small>${n > 0 ? 'Owes you' : n < 0 ? 'You owe' : 'Settled'}</small></span><em class="${n > 0 ? 'in' : ''}">${n ? mnTk(Math.abs(n)) : '✓'}</em></button>`; };
+      return `<button type="button" class="ux-more ux-fold ${mnPpl ? 'open' : ''}" onclick="mnPpl=!mnPpl; renderMoney();" aria-expanded="${mnPpl}">${uxFoldLine('🤝 People', sub, mnPpl)}</button>
+        ${mnPpl ? `<div class="mn-box">${ppl.length ? '' : fmEmpty('Nobody here yet', 'When you lend money, tap “Something else” above and choose Lent. The person comes here with what is still open.', '', { e: '🤝' })}
+          ${open.length ? `<div class="mn-lines">${open.map(row).join('')}</div>` : ''}
+          ${even.length ? `<button type="button" class="mn-find" onclick="mnPplOld=!mnPplOld; renderMoney();" aria-expanded="${mnPplOld}"><span>✓ ${toBn(even.length)} settled</span><i aria-hidden="true">${mnPplOld ? '▴' : '▾'}</i></button>${mnPplOld ? `<div class="mn-lines">${even.map(row).join('')}</div>` : ''}` : ''}</div>` : ''}`;
+    }
+    MN_PARTS.unshift(mnPeopleHtml);
+
+    function mnOpenPerson(id) {
+      const C = mnCalc(), n = C.net[id] || 0, x = mnPerson(id), list = mnLive().filter(e => e.o === id).reverse();
+      const next = n < 0 ? 'p' : n > 0 ? 'g' : 'l';
+      mnSheet({ v: 'person', id }, { t: x.name, s: n > 0 ? `Owes you ${mnTk(n)}` : n < 0 ? `You owe ${mnTk(-n)}` : 'Settled. Nothing is open.' }, `
+          <div class="mn-lines">${list.map(e => mnLineHtml(e, C, true)).join('')}</div>
+          <details class="settings-collapse pe-more mn-det"><summary><span>Change the name</span></summary><div class="collapse-body">
+            ${mnInput('mnPName', 'Name', x.name, '')}<div class="mn-err" id="mnShErr" role="alert"></div><button type="button" class="btn btn-outline" onclick="mnSaveName('${mnAttr(id)}')">Save the name</button>
+          </div></details>`, { h: `<button type="button" class="btn btn-outline" onclick="mnClose()">Close</button><button type="button" class="btn btn-gold" onclick="mnWith('${next}', '${mnAttr(id)}')">${MN_KINDS[next].n}…</button>` });
+    }
+    // To the one place where entries are written, with the person filled in
+    function mnWith(k, id) {
+      mnF = Object.assign(mnBlank(), { k, o: mnPerson(id).name });
+      mnClose();
+      const el = document.getElementById('mnAF');
+      if (el) { document.getElementById('mnFormBox').scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); }
+    }
+    function mnSaveName(id) {
+      const name = document.getElementById('mnPName').value.trim().replace(/\s+/g, ' ');
+      if (!mnNameOk(state.money.people, name, id)) return;
+      if (!mnCommit(m => { mnRename(m.people.find(x => x.id === id), name); })) return;
+      renderMoney();
+      mnOpenPerson(id);
+      showToast('Name changed.');
     }
   </script>
   <!-- /Money: script -->
