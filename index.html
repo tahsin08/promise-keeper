@@ -4486,7 +4486,7 @@
     <div class="modal-panel">
       <h3 style="margin:0 0 8px; color:var(--red);">Reset all data?</h3>
       <p style="font-size:0.86rem; color:var(--text); margin:0 0 14px;">
-        This erases all your promises, tasks, nightly marks and history, and starts again from the setup page. Make a backup copy first.
+        This erases all your promises, tasks, nightly marks and history, and starts again from the setup page. What you wrote in Money stays. Make a backup copy first.
       </p>
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="closeModal('resetAllModal')">Cancel</button>
@@ -4608,7 +4608,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.8'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.9'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4633,6 +4633,229 @@
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pkCheckUpdate(); });
     })();
   </script>
+  <!-- 💰 Money: script -->
+  <script>
+    /* =====================================================================
+       💰 Money (Tahsin, Jan 2, 2027) · ☰ › Money
+       Why: not knowing where his money is, or who owes him, takes attention all day. One hidden page answers it:
+       what he has now and where, what he spends each day, who still has to give back, and what happened on which day.
+       Nothing about money shows on Today, in the bottom bar, in reports or on the Attention Map.
+       Rules:
+         · one main act (Hick's law): amount, what for, Save. Everything else is one line with ▾.
+         · amounts are whole poisha (integers), so sums never drift.
+         · what he has is always worked out from the entries, never kept beside them. “Set what I really have” is an entry too
+           (kind c): from that moment the place holds exactly that much, and older entries no longer change it. So a loan or a
+           spend he remembers later, with its own day, fills the history and leaves today's figure right.
+         · lending is not spending, getting back is not income, moving between two places is neither.
+         · nothing is deleted: an edit keeps what it said before (h), removing = archived (x), what can't be read goes to bad[].
+       This script stands before the main one on purpose: migrateState needs it while the app loads.
+       state.money = {
+         places: [{id, name, t, x: archived at, was: [{t, name}]}],   the first one is there from the start: {id:'cash'}
+         people: [{id, name, t, was}],
+         log: [{id, t: written at, d: 'YYYY-MM-DD', k: kind, a: poisha, p: place, q: to place (m), o: person, w: what for, n: note,
+                h: [{t, …the fields as they were before this change}], x: archived at}],
+         bad: [anything unreadable, kept as it was], skip: he skipped the first question }
+       ===================================================================== */
+    // in: +1 comes in, -1 goes out · net: what it does to “owes me”
+    const MN_KINDS = {
+      s: { n: 'Spent', io: -1, ask: 'What for?', eg: 'e.g. lunch' },
+      r: { n: 'Received', io: 1, ask: 'What from?', eg: 'e.g. salary', s: 'Money that came in and is yours to keep.' },
+      l: { n: 'Lent', io: -1, net: 1, ask: 'Who did you give it to?', s: 'It comes back to you, so it is not counted as spent.' },
+      g: { n: 'Got back', io: 1, net: -1, ask: 'Who gave it back?', s: 'All of it, or a part.' },
+      b: { n: 'Borrowed', io: 1, net: -1, ask: 'Who gave it to you?', s: 'You have to give it back, so it is not counted as received.' },
+      p: { n: 'Paid back', io: -1, net: 1, ask: 'Who did you pay back?', s: 'All of it, or a part.' },
+      m: { n: 'Moved', io: 0 },
+      c: { n: 'Set', io: 0 }
+    };
+    const MN_MAX = 1e13; // 100 billion taka, in poisha
+    const MONEY_TOOL = { k: 'money', e: '💰', t: 'Money', s: 'What you have, what you spend, and who owes whom' };
+
+    function migrateMoneyState(s) {
+      const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+      const old = s.money;
+      if (!isObj(old)) s.money = old === undefined || old === null ? {} : { bad: [old] };
+      const m = s.money;
+      if (!Array.isArray(m.bad)) m.bad = m.bad === undefined || m.bad === null ? [] : [m.bad];
+      ['places', 'people', 'log'].forEach(k => {
+        if (!Array.isArray(m[k])) { if (m[k] !== undefined && m[k] !== null) m.bad.push(m[k]); m[k] = []; }
+      });
+      m.skip = !!m.skip;
+      const num = v => (typeof v === 'number' && isFinite(v) ? v : 0);
+      const named = (list, blank) => {
+        const ids = new Set();
+        return list.filter(x => {
+          if (!isObj(x) || typeof x.id !== 'string' || !x.id || ids.has(x.id)) { if (x !== null && x !== undefined) m.bad.push(x); return false; }
+          ids.add(x.id);
+          x.name = String(x.name === undefined || x.name === null ? '' : x.name).trim() || blank;
+          x.t = num(x.t);
+          if (x.x !== undefined && !num(x.x)) delete x.x;
+          if (x.was !== undefined) { x.was = Array.isArray(x.was) ? x.was.filter(isObj) : []; if (!x.was.length) delete x.was; }
+          return true;
+        });
+      };
+      m.places = named(m.places, 'Place without a name');
+      m.people = named(m.people, 'Name missing');
+      if (!m.places.length) m.places.push({ id: 'cash', name: 'Cash', t: 0 });
+      const isDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && toISO(parseISO(d)) === d;
+      const need = (list, id, name) => { if (!list.some(x => x.id === id)) list.push({ id, name, t: 0 }); return id; };
+      const seen = new Map();
+      m.log = m.log.filter(e => {
+        if (e === null || e === undefined) return false;
+        let ok = isObj(e) && Object.prototype.hasOwnProperty.call(MN_KINDS, e.k);
+        if (ok) {
+          if (typeof e.a === 'string') { const v = Number(e.a); if (e.a.trim() && Number.isSafeInteger(v)) e.a = v; }
+          if (!isDay(e.d) && num(e.t) > 0) e.d = toISO(new Date(e.t));
+          ok = Number.isSafeInteger(e.a) && e.a >= 0 && e.a <= MN_MAX && isDay(e.d);
+        }
+        if (!ok) { m.bad.push(e); return false; }
+        if (typeof e.id !== 'string' || !e.id) e.id = newId('m_');
+        if (seen.has(e.id)) {
+          if (seen.get(e.id) === JSON.stringify(e)) return false; // the very same line twice
+          e.id = newId('m_');
+        }
+        e.t = num(e.t) || parseISO(e.d).getTime();
+        ['w', 'n'].forEach(k => { if (e[k] !== undefined && typeof e[k] !== 'string') e[k] = e[k] === null ? '' : String(e[k]); if (!e[k]) delete e[k]; });
+        e.p = typeof e.p === 'string' && e.p ? need(m.places, e.p, 'Place without a name') : m.places[0].id;
+        if (e.k === 'm') {
+          if (typeof e.q !== 'string' || !e.q || e.q === e.p) { m.bad.push(e); return false; }
+          need(m.places, e.q, 'Place without a name');
+        } else delete e.q;
+        if (MN_KINDS[e.k].net) e.o = need(m.people, typeof e.o === 'string' && e.o ? e.o : 'who', 'Name missing');
+        else delete e.o;
+        if (e.h !== undefined) { e.h = Array.isArray(e.h) ? e.h.filter(isObj) : []; if (!e.h.length) delete e.h; }
+        if (e.x !== undefined && !num(e.x)) delete e.x;
+        seen.set(e.id, JSON.stringify(e));
+        return true;
+      });
+    }
+
+    /* ---------- restoring a backup never loses money entries ----------
+       What was written since the backup stays; what only the backup has comes back; of two versions of one entry the newer
+       one shows and the other goes into its earlier versions. */
+    function mnHas(s) { return !!(s && s.money && Array.isArray(s.money.log) && (s.money.log.length || (s.money.bad || []).length || s.money.places.length > 1)); }
+    function mnTouched(e) { return Math.max(e.t || 0, e.x || 0, ...(e.h || []).map(v => Number(v.t) || 0)); }
+    const MN_FIELDS = ['k', 'a', 'd', 'w', 'n', 'p', 'q', 'o'];
+    function mnCarry(from, to) {
+      if (!mnHas(from)) return to;
+      const A = to.money, B = JSON.parse(JSON.stringify(from.money)), map = {};
+      const key = x => mnKey(x.name);
+      ['places', 'people'].forEach(k => B[k].forEach(y => {
+        const same = A[k].find(x => x.id === y.id), twin = !same && A[k].find(x => key(x) === key(y));
+        if (twin) { map[y.id] = twin.id; return; }
+        if (!same) { A[k].push(y); return; }
+        const last = z => Math.max(0, ...(z.was || []).map(w => Number(w.t) || 0), z.x || 0);
+        if (last(y) > last(same)) Object.assign(same, y);
+      }));
+      const at = new Map(A.log.map((e, i) => [e.id, i]));
+      const core = e => JSON.stringify(MN_FIELDS.map(f => e[f] === undefined ? '' : e[f]));
+      B.log.forEach(e => {
+        ['p', 'q', 'o'].forEach(f => { if (e[f] && map[e[f]]) e[f] = map[e[f]]; });
+        if (e.k === 'm' && e.p === e.q) { A.bad.push(e); return; }
+        const i = at.get(e.id);
+        if (i === undefined) { A.log.push(e); return; }
+        const was = A.log[i], [win, lose] = mnTouched(e) > mnTouched(was) ? [e, was] : [was, e];
+        const H = (win.h || []).slice(), had = new Set(H.map(v => JSON.stringify(v)));
+        (lose.h || []).forEach(v => { if (!had.has(JSON.stringify(v))) H.push(v); });
+        if (core(win) !== core(lose) && mnTouched(lose) !== lose.t) {
+          const full = { t: mnTouched(lose) };
+          MN_FIELDS.forEach(f => { full[f] = lose[f] === undefined ? '' : lose[f]; });
+          H.push(full);
+        }
+        if (H.length) win.h = H.sort((a, b) => (a.t || 0) - (b.t || 0));
+        A.log[i] = win;
+      });
+      const bad = new Set(A.bad.map(x => JSON.stringify(x)));
+      B.bad.forEach(x => { if (!bad.has(JSON.stringify(x))) A.bad.push(x); });
+      A.skip = A.skip || B.skip;
+      migrateMoneyState(to);
+      return to;
+    }
+
+    /* ---------- amounts ---------- */
+    // What he typed → whole poisha. Bengali digits, commas, ৳ and “/-” are fine. Anything unclear is asked back, never guessed
+    function mnParse(text) {
+      let x = String(text === undefined || text === null ? '' : text).replace(/[০-৯]/g, c => c.charCodeAt(0) - 0x09E6)
+        .replace(/৳|টাকা|taka|tk\.?|bdt/gi, '').replace(/\/[-–—=]?$/, '').replace(/[\s\u00a0\u200b-\u200d]/g, '').replace(/\/[-–—=]?$/, '');
+      if (!x) return { err: 'Write the amount.' };
+      if (/^[-−–]/.test(x)) return { err: 'Write the amount without a minus sign.' };
+      if (x.includes(',')) {
+        if (!/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?$/.test(x)) return { err: 'Check the comma. For poisha use a point, like 12.50.' };
+        x = x.replace(/,/g, '');
+      }
+      if (/^\d*\.\d{3,}$/.test(x)) return { err: 'At most two digits after the point.' };
+      const m = x.match(/^(\d*)(?:\.(\d{0,2}))?$/);
+      if (!m || !(m[1] || m[2])) return { err: 'Write the amount in numbers, like 250 or 12.50.' };
+      const v = m[1].replace(/^0+/, '').length > 12 ? Infinity : Number(m[1] || 0) * 100 + Number(((m[2] || '') + '00').slice(0, 2));
+      return v > MN_MAX ? { err: 'That amount is too large. Check the zeros.' } : { v };
+    }
+    // Poisha → 1,23,456.50 (grouped the way it is written here)
+    function mnNum(p) {
+      const a = Math.abs(p), w = String(Math.floor(a / 100)), c = a % 100;
+      const head = w.slice(0, -3).replace(/\B(?=(\d{2})+$)/g, ',');
+      return (head ? head + ',' : '') + w.slice(-3) + (c ? '.' + String(c).padStart(2, '0') : '');
+    }
+    function mnTk(p) { return `${p < 0 ? '−' : ''}৳${mnNum(p)}`; }
+
+    /* ---------- reading ---------- */
+    function mnKey(name) { return String(name || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(); }
+    function mnPlace(id) { return state.money.places.find(x => x.id === id) || { id, name: 'Place' }; }
+    function mnPerson(id) { return state.money.people.find(x => x.id === id) || { id, name: 'Name missing' }; }
+    function mnEntry(id) { return state.money.log.find(e => e.id === id) || null; }
+    // By day; within a day, in the order he wrote them
+    function mnLive() { return state.money.log.filter(e => !e.x).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.t - b.t)); }
+    // Everything the page shows is worked out here: each place, each person, and how far a “set” was from the entries
+    function mnCalc() {
+      const at = {}, net = {}, off = {};
+      const P = id => at[id] || (at[id] = { bal: 0, known: false });
+      state.money.places.forEach(p => P(p.id));
+      mnLive().forEach(e => {
+        const K = MN_KINDS[e.k], q = P(e.p);
+        if (e.k === 'c') { off[e.id] = q.known ? e.a - q.bal : null; q.bal = e.a; q.known = true; }
+        else if (e.k === 'm') { q.bal -= e.a; P(e.q).bal += e.a; }
+        else { q.bal += K.io * e.a; if (K.net) net[e.o] = (net[e.o] || 0) + K.net * e.a; }
+      });
+      const known = Object.values(at).filter(x => x.known);
+      return { at, net, off, now: known.length ? known.reduce((a, x) => a + x.bal, 0) : null,
+        owed: Object.values(net).reduce((a, n) => a + Math.max(0, n), 0), owe: Object.values(net).reduce((a, n) => a + Math.max(0, -n), 0) };
+    }
+    // Places in use; an archived one comes back in sight if money turns out to be in it
+    function mnPlaces(C) { return state.money.places.filter(p => !p.x || (C && C.at[p.id].known && C.at[p.id].bal)); }
+    function mnSpentOn(iso) { return state.money.log.reduce((a, e) => a + (!e.x && e.k === 's' && e.d === iso ? e.a : 0), 0); }
+    function mnDay(iso) {
+      const today = getLocalTodayISO(), y = iso.slice(0, 4);
+      if (iso === today) return 'Today';
+      if (iso === addDaysISO(today, -1)) return 'Yesterday';
+      return formatDateBn(iso) + (y === today.slice(0, 4) ? '' : ' ' + y);
+    }
+    function mnWhen(t) { const d = new Date(t); return `${mnDay(toISO(d)).replace(/^[TY]/, c => c.toLowerCase())}, ${fmClock(d.getHours(), d.getMinutes())}`; }
+
+    /* ---------- writing: every change goes through here and is read back from the phone ---------- */
+    let mnWarn = '';
+    function mnCommit(change) {
+      const was = JSON.stringify(state.money);
+      change(state.money);
+      saveState();
+      let ok = false;
+      try { ok = (localStorage.getItem(STORAGE_KEY) || '').includes('"money":' + JSON.stringify(state.money)); } catch (e) { ok = false; }
+      if (!ok) {
+        state.money = JSON.parse(was);
+        saveState();
+        mnWarn = 'Not saved: this phone has no room left for the app. What you wrote is still here. Save a backup file, then make room on the phone.';
+        renderMoney();
+        showToast('Not saved. The phone has no room left.');
+        return false;
+      }
+      mnWarn = '';
+      const bar = document.getElementById('fmUndo'); // an older Undo would take this entry with it
+      if (bar) bar.classList.remove('show');
+      return true;
+    }
+    function mnNewId() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+    // The row in ☰, the same in all three views
+    function mnRow() { return `<button type="button" class="fd-util-t mn-menu" onclick="svGo('money')"><span>💰</span><span>Money<br/><small>What you have, spend and are owed</small></span><i>›</i></button>`; }
+  </script>
+  <!-- /Money: script -->
   <script>
     // STORAGE_KEY একই রাখা হয়েছে — পুরনো সব ডেটা অক্ষত থাকবে
     const STORAGE_KEY = 'promise_keeper_final_v5';
@@ -4913,6 +5136,7 @@
       migrateTodoState(s);
       migrateLookState(s);
       migrateEnergyState(s);
+      migrateMoneyState(s);
       migrateRoutineState(s);
       normalizeOrderOf(s);
       return s;
@@ -4926,6 +5150,8 @@
           if (parsed && Array.isArray(parsed.promises) && parsed.promises.length > 0) {
             return migrateState(parsed);
           }
+          // After “Reset everything”, before the new setup: only the money entries are there
+          if (parsed && parsed.money) return migrateState({ setupCompleted: false, userName: '', activePromiseId: '', promises: [], money: parsed.money });
         }
       } catch (e) {}
       return migrateState({ setupCompleted: false, userName: '', activePromiseId: '', promises: [] });
@@ -10570,7 +10796,7 @@
           const parsed = JSON.parse(area.value.trim());
           if (!Array.isArray(parsed.promises) || !parsed.promises.length) throw new Error();
           parsed.setupCompleted = true;
-          state = migrateState(parsed);
+          state = mnCarry(state, migrateState(parsed));
           state.rt.seen = getLocalTodayISO(); // the app is already open: the day's routine does not jump in after a restore
           state.rt.open = '';
           saveState();
@@ -10587,8 +10813,10 @@
     function openResetAllModal() { document.getElementById('resetAllModal').classList.add('open'); }
 
     function confirmResetAll() {
+      const was = state;
       localStorage.removeItem(STORAGE_KEY);
-      state = loadState();
+      state = mnCarry(was, loadState()); // money entries are never lost, not even here
+      if (mnHas(state)) saveState();
       expandedKey = null;
       sortMode = false;
       currentSector = 'habit';
@@ -16542,7 +16770,7 @@
         const parsed = JSON.parse(x.data);
         if (!Array.isArray(parsed.promises) || !parsed.promises.length) throw new Error();
         parsed.setupCompleted = true;
-        state = migrateState(parsed);
+        state = mnCarry(state, migrateState(parsed));
         saveState();
         enterMainApp();
         showToast(`Restored the copy from ${formatDateBn(x.iso)}.`);
