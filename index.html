@@ -3333,6 +3333,19 @@
     .rt-ch { display: flex; flex-wrap: wrap; gap: 8px; }
     .rt-ch button { max-width: 100%; min-height: 48px; padding: 6px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.3; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
     .rt-ch button small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+    /* 🔗 A routine running: the same calm full screen as the One Tap Check, with one step on it */
+    .rt-run .rt-later { width: auto !important; height: 48px !important; padding: 0 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+    .rt-run .fm-ck-k { padding-right: 104px; line-height: 1.5; overflow-wrap: anywhere; }
+    .rt-run .fm-ck-k span { white-space: nowrap; }
+    .rt-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 22px 0; }
+    .rt-big { font-size: 2rem; line-height: 1.24; font-weight: 800; color: var(--vf-t); letter-spacing: -0.2px; overflow-wrap: anywhere; }
+    .rt-big.long { font-size: 1.5rem; }
+    .rt-hw { margin-top: 12px; font-size: 1.1rem; line-height: 1.5; color: var(--vf-m); overflow-wrap: anywhere; }
+    .rt-mk { margin-top: 16px; font-size: 0.84rem; font-weight: 700; color: var(--gold-bright); }
+    .rt-go { display: flex; gap: 10px; }
+    .rt-go button { min-height: 58px; border-radius: 16px; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer; }
+    .rt-go button:first-child { flex: 1; border: 1.5px solid var(--vf-ln); background: none; color: var(--vf-m); }
+    .rt-go button:last-child { flex: 2; border: none; background: linear-gradient(135deg, var(--gold-bright), var(--s-gold)); color: var(--navy); }
     /* One Tap Check: a calm full screen */
     .modal-bg.fm-check-bg { padding: 0; align-items: stretch; justify-content: stretch; background: #0b1528; }
     .fm-check-panel { width: 100%; max-width: 560px; margin: 0 auto; height: 100%; overflow-y: auto; background: radial-gradient(circle at 85% 0%, rgba(243, 198, 95, 0.16), transparent 50%), linear-gradient(170deg, #0b1528 0%, #0f1d36 60%, #13264a 100%); color: #e8ecf4; animation: pkFade 0.25s ease; }
@@ -4534,6 +4547,10 @@
   <div class="modal-bg sheet-bg" id="rtModal">
     <div class="modal-panel sheet" id="rtPanel"></div>
   </div>
+  <!-- 🔗 A routine running: one step on the screen at a time -->
+  <div class="modal-bg fm-check-bg" id="rtRunModal">
+    <div class="fm-check-panel" id="rtRunPanel"></div>
+  </div>
   <div class="modal-bg fm-check-bg" id="fmCheckModal">
     <div class="fm-check-panel" id="fmCheckPanel"></div>
   </div>
@@ -4583,7 +4600,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.5'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.6'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4599,7 +4616,7 @@
             if (!m || m[1] <= PK_BUILD) return;
             const key = 'pk_reloaded_for';
             try { if (sessionStorage.getItem(key) === m[1]) return; sessionStorage.setItem(key, m[1]); } catch (e) { /* — */ }
-            if (document.querySelector('.modal-bg.open:not(#fmCheckModal)')) return; // never interrupt an open form (the One Tap Check screen is not a form)
+            if (document.querySelector('.modal-bg.open:not(#fmCheckModal):not(#rtRunModal)') || (document.activeElement || {}).value) return; // never interrupt an open form or a half-written line (the One Tap Check and a running routine are not forms; a routine comes back at the same step)
             location.replace(base + '?v=' + encodeURIComponent(m[1]));
           })
           .catch(() => {});
@@ -5899,17 +5916,21 @@
     }
 
     // তালিকা থেকেই এক চাপে দাগ
-    function quickMark(id, status) {
-      const p = findPromise(id);
-      if (!p) return;
-      const d = getDiffDays(p.startDate);
-      if (d < 0 || d > NIGHTS - 1) return;
-      state.activePromiseId = id;
+    // The mark itself, for the list and for a running routine: false when that day is not one of its 40 nights
+    function promiseMark(p, status, iso) {
+      const d = daysBetween(p.startDate, iso);
+      if (d < 0 || d > NIGHTS - 1) return false;
       const n = p.nights[d];
       n.status = status;
       if (status !== 'broken') { n.missing = ''; n.blocker = ''; }
       if (status !== 'kept') n.resisted = false;
-      const carried = autoCarryNext(p, d);
+      return { carried: autoCarryNext(p, d) };
+    }
+    function quickMark(id, status) {
+      const p = findPromise(id), m = p && promiseMark(p, status, getLocalTodayISO());
+      if (!m) return;
+      const carried = m.carried;
+      state.activePromiseId = id;
       saveState();
 
       if (status === 'kept') {
@@ -19613,9 +19634,13 @@
        A step is a line of his own (what, and if he likes, how), or a promise or Automate item he already has: then it is that same
        item, not a copy. When the item moves between Promises and Automate, its step follows it (rtWho); while it is archived, the step
        rests and comes back with it. A promise or item is a step of one routine at a time.
+       Running: one step on the screen at a time. Done on a promise is its ✓ for the day, through the same path as the list (promiseMark);
+         one he has already marked is not asked again. Skip goes on without a mark, Later keeps the place until the day is over.
+         No score, no percentage, no red: it only says what is next.
        Data: state.rituals[] (the old name) {id, name, created, archived, archivedISO, steps[{id, t 'x' own line | 'p' promise | 'b' behavior, ref, what, how}]}
          The steps are the truth; promise.ritualId is set from them by rtSync, and keeps a routine's promises together on Today › Promises.
          Old rituals: their promises became the steps, in the order they had.
+         state.rt = { open: the routine on the screen now (an app that was closed comes back to it the same day), run{routine id: {iso, done[step ids], skip[step ids]}} }
        ===================================================================== */
     // (runs inside migrateState: keep it free of this module's variables)
     function migrateRoutineState(s) {
@@ -19628,6 +19653,12 @@
         r.steps = r.steps.filter(x => x && typeof x === 'object' && (x.t === 'p' || x.t === 'b' ? str(x.ref) : str(x.what).trim()))
           .map(x => ({ id: str(x.id) || newId('s_'), t: x.t === 'p' || x.t === 'b' ? x.t : 'x', ref: str(x.ref), what: str(x.what), how: str(x.how) }));
       });
+      const isObj = v => v && typeof v === 'object' && !Array.isArray(v), list = v => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+      if (!isObj(s.rt)) s.rt = {};
+      const T = s.rt, run = isObj(T.run) ? T.run : {};
+      T.open = str(T.open);
+      T.run = {};
+      s.rituals.forEach(r => { const x = run[r.id]; if (isObj(x) && day(x.iso)) T.run[r.id] = { iso: x.iso, done: list(x.done), skip: list(x.skip) }; });
     }
     // What a step stands for now: { k: 'p' | 'b' | 'x', x: the promise or behavior }, or null while its item is archived
     function rtWho(s, st) {
@@ -19700,16 +19731,103 @@
         + '<button type="button" class="rt-new" onclick="rtEdit()">＋ Another routine</button>';
     }
     function rtOneHtml(r) {
-      const S = rtSteps(r);
+      const S = rtSteps(r), run = rtRunOf(r.id), today = rtToday(r), over = today.length && !rtNext(r, run), begun = run.done.length + run.skip.length > 0;
+      const ok = s => { const n = rtNight(s, run.iso); return n ? n.status === 'kept' : run.done.includes(s.id); };
       return `
         <div class="rt" data-fold="rt:${r.id}">
-          <div class="rt-k"><span>🔗 Routine</span></div>
+          <div class="rt-k"><span>🔗 Routine</span>${over ? '<em>Done for today ✓</em>' : ''}</div>
           <div class="rt-t">${esc(r.name)}</div>
-          <ol class="rt-ol">${S.map((s, i) => `<li><i>${toBn(i + 1)}</i><div><b>${esc(rtWhat(s))}</b>${rtHow(s) ? `<small>${esc(rtHow(s))}</small>` : ''}</div></li>`).join('')}</ol>
-          <div class="rt-b"><button type="button" onclick="rtEdit('${r.id}')">✎ Edit</button></div>
+          <ol class="rt-ol">${S.map((s, i) => `<li class="${ok(s) ? 'ok' : ''}"><i>${ok(s) ? '✓' : toBn(i + 1)}</i><div><b>${esc(rtWhat(s))}</b>${rtHow(s) ? `<small>${esc(rtHow(s))}</small>` : ''}</div></li>`).join('')}</ol>
+          <div class="rt-b"><button type="button" onclick="rtEdit('${r.id}')">✎ Edit</button>${!today.length ? '' : over ? `<button type="button" onclick="rtStart('${r.id}')">↺ Start again</button>` : `<button type="button" class="go" onclick="rtStart('${r.id}')">▶ ${begun ? 'Carry on' : 'Start'}</button>`}</div>
         </div>`;
     }
     function rtShow(id) { switchTab('ritual'); uxAt.rt = id; renderAll(); }
+
+    /* ---------- running it ---------- */
+    let rtR = null; // the run on the screen: { id, iso, auto, kept[promises marked in it], at: last tap }
+    function rtRunOf(rid, iso) { const x = state.rt.run[rid], day = iso || getLocalTodayISO(); return x && x.iso === day ? x : { iso: day, done: [], skip: [] }; }
+    // What it asks on a day: a promise that has not started yet waits for its own first day
+    function rtToday(r, iso) { const day = iso || getLocalTodayISO(); return rtSteps(r).filter(s => !(s.k === 'p' && s.x.startDate > day)); }
+    // The night a promise step marks, or null: one that runs by itself, or whose 40 nights are over, has no mark to make
+    function rtNight(s, iso) { return s.k === 'p' && !s.x.automatic ? s.x.nights[daysBetween(s.x.startDate, iso)] || null : null; }
+    function rtSettled(s, run) { const n = rtNight(s, run.iso); return run.skip.includes(s.id) || (n ? !!n.status : run.done.includes(s.id)); }
+    function rtNext(r, run) { return rtToday(r, run.iso).find(s => !rtSettled(s, run)) || null; }
+    function rtStart(id, auto) {
+      const r = rtFind(id), today = getLocalTodayISO();
+      if (!r || r.archived || !rtToday(r).length) return false;
+      let run = rtRunOf(id);
+      if (!rtNext(r, run)) {
+        run = { iso: today, done: [], skip: [] };
+        if (!rtNext(r, run)) { showToast('Every step is a promise you marked today. All done ✓'); return false; }
+      }
+      state.rt.run[id] = run;
+      state.rt.open = id;
+      saveState();
+      rtR = { id, iso: today, auto: !!auto, kept: [], at: 0 };
+      document.getElementById('rtRunModal').classList.add('open');
+      rtRunRender();
+      return true;
+    }
+    function rtRunRender() {
+      const r = rtR && rtFind(rtR.id), run = r && rtRunOf(r.id, rtR.iso), s = r && rtNext(r, run);
+      if (!s) { rtFinish(); return; }
+      const all = rtToday(r, run.iso), i = all.findIndex(x => x.id === s.id), last = !all.some(x => x.id !== s.id && !rtSettled(x, run)), what = rtWhat(s), how = rtHow(s);
+      document.getElementById('rtRunPanel').innerHTML = `
+        <div class="fm-ck rt-run">
+          <button type="button" class="sheet-close fm-ck-x rt-later" onclick="rtLater()" aria-label="Later: close, and carry on from here">Later ✕</button>
+          <div class="fm-ck-k">🔗 ${esc(r.name)} · <span>Step ${toBn(i + 1)} of ${toBn(all.length)}</span></div>
+          <div class="rt-mid" aria-live="polite">
+            <div class="rt-big ${what.length > 60 ? 'long' : ''}">${esc(what)}</div>
+            ${how ? `<div class="rt-hw">${esc(how)}</div>` : ''}
+            ${rtNight(s, run.iso) ? '<div class="rt-mk">🎯 Done also marks this promise ✓</div>' : ''}
+          </div>
+          <div class="rt-go"><button type="button" onclick="rtGo(true)">Skip</button><button type="button" onclick="rtGo()">${last ? 'Done ✓' : 'Done, next ›'}</button></div>
+        </div>`;
+    }
+    function rtGo(skip) {
+      const r = rtR && rtFind(rtR.id), run = r && state.rt.run[r.id], s = run && rtNext(r, run);
+      if (!s || Date.now() - rtR.at < 400) return; // a quick second tap is not the next step's answer
+      rtR.at = Date.now();
+      const n = rtNight(s, run.iso), was = { done: run.done.slice(), skip: run.skip.slice(), night: n && JSON.stringify(n) }, mine = rtR;
+      if (skip) run.skip.push(s.id);
+      else if (n) { promiseMark(s.x, 'kept', run.iso); rtR.kept.push(s.x.id); }
+      else run.done.push(s.id);
+      saveState();
+      buzz([skip ? 6 : 12]);
+      rtRunRender();
+      // Takes back only this step, and shows it again
+      fmShowUndo(`${skip ? 'Skipped' : 'Done ✓'} · ${fmCut(rtWhat(s), 26)}`, null, () => {
+        run.done = was.done;
+        run.skip = was.skip;
+        if (n) { Object.keys(n).forEach(k => delete n[k]); Object.assign(n, JSON.parse(was.night)); mine.kept = mine.kept.filter(id => id !== s.x.id); }
+        state.rt.run[r.id] = run;
+        state.rt.open = r.id;
+        saveState();
+        if (isOpen('fmCheckModal')) { closeModal('fmCheckModal'); fmCk = null; }
+        rtR = Object.assign(mine, { at: 0 });
+        document.getElementById('rtRunModal').classList.add('open');
+        rtRunRender();
+        renderAll();
+      });
+    }
+    function rtClose() {
+      const was = rtR;
+      rtR = null;
+      state.rt.open = '';
+      saveState();
+      closeModal('rtRunModal');
+      renderAll();
+      // 28 ✓ in a row is celebrated once the steps are out of the way
+      const p = was && was.kept.map(findPromise).find(x => x && isGraduatedNow(x) && !x.gradCelebrated);
+      if (p) afterKept(p);
+      return was;
+    }
+    function rtLater() {
+      const r = rtR && rtFind(rtR.id), run = r && rtRunOf(r.id, rtR.iso), begun = run && run.done.length + run.skip.length + rtR.kept.length > 0;
+      rtClose();
+      if (begun) showToast(`Carry on any time today, from ${state.fm.simple ? '☰ › Routine' : 'Automate'}.`);
+    }
+    function rtFinish() { rtClose(); launchConfetti(); }
 
     /* ---------- the editor: a draft until Save ---------- */
     let rtE = null;
