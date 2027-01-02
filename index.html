@@ -2161,6 +2161,12 @@
     .std-q summary i { margin-left: auto; padding: 0 6px; color: var(--gold); font-style: normal; }
     .std-q[open] summary i { transform: rotate(180deg); }
     .std-q .idn-q { margin-top: 2px; }
+    .std-miss { margin: 0 0 12px; padding: 12px 13px 13px; border: 1.5px solid var(--s-gold); border-radius: 14px; background: var(--s-fdf9ef); }
+    .std-miss small { display: block; font-size: 0.75rem; font-weight: 800; color: var(--i-8a6416); }
+    .std-miss > b { display: block; font-size: 1rem; color: var(--i-navy); line-height: 1.4; overflow-wrap: anywhere; }
+    .std-miss .q { margin-top: 8px; font-size: 0.9rem; font-weight: 800; color: var(--i-navy); }
+    .item-sub.std-at { color: var(--i-8a6416); font-weight: 700; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+    .std-miss .no { display: block; width: 100%; min-height: 48px; margin: 4px 0 -8px; border: none; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
     .std-box { margin: 0 0 12px; padding: 11px 13px; border-left: 3.5px solid var(--l-3b5f8f); border-radius: 11px; background: var(--s-f4f7fb); font-size: 0.86rem; color: var(--i-22324a); line-height: 1.5; overflow-wrap: anywhere; }
     .std-box b { display: block; font-size: 0.95rem; }
     .std-dir { margin: 2px 0 12px; }
@@ -4753,7 +4759,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.95'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.96'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -6647,6 +6653,7 @@
               <div class="item-title">${pullDot(p.goalId)}${stage.icon} ${esc(p.title)}${p.level > 1 ? ` <span class="lvl-chip">Level ${toBn(p.level)}</span>` : ''}</div>
               <div class="item-meta">${meta}</div>
               ${sub ? `<div class="item-sub">${sub}</div>` : ''}
+              ${st === 'pending' ? stdRowHtml(p, [p.title, (getIncomingPromise(p, d) || {}).what]) : ''}
             </div>
             ${right}
           </div>
@@ -6770,7 +6777,7 @@
       } else {
         expandedKey = 'p:' + id;
         renderAll();
-        showToast(getShrinkNeed(p) ? 'Two ✗ in a row. Tap “Shrink it now” above.' : 'What was missing? Pick one below.');
+        if (!stdAsks(p)) showToast(getShrinkNeed(p) ? 'Two ✗ in a row. Tap “Shrink it now” above.' : 'What was missing? Pick one below.');
         scrollToRow(id);
       }
     }
@@ -6846,9 +6853,9 @@
           <button type="button" id="todayBrokenBtn" class="mark-btn ${nightObj.status === 'broken' ? 'broken-on' : ''}" onclick="setTodayStatus('broken')">✗ Didn’t keep it</button>
         </div>
 
-        <div id="todayStatusFeedback">${getStatusFeedbackHtml(nightObj.status)}</div>
+        <div id="todayStatusFeedback">${getStatusFeedbackHtml(nightObj.status, p)}</div>
 
-        <div id="todayMissingSection" class="${nightObj.status === 'broken' ? '' : 'hidden'}">
+        <div id="todayMissingSection" class="${nightObj.status === 'broken' && !stdAsks(p) ? '' : 'hidden'}">
           <label class="field-label">What was missing? <span class="field-sub">Check Prompt first, then Ability, then Motivation</span></label>
           ${renderMissingOptions(nightObj.missing, 'pickTodayMissing')}
           <div id="todayMissingFix">${renderMissingFix(nightObj.missing)}</div>
@@ -6884,12 +6891,12 @@
       if (el && idx >= 0) el.innerHTML = renderNextEvidence(p, idx, document.getElementById('todayNextWhat').value);
     }
 
-    function getStatusFeedbackHtml(status) {
+    function getStatusFeedbackHtml(status, p) {
       if (status === 'kept') return `<div class="card-kept-msg">💬 “Pause for 1 second and tell yourself: Today I kept my word.”</div>`;
-      if (status === 'broken') return `
+      if (status === 'broken') return stdAsks(p) ? stdMissHtml(p) : `
         <div class="card-nmt-gentle">
           <div class="nmt-gentle-head">🤍 Be gentle with yourself</div>
-          ✗ is just an event, not a verdict. Pick what was missing, then make tomorrow’s promise smaller.
+          ✗ is just an event, not a verdict. Pick what was missing, then ${p && stdFloor(p) ? 'make tomorrow’s plan smaller, down to this line. The line stays.' : 'make tomorrow’s promise smaller.'}
         </div>`;
       return '';
     }
@@ -6916,8 +6923,8 @@
       saveState();
       document.getElementById('todayKeptBtn').classList.toggle('kept-on', p.nights[idx].status === 'kept');
       document.getElementById('todayBrokenBtn').classList.toggle('broken-on', p.nights[idx].status === 'broken');
-      document.getElementById('todayStatusFeedback').innerHTML = getStatusFeedbackHtml(p.nights[idx].status);
-      document.getElementById('todayMissingSection').classList.toggle('hidden', p.nights[idx].status !== 'broken');
+      document.getElementById('todayStatusFeedback').innerHTML = getStatusFeedbackHtml(p.nights[idx].status, p);
+      document.getElementById('todayMissingSection').classList.toggle('hidden', p.nights[idx].status !== 'broken' || stdAsks(p));
       renderHeader();
     }
 
@@ -7003,6 +7010,7 @@
         </div>
         ${topM ? `<div class="map-fix">💡 Most often missing <strong>${MISSING_TYPES[topM.key].short}</strong>: ${MISSING_TYPES[topM.key].fix}</div>` : ''}
         <p style="font-size:0.8rem; color:var(--muted); margin:0 0 8px;">${need.targetIdx === getDiffDays(p.startDate) ? 'This becomes tomorrow’s promise.' : 'This becomes today’s promise.'} Make it so small you cannot fail to do it.</p>
+        ${stdFloor(p) ? `<div class="std-box">🛡 It can shrink down to this line:<b>${esc(stdFloor(p))}</b>${stdOf('p', p.id) ? 'If even this is too much for your hardest day, lower it openly on Identity. Then you know what you changed.' : ''}</div>` : ''}
       `;
       document.getElementById('shrinkWhen').value = base.when || '';
       document.getElementById('shrinkWhere').value = base.where || '';
@@ -8513,9 +8521,11 @@
           ${inp('ifThen', 'e.g. When the urge comes, I will turn on focus mode')}
         </div>
         <div class="ed-sec floor-sec">
-          <div class="ed-sec-title">🛡 Floor: never below this</div>
+          ${(q => q ? `<div class="ed-sec-title">🛡 This promise keeps my standard</div>
+          <div class="std-box" style="margin-top:8px;"><b>${esc(q.line)}</b>${q.even ? `Even when ${esc(q.even)}` : ''}</div>
+          <button type="button" class="std-add" style="margin:0 0 12px;" onclick="stdFromEdit('${q.id}')">See it on Identity ›</button>` : `<div class="ed-sec-title">🛡 Floor: never below this</div>
           <div class="ed-sec-sub">The minimum for your worst day. Above it as much as you like, below it never.</div>
-          ${inp('floor', 'e.g. At least 1 page, even on tired days')}
+          ${inp('floor', 'e.g. At least 1 page, even on tired days')}`)(stdOf('p', p.id))}
           ${goalPickerHtml('pe-goalId', v.goalId, "peSet('goalId', this.value)")}
         </div>
         <div class="ed-sec prob-sec">
@@ -12412,6 +12422,8 @@
 
     /* ---------- 🛡 Floor: the least he does on his worst day (a line of the promise itself) ---------- */
     function renderFloorBox(p) {
+      const q = stdOf('p', p.id);
+      if (q) return `<div class="floor-box"><b>🛡 My standard</b>${esc(q.line)}${q.even ? `<span>Even when ${esc(q.even)}</span>` : ''}<span>The plan can go up and down. This stays.</span></div>`;
       return (p.floor || '').trim() ? `<div class="floor-box"><b>🛡 Floor</b>${esc(p.floor.trim())}<span>Never below this, above it as much as you like.</span></div>` : '';
     }
 
@@ -12778,21 +12790,21 @@
         const n = p.nights[d];
         let sub = '';
         if (n.status === 'broken') {
-          sub = `
+          sub = stdAsks(p) ? `<div class="nt-sub">${stdMissHtml(p)}</div>` : `
             <div class="nt-sub">
               <div class="nt-sub-lbl">What was missing?</div>
               <div class="nt-miss">${MISSING_KEYS.map(k => `<button type="button" class="${n.missing === k ? 'on' : ''}" onclick="nightMissing('${p.id}', '${k}')">${MISSING_TYPES[k].letter} · ${MISSING_TYPES[k].short}</button>`).join('')}</div>
               <div class="nt-sub-lbl">Tomorrow’s promise <span>a loop closes once it has a time</span></div>
               <div class="nt-next">
                 <input type="text" value="${esc(n.nextWhen)}" placeholder="When?" oninput="nightNext('${p.id}', 'nextWhen', this.value)" onchange="renderAll()" />
-                <input type="text" value="${esc(n.nextWhat)}" placeholder="What, even smaller" oninput="nightNext('${p.id}', 'nextWhat', this.value)" />
+                <input type="text" value="${esc(n.nextWhat)}" placeholder="${stdFloor(p) ? 'What? At least: ' + esc(stdFloor(p)) : 'What, even smaller'}" oninput="nightNext('${p.id}', 'nextWhat', this.value)" />
               </div>
             </div>`;
         }
         return `
           <div class="nt-row ${n.status ? 'is-' + n.status : ''}">
             <div class="nt-row-top">
-              <div class="nt-row-title">${getStage(p).icon} ${esc(p.title)}<small>${(p.floor || '').trim() ? '🛡 Floor: ' + esc(p.floor.trim()) : `Night ${toBn(d + 1)}/40`}</small></div>
+              <div class="nt-row-title">${getStage(p).icon} ${esc(p.title)}<small>${stdFloor(p) ? '🛡 Never below: ' + esc(stdFloor(p)) : `Night ${toBn(d + 1)}/40`}</small></div>
               <button type="button" class="nt-mark k ${n.status === 'kept' ? 'on' : ''}" onclick="nightMark('${p.id}', 'kept')" aria-label="Kept">✓</button>
               <button type="button" class="nt-mark b ${n.status === 'broken' ? 'on' : ''}" onclick="nightMark('${p.id}', 'broken')" aria-label="Not kept">✗</button>
             </div>
@@ -13226,6 +13238,13 @@
       closeModal('stdModal');
       openAddPromiseModal({ Title: r.q.line, _std: id });
     }
+    function stdFromEdit(id) {
+      if (peDirty()) { showToast('Tap “Save” first, then open it.'); return; }
+      pbReturnId = null;
+      closeModal('promiseEditModal');
+      pe = null;
+      stdGo(id);
+    }
     // Search and links land here
     function stdGo(id) {
       const r = stdFind(id);
@@ -13234,6 +13253,50 @@
       uxAt.std = id;
       renderAll();
       guideScrollTo('std-' + id, 120);
+    }
+
+    /* ---------- on the day: in the promise that keeps it ----------
+       The ✗ is where a low day becomes a lost day, so that is where the standard speaks: did I hold at least this? If yes, the
+       day is kept. If the day is not over, there is still the smallest version. Nothing here offers to lower the standard:
+       people who look at the standard right after falling short tend to lower it, those who look at the day work on the day
+       (Dana, Lalwani and Duval 1997, as told in Silvia and Duval 2001). A promise with only a Floor line of its own gets the same question. */
+    function stdFloor(p) { const q = stdOf('p', p.id); return q ? q.line : (p.floor || '').trim(); }
+    // In the list on Today, while the promise is open. Words the row already shows are not repeated
+    function stdRowHtml(p, shown) {
+      const q = stdOf('p', p.id);
+      if (!q) return '';
+      const t = shown.some(x => stdSame(x, q.line)) ? (q.even ? `Even when ${q.even}` : '') : `Never below: ${q.line}${q.even ? `, even when ${q.even}` : ''}`;
+      return t ? `<div class="item-sub std-at">🛡 ${esc(t)}</div>` : '';
+    }
+    // It is the only thing asked until he answers; “what was missing” comes after a No
+    let stdSaid = '';
+    function stdAsks(p) {
+      const n = p && stdFloor(p) ? p.nights[getDiffDays(p.startDate)] : null;
+      return !!n && n.status === 'broken' && !n.missing && !(n.blocker || '').trim() && stdSaid !== p.id + getLocalTodayISO();
+    }
+    function stdNo(pid) { stdSaid = pid + getLocalTodayISO(); renderAll(); }
+    function stdMissHtml(p) {
+      const t = stdAsks(p) && stdFloor(p);
+      return !t ? '' : `<div class="std-miss"><small>🛡 Never below</small><b>${esc(t)}</b><div class="q">Did I hold at least this today?</div><div class="lk-b"><button type="button" onclick="stdHeld('${p.id}')">Yes, I held it</button><button type="button" onclick="stdStill('${p.id}')">I still can today</button></div><button type="button" class="no" onclick="stdNo('${p.id}')">No, not today</button></div>`;
+    }
+    function stdHeld(pid) {
+      const p = findPromise(pid);
+      if (!p || !promiseMark(p, 'kept', getLocalTodayISO())) return;
+      expandedKey = null;
+      saveState();
+      renderAll();
+      buzz([14]);
+      launchConfetti();
+      showToast('🛡 I held my line. That is a kept day.');
+      afterKept(p);
+    }
+    function stdStill(pid) {
+      const p = findPromise(pid);
+      if (!p || !promiseMark(p, '', getLocalTodayISO())) return;
+      expandedKey = null;
+      saveState();
+      renderAll();
+      showToast(`It is open again. Just this much: ${fmCut(stdFloor(p), 70)}`);
     }
 
     /* ---------- the sheet: two lines. What it was, and the rest, wait under More ---------- */
@@ -14629,7 +14692,7 @@
       const M = BM[b.mode];
       const sub = b.mode === 'auto'
         ? `${b.trigger ? `<div class="bm-line"><em>Trigger</em>${esc(b.trigger)}</div>` : ''}${b.action ? `<div class="bm-line"><em>Default</em>${esc(b.action)}</div>` : ''}`
-        : `${b.intention ? `<div class="bm-line"><em>Intention</em>${esc(b.intention)}</div>` : ''}${b.cue ? `<div class="bm-line"><em>Cue</em>${esc(b.cue)}</div>` : ''}`;
+        : `${b.intention ? `<div class="bm-line"><em>Intention</em>${esc(b.intention)}</div>` : ''}${b.cue ? `<div class="bm-line"><em>Cue</em>${esc(b.cue)}</div>` : ''}${(q => q ? `<div class="bm-line"><em>🛡 Never below</em>${esc(q.line)}</div>` : '')(stdOf('b', b.id))}`;
       const dots = [];
       for (let off = 6; off >= 0; off--) {
         const di = addDaysISO(iso, -off);
