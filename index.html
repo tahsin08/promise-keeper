@@ -4705,7 +4705,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.93'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.94'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -19499,6 +19499,7 @@
             <div><b>Keep it small</b><span>3 to 5 Pulls, 1 to 3 promises, 1 to 3 decisions a day. More than that, and your energy is spread thin again.</span></div>
             <div><b>Missed a day?</b><span>Don’t fill in the past. One check today, and you are back.</span></div>
             <div><b>Two ✗ in a row?</b><span>You have not failed. The promise is too big, so make it smaller.</span></div>
+            <div id="um-money"><b>Money on your mind?</b><span>☰ › Money. Write how much you have now, then each thing you spend: amount, what for, Save. Lent some? Tap “Something else”, and the person stays on the list until all of it is back. An old loan gets its own day, so what you have now stays right. If the real money differs, open the place and set what is there. It all stays on this phone, so save a backup file every week.</span><button type="button" class="um-do" onclick="switchTab('money')">Open Money ›</button></div>
             <div><b>Too much on the screen?</b><span>Choose Simple in Settings › What the app shows.</span><button type="button" class="um-do" onclick="switchTab('settings')">Open Settings ›</button></div>
           </div>
         </div>
