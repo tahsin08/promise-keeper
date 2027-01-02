@@ -3290,6 +3290,49 @@
     .fm-ptd > summary::-webkit-details-marker { display: none; }
     .fm-ptd > summary small { flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); text-align: right; }
     .fm-ptd > summary i { font-style: normal; color: var(--gold); }
+    /* 🔗 Routine: the card in Automate (always on navy, like the Vital Few) and its editor */
+    .rt { background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); border: 1px solid var(--vf-gl); border-radius: 20px; padding: 14px 14px 12px; margin-bottom: 10px; color: var(--vf-t); scroll-margin-top: 12px; }
+    .rt-k { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; font-weight: 800; color: var(--gold-bright); line-height: 1.4; }
+    .rt-k em { font-style: normal; color: var(--vf-m); text-align: right; }
+    .rt-t { font-size: 1.14rem; font-weight: 800; line-height: 1.3; margin: 2px 0 6px; overflow-wrap: anywhere; }
+    .rt-ol { list-style: none; margin: 0; padding: 0; }
+    .rt-ol li { display: flex; gap: 11px; padding: 8px 0; border-top: 1px solid var(--vf-ln); }
+    .rt-ol li:first-child { border-top: none; }
+    .rt-ol li > i { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--vf-gl); color: var(--gold-bright); font-style: normal; font-size: 0.78rem; font-weight: 800; }
+    .rt-ol li.ok > i { background: var(--vf-ok); border-color: var(--vf-ok); color: var(--vf-t); }
+    .rt-ol li > div { min-width: 0; flex: 1; }
+    .rt-ol b { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .rt-ol small { display: block; font-size: 0.8rem; color: var(--vf-m); line-height: 1.45; overflow-wrap: anywhere; }
+    .rt-b { display: flex; gap: 8px; margin-top: 8px; }
+    .rt-b button { min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 1.5px solid var(--vf-gl); background: none; color: var(--gold-bright); font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; }
+    .rt-b button:last-child { margin-left: auto; }
+    .rt-b button.go { flex: 1; max-width: 230px; border: none; background: linear-gradient(135deg, var(--gold-bright), var(--s-gold)); color: var(--navy); }
+    .rt-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin: 0 0 10px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--i-navy); font-family: inherit; text-align: left; cursor: pointer; }
+    .rt-row b { flex: 1; min-width: 0; font-size: 0.95rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rt-row small { flex-shrink: 0; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .rt-new { display: block; width: 100%; min-height: 48px; margin: -4px 0 6px; padding: 0 4px; border: none; background: none; color: var(--i-8a6518); font-family: inherit; font-size: 0.84rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .rt-e .pk-sort-list { margin: 0; }
+    .rt-e input[type="text"], .rt-e .collapse-body .btn { min-height: 48px; }
+    .rt-s { border: 1px solid var(--border); border-radius: 14px; background: var(--card); margin-bottom: 8px; }
+    .rt-r { display: flex; align-items: center; gap: 4px; padding: 2px 6px 2px 12px; }
+    .rt-n { flex-shrink: 0; width: 26px; height: 26px; margin-right: 6px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-soft); color: var(--i-8a6518); font-size: 0.8rem; font-weight: 800; }
+    .rt-m { flex: 1; min-width: 0; min-height: 54px; padding: 7px 0; border: none; background: none; color: var(--i-navy); font-family: inherit; text-align: left; cursor: pointer; }
+    .rt-m b { display: block; font-size: 0.95rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+    .rt-m small { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+    .rt-s .pk-handle { width: 48px; height: 48px; margin: 0; }
+    .rt-s.fix { background: var(--gold-soft); border-style: dashed; }
+    .rt-s.fix .rt-r { min-height: 58px; }
+    .rt-f { padding: 2px 12px 10px; }
+    .rt-f input:last-of-type { margin-bottom: 4px; }
+    .rt-del { min-height: 48px; padding: 0 4px; border: none; background: none; color: var(--red); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .rt-add { border: 1.5px dashed var(--l-d8cba8); border-radius: 16px; padding: 12px 12px 10px; margin: 2px 0 12px; }
+    .rt-add input { margin-bottom: 8px; }
+    .rt-add .btn { min-height: 48px; }
+    .rt-pk { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 0 2px; border: none; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .rt-pk i { font-style: normal; color: var(--gold); }
+    .rt-ch { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rt-ch button { max-width: 100%; min-height: 48px; padding: 6px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.3; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .rt-ch button small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
     /* One Tap Check: a calm full screen */
     .modal-bg.fm-check-bg { padding: 0; align-items: stretch; justify-content: stretch; background: #0b1528; }
     .fm-check-panel { width: 100%; max-width: 560px; margin: 0 auto; height: 100%; overflow-y: auto; background: radial-gradient(circle at 85% 0%, rgba(243, 198, 95, 0.16), transparent 50%), linear-gradient(170deg, #0b1528 0%, #0f1d36 60%, #13264a 100%); color: #e8ecf4; animation: pkFade 0.25s ease; }
@@ -4065,12 +4108,6 @@
         </div>
       </section>
 
-      <!-- অন্যান্য › রিচুয়াল -->
-      <section id="tab-ritual" class="hidden more-page">
-        <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
-        <div class="card" id="ritualBox"></div>
-      </section>
-
       <!-- অন্যান্য › রাতের রিমাইন্ডার -->
       <section id="tab-reminder" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
@@ -4210,7 +4247,7 @@
           <div id="newPPromiseForm"></div>
           <label class="field-label">First night (start date)</label>
           <input type="date" id="newPDate" />
-          <label class="field-label">Bind to a ritual? <span class="field-sub">(optional)</span></label>
+          <label class="field-label">A step of a routine? <span class="field-sub">(optional)</span></label>
           <select id="newPRitual"></select>
         </div>
       </details>
@@ -4493,6 +4530,10 @@
   <div class="modal-bg sheet-bg" id="fmSearchModal">
     <div class="modal-panel sheet capture-sheet" id="fmSearchPanel"></div>
   </div>
+  <!-- 🔗 Routine: the editor (Jan 2, 2027) -->
+  <div class="modal-bg sheet-bg" id="rtModal">
+    <div class="modal-panel sheet" id="rtPanel"></div>
+  </div>
   <div class="modal-bg fm-check-bg" id="fmCheckModal">
     <div class="fm-check-panel" id="fmCheckPanel"></div>
   </div>
@@ -4542,7 +4583,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.4'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.5'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4695,7 +4736,7 @@
       s.setupCompleted = !!s.setupCompleted;
 
       s.rituals = s.rituals.filter(r => r && typeof r === 'object' && r.id);
-      s.rituals.forEach(r => { if (typeof r.name !== 'string') r.name = 'Ritual'; });
+      s.rituals.forEach(r => { if (typeof r.name !== 'string' || !r.name.trim()) r.name = 'Routine'; });
       const ritualIds = new Set(s.rituals.map(r => r.id));
 
       s.promises = s.promises.filter(p => p && typeof p === 'object');
@@ -4847,6 +4888,7 @@
       migrateTodoState(s);
       migrateLookState(s);
       migrateEnergyState(s);
+      migrateRoutineState(s);
       normalizeOrderOf(s);
       return s;
     }
@@ -5129,7 +5171,7 @@
       return { kept, total };
     }
 
-    /* ================= রিচুয়াল ও ক্রম ================= */
+    /* ================= Order of the promises. A routine's promises stay together (promise.ritualId = the routine it is a step of, set by rtSync) ================= */
     function getRitualChain(members) {
       const today = getLocalTodayISO();
       let count = 0;
@@ -5186,7 +5228,7 @@
       (s.promises || []).forEach(p => { if (p.archived) out.push(p); });
       s.promises = out;
     }
-    function normalizeOrderOf(s) { flattenUnitsInto(s, getUnitsOf(s)); }
+    function normalizeOrderOf(s) { rtSync(s); flattenUnitsInto(s, getUnitsOf(s)); }
     function unitKey(u) { return u.type === 'ritual' ? 'r:' + u.ritual.id : 'p:' + u.promise.id; }
 
     function moveUnit(key, dir) {
@@ -5196,18 +5238,6 @@
       if (i < 0 || j < 0 || j >= units.length) return;
       [units[i], units[j]] = [units[j], units[i]];
       flattenUnitsInto(state, units);
-      saveState();
-      renderAll();
-    }
-
-    function moveMember(pid, dir) {
-      normalizeOrderOf(state);
-      const arr = state.promises;
-      const i = arr.findIndex(p => p.id === pid);
-      const j = i + dir;
-      if (i < 0 || j < 0 || j >= arr.length) return;
-      if (!arr[i].ritualId || arr[j].ritualId !== arr[i].ritualId || arr[j].archived) return;
-      [arr[i], arr[j]] = [arr[j], arr[i]];
       saveState();
       renderAll();
     }
@@ -5644,7 +5674,7 @@
       `;
 
       if (sortMode) {
-        html += `<div class="sort-hint">📐 <strong>Day Design:</strong> Put what you do first in the day at the top. Press and hold any row, then drag. A ritual moves as a whole.</div>`;
+        html += `<div class="sort-hint">📐 <strong>Day Design:</strong> Put what you do first in the day at the top. Press and hold any row, then drag. A routine moves as a whole.</div>`;
         html += renderSortUnits(units);
       } else {
         const pendingUnits = [], doneUnits = [], waitingUnits = [];
@@ -7627,7 +7657,7 @@
           ${ta('rules', 'e.g. ✓ if the phone stays in another room. ✗ if it comes to bed.')}
         </div>
         <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${pe.more ? 'open' : ''} ontoggle="if (pe) pe.more = this.open; this.querySelectorAll('textarea.dz-ans').forEach(autoGrow)">
-          <summary><span>More<small>Floor, if-then, problem, Pull, start date, ritual, Automate or Intention, archive</small></span></summary>
+          <summary><span>More<small>Floor, if-then, problem, Pull, start date, routine, Automate or Intention, archive</small></span></summary>
           <div class="collapse-body">
         <div class="ed-sec">
           <label class="field-label">When ___, then ___ <span class="field-sub">(optional)</span></label>
@@ -7657,10 +7687,10 @@
           <label class="field-label">First night (start date)</label>
           <input type="date" id="pe-startDate" value="${esc(v.startDate)}" onchange="peSet('startDate', this.value)" />
           <div class="hint-line">Changing the date restarts the 40-night count from the new date.</div>
-          <label class="field-label">Ritual</label>
+          <label class="field-label">Routine</label>
           <select id="pe-ritualId" onchange="peSet('ritualId', this.value)" style="margin-bottom:0;">
-            <option value="">— Not in a ritual —</option>
-            ${state.rituals.map(r => `<option value="${r.id}" ${v.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('')}
+            <option value="">Not a step of a routine</option>
+            ${rtLive().map(r => `<option value="${r.id}" ${v.ritualId === r.id ? 'selected' : ''}>🔗 ${esc(r.name)}</option>`).join('')}
           </select>
         </div>
         ${p.archived || p.automatic ? promiseNightsHtml(p) : p2bBtn(p)}
@@ -7740,7 +7770,7 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(v.startDate)) p.startDate = v.startDate;
       const plan = { when: v.when.trim(), where: v.where.trim(), what: v.what.trim() };
       if (pe.lost || p.startDate !== oldStart || ['when', 'where', 'what'].some(k => plan[k] !== pe.plan[k])) pePlanWrite(p, plan, pe.plan);
-      p.ritualId = v.ritualId;
+      if (ritualChanged) rtPut(p.id, v.ritualId);
       p.problem = v.problem.trim();
       p.solution = v.solution.trim();
       const pr = ensureProblem(v.probName, p.problem);
@@ -10140,112 +10170,10 @@
       `;
     }
 
-    /* ================= TAB 4: শক্তি (অটোমেটিসিটি, র‍্যাঙ্কিং, রিচুয়াল) ================= */
+    /* ================= TAB 4: Identity ================= */
     function renderStrengthTab() {
       renderGoalsSection();
       document.getElementById('identityBox').innerHTML = renderIdentityTab();
-      const live = livePromises();
-      // রিচুয়াল: যেকোনো প্রমিস দিয়ে
-      const graduated = live;
-      const ritualsHtml = state.rituals.map(r => {
-        const members = live.filter(p => p.ritualId === r.id);
-        const others = graduated.filter(p => p.ritualId !== r.id);
-        return `
-          <div class="rank-row">
-            <input type="text" value="${esc(r.name)}" onchange="renameRitual('${r.id}', this.value)" style="font-weight:800; color:var(--i-navy); margin-bottom:6px;" />
-            <div class="item-meta" style="margin:0 0 8px;">${toBn(members.length)} members · ⛓ Chain ${toBn(getRitualChain(members))} days</div>
-            ${members.map(m => `
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.84rem;">
-                <span>${getStage(m).icon} ${esc(m.title)}${everGraduated(m) ? ' 🏆' : ''}</span>
-                <button type="button" class="mini-link" style="color:var(--red);" onclick="removeFromRitual('${m.id}')">Remove</button>
-              </div>`).join('') || `<div style="font-size:0.8rem; color:var(--muted);">No members yet.</div>`}
-            ${others.length ? `
-              <select style="margin-top:8px;" onchange="addToRitual('${r.id}', this.value)">
-                <option value="">+ Add member…</option>
-                ${others.map(o => `<option value="${o.id}">${esc(o.title)}</option>`).join('')}
-              </select>` : ''}
-            <button type="button" class="mini-link" style="color:var(--muted); margin-top:4px;" onclick="deleteRitual('${r.id}')">Break up ritual (promises stay)</button>
-          </div>`;
-      }).join('');
-
-      document.getElementById('ritualBox').innerHTML = `
-        <div class="kicker">🔗 Rituals</div>
-        <h2 class="card-title" style="margin-bottom:4px;">Bundle similar promises together</h2>
-        <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">For example “Morning ritual”: water, a two-minute walk, one page of reading. In Day Design they stay together, and the chain counts how many days in a row all of them got a ✓. 🏆 means 28 in a row on that promise.</p>
-        ${ritualsHtml}
-        ${graduated.length >= 2 ? `
-          <div class="card-soft" style="margin-top:6px; margin-bottom:0;">
-            <label class="field-label">New ritual name</label>
-            <input type="text" id="newRitualName" placeholder="e.g. Morning ritual" />
-            <div style="font-size:0.8rem; font-weight:800; color:var(--i-navy); margin-bottom:6px;">Which promises does it include?</div>
-            ${graduated.map(p => `
-              <label class="check-row" style="margin-bottom:6px;">
-                <input type="checkbox" id="rpick-${p.id}" />
-                <span>${getStage(p).icon} ${esc(p.title)}${everGraduated(p) ? ' 🏆' : ''}${p.ritualId ? ` <span style="color:var(--muted); font-size:0.75rem;">(now in another ritual)</span>` : ''}</span>
-              </label>`).join('')}
-            <button type="button" class="btn btn-navy btn-sm" style="margin-top:4px;" onclick="createRitual()">🔗 Create ritual</button>
-          </div>` : fmEmpty('A ritual needs two promises', 'Add one more, then bundle them here.', '', { e: '🔗', b: '＋ Make a promise', fn: 'openAddPromiseModal()' })}
-      `;
-    }
-
-    function createRitual() {
-      const name = document.getElementById('newRitualName').value.trim();
-      const picked = livePromises().filter(p => {
-        const el = document.getElementById('rpick-' + p.id);
-        return el && el.checked;
-      });
-      if (!name) { showToast('Give the ritual a name.'); return; }
-      if (picked.length < 2) { showToast('Choose at least two promises.'); return; }
-      const r = { id: newId('r_'), name };
-      state.rituals.push(r);
-      picked.forEach(p => { p.ritualId = r.id; });
-      normalizeOrderOf(state);
-      saveState();
-      renderAll();
-      showToast(`“${name}” ritual created.`);
-    }
-
-    function renameRitual(rid, name) {
-      const r = state.rituals.find(x => x.id === rid);
-      if (!r) return;
-      r.name = name.trim() || r.name;
-      saveState();
-    }
-
-    function addToRitual(rid, pid) {
-      const p = findPromise(pid);
-      if (!p) return;
-      p.ritualId = rid;
-      normalizeOrderOf(state);
-      saveState();
-      renderAll();
-      showToast('Added to the ritual.');
-    }
-
-    function removeFromRitual(pid) {
-      const p = findPromise(pid);
-      if (!p) return;
-      p.ritualId = '';
-      normalizeOrderOf(state);
-      saveState();
-      renderAll();
-    }
-
-    function deleteRitual(rid) {
-      state.promises.forEach(p => { if (p.ritualId === rid) p.ritualId = ''; });
-      state.rituals = state.rituals.filter(r => r.id !== rid);
-      normalizeOrderOf(state);
-      saveState();
-      renderAll();
-      showToast('Ritual broken up. The promises are unchanged.');
-    }
-
-    function setPromiseRitual(rid) {
-      const p = getActivePromise();
-      p.ritualId = rid || '';
-      normalizeOrderOf(state);
-      saveState();
-      showToast(rid ? 'Linked to the ritual.' : 'Removed from the ritual.');
     }
 
     /* ================= রিভিউ: কঠিন করা, অটোমেটিক, নতুন যাত্রা ================= */
@@ -10373,8 +10301,7 @@
       if (mode !== 'same' || probSolvedNow) launchConfetti();
       const when = formatDateBn(p.startDate);
       if (mode === 'auto') {
-        switchSector('auto');
-        document.getElementById('sectorSwitchContainer').scrollIntoView({ block: 'start' });
+        switchTab('auto');
         fmShowUndo('⟳ Now in Automate', snap);
         return;
       }
@@ -10516,12 +10443,12 @@
       resetPromiseForm('newP', prefill);
       // What he brought along must be in sight: More opens when a folded field already holds his words
       document.getElementById('newPMore').open = !!prefill && ['Problem', 'Solution', 'Where', 'What', 'IfThen', 'Rules'].some(f => String(prefill[f] || '').trim());
-      document.getElementById('newPMoreSub').textContent = `${forX ? '' : prefill && prefill.ProbName ? `🧩 ${prefill.ProbName}, ` : 'Problem, '}where, what and how much, if-then, rule for ✓, size check, start date, ritual`.replace(/^w/, 'W');
+      document.getElementById('newPMoreSub').textContent = `${forX ? '' : prefill && prefill.ProbName ? `🧩 ${prefill.ProbName}, ` : 'Problem, '}where, what and how much, if-then, rule for ✓, size check, start date, routine`.replace(/^w/, 'W');
       document.getElementById('newPFrom').innerHTML = forX ? `<div class="np-for"><span>🧩 For this problem</span><b>${esc(forX.name)}</b>${forX.note ? `<p>${esc(fmCut(forX.note, 160))}</p>` : ''}</div>` : '';
       document.getElementById('newPDate').value = getLocalTodayISO();
       document.getElementById('newPRitual').innerHTML =
-        `<option value="">— Separate commitment —</option>` +
-        state.rituals.map(r => `<option value="${r.id}">🔗 ${esc(r.name)}</option>`).join('');
+        `<option value="">Not a step of a routine</option>` +
+        rtLive().map(r => `<option value="${r.id}">🔗 ${esc(r.name)}</option>`).join('');
       const xg = forX && findGoal(validGoalId(forX.goalId)), take = !forX && liveProblems().some(x => x.status === 'open' && validGoalId(x.goalId));
       // One choice, not two: a promise takes the Pull of its Problem
       document.getElementById('newPGoalWrap').innerHTML = xg
@@ -10538,9 +10465,9 @@
       const date = document.getElementById('newPDate').value || getLocalTodayISO();
       const np = createPromiseObj(title, date);
       const pr = readPromiseForm('newP', np);
-      np.ritualId = document.getElementById('newPRitual').value || '';
       np.goalId = validGoalId((document.getElementById('newPGoal') || {}).value || '') || validGoalId((pr && pr.x.goalId) || '');
       state.promises.push(np);
+      rtPut(np.id, document.getElementById('newPRitual').value || '');
       fmHeld = '';
       normalizeOrderOf(state);
       if (pendingIdeaId) {
@@ -10664,7 +10591,7 @@
         { sector: 'intent', e: '◉', t: 'Intention', s: 'What should always stay conscious' },
         { sector: 'auto', e: '⟳', t: 'Automate', s: 'What now runs by itself' },
         { sector: 'inbox', e: '📥', t: 'Inbox', s: 'Ideas you might add to your Day Design' },
-        { k: 'ritual', e: '🔗', t: 'Rituals', s: 'Bundle similar promises together' }
+        { k: 'ritual', e: '🔗', t: 'Routine', s: 'What comes after what, and how' }
       ] },
       { k: 'plan', e: '🗓', t: 'Planner', s: 'Tasks, leap decisions and learning', items: [
         { sector: 'task', e: '📌', t: 'Tasks', s: 'A plain to-do list: write a line, tick it' },
@@ -10705,7 +10632,7 @@
     const PLAN_SECTORS = ['task', 'recurring', 'learn'];
     let homeSector = 'habit', planSector = 'task', pkFromDrawer = false;
     let currentFaculty = 'habit';
-    const STRENGTH_PAGES = ['strength', 'ritual'];
+    const STRENGTH_PAGES = ['strength'];
     const SETTINGS_PAGES = ['settings', 'reminder'];
     function isMorePage(tab) { return MORE_KEYS.includes(tab); }
 
@@ -10735,7 +10662,8 @@
     }
     function switchTab(tab, btn, fromHistory) {
       // Intention, Automate and Inbox live on Today (Habit Builder); old links still land there
-      if (tab === 'auto') { bmMode = 'auto'; bmDate = ''; tab = 'modes'; } // the old Automatic page is the Automate tab now
+      const toAuto = tab === 'auto', toRoutine = tab === 'ritual'; // both old pages are the Automate tab now
+      if (toAuto || toRoutine) { bmMode = 'auto'; bmDate = ''; tab = 'modes'; }
       if (tab === 'modes' || tab === 'cinbox') { homeSector = tab === 'modes' ? 'modes' : 'inbox'; state.ux.prom = getLocalTodayISO(); tab = 'today'; }
       if (!document.getElementById(`tab-${tab}`)) tab = 'today';
       if (tab === 'plan') { if (!PLAN_SECTORS.includes(currentSector)) currentSector = planSector; planSector = currentSector; }
@@ -10751,7 +10679,8 @@
         }
       }
       if (tab !== currentTab || !['today', 'plan'].includes(tab)) sortMode = false;
-      if (tab !== currentTab) { uxPeek = false; uxAt = {}; wrOpen = null; } // a page opens with its one main thing again
+      if (tab !== currentTab) { uxPeek = false; uxAt = {}; wrOpen = null; autoShow = false; } // a page opens with its one main thing again
+      if (toAuto) autoShow = true;
       currentTab = tab;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       const sec = document.getElementById(`tab-${tab}`);
@@ -10764,6 +10693,7 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navKey));
       renderAll();
       window.scrollTo({ top: 0, behavior: fromHistory ? 'auto' : 'smooth' });
+      if (toAuto || toRoutine) guideScrollTo('homeModesSlot', 140);
       pkSync();
     }
 
@@ -10805,6 +10735,7 @@
       if (!bg || !bg.classList.contains('open')) return;
       if (id === 'facDrawer') { closeFacDrawer(); return; }
       const again = how === 'back' ? 'press back again' : 'tap again';
+      if (id === 'rtModal') { rtEditClose(how); return; }
       if (id === 'promiseEditModal' && typeof peCancel === 'function') {
         peCancel();
         if (isOpen(id)) showToast(`Changes not saved. To discard, ${again}; to keep, tap “Save”.`);
@@ -10864,11 +10795,12 @@
 
     /* ---------- চেপে ধরে টেনে সাজানো (তাহসিন, ২০ ডিসেম্বর ২০২৬) ----------
        • In sort mode: grabbing the ⠿ handle starts the drag, as does a short press anywhere on the row.
-       • In normal lists: a short press on a ritual/task/decision opens sort mode and picks that item up.
+       • In normal lists: a short press on a routine/task/decision opens sort mode and picks that item up.
        • A promise on Today waits, lifted: move and it is picked up to reorder, let go and its sheet opens (openPromiseMenu).
        • A problem on the Problems page (Dec 31, 2026): hold a card, then drag; the order is his priority, top first.
          It is the order of state.problems, so every list to pick a problem from follows it.
-       • Saving works as before: order of state.promises and state.tasks (rituals stay together). */
+       • Saving works as before: order of state.promises and state.tasks (the promises of a routine stay together).
+       • A step in the routine editor (#rtPanel) is dragged inside its sheet, so that sheet scrolls and not the page. */
     const PK_LP_MS = 380;
     let pkPress = null, pkDrag = null, pkHold = null, pkSuppressClickUntil = 0, pkLastTouch = 0;
 
@@ -10881,8 +10813,8 @@
       pkHoldEnd();
       if (e.touches && e.touches.length > 1) { pkPressCancel(); return; }
       const t = e.target;
-      if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg, [contenteditable]')) return;
-      if (currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan' && currentTab !== 'strength' && currentTab !== 'problems') return;
+      if (!t || !t.closest || t.closest('input, textarea, select, .item-detail, .modal-bg:not(#rtModal), [contenteditable]')) return;
+      if (!t.closest('#rtModal') && currentTab !== 'today' && currentTab !== 'modes' && currentTab !== 'plan' && currentTab !== 'strength' && currentTab !== 'problems') return;
       const sortItem = t.closest('.pk-sortable');
       const lp = sortItem ? null : t.closest('[data-lp]');
       if (!sortItem && !lp) return;
@@ -10983,11 +10915,11 @@
     function pkDragStart(el, list, y, x) {
       const items = [...list.querySelectorAll(':scope > .pk-sortable')];
       const idx = items.indexOf(el);
-      const sy = window.scrollY;
+      const box = el.closest('.sheet-body'), sy = box ? box.scrollTop : window.scrollY;
       const tops = items.map(c => { const r = c.getBoundingClientRect(); return { top: r.top + sy, h: r.height }; });
       const span = tops[idx].h + (parseFloat(getComputedStyle(el).marginBottom) || 8);
-      pkDrag = { el, list, items, idx, to: idx, tops, span, startY: y, y, x: x || 0, startScroll: sy, raf: 0, drop: '' };
-      if (currentTab === 'plan' && /^[tl]:/.test(el.dataset.sk || '')) pkDropBarShow(el.dataset.sk);
+      pkDrag = { el, list, items, box, idx, to: idx, tops, span, startY: y, y, x: x || 0, startScroll: sy, raf: 0, drop: '' };
+      if (!box && currentTab === 'plan' && /^[tl]:/.test(el.dataset.sk || '')) pkDropBarShow(el.dataset.sk);
       el.classList.add('pk-lifted');
       document.body.classList.add('pk-dragging-on');
       items.forEach(c => { if (c !== el) c.style.transition = 'transform 0.18s ease'; });
@@ -10995,6 +10927,13 @@
         if (!pkDrag) return;
         const d = pkDrag, H = window.innerHeight;
         let v = 0;
+        if (d.box) {
+          const r = d.box.getBoundingClientRect(), up = r.top + 46 - d.y, dn = d.y - (r.bottom - 46);
+          if (up > 0) v = -Math.min(12, up / 4); else if (dn > 0) v = Math.min(12, dn / 4);
+          if (v) { d.box.scrollTop += v; pkDragLayout(); }
+          d.raf = requestAnimationFrame(loop);
+          return;
+        }
         const bar = document.getElementById('pkDropBar');
         const barH = bar && !bar.classList.contains('hidden') ? bar.getBoundingClientRect().bottom : 0;
         if (barH && d.y < barH + 24) v = 0;
@@ -11011,7 +10950,7 @@
       const d = pkDrag;
       if (!d) return;
       const first = d.tops[0], last = d.tops[d.tops.length - 1], me = d.tops[d.idx];
-      let dy = d.y - d.startY + (window.scrollY - d.startScroll);
+      let dy = d.y - d.startY + ((d.box ? d.box.scrollTop : window.scrollY) - d.startScroll);
       if (currentTab !== 'plan') {
         // keep the card near the list, but always let its centre pass the first/last item's centre (cards can differ in height)
         const lo = Math.min(first.top - me.top - 16, first.top + first.h / 2 - (me.top + me.h / 2) - 8);
@@ -11178,9 +11117,8 @@
         units.forEach(u => { if (!next.includes(u)) next.push(u); });
         flattenUnitsInto(state, next);
       } else if (sl.startsWith('mem:')) {
-        const rid = sl.slice(4);
+        rtOrderPromises(sl.slice(4), keys.map(k => k.slice(2)));
         normalizeOrderOf(state);
-        fillSlots(state.promises, p => !p.archived && p.ritualId === rid, keys.map(k => k.slice(2)));
       } else if (sl.startsWith('tasks:')) {
         const kind = sl.slice(6);
         const isIn = kind === 'rec' ? isRecTask : kind === 'dec' ? isLeapDecision : (t => t.kind === kind);
@@ -11201,6 +11139,9 @@
         const act = ids.map(findGoal).filter(Boolean);
         const rest = state.goals.filter(g => !ids.includes(g.id)).sort((a, b) => a.order - b.order);
         [...act, ...rest].forEach((g, i) => { g.order = i; });
+      } else if (sl === 'rt') {
+        rtDrop(keys.map(k => k.slice(2))); // the editor's own draft: saved with Save
+        return;
       } else return;
       saveState();
     }
@@ -11277,11 +11218,11 @@
     }
     function openFaculty(k) { currentFaculty = k; switchTab('faculty'); }
     // A sector is a switch on Today (Habit Builder) or on the Planner page
-    function facSector(sec) { switchSector(sec); }
+    function facSector(sec) { if (sec === 'auto') switchTab('auto'); else switchSector(sec); }
     function facAct(i) {
       if (i.k) switchTab(i.k);
       else if (i.go) switchTab(i.go);
-      else if (i.sector) switchSector(i.sector);
+      else if (i.sector) facSector(i.sector);
       else if (i.fn) (new Function(i.fn))();
     }
 
@@ -13533,15 +13474,17 @@
         </div>`;
 
       if (auto) {
-        const items = autoItems(), run = items.filter(i => !i.x.stop).length, marks = state.behaviors.some(b => b.mode === 'auto' && Object.values(b.log).some(e => e.s));
+        const items = autoItems(), off = items.filter(i => i.x.stop).length, show = autoShow || !!bmDate, run = items.filter(i => !i.x.stop).length, marks = state.behaviors.some(b => b.mode === 'auto' && Object.values(b.log).some(e => e.s));
         const list = bmDate ? bmListOn('auto', iso).map(b => autoOldHtml(b, iso)).join('') || '<div class="hint-line">Nothing was here on that day.</div>'
           : items.length ? items.slice().sort((a, b) => !!b.x.stop - !!a.x.stop).map(autoItemHtml).join('')
           : fmEmpty('Nothing runs by itself yet', 'Practise something as a promise. When it needs no conscious energy, it comes here and frees that energy for your next decision.', '', { e: '⟳', b: 'See your promises', fn: `switchSector('habit')` });
-        box.innerHTML = hero('What runs by itself leaves your energy free for the next big decision.', run ? `${toBn(run)} ${run === 1 ? 'runs' : 'run'} by ${run === 1 ? 'itself' : 'themselves'}` : '') + `
+        // One main act here too: the routine. What runs by itself asks nothing of him, so it waits behind its own line
+        box.innerHTML = `${rtCardHtml()}
+          <button type="button" class="ux-more ux-fold ${show ? 'open' : ''}" id="autoFoldBtn" onclick="autoShow=${!show}; bmDate=''; renderModesTab();" aria-expanded="${show}">${uxFoldLine(`⟳ Runs by itself${run ? ` · ${toBn(run)}` : ''}`, off ? `<em>${toBn(off)} stopped</em>` : items.length || show ? '' : 'Nothing yet', show)}</button>` + (!show ? '' : hero('What runs by itself leaves your energy free for the next big decision.', run ? `${toBn(run)} ${run === 1 ? 'runs' : 'run'} by ${run === 1 ? 'itself' : 'themselves'}` : '') + `
           <div class="bm-list pk-sort-list" data-sl="bm:auto">${list}</div>
           ${bmDate ? '' : `<button type="button" class="bm-add" onclick="openBmEdit('', 'auto')">＋ Something that already runs by itself</button>`}
           ${marks ? `<details class="bm-arch au-old" ${bmDate || autoOldOpen ? 'open' : ''} ontoggle="autoOldOpen = this.open"><summary>Old daily marks</summary>${bmCalendarHtml()}</details>` : ''}
-          ${archHtml}`;
+          ${archHtml}`);
         return;
       }
 
@@ -13555,7 +13498,7 @@
         ${archHtml}`;
       box.querySelectorAll('textarea.bm-note').forEach(bmGrow);
     }
-    let autoOldOpen = false;
+    let autoOldOpen = false, autoShow = false; // autoShow: the list behind “Runs by itself” is open
     function autoItemHtml(i) {
       const x = i.x, p = i.k === 'p' ? x : null, plan = p ? p2bPlan(p) : null, at = p ? [plan.when, plan.where].filter(Boolean).join(' · ') : x.trigger, does = p ? plan.what : x.action;
       const run = (x.runs || []).filter(r => !r.to).pop(), from = p || state.promises.find(q => q.moved && q.moved.b === x.id), kept = from ? totalKept(from) : 0;
@@ -13944,6 +13887,7 @@
       if (b.mode !== 'intent' && state.bmRun && state.bmRun.id === b.id) bmTimerEnd(true);
       b.goalId = validGoalId(bmDraft.goalId);
       bmMode = b.mode;
+      if (bmMode === 'auto') autoShow = true; // what he just saved is in sight
       const fromCi = !bmEditId && bmCinboxId;
       if (fromCi) ciMarkCommitted(bmCinboxId, 'behavior', b.id);
       bmCinboxId = null;
@@ -14068,7 +14012,7 @@
       if (p.jrs) b.jrs = p.jrs;
       if (st) b.log[today] = Object.assign({ r: 0, note: '' }, b.log[today], { s: st === 'kept' ? 'y' : 'n' });
       state.problems.forEach(x => { if (pbIsLinked(x, 'promise', p.id)) pbLink(x, 'bm', b.id); });
-      p.moved = { b: b.id, iso: today, rit: p.ritualId || '' };
+      p.moved = { b: b.id, iso: today, rit: '' }; // its step in a routine stays and now stands for the behavior (rtWho)
       p.archived = true;
       p.ritualId = '';
       if (state.activePromiseId === p.id) state.activePromiseId = livePromises()[0].id;
@@ -14090,7 +14034,7 @@
         if (!b.archived) { b.archived = true; b.archivedISO = today; }
       }
       if (m.iso < today) (p.away = p.away || []).push({ from: m.iso, to: today });
-      if (m.rit && state.rituals.some(r => r.id === m.rit)) p.ritualId = m.rit;
+      if (m.rit) rtPut(p.id, m.rit); // sent away before routines had steps: back in the one it was in
       p.moved = null;
     }
     function p2bBack(pid, bid) {
@@ -16375,6 +16319,7 @@
       add('Tools', '📖', 'User manual', 'How to use the app · Pull or Problem? · Focus Loop', `switchTab('guide')`);
       add('Tools', '▦', 'What the app shows', 'Simple, Daily loop or Everything, in Settings', `switchTab('settings')`);
       state.promises.forEach(p => add('Promises', '🎯', p.title, p2bLive(p) ? 'Now in ' + p2bWhere(p) : p.automatic && !p.archived ? 'Runs by itself, in Automate' : p.archived ? 'Archived promise' : 'Promise', `openPromiseEdit('${p.id}')`, p.archived));
+      state.rituals.forEach(r => add('Routine', '🔗', r.name, rtSteps(r).map(rtWhat).join(' · '), r.archived ? `switchTab('archived')` : `rtShow('${r.id}')`, r.archived));
       state.tasks.forEach(t => {
         const dec = isLeapDecision(t);
         add(dec ? 'Leap Decisions' : 'Tasks', dec ? '🚀' : t.kind === 'recurring' ? '🔁' : '📌', t.title, [t.notes, t.archived ? 'archived' : t.kind === 'task' && t.doneOn ? 'done' : ''].filter(Boolean).join(' · '),
@@ -17969,6 +17914,7 @@
       (state.tasks || []).filter(t => t.archived).forEach(t => add(isLeapDecision(t) ? 'Leap Decision' : isRecTask(t) ? 'Recurring task' : 'Task', isLeapDecision(t) ? '🚀' : '📌', 't:' + t.id, t.title, `restoreTask('${t.id}')`));
       (state.problems || []).filter(x => x.archived).forEach(x => add('Problem', '🧩', 'x:' + x.id, x.name, `restoreProblem('${x.id}')`));
       (state.identities || []).filter(x => x.archived).forEach(x => add('Identity', '🪪', 'i:' + x.id, x.name, `restoreIdentity('${x.id}')`));
+      (state.rituals || []).filter(x => x.archived).forEach(x => add('Routine', '🔗', 'rt:' + x.id, x.name, `rtRestore('${x.id}')`, x.archivedISO));
       (state.cinbox || []).filter(x => x.status === 'discarded').forEach(x => add('Inbox idea', '📥', 'c:' + x.id, x.title, `ciRestore('${x.id}')`, x.decidedISO));
       (state.mmCustom || []).filter(x => x.archived).forEach(x => add('Mental model', '🧠', 'm:' + x.id, x.name, `mlRestore('${x.id}')`));
       (state.mmCustom || []).forEach(m => (m.pred || []).filter(p => p.archived).forEach(p => add('Prediction', '🔮', 'q:' + p.id, p.text, `mmPredArchive('${m.id}', '${p.id}', false)`)));
@@ -19130,7 +19076,7 @@
       recurring: 'One choice could change your work many times over',
       openMMLibrary: 'An insight of yours keeps returning',
       learn: 'You are studying something and want to use it',
-      ritual: 'Several promises always happen together'
+      ritual: 'You want the same steps, in the same order, every day'
     };
     const SV_LOOK = { map: 'Where today really went', hourlog: 'Which hours go to your Pulls', words: 'What stood in your way', openFocus: '25 minutes for your #1' };
     const SV_HERE = { habit: 'On Today', intent: 'On Today, beside Promises', auto: 'On Today, beside Promises', strength: 'In the bottom bar', openCapture: 'The ⚡ button' };
@@ -19659,6 +19605,239 @@
       vfDone();
       fmShowUndo(x.t ? 'Off this list · still in Tasks' : 'Off this list · still in Leap Decisions', snap);
     }
+
+    /* =====================================================================
+       🔗 Routine (Tahsin, Jan 2, 2027: “কোনটার পরে কোন কাজ করব এবং কিভাবে করব, এই পুরো এসওপিটা”): what comes after what, and how.
+       It took the place of Rituals, which only bundled promises. It lives in the Automate tab, because deciding the order is the part
+       that gets automated. No page of its own: ☰ › Routine and every old link to Rituals land on the card there.
+       A step is a line of his own (what, and if he likes, how), or a promise or Automate item he already has: then it is that same
+       item, not a copy. When the item moves between Promises and Automate, its step follows it (rtWho); while it is archived, the step
+       rests and comes back with it. A promise or item is a step of one routine at a time.
+       Data: state.rituals[] (the old name) {id, name, created, archived, archivedISO, steps[{id, t 'x' own line | 'p' promise | 'b' behavior, ref, what, how}]}
+         The steps are the truth; promise.ritualId is set from them by rtSync, and keeps a routine's promises together on Today › Promises.
+         Old rituals: their promises became the steps, in the order they had.
+       ===================================================================== */
+    // (runs inside migrateState: keep it free of this module's variables)
+    function migrateRoutineState(s) {
+      const str = v => typeof v === 'string' ? v : '', day = v => /^\d{4}-\d{2}-\d{2}$/.test(str(v)) ? v : '';
+      s.rituals.forEach(r => {
+        r.archived = !!r.archived;
+        r.archivedISO = day(r.archivedISO);
+        r.created = day(r.created);
+        if (!Array.isArray(r.steps)) r.steps = s.promises.filter(p => !p.archived && p.ritualId === r.id).map(p => ({ id: 's_' + p.id, t: 'p', ref: p.id, what: '', how: '' }));
+        r.steps = r.steps.filter(x => x && typeof x === 'object' && (x.t === 'p' || x.t === 'b' ? str(x.ref) : str(x.what).trim()))
+          .map(x => ({ id: str(x.id) || newId('s_'), t: x.t === 'p' || x.t === 'b' ? x.t : 'x', ref: str(x.ref), what: str(x.what), how: str(x.how) }));
+      });
+    }
+    // What a step stands for now: { k: 'p' | 'b' | 'x', x: the promise or behavior }, or null while its item is archived
+    function rtWho(s, st) {
+      if (st.t === 'x') return { k: 'x', x: null };
+      const P = s.promises, B = s.behaviors || [], live = id => id && B.find(b => b.id === id && !b.archived);
+      if (st.t === 'p') {
+        const p = P.find(x => x.id === st.ref);
+        if (!p) return null;
+        if (!p.archived) return { k: 'p', x: p };
+        const b = live(p.moved && p.moved.b) || live(p.fromB);
+        return b ? { k: 'b', x: b } : null;
+      }
+      const b = B.find(x => x.id === st.ref);
+      if (!b) return null;
+      if (!b.archived) return { k: 'b', x: b };
+      const p = P.find(x => !x.archived && ((x.fromB && x.fromB === b.id) || (b.fromP && b.fromP === x.id)));
+      return p ? { k: 'p', x: p } : null;
+    }
+    // From the steps to promise.ritualId and to the order of the promises. Runs with every normalizeOrderOf
+    function rtSync(s) {
+      const own = {}, ids = {};
+      s.rituals.forEach(r => {
+        ids[r.id] = [];
+        if (!r.archived) (r.steps || []).forEach(st => { const w = rtWho(s, st); if (w && w.k === 'p' && !own[w.x.id]) { own[w.x.id] = r.id; ids[r.id].push(w.x.id); } });
+      });
+      s.promises.forEach(p => { p.ritualId = p.archived ? '' : own[p.id] || ''; });
+      Object.keys(ids).forEach(rid => {
+        const at = [], by = {};
+        s.promises.forEach((p, i) => { if (!p.archived && p.ritualId === rid) { at.push(i); by[p.id] = p; } });
+        at.forEach((i, n) => { s.promises[i] = by[ids[rid][n]]; });
+      });
+    }
+    function rtFind(id) { return state.rituals.find(r => r.id === id) || null; }
+    function rtLive() { return state.rituals.filter(r => !r.archived); }
+    function rtIs(st, k, id) { const w = rtWho(state, st); return (st.t === k && st.ref === id) || (!!w && w.k === k && w.x.id === id); }
+    // From the promise's own page: a step of this routine, or of none
+    function rtPut(pid, rid) {
+      rtLive().forEach(r => { if (r.id !== rid) r.steps = r.steps.filter(st => !rtIs(st, 'p', pid)); });
+      const r = rtFind(rid);
+      if (r && !r.archived && !r.steps.some(st => rtIs(st, 'p', pid))) r.steps.push({ id: newId('s_'), t: 'p', ref: pid, what: '', how: '' });
+    }
+    // Its promises were dragged on Today › Promises: the steps follow
+    function rtOrderPromises(rid, ids) {
+      const r = rtFind(rid), at = st => { const w = rtWho(state, st); return w && w.k === 'p' ? ids.indexOf(w.x.id) : -1; };
+      if (!r) return;
+      const mine = r.steps.filter(st => at(st) >= 0).sort((a, b) => at(a) - at(b));
+      let i = 0;
+      r.steps = r.steps.map(st => at(st) >= 0 ? mine[i++] : st);
+    }
+    // The steps that stand now, in order: { id, k, x, st }
+    function rtSteps(r) {
+      return r.steps.map(st => { const w = rtWho(state, st); return w && !(w.k === 'p' && !r.archived && w.x.ritualId !== r.id) ? { id: st.id, k: w.k, x: w.x, st } : null; }).filter(Boolean);
+    }
+    function rtWhat(s) { return s.k === 'x' ? s.st.what : s.k === 'p' ? s.x.title : s.x.name; }
+    // How: his words in the routine, else the plan the item already has
+    function rtPlan(s) {
+      if (s.k === 'x') return '';
+      const p = s.k === 'p' ? p2bPlan(s.x) : null, t = p ? [p.what, p.where].filter(Boolean).join(' · ') : s.x.action || '';
+      return t.trim().toLowerCase() === rtWhat(s).trim().toLowerCase() ? '' : t;
+    }
+    function rtHow(s) { return s.st.how || rtPlan(s); }
+
+    /* ---------- the card in Automate ---------- */
+    function rtCardHtml() {
+      const L = rtLive();
+      if (!L.length) return fmEmpty('What comes after what?', 'Write your steps once, in order, and how you do each one. Then you never have to work out what is next.', 'Glass of water, two pages, hardest work first', { e: '🔗', b: '＋ Build a routine', fn: 'rtEdit()' });
+      const at = L.find(r => r.id === uxAt.rt) || L[0], n = r => rtSteps(r).length;
+      return L.map(r => r === at ? rtOneHtml(r)
+        : `<button type="button" class="rt-row" data-fold="rt:${r.id}" onclick="uxUnfold('rt', '${r.id}', this)" aria-expanded="false"><b>🔗 ${esc(r.name)}</b><small>${toBn(n(r))} ${n(r) === 1 ? 'step' : 'steps'}</small><i class="fold-i">▾</i></button>`).join('')
+        + '<button type="button" class="rt-new" onclick="rtEdit()">＋ Another routine</button>';
+    }
+    function rtOneHtml(r) {
+      const S = rtSteps(r);
+      return `
+        <div class="rt" data-fold="rt:${r.id}">
+          <div class="rt-k"><span>🔗 Routine</span></div>
+          <div class="rt-t">${esc(r.name)}</div>
+          <ol class="rt-ol">${S.map((s, i) => `<li><i>${toBn(i + 1)}</i><div><b>${esc(rtWhat(s))}</b>${rtHow(s) ? `<small>${esc(rtHow(s))}</small>` : ''}</div></li>`).join('')}</ol>
+          <div class="rt-b"><button type="button" onclick="rtEdit('${r.id}')">✎ Edit</button></div>
+        </div>`;
+    }
+    function rtShow(id) { switchTab('ritual'); uxAt.rt = id; renderAll(); }
+
+    /* ---------- the editor: a draft until Save ---------- */
+    let rtE = null;
+    function rtEdit(id) {
+      const r = id ? rtFind(id) : null;
+      rtE = { id: r ? r.id : '', name: r ? r.name : '', steps: r ? JSON.parse(JSON.stringify(r.steps)) : [], at: '', what: '', how: '', pick: false, more: false, armed: 0 };
+      rtE.was = rtKey();
+      document.getElementById('rtModal').classList.add('open');
+      rtRender(true);
+    }
+    function rtKey() { return JSON.stringify([rtE.name.trim(), rtE.steps, rtE.what.trim(), rtE.how.trim()]); }
+    function rtDraft() { return rtE.steps.map(st => { const w = rtWho(state, st); return w ? { id: st.id, k: w.k, x: w.x, st } : null; }).filter(Boolean); }
+    function rtRender(top) { const el = document.getElementById('rtPanel'); keepScroll(el, () => { el.innerHTML = rtEditHtml(); }, top); }
+    function rtEditHtml() {
+      const S = rtDraft(), inp = (id, v, set, ph, key) => `<input type="text" id="${id}" maxlength="300" value="${esc(v)}" oninput="${set}" ${key ? `onkeydown="if(event.key==='Enter'){event.preventDefault();${key}}" enterkeyhint="${key === 'rtAdd()' ? 'done' : 'next'}"` : ''} placeholder="${esc(ph)}" />`;
+      const mark = s => s.k === 'p' ? '🎯 ' : s.k === 'b' ? BM[s.x.mode].ico + ' ' : '';
+      const row = (s, i) => {
+        const open = rtE.at === s.id, how = rtHow(s);
+        return `
+          <div class="rt-s pk-sortable" data-sk="s:${s.id}">
+            <div class="rt-r"><span class="rt-n">${toBn(i + 1)}</span><button type="button" class="rt-m" onclick="rtAt('${s.id}')" aria-expanded="${open}"><b>${mark(s)}${esc(rtWhat(s))}</b>${how && !open ? `<small>${esc(how)}</small>` : ''}</button><span class="pk-handle" aria-label="Drag to reorder">⠿</span></div>
+            ${open ? `<div class="rt-f">
+              ${s.k === 'x' ? `<label class="field-label" for="rtW">What will you do?</label>${inp('rtW', s.st.what, `rtSet('${s.id}', 'what', this.value)`, 'e.g. Read two pages')}` : ''}
+              <label class="field-label" for="rtH">How will you do it? <span class="field-sub">(optional)</span></label>${inp('rtH', s.st.how, `rtSet('${s.id}', 'how', this.value)`, rtPlan(s) || 'e.g. At the desk, phone in another room')}
+              <button type="button" class="rt-del" onclick="rtDel('${s.id}')">Take this step out</button></div>` : ''}
+          </div>`;
+      };
+      const inIt = (k, id) => rtE.steps.some(st => rtIs(st, k, id));
+      const picks = dailyPromises().map(p => ({ k: 'p', x: p, t: p.title, e: '🎯' })).concat(autoItems().map(i => ({ k: i.k, x: i.x, t: i.t, e: '⟳' }))).filter(o => !inIt(o.k, o.x.id));
+      const other = o => rtLive().find(r => r.id !== rtE.id && r.steps.some(st => rtIs(st, o.k, o.x.id)));
+      return sheetHead('🔗 ROUTINE', rtE.id ? 'Edit routine' : 'New routine', 'What comes after what, and how.', 'rtEditClose()') + `
+        <div class="sheet-body rt-e">
+          <label class="field-label" for="rtName">Name</label>
+          ${inp('rtName', rtE.name, 'rtE.name=this.value', 'e.g. Morning')}
+          <label class="field-label">Steps, in order${S.length > 1 ? ' <span class="field-sub">· drag ⠿ to change it</span>' : ''}</label>
+          <div class="pk-sort-list" data-sl="rt">${S.map((s, i) => row(s, i)).join('')}</div>
+          <div class="rt-add">
+            ${inp('rtNewW', rtE.what, 'rtE.what=this.value', S.length ? 'What comes next?' : 'What will you do first?', "document.getElementById('rtNewH').focus()")}
+            ${inp('rtNewH', rtE.how, 'rtE.how=this.value', 'How will you do it? (optional)', 'rtAdd()')}
+            <button type="button" class="btn btn-outline" onmousedown="event.preventDefault()" onclick="rtAdd()">＋ Add step</button>
+            ${picks.length ? `<button type="button" class="rt-pk" onclick="rtE.pick=!rtE.pick; rtRender()" aria-expanded="${rtE.pick}"><span>Or use a promise or something in Automate</span><i>${rtE.pick ? '▴' : '▾'}</i></button>
+            ${rtE.pick ? `<div class="rt-ch">${picks.map(o => { const r = other(o); return `<button type="button" onclick="rtPick('${o.k}', '${o.x.id}')">${o.e} ${esc(o.t)}${r ? `<small>Now in ${esc(fmCut(r.name, 30))}</small>` : ''}</button>`; }).join('')}</div>` : ''}` : ''}
+          </div>
+          ${rtMoreHtml()}
+        </div>
+        <div class="sheet-foot"><button type="button" class="btn btn-outline" onclick="rtEditClose()">Cancel</button><button type="button" class="btn btn-gold" onclick="rtSave()">Save</button></div>`;
+    }
+    function rtMoreHtml() {
+      if (!rtE.id) return '';
+      return `
+          <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${rtE.more ? 'open' : ''} ontoggle="if (rtE) rtE.more = this.open">
+            <summary><span>More<small>Archive</small></span></summary>
+            <div class="collapse-body"><button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="rtArchive('${rtE.id}')">🗄 Archive this routine (its promises stay)</button></div>
+          </details>`;
+    }
+    function rtAt(id) { rtE.at = rtE.at === id ? '' : id; rtRender(); }
+    function rtSet(id, k, v) { const st = rtE.steps.find(x => x.id === id); if (st) st[k] = v; }
+    function rtDel(id) { rtE.steps = rtE.steps.filter(x => x.id !== id); rtE.at = ''; rtRender(); }
+    function rtPush(st) { rtE.steps.push(Object.assign({ id: newId('s_'), t: 'x', ref: '', what: '', how: '' }, st)); rtE.at = ''; buzz([10]); }
+    function rtPick(k, id) { rtPush({ t: k, ref: id }); rtRender(); }
+    function rtAdd(quiet) {
+      const what = rtE.what.trim();
+      if (!what) { if (!quiet) { showToast(rtE.how.trim() ? 'Write what you will do, then how.' : 'Write one step. A few words are enough.'); document.getElementById('rtNewW').focus(); } return false; }
+      rtPush({ what, how: rtE.how.trim() });
+      rtE.what = rtE.how = '';
+      if (quiet) return true;
+      rtRender();
+      document.getElementById('rtNewW').focus();
+      return true;
+    }
+    function rtDrop(ids) {
+      const mine = ids.map(id => rtE.steps.find(x => x.id === id)).filter(Boolean);
+      let i = 0;
+      rtE.steps = rtE.steps.map(x => mine.includes(x) ? mine[i++] : x);
+      rtRender();
+    }
+    function rtEditClose(how) {
+      if (rtE && rtKey() !== rtE.was && Date.now() - rtE.armed > 4000) {
+        rtE.armed = Date.now();
+        showToast(`Not saved yet. To leave without saving, ${how === 'back' ? 'press back again' : 'tap again'}.`);
+        return;
+      }
+      closeModal('rtModal');
+      rtE = null;
+    }
+    function rtSave() {
+      rtAdd(true); // a step still standing in the box is a step too
+      rtE.steps.forEach(st => { st.what = st.what.trim(); st.how = st.how.trim(); });
+      if (rtE.steps.some(st => st.t === 'x' && !st.what)) { showToast('One step has no words. Write it, or take it out.'); return; }
+      if (!rtDraft().length) { rtRender(); showToast('Write at least one step.'); document.getElementById('rtNewW').focus(); return; }
+      const snap = JSON.stringify(state), old = rtE.id ? rtFind(rtE.id) : null, gone = !!old && old.steps.some(a => !rtE.steps.some(b => b.id === a.id));
+      const r = old || { id: newId('r_'), created: getLocalTodayISO(), archived: false, archivedISO: '' };
+      r.name = rtE.name.trim() || 'My routine';
+      r.steps = rtE.steps;
+      if (!old) state.rituals.push(r);
+      // An item is a step of one routine: taken here, it leaves the other
+      rtDraft().filter(s => s.k !== 'x').forEach(s => rtLive().forEach(o => { if (o !== r) o.steps = o.steps.filter(st => !rtIs(st, s.k, s.x.id)); }));
+      normalizeOrderOf(state);
+      saveState();
+      closeModal('rtModal');
+      rtE = null;
+      uxAt.rt = r.id;
+      renderAll();
+      if (gone) fmShowUndo('Routine saved', snap); else showToast('✓ Routine saved');
+    }
+    function rtArchive(id) {
+      const r = rtFind(id), snap = JSON.stringify(state);
+      if (!r) return;
+      r.archived = true;
+      r.archivedISO = getLocalTodayISO();
+      normalizeOrderOf(state);
+      saveState();
+      closeModal('rtModal');
+      rtE = null;
+      renderAll();
+      fmShowUndo('Archived · its promises stay', snap);
+    }
+    function rtRestore(id) {
+      const r = rtFind(id);
+      if (!r) return;
+      r.archived = false;
+      r.archivedISO = '';
+      normalizeOrderOf(state);
+      saveState();
+      renderAll();
+      showToast('Routine restored. It is in Automate.');
+    }
+
 
     /* =====================================================================
        ◆ The weekly look back at finished decisions (Tahsin, Dec 30, 2026): the app counted moves and never asked about results.
