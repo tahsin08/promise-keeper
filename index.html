@@ -3342,6 +3342,14 @@
     .rt-big.long { font-size: 1.5rem; }
     .rt-hw { margin-top: 12px; font-size: 1.1rem; line-height: 1.5; color: var(--vf-m); overflow-wrap: anywhere; }
     .rt-mk { margin-top: 16px; font-size: 0.84rem; font-weight: 700; color: var(--gold-bright); }
+    .rt-wk { margin: 12px 0 0; padding-left: 11px; border-left: 3px solid var(--gold-bright); font-size: 0.92rem; line-height: 1.5; color: var(--vf-t); overflow-wrap: anywhere; }
+    .rt-wk small { display: block; font-size: 0.78rem; font-weight: 700; color: var(--vf-m); }
+    .rt-run input.rt-in[type="text"] { width: 100%; min-height: 60px; margin: 18px 0 0; padding: 0 16px; border-radius: 16px; border: 1.5px solid var(--vf-gl); background: var(--vf-in); color: var(--vf-t); font-family: inherit; font-size: 1.1rem; }
+    .rt-run input.rt-in[type="text"]::placeholder { color: var(--vf-d); opacity: 1; }
+    .rt-run input.rt-in[type="text"]:focus { outline: none; border-color: var(--gold-bright); }
+    /* Writing: the buttons stay right under the line, so the keyboard never covers them */
+    .rt-run.write .rt-mid { flex: 0 0 auto; padding: 34px 0 16px; }
+    body:has(#rtRunModal.open) .fm-undo { bottom: calc(100px + env(safe-area-inset-bottom)); }
     .rt-go { display: flex; gap: 10px; }
     .rt-go button { min-height: 58px; border-radius: 16px; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer; }
     .rt-go button:first-child { flex: 1; border: 1.5px solid var(--vf-ln); background: none; color: var(--vf-m); }
@@ -4600,7 +4608,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.6'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.7'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -10563,6 +10571,8 @@
           if (!Array.isArray(parsed.promises) || !parsed.promises.length) throw new Error();
           parsed.setupCompleted = true;
           state = migrateState(parsed);
+          state.rt.seen = getLocalTodayISO(); // the app is already open: the day's routine does not jump in after a restore
+          state.rt.open = '';
           saveState();
           closeModal('backupModal');
           expandedKey = null;
@@ -16055,6 +16065,7 @@
       return f.check.skip !== fmCheckSlot(Date.now()) && !fmCheckSettled();
     }
     function fmMaybeCheck() {
+      if (rtMaybeOpen()) return; // the routine first; the check comes when it has left the screen
       if (Date.now() - fmLastAutoCheck < 60 * 1000) return;
       if (!fmShouldAutoCheck()) return;
       fmLastAutoCheck = Date.now();
@@ -16722,7 +16733,7 @@
       if (run && fmRunLeft(run) !== null && fmRunLeft(run) <= 0) fmFocusFinish(false);
       fmFocusTick();
       bmTimerTick();
-      setTimeout(fmMaybeCheck, state.guide.walked ? 400 : 4000);
+      if (!rtMaybeOpen()) setTimeout(fmMaybeCheck, state.guide.walked ? 400 : 4000);
     }
     let fmHiddenAt = 0;
     document.addEventListener('visibilitychange', () => {
@@ -19634,13 +19645,18 @@
        A step is a line of his own (what, and if he likes, how), or a promise or Automate item he already has: then it is that same
        item, not a copy. When the item moves between Promises and Automate, its step follows it (rtWho); while it is archived, the step
        rests and comes back with it. A promise or item is a step of one routine at a time.
+       One routine starts the day (state.rt.day). Its first step is always the same and not one of his: write today's goal. What he writes
+         is a Vital Few decision like any other, put at #1. If today already has its decisions, the step shows #1 and asks nothing.
+         It opens by itself the first time the app is opened that day, once: Later or Skip, and it stays away until tomorrow. The day starts at
+         his Fajr time here, as for the One Tap Check, so an app opened after midnight does not ask for a new day's goal. The One Tap Check waits until
+         the routine has left the screen (fmMaybeCheck), so the two never stand on each other.
        Running: one step on the screen at a time. Done on a promise is its ✓ for the day, through the same path as the list (promiseMark);
          one he has already marked is not asked again. Skip goes on without a mark, Later keeps the place until the day is over.
          No score, no percentage, no red: it only says what is next.
        Data: state.rituals[] (the old name) {id, name, created, archived, archivedISO, steps[{id, t 'x' own line | 'p' promise | 'b' behavior, ref, what, how}]}
          The steps are the truth; promise.ritualId is set from them by rtSync, and keeps a routine's promises together on Today › Promises.
          Old rituals: their promises became the steps, in the order they had.
-         state.rt = { open: the routine on the screen now (an app that was closed comes back to it the same day), run{routine id: {iso, done[step ids], skip[step ids]}} }
+         state.rt = { day: the routine that starts the day, or '', seen: the day it last opened by itself, open: the routine on the screen now (an app that was closed comes back to it the same day), run{routine id: {iso, done[step ids], skip[step ids]}} }
        ===================================================================== */
     // (runs inside migrateState: keep it free of this module's variables)
     function migrateRoutineState(s) {
@@ -19655,7 +19671,13 @@
       });
       const isObj = v => v && typeof v === 'object' && !Array.isArray(v), list = v => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
       if (!isObj(s.rt)) s.rt = {};
-      const T = s.rt, run = isObj(T.run) ? T.run : {};
+      const T = s.rt, run = isObj(T.run) ? T.run : {}, today = getLocalTodayISO();
+      if (typeof T.day !== 'string') { // the first time here: his first ritual starts the day, from his next new day on if the app was already open today
+        T.day = (s.rituals.find(r => !r.archived) || { id: '' }).id;
+        T.seen = s.ux && s.ux.lastDay === today ? today : '';
+      }
+      if (!s.rituals.some(r => r.id === T.day)) T.day = '';
+      T.seen = day(T.seen);
       T.open = str(T.open);
       T.run = {};
       s.rituals.forEach(r => { const x = run[r.id]; if (isObj(x) && day(x.iso)) T.run[r.id] = { iso: x.iso, done: list(x.done), skip: list(x.skip) }; });
@@ -19712,10 +19734,13 @@
     function rtSteps(r) {
       return r.steps.map(st => { const w = rtWho(state, st); return w && !(w.k === 'p' && !r.archived && w.x.ritualId !== r.id) ? { id: st.id, k: w.k, x: w.x, st } : null; }).filter(Boolean);
     }
-    function rtWhat(s) { return s.k === 'x' ? s.st.what : s.k === 'p' ? s.x.title : s.x.name; }
+    const RT_GOAL = { id: 'goal', k: 'g', x: null, st: { how: '' } };
+    function rtDay() { const r = rtFind(state.rt.day); return r && !r.archived ? r : null; }
+    function rtAll(r) { return (r === rtDay() ? [RT_GOAL] : []).concat(rtSteps(r)); }
+    function rtWhat(s) { return s.k === 'g' ? 'Write today’s goal' : s.k === 'x' ? s.st.what : s.k === 'p' ? s.x.title : s.x.name; }
     // How: his words in the routine, else the plan the item already has
     function rtPlan(s) {
-      if (s.k === 'x') return '';
+      if (s.k === 'x' || s.k === 'g') return '';
       const p = s.k === 'p' ? p2bPlan(s.x) : null, t = p ? [p.what, p.where].filter(Boolean).join(' · ') : s.x.action || '';
       return t.trim().toLowerCase() === rtWhat(s).trim().toLowerCase() ? '' : t;
     }
@@ -19724,18 +19749,18 @@
     /* ---------- the card in Automate ---------- */
     function rtCardHtml() {
       const L = rtLive();
-      if (!L.length) return fmEmpty('What comes after what?', 'Write your steps once, in order, and how you do each one. Then you never have to work out what is next.', 'Glass of water, two pages, hardest work first', { e: '🔗', b: '＋ Build a routine', fn: 'rtEdit()' });
-      const at = L.find(r => r.id === uxAt.rt) || L[0], n = r => rtSteps(r).length;
+      if (!L.length) return fmEmpty('What comes after what?', 'Write your steps once, in order, and how you do each one. Then you never have to work out what is next.', 'Today’s goal, a glass of water, the hardest work first', { e: '🔗', b: '＋ Build a routine', fn: 'rtEdit()' });
+      const at = L.find(r => r.id === uxAt.rt) || rtDay() || L[0], n = r => rtAll(r).length;
       return L.map(r => r === at ? rtOneHtml(r)
         : `<button type="button" class="rt-row" data-fold="rt:${r.id}" onclick="uxUnfold('rt', '${r.id}', this)" aria-expanded="false"><b>🔗 ${esc(r.name)}</b><small>${toBn(n(r))} ${n(r) === 1 ? 'step' : 'steps'}</small><i class="fold-i">▾</i></button>`).join('')
         + '<button type="button" class="rt-new" onclick="rtEdit()">＋ Another routine</button>';
     }
     function rtOneHtml(r) {
-      const S = rtSteps(r), run = rtRunOf(r.id), today = rtToday(r), over = today.length && !rtNext(r, run), begun = run.done.length + run.skip.length > 0;
-      const ok = s => { const n = rtNight(s, run.iso); return n ? n.status === 'kept' : run.done.includes(s.id); };
+      const S = rtAll(r), run = rtRunOf(r.id), today = rtToday(r), over = today.length && !rtNext(r, run), begun = run.done.length + run.skip.length > 0;
+      const ok = s => { const n = rtNight(s, run.iso); return n ? n.status === 'kept' : run.done.includes(s.id) || (s.k === 'g' && vfItems().length > 0); };
       return `
         <div class="rt" data-fold="rt:${r.id}">
-          <div class="rt-k"><span>🔗 Routine</span>${over ? '<em>Done for today ✓</em>' : ''}</div>
+          <div class="rt-k"><span>🔗 Routine</span>${over ? '<em>Done for today ✓</em>' : r === rtDay() ? '<em>Starts your day</em>' : ''}</div>
           <div class="rt-t">${esc(r.name)}</div>
           <ol class="rt-ol">${S.map((s, i) => `<li class="${ok(s) ? 'ok' : ''}"><i>${ok(s) ? '✓' : toBn(i + 1)}</i><div><b>${esc(rtWhat(s))}</b>${rtHow(s) ? `<small>${esc(rtHow(s))}</small>` : ''}</div></li>`).join('')}</ol>
           <div class="rt-b"><button type="button" onclick="rtEdit('${r.id}')">✎ Edit</button>${!today.length ? '' : over ? `<button type="button" onclick="rtStart('${r.id}')">↺ Start again</button>` : `<button type="button" class="go" onclick="rtStart('${r.id}')">▶ ${begun ? 'Carry on' : 'Start'}</button>`}</div>
@@ -19747,7 +19772,7 @@
     let rtR = null; // the run on the screen: { id, iso, auto, kept[promises marked in it], at: last tap }
     function rtRunOf(rid, iso) { const x = state.rt.run[rid], day = iso || getLocalTodayISO(); return x && x.iso === day ? x : { iso: day, done: [], skip: [] }; }
     // What it asks on a day: a promise that has not started yet waits for its own first day
-    function rtToday(r, iso) { const day = iso || getLocalTodayISO(); return rtSteps(r).filter(s => !(s.k === 'p' && s.x.startDate > day)); }
+    function rtToday(r, iso) { const day = iso || getLocalTodayISO(); return rtAll(r).filter(s => !(s.k === 'p' && s.x.startDate > day)); }
     // The night a promise step marks, or null: one that runs by itself, or whose 40 nights are over, has no mark to make
     function rtNight(s, iso) { return s.k === 'p' && !s.x.automatic ? s.x.nights[daysBetween(s.x.startDate, iso)] || null : null; }
     function rtSettled(s, run) { const n = rtNight(s, run.iso); return run.skip.includes(s.id) || (n ? !!n.status : run.done.includes(s.id)); }
@@ -19762,32 +19787,58 @@
       }
       state.rt.run[id] = run;
       state.rt.open = id;
+      if (id === state.rt.day) state.rt.seen = today;
       saveState();
       rtR = { id, iso: today, auto: !!auto, kept: [], at: 0 };
       document.getElementById('rtRunModal').classList.add('open');
       rtRunRender();
+      const i = !auto && document.getElementById('rtGoal'); // he tapped Start: the line is ready to write
+      if (i) i.focus();
       return true;
     }
     function rtRunRender() {
       const r = rtR && rtFind(rtR.id), run = r && rtRunOf(r.id, rtR.iso), s = r && rtNext(r, run);
       if (!s) { rtFinish(); return; }
-      const all = rtToday(r, run.iso), i = all.findIndex(x => x.id === s.id), last = !all.some(x => x.id !== s.id && !rtSettled(x, run)), what = rtWhat(s), how = rtHow(s);
+      const all = rtToday(r, run.iso), i = all.findIndex(x => x.id === s.id), last = !all.some(x => x.id !== s.id && !rtSettled(x, run)), goal = s.k === 'g' ? vfItems()[0] : null, write = s.k === 'g' && !goal, what = goal ? goal.text : write ? 'What is today’s goal?' : rtWhat(s), how = goal ? 'Today’s goal, #1 in your Vital Few' : rtHow(s);
       document.getElementById('rtRunPanel').innerHTML = `
-        <div class="fm-ck rt-run">
+        <div class="fm-ck rt-run ${write ? 'write' : ''}">
           <button type="button" class="sheet-close fm-ck-x rt-later" onclick="rtLater()" aria-label="Later: close, and carry on from here">Later ✕</button>
           <div class="fm-ck-k">🔗 ${esc(r.name)} · <span>Step ${toBn(i + 1)} of ${toBn(all.length)}</span></div>
           <div class="rt-mid" aria-live="polite">
             <div class="rt-big ${what.length > 60 ? 'long' : ''}">${esc(what)}</div>
             ${how ? `<div class="rt-hw">${esc(how)}</div>` : ''}
+            ${write ? rtWriteHtml() : ''}
             ${rtNight(s, run.iso) ? '<div class="rt-mk">🎯 Done also marks this promise ✓</div>' : ''}
           </div>
-          <div class="rt-go"><button type="button" onclick="rtGo(true)">Skip</button><button type="button" onclick="rtGo()">${last ? 'Done ✓' : 'Done, next ›'}</button></div>
+          <div class="rt-go"><button type="button" onclick="rtGo(true)">Skip</button><button type="button" onclick="rtGo()">${last ? 'Done ✓' : goal ? 'Next ›' : 'Done, next ›'}</button></div>
         </div>`;
+    }
+    function rtWriteHtml() {
+      const g = gpTop(), w = g && g.wk.text && !gpLate(g) ? g.wk.text : '';
+      return `
+            <div class="rt-hw">The one result that would make today count. One line.</div>
+            ${w ? `<div class="rt-wk"><small>🎯 This week</small>${esc(w)}</div>` : ''}
+            <input type="text" class="rt-in" id="rtGoal" maxlength="200" value="${esc(state.vital.draft)}" oninput="state.vital.draft=this.value.slice(0, 200)" onblur="saveState()" onkeydown="if(event.key==='Enter'){event.preventDefault();rtGo();}" placeholder="One line, as an action" aria-label="Today’s goal" enterkeyhint="done" />`;
+    }
+    // What he wrote becomes #1 in Today's Vital Few: the same task, with the card's own functions. Gives back the way to undo it
+    function rtGoalPut(text) {
+      const n = state.tasks.length, v = vfRoll(), was = { order: v.order.slice(), off: v.off.slice() };
+      const t = vfTaskFor(text), fresh = state.tasks.length > n, old = JSON.stringify(t);
+      vfPut(t);
+      v.order = ['t:' + t.id].concat(v.order.filter(k => k !== 't:' + t.id));
+      v.draft = '';
+      return () => {
+        if (fresh) state.tasks = state.tasks.filter(x => x !== t); else { Object.keys(t).forEach(k => delete t[k]); Object.assign(t, JSON.parse(old)); }
+        Object.assign(state.vital, was, { draft: text });
+      };
     }
     function rtGo(skip) {
       const r = rtR && rtFind(rtR.id), run = r && state.rt.run[r.id], s = run && rtNext(r, run);
       if (!s || Date.now() - rtR.at < 400) return; // a quick second tap is not the next step's answer
+      const goal = !skip && s.k === 'g' && !vfItems().length ? state.vital.draft.trim() : null;
+      if (goal === '') { showToast('Write one line, or tap Skip.'); document.getElementById('rtGoal').focus(); return; }
       rtR.at = Date.now();
+      const back = goal ? rtGoalPut(goal) : null;
       const n = rtNight(s, run.iso), was = { done: run.done.slice(), skip: run.skip.slice(), night: n && JSON.stringify(n) }, mine = rtR;
       if (skip) run.skip.push(s.id);
       else if (n) { promiseMark(s.x, 'kept', run.iso); rtR.kept.push(s.x.id); }
@@ -19796,7 +19847,8 @@
       buzz([skip ? 6 : 12]);
       rtRunRender();
       // Takes back only this step, and shows it again
-      fmShowUndo(`${skip ? 'Skipped' : 'Done ✓'} · ${fmCut(rtWhat(s), 26)}`, null, () => {
+      fmShowUndo(goal ? '◆ #1 in Today’s Vital Few' : `${skip ? 'Skipped' : 'Done ✓'} · ${fmCut(rtWhat(s), 26)}`, null, () => {
+        if (back) back();
         run.done = was.done;
         run.skip = was.skip;
         if (n) { Object.keys(n).forEach(k => delete n[k]); Object.assign(n, JSON.parse(was.night)); mine.kept = mine.kept.filter(id => id !== s.x.id); }
@@ -19818,6 +19870,7 @@
       closeModal('rtRunModal');
       renderAll();
       // 28 ✓ in a row is celebrated once the steps are out of the way
+      if (was && was.auto) setTimeout(fmMaybeCheck, 350); // the One Tap Check's turn, if it is due
       const p = was && was.kept.map(findPromise).find(x => x && isGraduatedNow(x) && !x.gradCelebrated);
       if (p) afterKept(p);
       return was;
@@ -19828,17 +19881,34 @@
       if (begun) showToast(`Carry on any time today, from ${state.fm.simple ? '☰ › Routine' : 'Automate'}.`);
     }
     function rtFinish() { rtClose(); launchConfetti(); }
+    // On opening the app, before the One Tap Check: true while a routine has the screen
+    function rtMaybeOpen() {
+      if (!state.setupCompleted || !state.guide.walked || document.getElementById('mainAppScreen').classList.contains('hidden')) return false;
+      const T = state.rt, today = getLocalTodayISO(), morning = fmWindowOf(fmMinsNow()) >= 0;
+      if (isOpen('rtRunModal')) {
+        if (!rtR || rtR.iso === today || !morning) return true;
+        rtR = null; // left open since yesterday: a new day, a new start
+        T.open = '';
+        closeModal('rtRunModal');
+      }
+      if (pkTopModal() || isOpen('facDrawer') || state.fm.focus.run) return false;
+      const on = rtFind(T.open), run = on && !on.archived ? rtRunOf(on.id) : null;
+      if (run && T.run[on.id] === run && rtNext(on, run)) return rtStart(on.id, true); // the app was closed on a step: the same step again
+      const r = rtDay();
+      if (!r || !morning || T.seen === today || rtRunOf(r.id) === T.run[r.id]) return false;
+      return rtStart(r.id, true);
+    }
 
     /* ---------- the editor: a draft until Save ---------- */
     let rtE = null;
     function rtEdit(id) {
       const r = id ? rtFind(id) : null;
-      rtE = { id: r ? r.id : '', name: r ? r.name : '', steps: r ? JSON.parse(JSON.stringify(r.steps)) : [], at: '', what: '', how: '', pick: false, more: false, armed: 0 };
+      rtE = { id: r ? r.id : '', name: r ? r.name : '', steps: r ? JSON.parse(JSON.stringify(r.steps)) : [], at: '', what: '', how: '', pick: false, more: false, armed: 0, day: r ? r === rtDay() : !rtDay() };
       rtE.was = rtKey();
       document.getElementById('rtModal').classList.add('open');
       rtRender(true);
     }
-    function rtKey() { return JSON.stringify([rtE.name.trim(), rtE.steps, rtE.what.trim(), rtE.how.trim()]); }
+    function rtKey() { return JSON.stringify([rtE.name.trim(), rtE.day, rtE.steps, rtE.what.trim(), rtE.how.trim()]); }
     function rtDraft() { return rtE.steps.map(st => { const w = rtWho(state, st); return w ? { id: st.id, k: w.k, x: w.x, st } : null; }).filter(Boolean); }
     function rtRender(top) { const el = document.getElementById('rtPanel'); keepScroll(el, () => { el.innerHTML = rtEditHtml(); }, top); }
     function rtEditHtml() {
@@ -19848,7 +19918,7 @@
         const open = rtE.at === s.id, how = rtHow(s);
         return `
           <div class="rt-s pk-sortable" data-sk="s:${s.id}">
-            <div class="rt-r"><span class="rt-n">${toBn(i + 1)}</span><button type="button" class="rt-m" onclick="rtAt('${s.id}')" aria-expanded="${open}"><b>${mark(s)}${esc(rtWhat(s))}</b>${how && !open ? `<small>${esc(how)}</small>` : ''}</button><span class="pk-handle" aria-label="Drag to reorder">⠿</span></div>
+            <div class="rt-r"><span class="rt-n">${toBn(i + 1 + (rtE.day ? 1 : 0))}</span><button type="button" class="rt-m" onclick="rtAt('${s.id}')" aria-expanded="${open}"><b>${mark(s)}${esc(rtWhat(s))}</b>${how && !open ? `<small>${esc(how)}</small>` : ''}</button><span class="pk-handle" aria-label="Drag to reorder">⠿</span></div>
             ${open ? `<div class="rt-f">
               ${s.k === 'x' ? `<label class="field-label" for="rtW">What will you do?</label>${inp('rtW', s.st.what, `rtSet('${s.id}', 'what', this.value)`, 'e.g. Read two pages')}` : ''}
               <label class="field-label" for="rtH">How will you do it? <span class="field-sub">(optional)</span></label>${inp('rtH', s.st.how, `rtSet('${s.id}', 'how', this.value)`, rtPlan(s) || 'e.g. At the desk, phone in another room')}
@@ -19863,9 +19933,10 @@
           <label class="field-label" for="rtName">Name</label>
           ${inp('rtName', rtE.name, 'rtE.name=this.value', 'e.g. Morning')}
           <label class="field-label">Steps, in order${S.length > 1 ? ' <span class="field-sub">· drag ⠿ to change it</span>' : ''}</label>
+          ${rtE.day ? '<div class="rt-s fix"><div class="rt-r"><span class="rt-n">1</span><div class="rt-m"><b>◆ Write today’s goal</b><small>Always first. It goes straight to #1 in Today’s Vital Few.</small></div></div></div>' : ''}
           <div class="pk-sort-list" data-sl="rt">${S.map((s, i) => row(s, i)).join('')}</div>
           <div class="rt-add">
-            ${inp('rtNewW', rtE.what, 'rtE.what=this.value', S.length ? 'What comes next?' : 'What will you do first?', "document.getElementById('rtNewH').focus()")}
+            ${inp('rtNewW', rtE.what, 'rtE.what=this.value', S.length || rtE.day ? 'What comes next?' : 'What will you do first?', "document.getElementById('rtNewH').focus()")}
             ${inp('rtNewH', rtE.how, 'rtE.how=this.value', 'How will you do it? (optional)', 'rtAdd()')}
             <button type="button" class="btn btn-outline" onmousedown="event.preventDefault()" onclick="rtAdd()">＋ Add step</button>
             ${picks.length ? `<button type="button" class="rt-pk" onclick="rtE.pick=!rtE.pick; rtRender()" aria-expanded="${rtE.pick}"><span>Or use a promise or something in Automate</span><i>${rtE.pick ? '▴' : '▾'}</i></button>
@@ -19876,13 +19947,17 @@
         <div class="sheet-foot"><button type="button" class="btn btn-outline" onclick="rtEditClose()">Cancel</button><button type="button" class="btn btn-gold" onclick="rtSave()">Save</button></div>`;
     }
     function rtMoreHtml() {
-      if (!rtE.id) return '';
+      const d = rtDay(), other = d && d.id !== rtE.id ? d : null;
       return `
           <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${rtE.more ? 'open' : ''} ontoggle="if (rtE) rtE.more = this.open">
-            <summary><span>More<small>Archive</small></span></summary>
-            <div class="collapse-body"><button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="rtArchive('${rtE.id}')">🗄 Archive this routine (its promises stay)</button></div>
+            <summary><span>More<small>${rtE.day ? 'Starts your day' : 'Start your day with it'}${rtE.id ? ', archive' : ''}</small></span></summary>
+            <div class="collapse-body">
+              ${fmToggleRow('rtDayT', 'Starts your day', `The first time you open the app each day, it opens by itself and begins with today’s goal.${other ? ` Now “${esc(fmCut(other.name, 30))}” does this.` : ''}`, rtE.day, 'rtDaySet')}
+              ${rtE.id ? `<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="rtArchive('${rtE.id}')">🗄 Archive this routine (its promises stay)</button>` : ''}
+            </div>
           </details>`;
     }
+    function rtDaySet(on) { rtE.day = on; rtRender(); }
     function rtAt(id) { rtE.at = rtE.at === id ? '' : id; rtRender(); }
     function rtSet(id, k, v) { const st = rtE.steps.find(x => x.id === id); if (st) st[k] = v; }
     function rtDel(id) { rtE.steps = rtE.steps.filter(x => x.id !== id); rtE.at = ''; rtRender(); }
@@ -19917,12 +19992,14 @@
       rtAdd(true); // a step still standing in the box is a step too
       rtE.steps.forEach(st => { st.what = st.what.trim(); st.how = st.how.trim(); });
       if (rtE.steps.some(st => st.t === 'x' && !st.what)) { showToast('One step has no words. Write it, or take it out.'); return; }
-      if (!rtDraft().length) { rtRender(); showToast('Write at least one step.'); document.getElementById('rtNewW').focus(); return; }
+      if (!rtDraft().length && !rtE.day) { rtRender(); showToast('Write at least one step.'); document.getElementById('rtNewW').focus(); return; }
       const snap = JSON.stringify(state), old = rtE.id ? rtFind(rtE.id) : null, gone = !!old && old.steps.some(a => !rtE.steps.some(b => b.id === a.id));
       const r = old || { id: newId('r_'), created: getLocalTodayISO(), archived: false, archivedISO: '' };
       r.name = rtE.name.trim() || 'My routine';
       r.steps = rtE.steps;
       if (!old) state.rituals.push(r);
+      if (rtE.day && state.rt.day !== r.id) { state.rt.day = r.id; state.rt.seen = getLocalTodayISO(); } // from tomorrow by itself: today's first opening is over
+      else if (!rtE.day && state.rt.day === r.id) state.rt.day = '';
       // An item is a step of one routine: taken here, it leaves the other
       rtDraft().filter(s => s.k !== 'x').forEach(s => rtLive().forEach(o => { if (o !== r) o.steps = o.steps.filter(st => !rtIs(st, s.k, s.x.id)); }));
       normalizeOrderOf(state);
