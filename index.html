@@ -4705,7 +4705,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.91'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.92'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -5224,6 +5224,142 @@
       mnShowMonth(e.d);
       mnClose();
       fmShowUndo(`✓ ${mnSay(e)}`, null, () => { mnCommit(m => { m.log = m.log.filter(x => x.id !== e.id); }); renderMoney(); });
+    }
+
+    /* ---------- history: what happened on which day, newest first ---------- */
+    const mnH = { open: false, find: false, q: '', m: '', n: 40 };
+    mnShowMonth = function (iso) { if (mnH.m && mnH.m !== iso.slice(0, 7)) mnH.m = ''; mnH.q = ''; };
+    function mnSigned(e) {
+      const io = MN_KINDS[e.k].io;
+      return io ? `<em class="${io > 0 ? 'in' : ''}">${io > 0 ? '+' : '−'}${mnTk(e.a)}</em>` : `<em class="same">${mnTk(e.a)}</em>`;
+    }
+    // what: the line · sub: the small line under it. inPerson: his name is already on top of the sheet
+    function mnWords(e, C, inPerson) {
+      const who = e.o ? mnPerson(e.o).name : '', pl = mnPlace(e.p).name, many = state.money.places.length > 1, K = MN_KINDS[e.k];
+      let what = '', sub = [];
+      if (e.k === 's' || e.k === 'r') { what = e.w || K.n; if (e.k === 'r' && e.w) sub.push('Received'); }
+      else if (K.net) what = inPerson ? K.n : { l: `Lent to ${who}`, g: `${who} gave back`, b: `Borrowed from ${who}`, p: `Paid back to ${who}` }[e.k];
+      else if (e.k === 'm') what = `Moved: ${pl} to ${mnPlace(e.q).name}`;
+      else {
+        const off = C.off[e.id];
+        what = `${pl}: ${off === null || off === undefined ? 'starting amount' : 'set to what is there'}`;
+        if (off) sub.push(`${mnTk(Math.abs(off))} ${off < 0 ? 'less' : 'more'} than the entries said`);
+        else if (off === 0) sub.push('The entries were right');
+      }
+      if (many && e.k !== 'm' && e.k !== 'c') sub.push(pl);
+      if (e.n) sub.push(e.n);
+      if ((e.h || []).some(v => v.x === undefined)) sub.push('edited');
+      return { what, sub: sub.join(' · ') };
+    }
+    function mnLineHtml(e, C, inPerson) {
+      const w = mnWords(e, C, inPerson), day = inPerson ? mnDay(e.d) + (w.sub ? ' · ' : '') : '';
+      return `<button type="button" class="mn-line" onclick="mnOpenEntry('${mnAttr(e.id)}'${inPerson ? `, '${mnAttr(e.o)}'` : ''})"><span><b>${esc(w.what)}</b>${day || w.sub ? `<small>${day}${esc(w.sub)}</small>` : ''}</span>${mnSigned(e)}</button>`;
+    }
+    function mnMonthName(ym) { return `${BN_MONTHS[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`; }
+    function mnHistHtml(C) {
+      const spent = mnSpentOn(getLocalTodayISO()), sub = `${spent ? `${mnTk(spent)} spent today` : 'Nothing spent today'}`;
+      return `<button type="button" class="ux-more ux-fold ${mnH.open ? 'open' : ''}" onclick="mnH.open=!mnH.open; renderMoney();" aria-expanded="${mnH.open}">${uxFoldLine('🗓 History', mnH.open ? '' : sub, mnH.open)}</button>
+        ${mnH.open ? `<div class="mn-box">${mnFindHtml()}<div id="mnList">${mnListHtml(C)}</div></div>` : ''}`;
+    }
+    function mnFindHtml() {
+      if (!state.money.log.some(e => !e.x)) return '';
+      if (!mnH.find && !mnH.q && !mnH.m) return `<button type="button" class="mn-find" onclick="mnH.find=true; renderMoney(); document.getElementById('mnQ').focus();"><span>🔍 Search or choose a month</span><i aria-hidden="true">▾</i></button>`;
+      const months = [...new Set(mnLive().map(e => e.d.slice(0, 7)))].reverse();
+      return `<div class="mn-fr"><input type="search" id="mnQ" value="${mnAttr(mnH.q)}" placeholder="A word, a name, an amount" autocomplete="off" aria-label="Search the history" oninput="mnH.q=this.value; mnH.n=40; mnDrawList();" />
+          <select id="mnM" aria-label="Month" onchange="mnH.m=this.value; mnH.n=40; mnDrawList();"><option value="">All months</option>${months.map(ym => `<option value="${ym}" ${ym === mnH.m ? 'selected' : ''}>${mnMonthName(ym)}</option>`).join('')}</select>
+          <button type="button" aria-label="Close the search" onclick="Object.assign(mnH, { find: false, q: '', m: '', n: 40 }); renderMoney();">✕</button></div>`;
+    }
+    function mnDrawList() { const el = document.getElementById('mnList'); if (el) el.innerHTML = mnListHtml(mnCalc()); }
+    function mnFound(C) {
+      const words = fromBn(mnH.q).toLowerCase().normalize('NFC').replace(/[৳,]/g, '').split(/\s+/).filter(Boolean);
+      return mnLive().filter(e => {
+        if (mnH.m && e.d.slice(0, 7) !== mnH.m) return false;
+        if (!words.length) return true;
+        const w = mnWords(e, C), hay = fromBn([w.what, w.sub, MN_KINDS[e.k].n, mnPlace(e.p).name, mnNum(e.a).replace(/,/g, ''), formatDateBn(e.d)].join(' ')).toLowerCase().normalize('NFC').replace(/[৳,]/g, '');
+        return words.every(x => hay.includes(x));
+      }).reverse();
+    }
+    function mnListHtml(C) {
+      const all = mnFound(C), searching = !!mnH.q.trim(), bad = state.money.bad.length;
+      const lost = bad ? `<p class="mn-s">${toBn(bad)} damaged ${bad === 1 ? 'line' : 'lines'} could not be read. ${bad === 1 ? 'It is' : 'They are'} kept in your backup, and not counted here.</p>` : '';
+      if (!all.length) return (mnH.q || mnH.m ? fmEmpty('Nothing found', 'Try a shorter word or another month. What you archived is in ☰ › Recently archived.', '', { k: 'find' }) : fmEmpty('Nothing written yet', 'Each thing you save above comes here, under its own day.', '', { e: '🗓' })) + lost;
+      const sum = k => all.reduce((a, e) => a + (e.k === k ? e.a : 0), 0);
+      const head = mnH.m || searching ? `<div class="mn-sum"><span>Spent <b>${mnTk(sum('s'))}</b></span><span>Received <b>${mnTk(sum('r'))}</b></span></div>` : '';
+      // whole days only, so that a day's total always matches the lines under it
+      const days = [];
+      let n = 0;
+      for (const e of all) {
+        let D = days[days.length - 1];
+        if (!D || D.d !== e.d) { if (n >= mnH.n) break; days.push(D = { d: e.d, list: [] }); }
+        D.list.push(e);
+        n++;
+      }
+      return head + days.map(D => {
+        const s = D.list.reduce((a, e) => a + (e.k === 's' ? e.a : 0), 0);
+        return `<div class="mn-day"><b>${mnDay(D.d)}</b><small>${BN_DAYS[parseISO(D.d).getDay()]}${['Today', 'Yesterday'].includes(mnDay(D.d)) ? ', ' + formatDateBn(D.d) : ''}</small>${s ? `<em>Spent ${mnTk(s)}</em>` : ''}</div><div class="mn-lines">${D.list.map(e => mnLineHtml(e, C)).join('')}</div>`;
+      }).join('') + (n < all.length ? `<button type="button" class="f3-more" onclick="mnH.n+=60; mnDrawList();">Show earlier ▾</button>` : '') + lost;
+    }
+    MN_PARTS.push(mnHistHtml);
+
+    /* ---------- one entry opened: edit, earlier versions, archive ---------- */
+    function mnTyped(p) { return mnNum(p).replace(/,/g, ''); }
+    function mnOpenEntry(id, from) {
+      const e = mnEntry(id);
+      if (!e) return;
+      mnE = Object.assign(mnBlank(), { id, k: e.k, a: mnTyped(e.a), w: e.w || '', o: e.o ? mnPerson(e.o).name : '', n: e.n || '', d: e.d, p: e.p, q: e.q || '' });
+      const old = mnVersionsHtml(e);
+      mnSheet({ v: 'entry', id, from: from || '' }, { t: mnWords(e, mnCalc()).what, s: `${mnDay(e.d)} · written ${mnWhen(e.t)}` }, `<div id="mnEditBox"></div>
+          ${old ? `<details class="settings-collapse pe-more mn-det"><summary><span>What it said before</span></summary><div class="collapse-body">${old}</div></details>` : ''}`,
+        { h: '<button type="button" class="btn btn-outline" onclick="mnArchive()">🗄 Archive</button><button type="button" class="btn btn-gold" onclick="mnSaveEdit()">Save</button>' });
+      mnDrawForm('E');
+    }
+    function mnVersionsHtml(e) {
+      const say = {
+        k: v => `It was “${(MN_KINDS[v] || { n: 'something else' }).n}”`, a: v => `Amount was ${mnTk(Number(v) || 0)}`, d: v => `Day was ${v ? mnDay(v) : 'empty'}`,
+        w: v => v ? `It said “${esc(v)}”` : 'It had no words', n: v => v ? `Note was “${esc(v)}”` : 'It had no note',
+        p: v => `Place was ${esc(mnPlace(v).name)}`, q: v => v ? `Moved to ${esc(mnPlace(v).name)}` : '', o: v => v ? `Person was ${esc(mnPerson(v).name)}` : ''
+      };
+      return (e.h || []).slice().reverse().map(v => `<div class="mn-ver"><b>${v.x !== undefined ? 'Restored' : 'Changed'} ${mnWhen(v.t)}</b>${v.x !== undefined ? `<span>Archived ${mnWhen(v.x)}</span>` : MN_FIELDS.filter(f => v[f] !== undefined).map(f => say[f](v[f])).filter(Boolean).map(x => `<span>${x}</span>`).join('')}</div>`).join('');
+    }
+    function mnAfterSheet() { const from = mnSh && mnSh.from; if (from && window.mnOpenPerson && mnCalc().net[from] !== undefined) { mnE = null; renderMoney(); mnOpenPerson(from); } else mnClose(); }
+    function mnSaveEdit() {
+      const e = mnEntry(mnSh && mnSh.id), R = mnRead(mnE);
+      if (!e) return;
+      if (R.err) { mnE.err = R.err; mnDrawForm('E'); return; }
+      const before = JSON.stringify(state.money), id = e.id, who = mnE.o;
+      let changed = false;
+      const done = mnCommit(m => {
+        const to = R.e, was = { t: Date.now() };
+        if (MN_KINDS[to.k].net) to.o = mnWhoId(m, who);
+        MN_FIELDS.forEach(f => {
+          const a = e[f] === undefined ? '' : e[f], b = to[f] === undefined ? '' : to[f];
+          if (a === b) return;
+          was[f] = a; changed = true;
+          if (to[f] === undefined) delete e[f]; else e[f] = to[f];
+        });
+        if (changed) e.h = (e.h || []).concat(was);
+      });
+      if (!done) return;
+      mnShowMonth(mnEntry(id).d);
+      mnAfterSheet();
+      if (!changed) { showToast('Nothing was changed.'); return; }
+      fmShowUndo('✓ Changed. What it said before is kept.', null, () => { mnCommit(() => { state.money = JSON.parse(before); }); renderMoney(); });
+    }
+    function mnArchive() {
+      const id = mnSh && mnSh.id;
+      if (!mnEntry(id) || !mnCommit(() => { mnEntry(id).x = Date.now(); })) return;
+      mnAfterSheet();
+      fmShowUndo('Archived · not counted any more', null, () => { mnCommit(() => { const e = mnEntry(id); if (e) delete e.x; }); renderMoney(); });
+    }
+    function mnRestore(id) {
+      mnCommit(() => { const e = mnEntry(id); if (e && e.x) { e.h = (e.h || []).concat({ t: Date.now(), x: e.x }); delete e.x; } });
+      renderMoney();
+      showToast('Restored to Money.');
+    }
+    // ☰ › Recently archived
+    function mnArchItems(add) {
+      state.money.log.filter(e => e.x).forEach(e => add(`Money, ${formatDateBn(e.d)}`, '💰', 'n:' + e.id, mnSay(e), `mnRestore('${e.id}')`, toISO(new Date(e.x))));
+      state.money.places.filter(p => p.x).forEach(p => add('Money place', '💰', 'np:' + p.id, p.name, `mnRestorePlace('${p.id}')`, toISO(new Date(p.x))));
     }
   </script>
   <!-- /Money: script -->
@@ -18552,6 +18688,7 @@
       (state.mmCustom || []).filter(x => x.archived).forEach(x => add('Mental model', '🧠', 'm:' + x.id, x.name, `mlRestore('${x.id}')`));
       (state.mmCustom || []).forEach(m => (m.pred || []).filter(p => p.archived).forEach(p => add('Prediction', '🔮', 'q:' + p.id, p.text, `mmPredArchive('${m.id}', '${p.id}', false)`)));
       (state.reps || []).filter(r => r.archived).forEach(r => add(r.k === 'irr' ? 'Paused decision' : r.k === 'rev' ? 'Fast decision' : 'Practice', r.k === 'irr' ? '🚪' : r.k === 'rev' ? '↩' : '🧠', 'r:' + r.id, r.note || r.exp || 'No note', `uxRestoreRep('${r.id}')`));
+      mnArchItems(add);
       return out;
     }
     function uxRestoreRep(id) {
