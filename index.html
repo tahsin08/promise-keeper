@@ -3874,6 +3874,94 @@
     html.fm-dark input[type="search"] { background: var(--s-field); color: var(--text); border: 1px solid var(--border); }
     html.fm-dark ::placeholder { color: #8c98ae; opacity: 1; }
   </style>
+  <!-- 💰 Money: looks -->
+  <style>
+    /* 💰 Money (☰ › Money): all of its looks are here, so that the page stays apart from the rest */
+    .fd-util-t.mn-menu { margin-bottom: 6px; min-height: 54px; }
+    .mn-now { background: linear-gradient(155deg, var(--p-navy) 0%, var(--p-navy-2) 100%); color: var(--vf-t); border-radius: 20px; padding: 16px 16px 12px; margin-bottom: 12px; }
+    .mn-k { font-size: 0.75rem; font-weight: 800; letter-spacing: 1.2px; color: var(--gold-bright); }
+    .mn-q { font-size: 1.3rem; font-weight: 800; line-height: 1.3; margin: 6px 0 12px; }
+    .mn-now p { margin: 8px 0 12px; font-size: 0.82rem; line-height: 1.5; color: var(--vf-m); }
+    .mn-fig { font-size: 2.2rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.5px; margin: 4px 0 6px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .mn-fig.long { font-size: 1.45rem; }
+    .mn-fig.none { font-size: 1.5rem; color: var(--vf-m); }
+    .mn-where { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 6px 0; border: none; border-top: 1px solid var(--vf-ln); background: none; color: var(--vf-m); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .mn-where span { min-width: 0; overflow-wrap: anywhere; }
+    .mn-where i { font-style: normal; color: var(--gold-bright); }
+    .mn-pl > button { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 8px 12px; border: 1px solid var(--vf-ln); border-radius: 14px; background: var(--vf-in); color: var(--vf-t); font-family: inherit; text-align: left; cursor: pointer; }
+    .mn-pl > button > span { flex: 1 1 110px; min-width: 0; }
+    .mn-pl b { display: block; font-size: 0.95rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .mn-pl p { margin: 2px 2px 10px; }
+    .mn-pl em { max-width: 90%; margin-left: auto; font-style: normal; font-weight: 800; font-size: 0.98rem; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .mn-pl i { font-style: normal; color: var(--gold-bright); }
+    .mn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0; }
+    .btn.mn-dim { background: none; border: 1px solid var(--vf-gl); color: var(--vf-t); font-size: 0.86rem; padding: 8px 10px; }
+    .mn-amt { display: flex; align-items: center; gap: 8px; min-height: 60px; margin: 0 0 10px; padding: 0 14px; border: 1.5px solid var(--gold); border-radius: 14px; background: var(--s-field); }
+    .mn-amt span { font-size: 1.5rem; font-weight: 800; color: var(--i-8a6518); }
+    .mn-amt input[type="text"] { flex: 1; min-width: 0; margin: 0; padding: 0; border: none; box-shadow: none; background: none; font-size: 1.6rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .mn-amt:focus-within { box-shadow: 0 0 0 3px rgba(184, 137, 44, 0.18); }
+    .mn-now .mn-err { color: var(--gold-bright); }
+    .mn-form { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 8px 14px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    #mnEditBox .mn-form { padding-top: 14px; }
+    .mn-form input[type="text"], .mn-form input[type="date"] { min-height: 50px; font-size: 1rem; margin-bottom: 10px; }
+    .mn-form .mn-amt input[type="text"] { font-size: 1.6rem; margin: 0; }
+    .mn-kind { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 0 2px; border: none; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+    .mn-kind b { font-size: 1.1rem; font-weight: 800; color: var(--i-navy); }
+    .mn-kind span { font-size: 0.82rem; font-weight: 700; color: var(--i-8a6518); }
+    .mn-cs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+    .mn-cs:empty { display: none; }
+    .mn-c { min-height: 48px; max-width: 100%; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.9rem; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .mn-c.on { border-color: var(--gold); background: var(--gold-soft); color: var(--i-7a5c1e); }
+    .mn-c.q { border-style: dashed; color: var(--muted); }
+    .mn-c em { font-style: normal; font-weight: 800; color: var(--i-8a6518); }
+    .mn-s { margin: 0 2px 10px; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+    .mn-l { display: block; margin: 2px 2px 6px; font-size: 0.82rem; font-weight: 800; color: var(--i-navy); }
+    .mn-open { border-top: 1px solid var(--l-f0ead9); padding-top: 10px; }
+    .mn-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mn-more { flex: 1; min-width: 0; min-height: 48px; padding: 4px 2px; border: none; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; line-height: 1.35; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .mn-more small { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+    .mn-row .btn { width: auto; min-width: 128px; min-height: 52px; flex-shrink: 0; }
+    .mn-err { margin: 0 2px 10px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; color: var(--red); }
+    .mn-err:empty { display: none; }
+    .mn-err.big { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--red-bg); }
+    .mn-box { margin: 0 0 14px; }
+    .mn-find { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 4px 6px; border: none; background: none; color: var(--i-navy); font-family: inherit; font-size: 0.86rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .mn-find i { font-style: normal; color: var(--gold); }
+    .mn-fr { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; margin-bottom: 10px; }
+    .mn-fr input, .mn-fr select, .mn-fr button { min-height: 48px; margin: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--s-field); color: var(--text); font-family: inherit; font-size: 0.9rem; }
+    .mn-fr input { width: 100%; min-width: 0; padding: 0 12px; }
+    .mn-fr select { grid-row: 2; grid-column: 1 / -1; width: 100%; padding: 0 10px; }
+    .mn-fr button { cursor: pointer; }
+    .mn-sum { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 4px 6px; font-size: 0.86rem; color: var(--muted); }
+    .mn-sum b { color: var(--i-navy); }
+    .mn-day { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 12px 6px 6px; }
+    .mn-day b { font-size: 0.92rem; color: var(--i-navy); }
+    .mn-day small { font-size: 0.76rem; color: var(--muted); }
+    .mn-day em { margin-left: auto; font-style: normal; font-size: 0.84rem; font-weight: 800; color: var(--i-8a6518); }
+    .mn-lines { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 8px; }
+    .mn-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 54px; padding: 9px 14px; border: none; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .mn-line + .mn-line { border-top: 1px solid var(--l-f0ead9); }
+    .mn-line:active { background: var(--gold-soft); }
+    .mn-line > span { flex: 1 1 130px; min-width: 0; }
+    .mn-line b { display: block; font-size: 0.94rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+    .mn-line small { display: block; margin-top: 1px; font-size: 0.76rem; font-weight: 600; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+    .mn-line em { max-width: 100%; margin-left: auto; font-style: normal; font-size: 0.96rem; font-weight: 800; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .mn-line em.in { color: var(--green); }
+    .mn-line em.same { color: var(--muted); }
+    #mnList .f3-more { min-height: 48px; }
+    .mn-det { margin-top: 6px; }
+    .mn-ver { padding: 8px 0; font-size: 0.84rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .mn-ver + .mn-ver { border-top: 1px solid var(--l-f0ead9); }
+    .mn-ver b, .mn-ver span { display: block; }
+    .mn-ver b { font-size: 0.78rem; color: var(--muted); }
+    #mnPanel .sheet-body input[type="text"], #mnPanel .sheet-body input[type="date"] { min-height: 50px; font-size: 1rem; }
+    #mnPanel .sheet-body .mn-amt input[type="text"] { font-size: 1.6rem; }
+    .mn-foot { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px; border: none; background: none; color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 600; line-height: 1.5; text-align: left; cursor: pointer; }
+    .mn-foot i { font-style: normal; color: var(--gold); }
+    /* One main act: the two floating buttons would cover Save and the amounts */
+    body:has(#tab-money:not(.hidden)) .fab, body:has(#tab-money:not(.hidden)) .fab-plus { display: none; }
+  </style>
+  <!-- /Money: looks -->
 </head>
 <body>
   <!-- Loading screen: shows from the very first paint, fades out once the app is ready (at least ~2.5 s) -->
@@ -4200,6 +4288,11 @@
       <section id="tab-decj" class="hidden more-page">
         <button type="button" class="pg-back" onclick="backToMore()">‹ Faculties</button>
         <div id="decjBox"></div>
+      </section>
+      <!-- ☰ › 💰 Money (Tahsin, Jan 2, 2027) -->
+      <section id="tab-money" class="hidden more-page">
+        <button type="button" class="pg-back" onclick="backToMore()">‹ Today</button>
+        <div id="moneyBox"></div>
       </section>
 
     </main>
@@ -4589,6 +4682,10 @@
   <div class="modal-bg sheet-bg" id="svModal">
     <div class="modal-panel sheet" id="svPanel"></div>
   </div>
+  <!-- 💰 Money: an entry, a place or a person opened -->
+  <div class="modal-bg sheet-bg" id="mnModal">
+    <div class="modal-panel sheet" id="mnPanel"></div>
+  </div>
   <!-- ◆ Today's Vital Few: one decision opened -->
   <div class="modal-bg sheet-bg" id="vfModal">
     <div class="modal-panel sheet" id="vfPanel"></div>
@@ -4608,7 +4705,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.9'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.91'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -4854,6 +4951,280 @@
 
     // The row in ☰, the same in all three views
     function mnRow() { return `<button type="button" class="fd-util-t mn-menu" onclick="svGo('money')"><span>💰</span><span>Money<br/><small>What you have, spend and are owed</small></span><i>›</i></button>`; }
+
+    /* ---------- the page ----------
+       mnF = the entry being written. It stays until it is saved, also when he leaves the page. mnE = an entry opened to edit. */
+    const mnBlank = () => ({ k: 's', a: '', w: '', o: '', n: '', d: '', p: '', q: '', kinds: false, bor: false, more: false, err: '' });
+    let mnF = mnBlank(), mnE = null, mnWhere = false, mnFirst = '';
+    const MN_PARTS = []; // the folded lines under the entry, in order: each gives back its html
+    function mnForm(key) { return key === 'E' ? mnE : mnF; }
+    function mnAttr(s) { return esc(s).replace(/'/g, '&#39;'); }
+
+    // What he used last time for the same kind, else the first place
+    function mnDefPlace(k) {
+      const use = mnPlaces(mnCalc()), last = state.money.log.reduce((b, e) => (!e.x && e.k === k && (!b || e.t > b.t) ? e : b), null);
+      return last && use.some(p => p.id === last.p) ? last.p : (use[0] || state.money.places[0]).id;
+    }
+    function renderMoney() {
+      const box = document.getElementById('moneyBox');
+      if (!box) return;
+      if (!box.firstElementChild) box.innerHTML = '<div id="mnTop"></div><div id="mnFormBox"></div><div id="mnParts"></div><div id="mnFoot"></div>';
+      if (mnF.p && !state.money.places.some(p => p.id === mnF.p && !p.x)) mnF.p = '';
+      const C = mnCalc(), m = state.money, first = C.now === null && !m.skip && !m.log.length;
+      const typing = id => { const el = document.getElementById(id), a = document.activeElement; return !!(el && a && el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+      if (!(first && typing('mnTop'))) document.getElementById('mnTop').innerHTML = first ? mnFirstHtml() : mnTopHtml(C);
+      if (first) { ['mnFormBox', 'mnParts'].forEach(id => { document.getElementById(id).innerHTML = ''; }); }
+      else {
+        if (!typing('mnFormBox')) mnDrawForm('F');
+        if (!typing('mnParts')) document.getElementById('mnParts').innerHTML = MN_PARTS.map(f => f(C)).join('');
+      }
+      const last = state.fm.backup.fileISO;
+      document.getElementById('mnFoot').innerHTML = (mnWarn ? `<div class="mn-err big" role="alert">${mnWarn}</div>` : '') +
+        `<button type="button" class="mn-foot" onclick="switchTab('backup')"><span>Kept only on this phone. A backup is what protects it.${last ? ` Last one: ${last === getLocalTodayISO() ? 'today' : formatDateBn(last)}.` : ' No backup yet.'}</span><i>›</i></button>`;
+    }
+
+    /* ---------- first time: one question, and it can be skipped ---------- */
+    function mnFirstHtml() {
+      return `<div class="mn-now">
+          <div class="mn-k">💰 MONEY</div>
+          <div class="mn-q">How much do you have now?</div>
+          <label class="mn-amt"><span>৳</span><input type="text" inputmode="decimal" id="mnFirstA" value="${mnAttr(mnFirst)}" placeholder="0" autocomplete="off" aria-label="How much you have now" oninput="mnFirst=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); mnFirstSave();}" /></label>
+          <div class="mn-err" id="mnFirstErr" role="alert"></div>
+          <p>Count the cash in your hand. A bank or a mobile wallet can be added after this.</p>
+          <div class="mn-two"><button type="button" class="btn mn-dim" onclick="mnSkip()">Skip for now</button><button type="button" class="btn btn-gold" onclick="mnFirstSave()">Save</button></div>
+        </div>`;
+    }
+    function mnFirstSave() {
+      const A = mnParse(mnFirst);
+      if (A.err) { document.getElementById('mnFirstErr').textContent = A.err; return; }
+      if (!mnSetReal(state.money.places[0].id, A.v)) return;
+      mnFirst = '';
+      if (document.activeElement) document.activeElement.blur();
+      renderMoney();
+      showToast('Saved. From now on, write each thing you spend.');
+    }
+    function mnSkip() { mnCommit(m => { m.skip = true; }); renderMoney(); }
+
+    /* ---------- what he has now, and where ---------- */
+    function mnTopHtml(C) {
+      const use = mnPlaces(C), one = use.length === 1, unset = use.filter(p => !C.at[p.id].known);
+      const line = C.now === null ? 'Tell me how much there is' : one ? `In ${esc(use[0].name)}` : `In ${toBn(use.length)} places${unset.length ? `, ${esc(unset[0].name)} not set` : ''}`;
+      return `<div class="mn-now">
+          <div class="mn-k">💰 YOU HAVE NOW</div>
+          <div class="mn-fig ${C.now === null ? 'none' : mnTk(C.now).length > 13 ? 'long' : ''}">${C.now === null ? 'Not set yet' : mnTk(C.now)}</div>
+          ${C.now !== null && C.now < 0 ? '<p>Below zero means that something is not written yet. Open the line below and set what you really have.</p>' : ''}
+          <button type="button" class="mn-where" onclick="mnWhere=!mnWhere; renderMoney();" aria-expanded="${mnWhere}"><span>${line}</span><i aria-hidden="true">${mnWhere ? '▴' : '▾'}</i></button>
+          ${mnWhere ? `<div class="mn-pl">
+            ${use.map(p => `<button type="button" onclick="mnOpenPlace('${mnAttr(p.id)}')"><span><b>${esc(p.name)}</b></span><em>${C.at[p.id].known ? mnTk(C.at[p.id].bal) : 'Not set'}</em><i>›</i></button>`).join('')}
+            <p>Does the real money differ? Tap the place and set what is there.</p>
+            <div class="mn-two"><button type="button" class="btn mn-dim" onclick="mnNewPlace()">＋ Add a place</button>${one ? '<span></span>' : '<button type="button" class="btn mn-dim" onclick="mnOpenMove()">⇄ Move money</button>'}</div>
+          </div>` : ''}
+        </div>`;
+    }
+
+    /* ---------- the entry: amount, what for, Save ---------- */
+    function mnDrawForm(key) {
+      const el = document.getElementById(key === 'E' ? 'mnEditBox' : 'mnFormBox');
+      if (el) el.innerHTML = mnFormHtml(key);
+    }
+    function mnFormHtml(key) {
+      const f = mnForm(key), K = MN_KINDS[f.k], edit = key === 'E', C = mnCalc(), use = mnPlaces(C);
+      const q = s => `'${key}'${s ? `, ${s}` : ''}`;
+      if (!f.p) f.p = mnDefPlace(f.k);
+      if (!use.some(p => p.id === f.p)) use.push(mnPlace(f.p)); // an old entry of an archived place
+      const many = use.length > 1, day = f.d || getLocalTodayISO();
+      const bor = f.bor || ['b', 'p'].includes(f.k) || state.money.log.some(e => !e.x && e.k === 'b');
+      const chip = k => `<button type="button" class="mn-c ${f.k === k ? 'on' : ''}" aria-pressed="${f.k === k}" onclick="mnKind(${q(`'${k}'`)})">${MN_KINDS[k].n}</button>`;
+      const places = (field, label) => `<div class="mn-l">${label}</div><div class="mn-cs">${use.map(p => `<button type="button" class="mn-c ${f[field] === p.id ? 'on' : ''}" aria-pressed="${f[field] === p.id}" onclick="mnPut(${q(`'${field}', '${mnAttr(p.id)}'`)})">${esc(p.name)}</button>`).join('')}</div>`;
+      const date = `<label class="mn-l" for="mnD${key}">Which day?</label><input type="date" id="mnD${key}" value="${day}" max="${getLocalTodayISO()}" onchange="mnPut(${q("'d', this.value")})" />`;
+      const amount = `<label class="mn-amt"><span>৳</span><input type="text" inputmode="decimal" id="mnA${key}" value="${mnAttr(f.a)}" placeholder="0" autocomplete="off" enterkeyhint="next" aria-label="Amount" oninput="mnForm(${q()}).a=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault(); const w=document.getElementById('mnW${key}'); if(w) w.focus(); else this.blur();}" /></label>`;
+      const note = `<label class="mn-l" for="mnN${key}">Note</label><input type="text" id="mnN${key}" value="${mnAttr(f.n)}" placeholder="Optional" oninput="mnForm(${q()}).n=this.value" />`;
+      const err = `<div class="mn-err" role="alert">${f.err}</div>`;
+      if (f.k === 'c') return `<div class="mn-form">${amount}<p class="mn-s">What was really there, in ${esc(mnPlace(f.p).name)}, at that moment.</p>${date}${note}${err}</div>`;
+      if (f.k === 'm') return `<div class="mn-form">${amount}${places('p', 'From')}${places('q', 'To')}${(edit && !f.move) || f.more ? date + note : `<button type="button" class="mn-more" onclick="mnFlip(${q("'more'")})">${mnDay(day)} ▾</button>`}${err}</div>`;
+      const who = !!K.net;
+      const open = edit || f.more;
+      return `<div class="mn-form">
+          <button type="button" class="mn-kind" onclick="mnFlip(${q("'kinds'")})" aria-expanded="${f.kinds}"><b>${K.n}</b><span>${f.kinds ? '▴' : 'Something else ▾'}</span></button>
+          ${f.kinds ? `<div class="mn-cs">${['s', 'r', 'l', 'g'].map(chip).join('')}${bor ? ['b', 'p'].map(chip).join('') : `<button type="button" class="mn-c q" onclick="mnFlip(${q("'bor'")})">I borrowed ▾</button>`}</div>` : ''}
+          ${K.s ? `<p class="mn-s">${K.s}</p>` : ''}
+          ${amount}
+          <input type="text" id="mnW${key}" value="${mnAttr(who ? f.o : f.w)}" placeholder="${who ? K.ask : `${K.ask} ${K.eg}`}" aria-label="${K.ask}" autocomplete="off" enterkeyhint="done" oninput="mnForm(${q()}).${who ? 'o' : 'w'}=this.value; ${who ? `mnDrawWho(${q()})` : ''}" onkeydown="if(event.key==='Enter'){event.preventDefault(); ${edit ? 'this.blur()' : 'mnSave()'};}" />
+          ${who ? `<div class="mn-cs" id="mnWho${key}">${mnWhoHtml(key)}</div>` : ''}
+          ${open ? `<div class="mn-open">${date}${who && !edit ? `<p class="mn-s">Did it happen earlier? Choose that day, and what you have now stays as you counted it.</p>` : ''}${many ? places('p', K.io < 0 ? 'From' : 'Into') : ''}${note}</div>` : ''}
+          ${err}
+          ${edit ? '' : `<div class="mn-row"><button type="button" class="mn-more" onclick="mnFlip(${q("'more'")})" aria-expanded="${f.more}">${f.more ? 'Less ▴' : `${mnDay(day)}${many ? `, ${esc(mnPlace(f.p).name)}` : ''} ▾${who ? '<small>Happened earlier?</small>' : ''}`}</button><button type="button" class="btn btn-gold" onclick="mnSave()">Save</button></div>`}
+        </div>`;
+    }
+    // Names he has used, so that one person never becomes two. For “Got back” and “Paid back”: first who still has something open
+    function mnWhoHtml(key) {
+      const f = mnForm(key), C = mnCalc(), want = f.k === 'g' ? 1 : f.k === 'p' ? -1 : 0, q = mnKey(f.o);
+      if (state.money.people.some(x => mnKey(x.name) === q)) return '';
+      return state.money.people.filter(x => (C.net[x.id] !== undefined) && (!q || mnKey(x.name).includes(q)) && (!want || q || (C.net[x.id] || 0) * want > 0))
+        .sort((a, b) => (want || 1) * ((C.net[b.id] || 0) - (C.net[a.id] || 0))).slice(0, 4)
+        .map(x => `<button type="button" class="mn-c" onclick="mnPut('${key}', 'o', mnPerson('${mnAttr(x.id)}').name)">${esc(x.name)}${want && (C.net[x.id] || 0) * want > 0 ? ` <em>${mnTk(Math.abs(C.net[x.id]))}</em>` : ''}</button>`).join('');
+    }
+    function mnDrawWho(key) { const el = document.getElementById('mnWho' + key); if (el) el.innerHTML = mnWhoHtml(key); }
+    function mnFlip(key, field) { const f = mnForm(key); f[field] = !f[field]; mnDrawForm(key); }
+    function mnPut(key, field, v) { const f = mnForm(key); f[field] = v; f.err = ''; if (key === 'E') pkModalDirty.add('mnModal'); mnDrawForm(key); }
+    function mnKind(key, k) {
+      const f = mnForm(key);
+      if (!MN_KINDS[k].net !== !MN_KINDS[f.k].net) { if (MN_KINDS[k].net) { f.o = f.o || f.w; f.w = ''; } else { f.w = f.w || f.o; f.o = ''; } }
+      f.k = k; f.kinds = false; f.err = '';
+      if (key === 'E') pkModalDirty.add('mnModal'); else f.p = '';
+      mnDrawForm(key);
+    }
+
+    // The words of the form → an entry, or the one thing to put right
+    function mnRead(f) {
+      const A = mnParse(f.a), K = MN_KINDS[f.k], today = getLocalTodayISO(), d = f.d || today, out = { k: f.k, d, p: f.p || mnDefPlace(f.k) };
+      if (A.err) return { err: A.err };
+      if (!A.v && f.k !== 'c') return { err: 'The amount can’t be 0.' };
+      if (d > today) return { err: 'That day has not come yet.' };
+      if (d < '1950-01-01') return { err: 'Check the year of that day.' };
+      out.a = A.v;
+      if (K.net) { if (!f.o.trim()) return { err: 'Write the name of the person.' }; }
+      else if (f.k === 'm') { if (!f.q || f.q === out.p) return { err: 'Choose two different places.' }; out.q = f.q; }
+      else if (f.k !== 'c' && f.w.trim()) out.w = f.w.trim();
+      if (f.n.trim()) out.n = f.n.trim();
+      return { e: out };
+    }
+    function mnWhoId(m, name) {
+      const clean = name.trim().replace(/\s+/g, ' ');
+      let x = m.people.find(p => mnKey(p.name) === mnKey(clean));
+      if (!x) { x = { id: mnNewId(), name: clean, t: Date.now() }; m.people.push(x); }
+      return x.id;
+    }
+    // The day he set a place by himself covers everything before it: say so, or the unchanged figure looks like a mistake
+    function mnCovered(e) {
+      const after = (c, p) => c.k === 'c' && c.p === p && (c.d > e.d || (c.d === e.d && c.t > e.t));
+      const c = mnLive().filter(x => after(x, e.p)).pop();
+      return c ? ` What you have now stays, because you set it ${c.d === getLocalTodayISO() ? 'today' : `on ${formatDateBn(c.d)}`}.` : '';
+    }
+    function mnSave() {
+      const f = mnF, R = mnRead(f);
+      if (R.err) { f.err = R.err; mnDrawForm('F'); return; }
+      const e = Object.assign({ id: mnNewId(), t: Date.now() }, R.e), had = state.money.people.length;
+      if (!mnCommit(m => { if (MN_KINDS[e.k].net) e.o = mnWhoId(m, f.o); m.log.push(e); })) return;
+      const kept = Object.assign({}, f, { err: '' }), newWho = state.money.people.length > had ? e.o : '';
+      mnF = mnBlank();
+      if (document.activeElement) document.activeElement.blur();
+      mnShowMonth(e.d);
+      renderMoney();
+      buzz([10]);
+      const over = MN_KINDS[e.k].net ? mnCalc().net[e.o] : 0;
+      const more = e.k === 'g' && over < 0 ? ` That is more than was open: you now owe ${mnPerson(e.o).name} ${mnTk(-over)}.`
+        : e.k === 'p' && over > 0 ? ` That is more than was open: ${mnPerson(e.o).name} now owes you ${mnTk(over)}.` : '';
+      fmShowUndo(`✓ ${mnSay(e)}.${more || mnCovered(e)}`, null, () => {
+        mnCommit(m => { m.log = m.log.filter(x => x.id !== e.id); if (newWho && !m.log.some(x => x.o === newWho)) m.people = m.people.filter(x => x.id !== newWho); });
+        mnF = kept; // taken back into the form, so nothing he typed is lost
+        renderMoney();
+      });
+    }
+    // One entry in words
+    function mnSay(e) {
+      const who = e.o ? mnPerson(e.o).name : '', A = mnTk(e.a), w = e.w ? `, ${fmCut(e.w, 40)}` : '';
+      return e.k === 's' ? `Spent ${A}${w}` : e.k === 'r' ? `Received ${A}${w}` : e.k === 'l' ? `Lent ${A} to ${who}` : e.k === 'g' ? `Got back ${A} from ${who}`
+        : e.k === 'b' ? `Borrowed ${A} from ${who}` : e.k === 'p' ? `Paid back ${A} to ${who}` : e.k === 'm' ? `Moved ${A}, ${mnPlace(e.p).name} to ${mnPlace(e.q).name}` : `${mnPlace(e.p).name} set to ${A}`;
+    }
+    let mnShowMonth = () => {}; // History: a new entry must be in sight
+
+    /* ---------- the sheet: a place, a new place, moving money ---------- */
+    let mnSh = null;
+    function mnSheet(sh, head, body, foot) {
+      mnSh = sh;
+      const bg = document.getElementById('mnModal');
+      document.getElementById('mnPanel').innerHTML = sheetHead('💰 MONEY', esc(head.t), head.s || '', 'mnClose()') +
+        `<div class="sheet-body">${body}</div>${foot ? `<div class="sheet-foot" ${foot.one ? 'style="grid-template-columns:1fr;"' : ''}>${foot.h}</div>` : ''}`;
+      if (!bg.classList.contains('open')) bg.classList.add('open');
+      pkModalDirty.delete('mnModal');
+    }
+    function mnClose() { mnSh = null; mnE = null; closeModal('mnModal'); renderMoney(); }
+    function mnErr(text) { const el = document.getElementById('mnShErr'); if (el) el.textContent = text; }
+    const mnCancel = '<button type="button" class="btn btn-outline" onclick="mnClose()">Cancel</button>';
+    function mnInput(id, label, value, ph, num, save) {
+      return num ? `<div class="mn-l">${label}</div><label class="mn-amt"><span>৳</span><input type="text" inputmode="decimal" id="${id}" value="${mnAttr(value)}" placeholder="${ph}" autocomplete="off" aria-label="${label}" onkeydown="if(event.key==='Enter'){event.preventDefault(); ${save};}" /></label>`
+        : `<label class="mn-l" for="${id}">${label}</label><input type="text" id="${id}" value="${mnAttr(value)}" placeholder="${ph}" autocomplete="off" />`;
+    }
+
+    function mnSetReal(pid, v) { return mnCommit(m => { m.log.push({ id: mnNewId(), t: Date.now(), d: getLocalTodayISO(), k: 'c', a: v, p: pid }); }); }
+    function mnOpenPlace(id) {
+      const p = mnPlace(id), C = mnCalc(), q = C.at[id], rest = state.money.places.filter(x => !x.x).length > 1;
+      mnSheet({ v: 'place', id }, { t: p.name, s: q.known ? `Your entries say ${mnTk(q.bal)}.` : 'Not set yet.' }, `
+          ${mnInput('mnReal', 'What is really there now?', '', '0', true, 'mnSavePlace()')}
+          <p class="mn-s">If it differs, a dated line keeps the difference. Nothing older changes.</p>
+          <div class="mn-err" id="mnShErr" role="alert"></div>
+          <details class="settings-collapse pe-more mn-det"><summary><span>Name${rest ? ' and archive' : ''}</span></summary><div class="collapse-body">
+            ${mnInput('mnPName', 'Name of this place', p.name, 'e.g. Cash')}
+            ${rest && !p.x ? `<button type="button" class="btn btn-outline" onclick="mnArchPlace('${mnAttr(id)}')">🗄 Archive this place</button>` : ''}
+          </div></details>`, { h: mnCancel + '<button type="button" class="btn btn-gold" onclick="mnSavePlace()">Save</button>' });
+    }
+    // false = the name can't be used (it says why)
+    function mnNameOk(list, name, id) {
+      if (!name) { mnErr('Write a name.'); return false; }
+      const twin = list.find(x => x.id !== id && mnKey(x.name) === mnKey(name));
+      if (twin) { mnErr(`“${twin.name}” is there already${twin.x ? ', in Recently archived' : ''}. Choose another name.`); return false; }
+      return true;
+    }
+    function mnRename(x, name) { if (x.name !== name) { x.was = (x.was || []).concat({ t: Date.now(), name: x.name }); x.name = name; } }
+    function mnSavePlace() {
+      const id = mnSh.id, p = mnPlace(id), text = document.getElementById('mnReal').value, name = document.getElementById('mnPName').value.trim().replace(/\s+/g, ' ');
+      const renamed = name !== p.name;
+      if (renamed && !mnNameOk(state.money.places, name, id)) return;
+      if (!text.trim() && renamed) {
+        if (!mnCommit(() => mnRename(p, name))) return;
+        mnClose(); showToast('Name changed.'); return;
+      }
+      const A = mnParse(text);
+      if (A.err) { mnErr(A.err); return; }
+      const C = mnCalc().at[id], off = C.known ? A.v - C.bal : 0;
+      const before = JSON.stringify(state.money);
+      if (!mnCommit(m => { if (renamed) mnRename(m.places.find(x => x.id === id), name); m.log.push({ id: mnNewId(), t: Date.now(), d: getLocalTodayISO(), k: 'c', a: A.v, p: id }); })) return;
+      mnShowMonth(getLocalTodayISO());
+      mnClose();
+      fmShowUndo(`✓ ${name} set to ${mnTk(A.v)}.${off ? ` ${mnTk(Math.abs(off))} ${off < 0 ? 'less' : 'more'} than your entries said.` : ''}`, null, () => { mnCommit(() => { state.money = JSON.parse(before); }); renderMoney(); });
+    }
+    function mnArchPlace(id) {
+      const C = mnCalc().at[id];
+      if (C.known && C.bal) { mnErr(`${mnTk(C.bal)} is still in it. Move that out first, or set it to 0.`); return; }
+      if (!mnCommit(m => { m.places.find(x => x.id === id).x = Date.now(); })) return;
+      mnClose();
+      fmShowUndo('Archived · its entries stay', null, () => mnRestorePlace(id));
+    }
+    function mnRestorePlace(id) { mnCommit(m => { const p = m.places.find(x => x.id === id); if (p) delete p.x; }); renderMoney(); showToast('Restored.'); }
+    function mnNewPlace() {
+      mnSheet({ v: 'new' }, { t: 'Add a place', s: 'A bank, a mobile wallet, a box at home.' },
+        mnInput('mnPName', 'Name', '', 'e.g. Bank') + mnInput('mnReal', 'How much is there now?', '', '0', true, 'mnSaveNewPlace()') + '<div class="mn-err" id="mnShErr" role="alert"></div>',
+        { h: mnCancel + '<button type="button" class="btn btn-gold" onclick="mnSaveNewPlace()">Save</button>' });
+    }
+    function mnSaveNewPlace() {
+      const name = document.getElementById('mnPName').value.trim().replace(/\s+/g, ' '), A = mnParse(document.getElementById('mnReal').value);
+      if (!mnNameOk(state.money.places, name, '')) return;
+      if (A.err) { mnErr(A.err === 'Write the amount.' ? 'Write how much is there now. 0 is fine too.' : A.err); return; }
+      if (!mnCommit(m => {
+        const now = Date.now(), id = mnNewId();
+        m.places.push({ id, name, t: now });
+        m.log.push({ id: mnNewId(), t: now, d: getLocalTodayISO(), k: 'c', a: A.v, p: id });
+      })) return;
+      mnWhere = true;
+      mnClose();
+      showToast(`${name} added, with ${mnTk(A.v)}.`);
+    }
+    function mnOpenMove() {
+      const use = mnPlaces(mnCalc());
+      mnE = Object.assign(mnBlank(), { k: 'm', p: use[0].id, q: use[1].id, move: true });
+      mnSheet({ v: 'move' }, { t: 'Move money', s: 'From one place to another. It is not spending.' }, '<div id="mnEditBox"></div>', { h: mnCancel + '<button type="button" class="btn btn-gold" onclick="mnSaveMove()">Save</button>' });
+      mnDrawForm('E');
+    }
+    function mnSaveMove() {
+      const R = mnRead(mnE);
+      if (R.err) { mnE.err = R.err; mnDrawForm('E'); return; }
+      const e = Object.assign({ id: mnNewId(), t: Date.now() }, R.e);
+      if (!mnCommit(m => { m.log.push(e); })) return;
+      mnShowMonth(e.d);
+      mnClose();
+      fmShowUndo(`✓ ${mnSay(e)}`, null, () => { mnCommit(m => { m.log = m.log.filter(x => x.id !== e.id); }); renderMoney(); });
+    }
   </script>
   <!-- /Money: script -->
   <script>
@@ -10885,7 +11256,7 @@
       { k: 'archived', e: '🗄', t: 'Recently archived', s: 'Bring anything back in one tap' },
       { k: 'fresh', e: '↺', t: 'Fresh starts', s: 'Reset a promise, a Pull or everything, and begin again' }
     ];
-    const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL);
+    const ALL_MODULES = FACULTIES.flatMap(f => f.items).concat(MORE_UTIL, MONEY_TOOL);
     const MORE_KEYS = ['faculty', 'plan', 'modes', 'cinbox', 'guide'].concat(ALL_MODULES.filter(i => i.k).map(i => i.k));
     const HOME_SECTORS = ['habit', 'modes', 'inbox'];
     const PLAN_SECTORS = ['task', 'recurring', 'learn'];
@@ -11590,6 +11961,7 @@
           <span class="fd-today-t"><b>Today · ${toBn(c.done)}/${toBn(c.total)}</b><small>${line}</small></span>
         </button>`;
       const util = `<div class="fd-label">More</div>
+        ${mnRow()}
         <button type="button" class="fd-util-t" onclick="uxUtilOpen=!uxUtilOpen; renderFacDrawer();" aria-expanded="${uxUtilOpen}"><span>⋯</span><span>Search, Backup, Archive<br/><small>Night reminder and fresh starts</small></span><i>${uxUtilOpen ? '▴' : '▾'}</i></button>
         <div class="fd-util ${uxUtilOpen ? '' : 'ux-folded'}">${MORE_UTIL.map((i, n) => `<button type="button" onclick="fdGo('util:${n}')"><span>${i.e}</span>${i.t}</button>`).join('')}</div>`;
       // The daily loop, what is due or kept, and the rest folded (see “What the app shows” in the script)
@@ -11695,6 +12067,7 @@
       if (currentTab === 'problems') renderProblemsPage();
       if (currentTab === 'pullrev') renderPullReview();
       if (currentTab === 'guide') renderGuidePage();
+      if (currentTab === 'money') renderMoney();
       if (STRENGTH_PAGES.includes(currentTab)) renderStrengthTab();
       if (SETTINGS_PAGES.includes(currentTab)) renderSettingsTab();
       if (currentTab === 'more') renderMoreTab();
