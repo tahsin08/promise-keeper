@@ -2056,6 +2056,7 @@
     .nt-mark.b { color: var(--red); border-color: var(--l-ecc7c7); }
     .nt-mark.k.on { background: var(--s-green); border-color: var(--green); color: #fff; }
     .nt-mark.b.on { background: var(--s-red); border-color: var(--red); color: #fff; }
+    .nt-row-title small { overflow-wrap: anywhere; }
     .nt-sub { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .nt-sub-lbl { font-size: 0.75rem; font-weight: 800; color: var(--i-navy); margin-bottom: 5px; }
     .nt-sub-lbl span { font-weight: 600; color: var(--muted); }
@@ -3070,6 +3071,7 @@
     .um-qa { margin-top: 16px; }
     .um-qa div { padding: 11px 0; border-top: 1px solid var(--l-f0ead9); }
     .um-qa div:last-child { padding-bottom: 0; }
+    .um-qa .um-act { margin-top: 10px; }
     .um-qa b { display: block; font-size: 0.92rem; line-height: 1.35; color: var(--i-navy); }
     .um-qa span { display: block; margin-top: 2px; font-size: 0.87rem; line-height: 1.5; color: var(--text); }
     /* Steps with a tick. The circle looks small, the place to tap is 48px */
@@ -4760,7 +4762,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.97'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.98'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -13279,7 +13281,7 @@
       saveState();
       closeModal('stdModal');
       renderAll();
-      fmShowUndo(`🛡 Kept by “${fmCut(stdWho(r.q).t, 40)}”`, snap);
+      fmShowUndo(`🛡 Kept by “${fmCut(stdWho(r.q).t, 24)}”`, snap);
     }
     let stdFor = ''; // the standard a new promise is being made for (prefill._std)
     function stdPromise(id) {
@@ -13294,6 +13296,13 @@
       closeModal('promiseEditModal');
       pe = null;
       stdGo(id);
+    }
+    // From the user manual: the one he has, or the place to write the first one
+    function stdUm() {
+      const r = stdAll()[0], x = liveIdentities()[0];
+      if (r) { stdGo(r.q.id); return; }
+      switchTab('strength');
+      if (x) guideScrollTo('idn-' + x.id, 120);
     }
     // Search and links land here
     function stdGo(id) {
@@ -19876,6 +19885,7 @@
             <div><b>Why keep both?</b><span>Problems show only what is wrong. Your family is not a problem, but it needs your energy. Pulls show if it gets its share.</span></div>
             <div><b>What about phone and scrolling?</b><span>You would not rank them as important, so they are not Pulls. Write what goes wrong as a Problem: “I scroll in bed”.</span></div>
             <div><b>What about a goal, like “Run 5 km”?</b><span>Nothing is wrong there, so it is not a Problem. Open its Pull and fill the Goal path: the goal, the next milestone, this week’s one result, and the promise that changes your day. This week’s result then stands over your decisions on Today. On Saturday you say if it is done. When the milestone is reached, tap 🏁 and write the next one.</span></div>
+            <div id="um-std"><b>Goal or standard?</b><span>A goal is where you want to get, and it ends there. A standard is the level you refuse to go below, and it stays: “I speak 10 minutes without a pause, even when I come home tired.” Write it once, in your Identity. Then choose the promise that keeps it. The plan for a day can get smaller, but never below this line. On a ✗ the app first asks if you held at least this. When it holds by itself, move it one small step up.</span><button type="button" class="um-act" onclick="stdUm()">🛡 My standard</button></div>
           </div>
         </div>
 
