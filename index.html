@@ -2128,7 +2128,51 @@
     .idn-hmain { flex: 1; min-width: 0; }
     .idn-name { font-size: 1.2rem; font-weight: 800; color: var(--i-navy); line-height: 1.25; }
     .idn-meaning { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-    .idn-edit { width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); cursor: pointer; font-size: 0.95rem; flex-shrink: 0; font-family: inherit; }
+    .idn-h { display: flex; align-items: baseline; gap: 8px; margin: 6px 2px 10px; font-size: 1.05rem; font-weight: 800; color: var(--i-navy); }
+    .idn-h small { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    /* 🛡 Standards (Tahsin, Jan 2, 2027): inside an identity card */
+    .std { margin-top: 14px; padding: 4px 0 2px 14px; border-left: 4px solid var(--s-gold); }
+    .std-top { display: flex; align-items: center; gap: 8px; }
+    .std-top small { flex: 1; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.6px; color: var(--i-8a6416); }
+    .std-top button { width: 48px; height: 48px; margin: -8px 0; border: none; background: none; color: var(--i-navy); font-size: 1rem; font-family: inherit; cursor: pointer; }
+    .std-line { display: block; font-size: 1.12rem; font-weight: 800; color: var(--i-navy); line-height: 1.42; overflow-wrap: anywhere; }
+    .std-sub { margin-top: 4px; font-size: 0.86rem; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+    .std-sub em { font-style: normal; color: var(--muted); }
+    .std-by { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 4px; padding: 4px 0; border: none; background: none; color: var(--text); font-family: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; line-height: 1.4; }
+    .std-by span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .std-by em { font-style: normal; color: var(--muted); }
+    .std-by i { color: var(--gold); font-style: normal; font-weight: 800; }
+    .std-ask { margin: 8px 0 4px; padding: 12px 13px 13px; border: 1px solid var(--l-ecdcb5); border-radius: 14px; background: var(--s-fdf9ef); }
+    .std-ask .q { font-size: 0.92rem; font-weight: 800; color: var(--i-navy); line-height: 1.45; }
+    .std-ask p { margin: 4px 0 0; font-size: 0.86rem; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+    .std-ask .lk-b button.go { border-color: var(--s-gold); background: var(--gold-soft); }
+    .std-pick { display: grid; gap: 7px; margin-top: 9px; }
+    .std-pick button { min-height: 48px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; line-height: 1.4; cursor: pointer; overflow-wrap: anywhere; }
+    .std-pick small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+    .std-row, .std-add { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 10px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; line-height: 1.4; cursor: pointer; }
+    .std-row span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .std-row i { color: var(--gold); font-style: normal; }
+    .std-new { margin-top: 14px; }
+    .std-new .btn { min-height: 52px; }
+    .std-new p { margin: 8px 2px 0; font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .std-q { margin-top: 10px; }
+    .std-q summary { display: flex; align-items: center; min-height: 48px; font-size: 0.86rem; font-weight: 700; color: var(--i-navy); cursor: pointer; list-style: none; }
+    .std-q summary::-webkit-details-marker { display: none; }
+    .std-q summary i { margin-left: auto; padding: 0 6px; color: var(--gold); font-style: normal; }
+    .std-q[open] summary i { transform: rotate(180deg); }
+    .std-q .idn-q { margin-top: 2px; }
+    .std-box { margin: 0 0 12px; padding: 11px 13px; border-left: 3.5px solid var(--l-3b5f8f); border-radius: 11px; background: var(--s-f4f7fb); font-size: 0.86rem; color: var(--i-22324a); line-height: 1.5; overflow-wrap: anywhere; }
+    .std-box b { display: block; font-size: 0.95rem; }
+    .std-dir { margin: 2px 0 12px; }
+    .std-dir .q { font-size: 0.86rem; font-weight: 800; color: var(--i-navy); margin-bottom: 7px; }
+    .std-dir button { display: block; width: 100%; min-height: 48px; margin-bottom: 7px; padding: 8px 13px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--card); color: var(--i-navy); font-family: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; cursor: pointer; }
+    .std-dir button.on { border-color: var(--s-gold); background: var(--gold-soft); }
+    .std-dir.need { padding: 10px; border: 1.5px solid var(--s-gold); border-radius: 14px; }
+    .std-hist { margin: 0 0 12px; padding: 0; list-style: none; }
+    .std-hist li { padding: 8px 0; border-top: 1px solid var(--l-f0ead9); font-size: 0.86rem; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+    .std-hist li:first-child { border-top: none; }
+    .std-hist small { display: block; font-size: 0.75rem; color: var(--muted); }
+    .idn-edit { width: 48px; height: 48px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); color: var(--i-navy); cursor: pointer; font-size: 0.95rem; flex-shrink: 0; font-family: inherit; }
     .idn-q { background: radial-gradient(circle at 100% 0%, rgba(212, 166, 72, 0.22), transparent 50%), linear-gradient(155deg, var(--p-navy), var(--p-navy-2)); color: #fff; border-radius: 15px; padding: 13px 14px; margin-top: 12px; }
     .idn-q .ql { font-size: 0.75rem; color: var(--gold-bright); font-weight: 800; margin-bottom: 3px; letter-spacing: 0.3px; }
     .idn-q .q { font-size: 0.93rem; font-weight: 700; line-height: 1.5; }
@@ -4616,6 +4660,10 @@
   <div class="modal-bg sheet-bg" id="identityModal">
     <div class="modal-panel sheet" id="identityPanel"></div>
   </div>
+  <!-- 🛡 My standard -->
+  <div class="modal-bg sheet-bg" id="stdModal">
+    <div class="modal-panel sheet" id="stdPanel"></div>
+  </div>
 
   <!-- 🧩 সমস্যার খাতা (বটম শিট) -->
   <div class="modal-bg sheet-bg" id="problemModal">
@@ -4705,7 +4753,7 @@
        after a while) we fetch the live page with a cache-busting query and compare PK_BUILD.
        If the live copy is newer, we reload once onto it. Data lives in localStorage and is never touched.
        Every change to this file must bump PK_BUILD. */
-    const PK_BUILD = '2027-01-02.94'; // compared as text: after .9 comes .91, never .10
+    const PK_BUILD = '2027-01-02.95'; // compared as text: after .9 comes .91, never .10
     (function () {
       let lastCheck = 0;
       function pkCheckUpdate() {
@@ -11237,6 +11285,7 @@
       if (!prefill || typeof prefill !== 'object') { prefill = null; pendingIdeaId = null; pendingTopicLink = null; pendingInboxId = null; }
       pendingCinboxId = (prefill && prefill._ci) || null;
       lkFrom = (prefill && prefill._lk) || null;
+      stdFor = (prefill && prefill._std) || '';
       const forX = findProblem((prefill && prefill._for) || '');
       npFor = forX ? forX.id : '';
       if (forX) prefill = Object.assign({}, prefill, { ProbName: forX.name, _goal: validGoalId(forX.goalId) });
@@ -11261,7 +11310,7 @@
 
     function createNewPromise() {
       if (!getSlotInfo().canAdd) { explainLock(); return; }
-      const npSnap = lkFrom ? JSON.stringify(state) : '';
+      const npSnap = lkFrom || stdFor ? JSON.stringify(state) : '';
       const title = document.getElementById('newPTitle').value.trim() || `Promise ${toBn(state.promises.length + 1)}`;
       const date = document.getElementById('newPDate').value || getLocalTodayISO();
       const np = createPromiseObj(title, date);
@@ -11290,6 +11339,9 @@
         pendingCinboxId = null;
       }
       const lkSnap = lkFrom && lkTie('p', np.id, npSnap);
+      const stdR = stdFor && stdFind(stdFor); // it was made to keep a standard
+      stdFor = '';
+      if (stdR) stdPut(stdR.q, 'p', np.id);
       state.activePromiseId = np.id;
       expandedKey = null;
       currentSector = 'habit';
@@ -11303,6 +11355,7 @@
       renderAll();
       if (fromProb) { showToast(`🎯 Promise added${pr.back ? `, “${pr.x.name}” is open again` : ` to “${pr.x.name}”`}. It is on Today too.`); return; }
       if (lkSnap) { fmShowUndo('🎯 New promise started', lkSnap); return; }
+      if (stdR) { fmShowUndo('🛡 This promise keeps your standard. It starts today', npSnap); return; }
       const n = pr ? problemAttempts(pr.x).length : 0;
       showToast(!pr ? 'New 40-night promise started!'
         : pr.back ? `🧩 “${pr.x.name}” reopened. New attempt started!`
@@ -12261,7 +12314,8 @@
        • Closing a loop does not mean finishing the task: it means giving it a place and a time. Linking instead of keeping things separate opens no new loop.
        Data (all new fields, empty in old data):
          inbox[] {id, text, at, iso, status:'open'|'linked'|'routed'|'external'|'released', link{t,id,title}, dest, closedISO}
-         identities[] {id, name, emoji, meaning, question, decId, archived, created}
+         identities[] {id, name, emoji, meaning, question, decId, archived, created, std[]}
+           std[] = his standards, see “🛡 Standards” below
          kept from before, no longer written (until Dec 31, 2026): progressDef {lines[{id,text,archived}], log{iso:{done[], total, at}}}
          shutdown {log{iso:{at, closed}}, external; from before: conds[], checks{}, log.progress, log.votes}
          promise.floor, night.resisted (from before) · promise.identityId, task.identityId (from before: kept, no longer asked or shown
@@ -12300,6 +12354,20 @@
         ['meaning', 'question', 'decId'].forEach(k => { if (typeof x[k] !== 'string') x[k] = ''; });
         x.archived = !!x.archived;
         if (typeof x.created !== 'string' || !x.created) x.created = today;
+        // 🛡 Standards (Jan 2, 2027); empty in old data
+        const txt = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '', day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+        x.std = (Array.isArray(x.std) ? x.std : []).filter(q => isObj(q) && txt(q.line));
+        x.std.forEach(q => {
+          if (!q.id) q.id = newId('std_');
+          q.line = txt(q.line); q.even = txt(q.even);
+          q.since = day(q.since) || today;
+          q.by = isObj(q.by) && (q.by.k === 'p' || q.by.k === 'b') && typeof q.by.id === 'string' && q.by.id ? { k: q.by.k, id: q.by.id } : null;
+          q.low = isObj(q.low) && txt(q.low.line) ? { line: txt(q.low.line), even: txt(q.low.even) } : null;
+          q.hist = (Array.isArray(q.hist) ? q.hist : []).filter(h => isObj(h) && txt(h.line));
+          q.seen = (Array.isArray(q.seen) ? q.seen : []).filter(k => typeof k === 'string');
+          if (typeof q.fit !== 'string') q.fit = '';
+          q.archived = !!q.archived; q.archivedISO = day(q.archivedISO);
+        });
       });
 
       if (!isObj(s.progressDef)) s.progressDef = {};
@@ -13015,7 +13083,8 @@
     /* ---------- 🪪 পরিচয় ট্যাব ---------- */
     function renderIdentityTab() {
       const ids = liveIdentities();
-      let h = `
+      // With an identity written, its standard is the main thing here: the intro is one line and New identity waits at the foot
+      let h = ids.length ? '<div class="idn-h">🪪 Who I am becoming</div>' : `
         <div class="idn-intro">
           <div class="kicker">🪪 Identity</div>
           <h2 class="card-title" style="margin-bottom:4px;">Who I am becoming</h2>
@@ -13030,6 +13099,7 @@
           </div>`;
       }
       ids.forEach(x => { h += renderIdentityCard(x); });
+      if (ids.length) h += '<button type="button" class="ux-more" onclick="openIdentity()">＋ New identity</button>';
       const arch = state.identities.filter(x => x.archived);
       if (arch.length) h += `
         <details class="settings-collapse">
@@ -13058,14 +13128,239 @@
           </div>`;
       }
       return `
-        <div class="idn-card">
+        <div class="idn-card" id="idn-${x.id}">
           <div class="idn-head">
             <div class="idn-emoji">${x.emoji}</div>
             <div class="idn-hmain"><div class="idn-name">${esc(x.name)}</div>${x.meaning ? `<div class="idn-meaning">${esc(x.meaning)}</div>` : ''}</div>
             <button type="button" class="idn-edit" onclick="openIdentity('${x.id}')" aria-label="Edit ${esc(x.name)}">✎</button>
           </div>
-          ${qBox}
+          ${stdCardHtml(x)}
+          ${qBox ? `<details class="std-q" ${uxAt['q:' + x.id] ? 'open' : ''} ontoggle="uxAt['q:${x.id}'] = this.open"><summary>❓ Daily question<i aria-hidden="true">▾</i></summary>${qBox}</details>` : ''}
         </div>`;
+    }
+
+    /* =====================================================================
+       🛡 Standards (Tahsin, Jan 2, 2027: “Standard is very important to develop identity.”)
+       His words: a goal is where you want to get, it is about the future, and it ends there. A standard is about now and about
+       who you are: the level you refuse to go below. It stays.
+       One line, written in one place, here in its identity. Everything else only points to it:
+         kept by    one promise, or something in Intention or Automate. It follows when he sends it from one to the other
+         the day    the promise shows it as its floor. Its plan can move up and down; the standard does not move with it
+         Automate   when it holds by itself, the standard can go one step up
+       It changes only when he says so, and the app keeps what it was: a standard must not slide down unseen.
+       It is never offered for change right after a ✗: what he looks at then is the day, not the standard (see stdMiss).
+       No score, no percentage, no streak of its own. Worship is never asked about.
+       Data: identities[].std[] {id, line, even: the moment he usually lets it drop, since: day of this line,
+               by {k 'p'|'b', id}|null, low {line, even}|null: what it was before he lowered it for now,
+               hist[] {line, even, from, to, dir 'up'|'down'|'back'}, fit, seen[], archived, archivedISO}
+       ===================================================================== */
+    function stdLive(x) { return x.std.filter(q => !q.archived); }
+    function stdAll() { return liveIdentities().reduce((a, x) => a.concat(stdLive(x).map(q => ({ x, q }))), []); }
+    function stdFind(id) { for (const x of state.identities) { const q = x.std.find(y => y.id === id); if (q) return { x, q }; } return null; }
+    // What keeps it now: the promise, or what that promise became
+    function stdWho(q) {
+      if (!q.by) return null;
+      let p = q.by.k === 'p' ? findPromise(q.by.id) : null, b = q.by.k === 'b' ? findBehavior(q.by.id) : null;
+      if (p && p.archived) { b = p2bLive(p); p = null; }
+      if (b && b.archived) { p = b2pLive(b); b = null; }
+      return p ? { k: 'p', o: p, t: p.title, e: p.automatic ? '⟳' : '🎯', w: p.automatic ? 'Automate' : 'a promise' } : b ? { k: 'b', o: b, t: b.name, e: BM[b.mode].ico, w: BM[b.mode].name } : null;
+    }
+    // The standard a promise or a behavior keeps, or null
+    function stdOf(k, id) { const r = stdAll().find(({ q }) => { const w = stdWho(q); return w && w.k === k && w.o.id === id; }); return r ? r.q : null; }
+
+    /* ---------- on the identity card ---------- */
+    let stdPicking = '';
+    function stdCardHtml(x) {
+      const L = stdLive(x);
+      if (!L.length) {
+        const first = !stdAll().length && liveIdentities()[0] === x; // one invitation on the page, not one on every card
+        return first ? `<div class="std-new"><button type="button" class="btn btn-gold" onclick="stdOpen('${x.id}')">🛡 Set my standard</button><p>The level I refuse to go below. A goal ends when I reach it. A standard stays.</p></div>`
+          : `<button type="button" class="std-add" onclick="stdOpen('${x.id}')">🛡 Set a standard ›</button>`;
+      }
+      const at = L.some(q => q.id === uxAt.std) ? uxAt.std : L[0].id;
+      return L.map(q => {
+        if (q.id !== at) return `<button type="button" class="std-row" data-fold="std:${q.id}" onclick="uxUnfold('std', '${q.id}', this)" aria-expanded="false">🛡 <span>${esc(q.line)}</span><i aria-hidden="true">▾</i></button>`;
+        const w = stdWho(q);
+        return `
+          <div class="std" id="std-${q.id}" data-fold="std:${q.id}">
+            <div class="std-top"><small>🛡 MY STANDARD</small><button type="button" onclick="stdOpen('${x.id}', '${q.id}')" aria-label="Edit this standard">✎</button></div>
+            <b class="std-line">${esc(q.line)}</b>
+            ${q.even ? `<div class="std-sub"><em>Even when</em> ${esc(q.even)}</div>` : ''}
+            ${q.low ? `<div class="std-sub"><em>⬇ Lower, for now. It was:</em> ${esc(q.low.line)}</div><div class="lk-b" style="grid-template-columns:1fr;"><button type="button" onclick="stdBack('${q.id}')">Bring it back</button></div>` : ''}
+            ${w ? `<button type="button" class="std-by" onclick="${w.k === 'p' ? `openPromiseEdit('${w.o.id}')` : `openBmEdit('${w.o.id}')`}"><span>${w.e} <em>Kept by</em> ${esc(w.t)}</span><i>›</i></button>` : ''}
+            ${stdAskHtml(q)}
+          </div>`;
+      }).join('');
+    }
+    // One question at a time, and only when there is one
+    function stdAskHtml(q) {
+      if (stdWho(q)) return '';
+      return `<div class="std-ask"><div class="q">What will keep it, day by day?</div>${stdPicking === q.id ? stdPickHtml(q) : `<div class="lk-b"><button type="button" class="go" onclick="stdPromise('${q.id}')">＋ New promise</button><button type="button" onclick="stdPick('${q.id}')">One I have ▾</button></div>`}</div>`;
+    }
+    function stdPickHtml(q) {
+      const list = dailyPromises().map(p => ({ k: 'p', id: p.id, t: p.title, e: '🎯' }))
+        .concat(state.behaviors.filter(b => !b.archived && b.mode === 'intent').map(b => ({ k: 'b', id: b.id, t: b.name, e: BM.intent.ico })), autoItems().map(i => ({ k: i.k, id: i.x.id, t: i.t, e: '⟳' })));
+      return `<div class="std-pick">${list.map(i => { const o = stdOf(i.k, i.id); return `<button type="button" onclick="stdTie('${q.id}', '${i.k}', '${i.id}')">${i.e} ${esc(i.t)}${o && o !== q ? `<small>Now keeps “${esc(fmCut(o.line, 50))}”</small>` : ''}</button>`; }).join('')}<button type="button" onclick="stdPromise('${q.id}')">＋ New promise</button></div>`;
+    }
+    function stdPick(id) { stdPicking = stdPicking === id ? '' : id; renderAll(); if (isOpen('stdModal')) stdRender(); }
+    function stdPut(q, k, id) {
+      const o = stdOf(k, id);
+      if (o && o !== q) o.by = null; // one practice keeps one standard
+      q.by = { k, id };
+      stdPicking = '';
+    }
+    function stdTie(sid, k, id) {
+      const r = stdFind(sid);
+      if (!r) return;
+      const snap = JSON.stringify(state);
+      stdPut(r.q, k, id);
+      saveState();
+      closeModal('stdModal');
+      renderAll();
+      fmShowUndo(`🛡 Kept by “${fmCut(stdWho(r.q).t, 40)}”`, snap);
+    }
+    let stdFor = ''; // the standard a new promise is being made for (prefill._std)
+    function stdPromise(id) {
+      const r = stdFind(id);
+      if (!r) return;
+      closeModal('stdModal');
+      openAddPromiseModal({ Title: r.q.line, _std: id });
+    }
+    // Search and links land here
+    function stdGo(id) {
+      const r = stdFind(id);
+      if (!r || r.q.archived || r.x.archived) { switchTab('archived'); return; }
+      switchTab('strength');
+      uxAt.std = id;
+      renderAll();
+      guideScrollTo('std-' + id, 120);
+    }
+
+    /* ---------- the sheet: two lines. What it was, and the rest, wait under More ---------- */
+    let stdE = null;
+    function stdOpen(xid, id) {
+      const r = id && stdFind(id), q = r && r.q;
+      stdPicking = '';
+      stdE = { xid, id: q ? q.id : '', line: q ? q.line : '', even: q ? q.even : '', dir: '' };
+      document.getElementById('stdModal').classList.add('open');
+      stdRender(true);
+      if (!q) setTimeout(() => { const el = document.getElementById('stdLine'); if (el) el.focus(); }, 250);
+    }
+    const STD_DIR = { up: '⬆ Higher', same: '＝ The same level, better words', down: '⬇ Lower, for now' };
+    function stdSame(a, b) { return lkSame(a) === lkSame(b); }
+    function stdMoved() { const r = stdE && stdE.id && stdFind(stdE.id); return !!r && !!stdE.line.trim() && !stdSame(r.q.line, stdE.line); }
+    function stdDirHtml() {
+      return !stdMoved() ? '' : `<div class="std-dir" id="stdDirBox"><div class="q">Is the new line higher or lower?</div>${Object.keys(STD_DIR).map(k => `<button type="button" class="${stdE.dir === k ? 'on' : ''}" onclick="stdE.dir='${k}'; stdDirDraw()" aria-pressed="${stdE.dir === k}">${stdE.dir === k ? '✓ ' : ''}${STD_DIR[k]}</button>`).join('')}</div>`;
+    }
+    function stdDirDraw() { const el = document.getElementById('stdDir'); if (el) el.innerHTML = stdDirHtml(); }
+    function stdHistHtml(q) {
+      const d = { up: '⬆ went up after this', down: '⬇ went down after this', back: '⬆ brought back after this' };
+      return `<ul class="std-hist"><li>${esc(q.line)}<small>Now · since ${formatDateBn(q.since)}</small></li>${q.hist.slice().reverse().map(h => `<li>${esc(h.line)}<small>${h.from ? formatDateBn(h.from) + ' to ' : ''}${h.to ? formatDateBn(h.to) : ''}${d[h.dir] ? ' · ' + d[h.dir] : ''}</small></li>`).join('')}</ul>`;
+    }
+    function stdRender(reset) {
+      const panel = document.getElementById('stdPanel'), x = findIdentity(stdE.xid), r = stdE.id && stdFind(stdE.id), q = r && r.q, w = q && stdWho(q);
+      const ta = (k, id, ph) => `<textarea id="${id}" class="dz-ans" rows="1" maxlength="200" style="min-height:52px;" oninput="stdE.${k}=this.value; autoGrow(this)${k === 'line' ? '; stdDirDraw()' : ''}" placeholder="${ph}">${esc(stdE[k])}</textarea>`;
+      keepScroll(panel, () => {
+        panel.innerHTML = sheetHead(`🛡 MY STANDARD${x ? ` · ${x.emoji} ${esc(x.name)}` : ''}`, q ? 'Edit my standard' : 'What do I refuse to go below?', q ? '' : 'A goal ends when you reach it. A standard stays.', "closeModal('stdModal')") + `
+          <div class="sheet-body">
+            <div class="ed-sec">
+              <label class="field-label" for="stdLine">Never below</label>
+              ${ta('line', 'stdLine', 'e.g. Speak 10 minutes without a pause')}
+              <div class="hint-line">So small that you can keep it on your hardest day. Doing more is always welcome.</div>
+              <label class="field-label" for="stdEven">Even when</label>
+              ${ta('even', 'stdEven', 'e.g. I come home tired')}
+              <div class="hint-line" style="margin-bottom:0;">The moment you usually let it drop.</div>
+            </div>
+            <div id="stdDir">${stdDirHtml()}</div>
+            ${q ? `
+            <details class="settings-collapse pe-more" style="margin-bottom:12px;" ${stdE.more ? 'open' : ''} ontoggle="if (stdE) stdE.more = this.open">
+              <summary><span>More<small>What keeps it, where it has been, another standard, archive</small></span></summary>
+              <div class="collapse-body">
+                <div class="ed-sec"><div class="ed-sec-title">What keeps it, day by day</div>
+                  <div class="ed-sec-sub">${w ? `${w.e} ${esc(w.t)} (${w.w})` : 'Nothing yet'}</div>
+                  ${stdPicking === q.id ? stdPickHtml(q) : `<button type="button" class="std-add" style="margin-top:0;" onclick="stdPick('${q.id}')">${w ? 'Change ▾' : 'Choose ▾'}</button>`}
+                </div>
+                <div class="ed-sec"><div class="ed-sec-title">Where it has been</div>${stdHistHtml(q)}</div>
+                <button type="button" class="std-add" style="margin:0 0 10px;" onclick="stdOpen('${stdE.xid}')">＋ Another standard for ${x ? esc(x.name) : 'this identity'}</button>
+                <button type="button" class="btn btn-outline btn-sm" style="min-height:48px;" onclick="stdArchive('${q.id}')">🗄 Archive this standard (it is kept)</button>
+              </div>
+            </details>` : ''}
+          </div>
+          <div class="sheet-foot">
+            <button type="button" class="btn btn-outline" onclick="closeModal('stdModal')">Cancel</button>
+            <button type="button" class="btn btn-gold" onclick="stdSave()">Save</button>
+          </div>`;
+      }, reset);
+    }
+    // A new line takes its place; the old one goes to “Where it has been”. A promise that carried the old line as its name follows
+    function stdMove(q, line, even, dir) {
+      const today = getLocalTodayISO(), w = stdWho(q);
+      if (dir !== 'same') {
+        q.hist.push({ line: q.line, even: q.even, from: q.since, to: today, dir });
+        q.since = today;
+        q.low = dir === 'down' ? q.low || { line: q.line, even: q.even } : null;
+      }
+      if (w && w.k === 'p' && !w.o.automatic && stdSame(w.o.title, q.line)) w.o.title = line;
+      q.line = line;
+      q.even = even;
+    }
+    function stdSave() {
+      const x = stdE && findIdentity(stdE.xid), line = gpLine(stdE.line), even = gpLine(stdE.even);
+      if (!x) return;
+      if (!line) { showToast('Write the line first.'); document.getElementById('stdLine')?.focus(); return; }
+      const r = stdE.id && stdFind(stdE.id), snap = JSON.stringify(state), isNew = !r;
+      let q = r && r.q;
+      if (q && stdMoved() && !stdE.dir) {
+        const el = document.getElementById('stdDirBox');
+        if (el) { el.classList.add('need'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        showToast('One tap: is it higher, the same or lower?');
+        return;
+      }
+      let say = '🛡 Your standard is set';
+      if (!q) { q = { id: newId('std_'), line, even, since: getLocalTodayISO(), by: null, low: null, hist: [], fit: '', seen: [], archived: false, archivedISO: '' }; x.std.push(q); }
+      else if (stdMoved()) { stdMove(q, line, even, stdE.dir); say = { up: '🛡 One step up', same: '🛡 Saved', down: '🛡 Lower, for now' }[stdE.dir]; }
+      else { q.line = line; q.even = even; say = '🛡 Saved'; }
+      saveState();
+      closeModal('stdModal');
+      stdE = null;
+      uxAt.std = q.id;
+      renderAll();
+      fmShowUndo(say, snap);
+      if (isNew && currentTab === 'strength') guideScrollTo('idn-' + x.id, 120);
+    }
+    function stdBack(id) {
+      const r = stdFind(id);
+      if (!r || !r.q.low) return;
+      const snap = JSON.stringify(state);
+      stdMove(r.q, r.q.low.line, r.q.low.even, 'back');
+      saveState();
+      buzz([10]);
+      renderAll();
+      fmShowUndo('🛡 It is back', snap);
+    }
+    function stdArchive(id) {
+      const r = stdFind(id);
+      if (!r) return;
+      const snap = JSON.stringify(state);
+      r.q.archived = true;
+      r.q.archivedISO = getLocalTodayISO();
+      saveState();
+      closeModal('stdModal');
+      stdE = null;
+      renderAll();
+      fmShowUndo('Archived', snap);
+    }
+    function stdRestore(id) {
+      const r = stdFind(id);
+      if (!r) return;
+      r.q.archived = false;
+      r.q.archivedISO = '';
+      const w = stdWho(r.q);
+      if (w && stdAll().some(({ q }) => q !== r.q && (v => v && v.o === w.o)(stdWho(q)))) r.q.by = null; // another one is kept by it now
+      r.x.archived = false;
+      saveState();
+      renderAll();
+      showToast('Standard restored.');
     }
 
     /* ---------- 🪪 পরিচয় বানানো / এডিট ---------- */
@@ -13117,7 +13412,7 @@
       const today = getLocalTodayISO();
       let x = findIdentity(ie.id);
       const isNew = !x;
-      if (!x) { x = { id: newId('id_'), created: today, archived: false, decId: '' }; state.identities.push(x); }
+      if (!x) { x = { id: newId('id_'), created: today, archived: false, decId: '', std: [] }; state.identities.push(x); }
       const oldQ = x.question || '';
       Object.assign(x, { name, emoji: ie.emoji, meaning: ie.meaning.trim(), question: ie.question.trim() });
       let d = x.decId ? findTask(x.decId) : null;
@@ -17140,6 +17435,7 @@
       (state.mmCustom || []).forEach(m => add('Mental Models', MM_STAGE[mmStageOf(m)].e, m.name, [m.core || m.hunch, m.archived ? 'archived' : MM_STAGE[mmStageOf(m)].n].filter(Boolean).join(' · '), `openMyModel('${m.id}')`, m.archived));
       (state.mmIns || []).forEach(n => { const m = n.m ? mmFind(n.m) : null; add('Mental Models', '💡', n.text.split('\n')[0], m ? 'Insight in ' + m.name : 'Insight, not in a model yet', m ? `openMyModel('${m.id}')` : `openMMLibrary(); mv={view:'sort'}; renderMM(true);`, n.archived || (m && m.archived)); });
       (state.behaviors || []).forEach(b => add(BM[b.mode].name, BM[b.mode].ico, b.name, b.archived && b2pLive(b) ? 'Now a promise' : [b.trigger, b.action].filter(Boolean).join(' → '), `openBmEdit('${b.id}')`, b.archived));
+      state.identities.forEach(x => x.std.forEach(q => { const off = q.archived || x.archived; add('Standards', '🛡', q.line, [q.even && 'Even when ' + q.even, x.name, off ? 'archived' : ''].filter(Boolean).join(' · '), `stdGo('${q.id}')`, off); }));
       state.goals.forEach(g => add('Pulls', '🧲', g.title, [isUninvited(g) ? 'Kept from before' : 'Pull', g.far, g.milestone, g.wk.text, g.why].filter(Boolean).join(' · '), `openGoal('${g.id}')`, g.archived || isUninvited(g)));
       return out;
     }
@@ -18722,6 +19018,7 @@
       (state.tasks || []).filter(t => t.archived).forEach(t => add(isLeapDecision(t) ? 'Leap Decision' : isRecTask(t) ? 'Recurring task' : 'Task', isLeapDecision(t) ? '🚀' : '📌', 't:' + t.id, t.title, `restoreTask('${t.id}')`));
       (state.problems || []).filter(x => x.archived).forEach(x => add('Problem', '🧩', 'x:' + x.id, x.name, `restoreProblem('${x.id}')`));
       (state.identities || []).filter(x => x.archived).forEach(x => add('Identity', '🪪', 'i:' + x.id, x.name, `restoreIdentity('${x.id}')`));
+      (state.identities || []).forEach(x => x.std.filter(q => q.archived).forEach(q => add('Standard', '🛡', 's:' + q.id, q.line, `stdRestore('${q.id}')`, q.archivedISO)));
       (state.rituals || []).filter(x => x.archived).forEach(x => add('Routine', '🔗', 'rt:' + x.id, x.name, `rtRestore('${x.id}')`, x.archivedISO));
       (state.cinbox || []).filter(x => x.status === 'discarded').forEach(x => add('Inbox idea', '📥', 'c:' + x.id, x.title, `ciRestore('${x.id}')`, x.decidedISO));
       (state.mmCustom || []).filter(x => x.archived).forEach(x => add('Mental model', '🧠', 'm:' + x.id, x.name, `mlRestore('${x.id}')`));
